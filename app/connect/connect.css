@@ -6,7 +6,9 @@
 .cn-label { display: grid; gap: 4px; align-content: center; }
 .cn-label span { font-size: 15px; font-weight: 800; font-stretch: 125%; letter-spacing: .06em; text-transform: uppercase; }
 .cn-label small { font-size: 15px; line-height: 1.2; font-weight: 600; font-stretch: 100%; color: #d9dcd8; }
-.cn-url { display: block; font-family: "Martian Mono", monospace; font-weight: 600; font-stretch: 100%; font-size: clamp(22px, 2.9vw, 44px); line-height: 1.15; overflow-wrap: anywhere; }
+/* the address stands on one line, however long it is: --n is its number of letters, .71em the width of one */
+.cn-url { display: block; min-width: 0; container-type: inline-size; font-family: "Martian Mono", monospace; font-weight: 600; font-stretch: 100%; line-height: 1.15; }
+.cn-url span { display: block; white-space: nowrap; font-size: min(2.9vw, 44px, 100cqw / (var(--n) * .71)); }
 .cn-copy { height: 64px; font-size: 24px; font-stretch: 130%; }
 .cn-tools { padding: 0; }
 .cn-paper { position: relative; margin: 12px; padding: 10px 14px 12px; display: grid; gap: 6px; background: #f2f3ef; color: var(--ink); border-radius: 2px; box-shadow: inset 2px 2px 4px rgb(0 0 0 / .18); }
@@ -39,7 +41,7 @@
 .cn-fx { position: absolute; inset: 0; pointer-events: none; z-index: 30; } .cn-fx i { position: absolute; border-radius: 1px; }
 @media (max-height: 810px) and (min-width: 900px) {
   .cn-main { gap: 8px; } .cn-big { font-size: min(3.9vw, 8.6svh); margin-bottom: 0; }
-  .cn-address { padding: 6px 18px 8px 22px; } .cn-url { font-size: clamp(22px, 2.4vw, 34px); } .cn-copy { height: 50px; font-size: 21px; }
+  .cn-address { padding: 6px 18px 8px 22px; } .cn-url span { font-size: min(2.4vw, 34px, 100cqw / (var(--n) * .71)); } .cn-copy { height: 50px; font-size: 21px; }
   .cn-paper { margin: 8px; padding: 6px 12px 8px; gap: 3px; } .cn-warn { font-size: 16px; line-height: 1.15; }
   .cn-row code { padding: 3px 8px; } .cn-row .wk { min-height: 32px; padding: 3px 12px 4px; }
   .cn-demo { gap: 16px; } .cn-says { gap: 6px; } .cn-saying { font-size: 17px; margin: 0; } .cn-say { min-height: 36px; padding: 4px; } .cn-say .cut { font-size: 16px; font-stretch: 88%; white-space: nowrap; padding: 2px 10px 3px; }
@@ -49,6 +51,6 @@
 @media (max-height: 690px) and (min-width: 900px) { .cn { overflow: auto; } .cn-main { position: relative; inset: auto; padding: 0 24px 40px; } .cn-demo { min-height: 380px; } }
 @media (max-width: 899px) {
   .cn { height: auto; overflow: visible; overflow-x: clip; min-height: 0; } .cn-main { position: static; padding: 8px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
-  .cn-big { font-size: 30px; } .cn-address { grid-template-columns: 1fr; gap: 10px; } .cn-row { grid-template-columns: 1fr auto; } .cn-row span { grid-column: 1 / -1; } .cn-row code { grid-column: 1 / -1; }
+  .cn-big { font-size: 30px; } .cn-address { grid-template-columns: 1fr; gap: 10px; } .cn-url span { white-space: normal; overflow-wrap: anywhere; font-size: clamp(18px, 5.2vw, 22px); } .cn-row { grid-template-columns: 1fr auto; } .cn-row span { grid-column: 1 / -1; } .cn-row code { grid-column: 1 / -1; }
   .cn-demo { display: flex; flex-direction: column; } .cn-say { min-height: 56px; } .cn-answer { min-height: 300px; } .cn-window { min-height: 260px; }
 }

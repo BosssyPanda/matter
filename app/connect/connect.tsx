@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { unpack } from '../../lib/outfit.mjs';
 import { Bar } from '../bar';
 import { setBarLine } from '../bar-line';
@@ -99,7 +99,7 @@ export function Connect({ origin, sites, kinds, copper }: { origin: string; site
         <h2 className="cn-big big wcut">Your AI tool can look through MATTER and fetch any part.</h2>
         <Slab finish="black-rubber" high={28} className="cn-address">
           <div className="cn-label"><span>The address</span><small>MCP is the plug your AI tool uses. This is where it plugs in.</small></div>
-          <output className="cn-url" aria-label="The address of the MATTER connector">{address}</output>
+          <output className="cn-url" aria-label="The address of the MATTER connector"><span style={{ '--n': address.length } as CSSProperties}>{address}</span></output>
           <CopyKey text={address} label="Copy it" finish="signal-red-enamel" high={20} className="cn-copy" what="the address" />
         </Slab>
         <Slab finish="pale-granite" high={22} className="cn-tools">
