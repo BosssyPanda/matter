@@ -59,4 +59,11 @@ npm run test:copies
 
 opens every part and every finished website as copied code from another address and compares it with the live one (about 7 minutes).
 
-Sample websites, names, prices and boards in the parts are samples and say so. MATTER is not published anywhere; it runs on this computer.
+Sample websites, names, prices and boards in the parts are samples and say so. MATTER is online at https://matter-parts.vercel.app.
+
+## Publishing
+
+Vercel builds the site from the `main` branch of the private repository on GitHub: every push to `main` goes live. So push only finished, tested work, and only after the founder's yes. The build stops when a part is broken, and the old version stays online.
+
+- `MATTER_URL` in the Vercel project holds the public address. The connector answers only to that address (more in `mcp/README.md`).
+- The site asks search engines to stay away (`X-Robots-Tag` in `next.config.ts`) until the founder says otherwise.

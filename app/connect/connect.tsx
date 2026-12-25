@@ -87,6 +87,7 @@ export function Connect({ origin, sites, kinds, copper }: { origin: string; site
     }
   }
   const argText = current ? Object.entries(current.args).map(([k, v]) => `${k}: ${typeof v === 'string' ? v : JSON.stringify(v)}`).join(', ') : '';
+  const local = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(address); // on the published site two sentences would be wrong
   const claude = `claude mcp add --transport http matter ${address}`;
   const cursor = JSON.stringify({ mcpServers: { matter: { url: address } } });
   const other = JSON.stringify({ mcpServers: { matter: { type: 'http', url: address } } });
@@ -103,7 +104,7 @@ export function Connect({ origin, sites, kinds, copper }: { origin: string; site
         </Slab>
         <Slab finish="pale-granite" high={22} className="cn-tools">
           <div className="cn-paper">
-            <p className="cn-warn"><b>It works only on this computer until MATTER is published.</b> Then paste the address into your tool:</p>
+            <p className="cn-warn">{local ? <><b>It works only on this computer until MATTER is published.</b> Then paste the address into your tool:</> : 'Paste the address into your tool:'}</p>
             {[['Claude Code', 'in Terminal', claude], ['Cursor', 'in mcp.json', cursor], ['Any other tool', 'in its settings', other]].map(([name, where, text]) => (
               <div className="cn-row" key={name}>
                 <b>{name}</b><span>{where}</span><code>{text}</code>
@@ -122,7 +123,7 @@ export function Connect({ origin, sites, kinds, copper }: { origin: string; site
           <div className="cn-reply" ref={reply}>
             <Slab finish="black-rubber" high={26} className="cn-answer" aria-live="polite" aria-busy={now?.phase === 'asking'}>
               {now?.phase === 'asking' && <p className="cn-wait" role="status">Asking the connector.</p>}
-              {now?.phase === 'failed' && <p className="cn-wait" role="alert">{now.error} Check that this site is running, then press the sentence again.</p>}
+              {now?.phase === 'failed' && <p className="cn-wait" role="alert">{now.error} {local ? 'Check that this site is running, then press' : 'Press'} the sentence again.</p>}
               {now?.phase === 'done' && current && (
                 <>
                   <p className="cn-call"><b>{current.tool}</b> {argText}</p>

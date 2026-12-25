@@ -6,7 +6,7 @@
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
     "dev": "npm run registry && next dev -H localhost -p 4400",
-    "build": "npm run registry && next build",
+    "build": "npm run registry -- --strict && next build",
     "start": "next start -H localhost -p 4401",
     "typecheck": "tsc --noEmit",
     "test:parts": "node scripts/moving.mjs",
