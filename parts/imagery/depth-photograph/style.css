@@ -1,0 +1,212 @@
+.mt-depth-photograph {
+  --own: var(--frame, var(--mt-accent, #9d2119));
+  --ground: oklch(from var(--own) calc(l - clamp(0, (.615 - l) * 100000, 1) * max(0, l - .39)) c h); /* a middle tone carries no words: a little darker */
+  --ink: oklch(from var(--ground) clamp(.12, (.6 - l) * 100000, .985) .028 calc(h + 38));
+  --ink-soft: color-mix(in oklab, var(--ink) 97%, var(--ground));
+  --focus: var(--mt-focus, var(--ink));
+  --rim: clamp(9px, 1.3cqi, 16px);
+  --strip: clamp(34px, min(6.5cqi, 17cqb), 84px);
+  --lean: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--mt-display, "Imbue"), serif;
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The picture and the lacquer are one canvas: relief walked per pixel, frame lit by one lamp at the top left. */
+.mt-depth-photograph__glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+/* The source picture stays in the page for the description and for the texture; the canvas draws it. */
+.mt-depth-photograph__source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+/* Without WebGL 2: the picture slides behind a lacquered frame drawn in CSS. */
+.mt-depth-photograph__flat {
+  position: absolute;
+  inset: 0;
+  display: none;
+  box-sizing: border-box;
+  border-style: solid;
+  border-color: var(--ground);
+  border-width: var(--rim) var(--rim) var(--strip);
+  background-color: var(--ground);
+  background-clip: padding-box;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 18%, transparent);
+}
+.mt-depth-photograph__flat::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background: var(--still) center / cover no-repeat;
+  transform: translate(calc(var(--lx, 0) * 1px), calc(var(--ly, 0) * 1px));
+}
+.mt-depth-photograph__flat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 14px 18px 22px -10px rgb(20 4 4 / .55);
+}
+.mt-depth-photograph[data-flat="1"] .mt-depth-photograph__flat { display: block; }
+.mt-depth-photograph[data-flat="1"] .mt-depth-photograph__glass { display: none; }
+
+.mt-depth-photograph__strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--strip);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4cqi, 32px);
+  padding: 0 clamp(20px, 2.8cqi, 40px);
+  pointer-events: none;
+}
+.mt-depth-photograph__caption {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-weight: var(--mt-display-weight, 560);
+  font-size: clamp(16px, min(2.5cqi, 7.6cqb), 32px);
+  line-height: 1.06;
+  letter-spacing: .005em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: var(--ink);
+  /* Inlaid lettering: a hair of shade on the cut wall that faces the lamp, a hair of light on the far one. */
+  text-shadow: -.5px -.7px 0 rgb(0 0 0 / .38), .5px .7px 0 color-mix(in oklab, var(--ink) 30%, transparent);
+}
+.mt-depth-photograph__caption:empty { display: none; }
+.mt-depth-photograph__credit {
+  flex: 0 0 auto;
+  margin: 0;
+  max-width: 34ch;
+  white-space: nowrap;
+  font-family: var(--mt-mono, "Sometype Mono"), monospace;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: .01em;
+  color: var(--ink-soft);
+  text-shadow: -.5px -.6px 0 rgb(0 0 0 / .3);
+}
+.mt-depth-photograph__credit:empty { display: none; }
+/* A small scale in the strip: the needle is the viewpoint, with the same weight as the picture. */
+.mt-depth-photograph__gauge {
+  flex: 0 0 auto;
+  position: relative;
+  width: 113px;
+  height: 22px;
+  color: var(--ink-soft);
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8px) left bottom / 100% 7px no-repeat;
+  opacity: .9;
+}
+.mt-depth-photograph__gauge::before {
+  content: "";
+  position: absolute;
+  left: 56px;
+  bottom: 0;
+  width: 1px;
+  height: 13px;
+  background: currentColor;
+}
+.mt-depth-photograph__needle {
+  position: absolute;
+  left: 55px;
+  top: 0;
+  width: 3px;
+  height: 20px;
+  border-radius: 1px;
+  background: var(--ink);
+  box-shadow: -.5px -.7px 0 rgb(0 0 0 / .38);
+  transform: translateX(calc(var(--lean) * 56px));
+  will-change: transform;
+}
+@container (max-width: 779px) { .mt-depth-photograph__credit { display: none; } }
+@container (max-width: 599px) { .mt-depth-photograph__gauge { display: none; } }
+
+.mt-depth-photograph__lean {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: none;
+  pointer-events: none;
+}
+.mt-depth-photograph::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 3;
+  border: 3px solid var(--focus);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(0 0 0 / .5);
+  opacity: 0;
+  pointer-events: none;
+}
+.mt-depth-photograph:has(.mt-depth-photograph__lean:focus-visible)::after { opacity: 1; }
+
+/* Shown for a moment when the focal point is moved: where the picture is pinned. */
+.mt-depth-photograph__pin {
+  position: absolute;
+  left: calc(var(--pinx, 0) * 1px);
+  top: calc(var(--piny, 0) * 1px);
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(0 0 0 / .5);
+  opacity: 0;
+  pointer-events: none;
+}
+.mt-depth-photograph__pin::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .5);
+}
+.mt-depth-photograph__pin[data-show="1"] { animation: mt-depth-photograph-pin 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes mt-depth-photograph-pin {
+  0% { opacity: 1; transform: scale(1.5); }
+  18% { transform: scale(1); }
+  72% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1); }
+}

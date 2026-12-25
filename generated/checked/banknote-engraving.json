@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "score": 8.4,
+  "comparedWith": [
+    "Igloo",
+    "Oryzo",
+    "Shopify Renaissance Edition",
+    "Why Zero",
+    "Lusion"
+  ],
+  "closest": "Shopify Renaissance Edition",
+  "failed": [],
+  "why": "Any picture becomes a steel engraving in one ink: swelling lines that bend round the form, crossing lines only in the real shadows, inside a guilloche frame. The plate is pulled across in under a second, and a brass glass redraws the lines three times larger under the pointer. It takes the two colours of the page.",
+  "open": [
+    "The darkest ground is a dense mesh",
+    "Without WebGL the picture only turns grey"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

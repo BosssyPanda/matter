@@ -1,0 +1,42 @@
+{
+  "slug": "dead-drop",
+  "name": "Dead drop",
+  "library": "motion",
+  "links": ["interaction", "materials"],
+  "line": "Things fall onto the page from above, hit hard and stop dead. The page around them jumps and throws dust.",
+  "why": "Most entrances fade or slide. This one has weight: it speeds up all the way down, lands without a bounce, and everything nearby feels it. It wraps any other part.",
+  "meantToBe": [
+    "A thing speeds up all the way down and stops dead: no ease at the end, no bounce",
+    "At the moment of impact the whole picture is completely still for two frames",
+    "Neighbours already on the floor hop away from the hit and settle; the nearer ones move more",
+    "A ring of dust leaves from under the edges of what landed and dies out in under half a second",
+    "Seen from straight above: falling things grow, blur like out-of-focus things near the lens, and their shadow detaches, then closes up on landing",
+    "Order, height and weight can be changed, and it can be replayed or interrupted at any time"
+  ],
+  "fit": "fill",
+  "size": { "w": 8, "h": 7 },
+  "stage": { "bg": "#2e5260", "ink": "#ffc20a" },
+  "settle": 2900,
+  "demoMs": 3000,
+  "fonts": ["Stack Sans Notch"],
+  "deps": {},
+  "controls": [
+    { "key": "order", "label": "Order", "type": "select", "options": ["Heaviest last", "Heaviest first", "Left to right", "All at once"], "default": "Heaviest last", "target": "js", "acts": "motion" },
+    { "key": "height", "label": "Drop height", "type": "range", "min": 1, "max": 10, "step": 1, "default": 6, "target": "js", "acts": "motion" },
+    { "key": "weight", "label": "Weight", "type": "range", "min": 1, "max": 10, "step": 1, "default": 6, "target": "js", "acts": "motion" },
+    { "key": "dust", "label": "Dust", "type": "range", "min": 0, "max": 100, "step": 5, "default": 100, "unit": "%", "target": "js", "acts": "motion" },
+    { "key": "jolt", "label": "Page jolt", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%", "target": "js", "acts": "motion" },
+    { "key": "ground", "label": "Floor", "type": "color", "default": "#2e5260" },
+    { "key": "action", "label": "Button words (a short line fits best)", "type": "text", "default": "Drop again", "target": "text" },
+    { "key": "showkey", "label": "Show the key (the tag that drops everything again)", "type": "toggle", "default": true, "target": "attr" }
+  ],
+  "demo": [{ "click": [470, 70] }],
+  "slot": true,
+  "page": null,
+  "worn": { "showkey": false },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: entrances in catalogues fade, slide or bounce softly. This one lands like a dropped block, with a held moment of impact, a hop in everything near it and a ring of dust."
+  },
+  "views": { "standout": "The two still frames at the instant of impact, then everything near it jumps.", "pattern": null }
+}

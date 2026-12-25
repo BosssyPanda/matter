@@ -1,0 +1,22 @@
+{
+  "slug": "raw-stack",
+  "file": "/assets/pictures/raw-stack.webp",
+  "small": "/assets/pictures/raw-stack-800.webp",
+  "depth": "/assets/pictures/raw-stack-depth.webp",
+  "width": 1200,
+  "height": 1600,
+  "alt": "Five heavy blocks of basalt, red enamel, steel, granite and cobalt enamel stacked off axis on a mustard backdrop, with a long shadow thrown to the right.",
+  "title": "Raw stack",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#b87707",
+    "#201917",
+    "#683707",
+    "#c0aaab",
+    "#d93c14"
+  ],
+  "focus": {
+    "x": 0.5,
+    "y": 0.45
+  }
+}

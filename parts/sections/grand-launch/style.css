@@ -1,0 +1,166 @@
+/* Four scenes with one bolt. Every scene has a floor and a light of its own; between two scenes the light goes out for a blink. */
+.mt-grand-launch {
+  --ground: var(--mt-surface, #b9850a);
+  --ink: var(--mt-ink, #17110a);
+  --accent: var(--mt-accent, #e2401c);
+  --on-accent: var(--mt-on-accent, #17110a);
+  --paper: var(--ground);
+  --mark: var(--ink);
+  --pad: max(18px, 3.2cqi);
+  --rail: clamp(52px, 8.4cqb, 72px);
+  --hit: .3s;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  background: var(--paper);
+  color: var(--mark);
+  font-family: var(--mt-text, "Familjen Grotesk"), sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-grand-launch[data-tone="ink"] { --paper: var(--ink); --mark: var(--ground); }
+.mt-grand-launch[data-tone="accent"] { --paper: var(--accent); --mark: var(--on-accent); }
+
+.mt-grand-launch__sheet { position: absolute; inset: 0; z-index: 0; background: var(--paper); }
+.mt-grand-launch__view { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; display: block; pointer-events: none; }
+.mt-grand-launch__dims { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mt-grand-launch__dark { position: absolute; inset: 0; z-index: 6; background: #040302; opacity: 0; pointer-events: none; }
+.mt-grand-launch__stage { position: absolute; inset: 0; z-index: 4; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+.mt-grand-launch__stage.is-turning { cursor: grabbing; }
+.mt-grand-launch__stage:focus-visible { outline: 5px solid var(--mark); outline-offset: -14px; }
+
+/* The big words are painted on the floor, under the bolt. */
+.mt-grand-launch__head {
+  position: absolute;
+  z-index: 1;
+  left: var(--pad);
+  top: calc(var(--pad) * .95);
+  margin: 0;
+  font-family: var(--mt-display, "Special Gothic Expanded One"), sans-serif;
+  font-weight: var(--mt-display-weight, 400);
+  text-transform: var(--mt-display-case, uppercase);
+  letter-spacing: var(--mt-display-spacing, -.045em);
+  line-height: .86;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  color: var(--mark);
+  font-size: 12cqi;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: 0 100%;
+}
+.mt-grand-launch[data-view="arrival"] .mt-grand-launch__head[data-for="arrival"],
+.mt-grand-launch[data-view="detail"] .mt-grand-launch__head[data-for="detail"],
+.mt-grand-launch[data-view="take"] .mt-grand-launch__head[data-for="take"] {
+  visibility: visible;
+  animation: mt-grand-launch-slam .42s linear both var(--hit);
+}
+@keyframes mt-grand-launch-slam {
+  0% { opacity: 0; transform: translateY(-9%) scaleY(1.06); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
+  38% { opacity: 1; transform: translateY(0) scaleY(.955); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  66% { opacity: 1; transform: translateY(0) scaleY(1.01); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* One sentence for each scene. */
+.mt-grand-launch__line {
+  position: absolute;
+  z-index: 5;
+  left: var(--pad);
+  bottom: calc(var(--rail) + var(--pad) * 1.1);
+  margin: 0;
+  max-width: 15.5em;
+  font-size: clamp(18px, 2.15cqi, 34px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+  color: var(--mark);
+  visibility: hidden;
+  pointer-events: none;
+}
+.mt-grand-launch__line[data-for="measure"] { top: var(--pad); bottom: auto; }
+.mt-grand-launch__line[data-for="detail"] { left: auto; right: var(--pad); text-align: right; } /* the thread runs from the lower left to the upper right */
+.mt-grand-launch[data-view="arrival"] .mt-grand-launch__line[data-for="arrival"],
+.mt-grand-launch[data-view="detail"] .mt-grand-launch__line[data-for="detail"],
+.mt-grand-launch[data-view="measure"] .mt-grand-launch__line[data-for="measure"] {
+  visibility: visible;
+  animation: mt-grand-launch-rise .3s cubic-bezier(.16, .84, .24, 1) both calc(var(--hit) + .22s);
+}
+@keyframes mt-grand-launch-rise { from { opacity: 0; transform: translateY(.7em); } to { opacity: 1; transform: none; } }
+
+.mt-grand-launch__cta {
+  position: absolute;
+  z-index: 5;
+  left: var(--pad);
+  bottom: calc(var(--rail) + var(--pad) * 1.4);
+  min-height: clamp(60px, 10.6cqb, 92px);
+  padding: 0 1.35em;
+  border: 0;
+  border-radius: 0;
+  background: var(--mark);
+  color: var(--paper);
+  font: inherit;
+  font-size: clamp(20px, 2.3cqi, 34px);
+  font-weight: 700;
+  letter-spacing: -.012em;
+  cursor: pointer;
+  visibility: hidden;
+  box-shadow: 0 .32em 0 color-mix(in oklab, var(--mark) 62%, var(--paper));
+  transition: transform .08s cubic-bezier(.5, 0, .1, 1), box-shadow .08s cubic-bezier(.5, 0, .1, 1);
+}
+.mt-grand-launch[data-view="take"] .mt-grand-launch__cta { visibility: visible; animation: mt-grand-launch-rise .3s cubic-bezier(.16, .84, .24, 1) backwards calc(var(--hit) + .3s); }
+.mt-grand-launch__cta:hover { transform: translateY(-.07em); box-shadow: 0 .39em 0 color-mix(in oklab, var(--mark) 62%, var(--paper)); }
+.mt-grand-launch__cta:active, .mt-grand-launch__cta.is-down { transform: translateY(.27em); box-shadow: 0 .05em 0 color-mix(in oklab, var(--mark) 62%, var(--paper)); }
+
+/* Four heavy keys, one for each scene. The one you are in is pressed down. */
+.mt-grand-launch__rail { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; height: var(--rail); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--paper); padding-top: 4px; }
+.mt-grand-launch__key {
+  min-width: 0;
+  padding: 0 1em .12em;
+  border: 0;
+  border-radius: 0;
+  background: var(--mark);
+  color: var(--paper);
+  font: inherit;
+  font-size: clamp(15px, 1.75cqi, 24px);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform .1s cubic-bezier(.5, 0, .1, 1);
+}
+.mt-grand-launch__key:hover { transform: translateY(-5px); box-shadow: 0 6px 0 var(--mark); }
+.mt-grand-launch__key:active { transform: translateY(4px); }
+.mt-grand-launch__key[aria-current="step"] { background: var(--paper); color: var(--mark); box-shadow: inset 0 5px 0 var(--mark); transform: none; }
+.mt-grand-launch__key:focus-visible { outline: 4px solid var(--paper); outline-offset: -9px; }
+.mt-grand-launch__key[aria-current="step"]:focus-visible { outline-color: var(--mark); }
+.mt-grand-launch__cta:focus-visible { outline: 4px solid var(--mark); outline-offset: 5px; }
+
+/* The measures of the drawing. */
+.mt-grand-launch__dim path { fill: none; stroke: var(--mark); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.mt-grand-launch__dim text { fill: var(--mark); font-family: var(--mt-display, "Special Gothic Expanded One"), sans-serif; font-weight: var(--mt-display-weight, 400); letter-spacing: -.04em; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; transform: scale(1.25); }
+.mt-grand-launch__dims.is-on .mt-grand-launch__dim path { stroke-dashoffset: 0; transition: stroke-dashoffset .26s cubic-bezier(.3, 0, .1, 1) calc(var(--n) * 90ms); }
+.mt-grand-launch__dims.is-on .mt-grand-launch__dim text { opacity: 1; transform: none; transition: transform .16s cubic-bezier(.5, 0, .9, .6) calc(var(--n) * 90ms + 120ms), opacity .06s linear calc(var(--n) * 90ms + 120ms); }
+
+/* Without WebGL the bolt is a flat shape. */
+.mt-grand-launch__flat { display: none; }
+.mt-grand-launch[data-gl="off"] .mt-grand-launch__flat { display: block; position: absolute; z-index: 2; left: 34cqi; bottom: calc(var(--rail) + 8cqb); width: 62cqi; color: var(--mark); }
+.mt-grand-launch[data-gl="off"] .mt-grand-launch__view { display: none; }
+
+.mt-grand-launch__say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+@container (max-width: 700px) {
+  .mt-grand-launch__key { padding: 0 .5em .12em; text-align: center; }
+  .mt-grand-launch__line { max-width: 12em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-grand-launch .mt-grand-launch__head, .mt-grand-launch .mt-grand-launch__line, .mt-grand-launch .mt-grand-launch__cta { animation: none !important; }
+  .mt-grand-launch__key, .mt-grand-launch__cta { transition-duration: .01s; }
+  .mt-grand-launch__dims.is-on .mt-grand-launch__dim path, .mt-grand-launch__dims.is-on .mt-grand-launch__dim text { transition-duration: .01s; transition-delay: 0s; }
+}

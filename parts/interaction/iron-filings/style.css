@@ -1,0 +1,41 @@
+/* A white card, a handful of iron filings and a magnet underneath. The word is a magnet too. */
+.mt-iron-filings {
+  --card: var(--mt-surface, var(--paper, #e8ebea));
+  --iron: var(--mt-ink, var(--steel, #131922));
+  --pole: var(--mt-accent, var(--red, #d2321c));
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--card);
+  color: var(--iron);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-iron-filings:active { cursor: grabbing; }
+.mt-iron-filings:focus { outline: none; }
+.mt-iron-filings:focus-visible::after { content: ""; position: absolute; inset: 7px; z-index: 2; border: 6px solid var(--mt-focus, var(--pole)); outline: 2px solid var(--card); pointer-events: none; }
+.mt-iron-filings__card { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+/* The word stays real text for a screen reader. What is seen is the iron on it. */
+.mt-iron-filings__word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  font-family: var(--mt-display, "Krona One"), sans-serif;
+  font-weight: var(--mt-display-weight, 400);
+  text-transform: var(--mt-display-case, uppercase);
+  line-height: .86;
+  white-space: pre;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Without WebGL the word is printed on the card. */
+.mt-iron-filings[data-gl="off"] .mt-iron-filings__word { opacity: 1; }
+.mt-iron-filings[data-gl="off"] .mt-iron-filings__card { display: none; }

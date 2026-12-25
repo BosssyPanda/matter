@@ -1,0 +1,96 @@
+{
+  "slug": "heavy-tilt",
+  "name": "Heavy tilt",
+  "library": "interaction",
+  "links": [
+    "motion",
+    "materials"
+  ],
+  "line": "Anything inside becomes a thick plate that leans under the pointer and sinks when pressed.",
+  "why": "Most tilt effects lift towards you like paper. This one has mass: the corner you press goes down, and it takes a moment to come back.",
+  "meantToBe": [
+    "The corner under the pointer sinks away from the viewer, as if the pointer had weight",
+    "The plate has a real thickness built from slices every 2 px, so corners stay round; each visible side is lit or shaded by the top-left lamp on its own, in the page accent and never black",
+    "Pressing pushes it further down and draws its shadow in; letting go rocks it back once and it is still",
+    "The shadow lies on the ground and follows the plate's outline without turning with it; the edge takes the page accent",
+    "Whatever is inside stays sharp and stays clickable",
+    "Without a mouse, focusing or pressing something inside has the same effect"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#d7d2c4",
+    "ink": "#16130f"
+  },
+  "fonts": [
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "lean",
+      "label": "Lean",
+      "type": "range",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 13,
+      "unit": "deg",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "mass",
+      "label": "Weight",
+      "type": "range",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "thick",
+      "label": "Thickness",
+      "type": "range",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 26,
+      "unit": "px",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        90,
+        90
+      ]
+    },
+    {
+      "wait": 320
+    },
+    {
+      "hover": [
+        560,
+        380
+      ]
+    }
+  ],
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: tilt cards are common, but they rise towards the pointer and have no thickness. This one behaves like a slab on a soft bed."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  },
+  "simplified": "Left out the Edge shade control: the edge is always the page accent, lit and shaded by the lamp, and its darkest part is a deep red, never black."
+}

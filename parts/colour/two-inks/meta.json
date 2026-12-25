@@ -1,0 +1,205 @@
+{
+  "slug": "two-inks",
+  "name": "Two inks make a third",
+  "library": "colour",
+  "links": [
+    "interaction",
+    "imagery"
+  ],
+  "line": "A flood of pink, a huge teal arch laid over it: where they cross the print turns midnight. Drag the sheet, pick one of six pairs.",
+  "why": "Colour mixing is shown as printing, not as a slider: the overlap is the true product of the two inks, it is named in huge letters, and the whole page takes its colours from it.",
+  "meantToBe": [
+    "Where the two inks cross, the colour is their multiplied product, exactly, and the biggest word on the sheet names it and is printed in it",
+    "The first ink floods the whole sheet; fruit is cut out of it; the second ink lies over it in huge flat shapes. Nothing is a picture floating on white",
+    "Tints and light are made of one-pixel stencil grain: the top left is thinner and lighter, the bottom right is full and dark, and no layer is ever a paler ink",
+    "Drag the second sheet: the overlap follows live, then it returns to register with a small stop. Registration marks drift apart while it is off",
+    "Six pairs, each with a word for its temper, re-ink the sheet in one 600 ms pass of a drum. Any two inks of your own work, and the third can be chosen too",
+    "The page tokens come from the pair, the overlap and their tints and read at 4.5 to 1 in all six pairs"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#1b1c1a",
+    "ink": "#efe9dc"
+  },
+  "settle": 700,
+  "demoMs": 4600,
+  "fonts": [
+    "Bagel Fat One",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pair",
+      "label": "Pair of inks",
+      "type": "select",
+      "options": [
+        "Hot",
+        "Fresh",
+        "Baked",
+        "Electric",
+        "Sharp",
+        "Calm",
+        "Your own"
+      ],
+      "default": "Hot",
+      "target": "js",
+      "sets": {
+        "Hot": {
+          "first": "#FF48B0",
+          "second": "#00838A",
+          "third": "#00255F"
+        },
+        "Fresh": {
+          "first": "#FFE600",
+          "second": "#0078BF",
+          "third": "#006C00"
+        },
+        "Baked": {
+          "first": "#FF6C2F",
+          "second": "#765BA7",
+          "third": "#76271F"
+        },
+        "Electric": {
+          "first": "#2F9BFF",
+          "second": "#FF48B0",
+          "third": "#2F2CB0"
+        },
+        "Sharp": {
+          "first": "#FF4A4A",
+          "second": "#00A860",
+          "third": "#00311C"
+        },
+        "Calm": {
+          "first": "#9EE0C8",
+          "second": "#6A4FCF",
+          "third": "#4245A2"
+        }
+      }
+    },
+    {
+      "key": "first",
+      "label": "First ink (floods the sheet)",
+      "type": "color",
+      "default": "#FF48B0",
+      "target": "js"
+    },
+    {
+      "key": "second",
+      "label": "Second ink (lies over it)",
+      "type": "color",
+      "default": "#00838A",
+      "target": "js"
+    },
+    {
+      "key": "third",
+      "label": "Third colour (set it and the second ink is solved)",
+      "type": "color",
+      "default": "#00255F",
+      "target": "js"
+    },
+    {
+      "key": "register",
+      "label": "Registration slip",
+      "type": "range",
+      "min": 0,
+      "max": 16,
+      "step": 1,
+      "default": 0,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "grain",
+      "label": "Stencil grain",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "caption",
+      "label": "Caption (short)",
+      "type": "text",
+      "default": "Two inks make a third.",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-two-inks__sheet",
+        [
+          -250,
+          -90
+        ]
+      ],
+      "ms": 1000
+    },
+    {
+      "wait": 450
+    },
+    {
+      "drag": [
+        ".mt-two-inks__sheet",
+        [
+          300,
+          120
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-two-inks__pair[data-pair=\"Fresh\"]"
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "worn": {
+    "caption": ""
+  },
+  "page": {
+    "tokens": {
+      "--mt-bg": "color-mix(in oklab, {second} 9%, #fffdf8)",
+      "--mt-surface": "color-mix(in oklab, {first} 22%, #fffdf8)",
+      "--mt-ink": "oklch(from {third} min(l, .3) c h)",
+      "--mt-ink-2": "oklch(from {second} min(l, .36) c h)",
+      "--mt-accent": "{first}",
+      "--mt-on-accent": "oklch(from {first} clamp(.04, calc((.56 - l) * 100000), 1) 0 h)",
+      "--mt-line": "oklch(from {third} min(l, .4) c h)",
+      "--mt-focus": "oklch(from {third} min(l, .3) c h)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Two inks that sit opposite each other print their own third where they cross, and a multiplied colour is always darker than both, so it is the natural ink for words. Amounts in the default print: pink 45 per cent, midnight 36, paper 11, teal 8.",
+    "feeling": "Hot and a little dangerous: fluorescent pink with a teal that cools it, and a midnight that neither ink contained. Each of the six pairs has its own temper: hot, fresh, baked, electric, sharp, calm.",
+    "fits": "Posters, record sleeves, festival and food sites, a shop with one loud colour, anything that wants a print feel on screen."
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Two inks, three colours.",
+    "text": "Print pink over teal and a navy appears that neither tin ever held. Printers call it a bargain.",
+    "action": "Pick a pair"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: the colour library showed hours, neighbours and chips, but none showed colour as a physical overprint where two flat inks multiply into a third that is named, printed and then worn by the page."
+  },
+  "views": {
+    "standout": "Drag the second sheet over the first: the third colour grows and shrinks under your hand.",
+    "pattern": null
+  }
+}

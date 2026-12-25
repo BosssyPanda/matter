@@ -1,0 +1,93 @@
+<section class="mt-cast-weights" data-bill="monthly" data-plan="1" aria-labelledby="{{uid}}-title">
+  <div class="mt-cast-weights__wall" aria-hidden="true"></div>
+
+  <header class="mt-cast-weights__head">
+    <p class="mt-cast-weights__tag"><i class="mt-cast-weights__screw" aria-hidden="true"></i><span>Sample prices</span><i class="mt-cast-weights__screw" aria-hidden="true"></i></p>
+    <h2 class="mt-cast-weights__title" id="{{uid}}-title" data-text="title">Priced by the pound.</h2>
+    <p class="mt-cast-weights__text" data-text="text">Three plans cast to size. The bigger the weight, the bigger the bill.</p>
+    <div class="mt-cast-weights__billrow">
+    <fieldset class="mt-cast-weights__bill">
+      <legend class="mt-cast-weights__sr">Billing</legend>
+      <i class="mt-cast-weights__slug" aria-hidden="true"></i>
+      <label class="mt-cast-weights__opt"><input type="radio" name="{{uid}}-bill" value="monthly" checked><span>Monthly</span></label>
+      <label class="mt-cast-weights__opt"><input type="radio" name="{{uid}}-bill" value="yearly"><span>Yearly</span></label>
+    </fieldset>
+    <p class="mt-cast-weights__save">Yearly takes a fifth off.</p>
+    </div>
+  </header>
+
+  <div class="mt-cast-weights__bench">
+    <i class="mt-cast-weights__unit" aria-hidden="true"></i>
+    <div class="mt-cast-weights__dust" aria-hidden="true"></div>
+    <div class="mt-cast-weights__counter" aria-hidden="true"><i class="mt-cast-weights__ripple"></i></div>
+
+    <fieldset class="mt-cast-weights__plans">
+      <legend class="mt-cast-weights__sr">Plan</legend>
+      <div class="mt-cast-weights__slot" data-w="small" data-i="0">
+        <i class="mt-cast-weights__wallshadow" aria-hidden="true"></i>
+        <div class="mt-cast-weights__ground" aria-hidden="true"><i class="mt-cast-weights__contact"></i></div>
+        <label class="mt-cast-weights__weight">
+          <input type="radio" name="{{uid}}-plan" value="0">
+          <span class="mt-cast-weights__body"><img src="/assets/parts/cast-weights/weight-small.webp" alt="" draggable="false" decoding="async">
+            <span class="mt-cast-weights__price" aria-hidden="true"><span class="mt-cast-weights__cur">$</span><span class="mt-cast-weights__num">9</span></span>
+            <span class="mt-cast-weights__nm" aria-hidden="true">Pound</span></span>
+          <span class="mt-cast-weights__sr" data-label>Pound, 9 dollars a month</span>
+        </label>
+      </div>
+      <div class="mt-cast-weights__slot" data-w="middle" data-i="1">
+        <i class="mt-cast-weights__wallshadow" aria-hidden="true"></i>
+        <div class="mt-cast-weights__ground" aria-hidden="true"><i class="mt-cast-weights__contact"></i></div>
+        <label class="mt-cast-weights__weight">
+          <input type="radio" name="{{uid}}-plan" value="1" checked>
+          <span class="mt-cast-weights__body"><img src="/assets/parts/cast-weights/weight-middle.webp" alt="" draggable="false" decoding="async">
+            <span class="mt-cast-weights__price" aria-hidden="true"><span class="mt-cast-weights__cur">$</span><span class="mt-cast-weights__num">29</span></span>
+            <span class="mt-cast-weights__nm" aria-hidden="true">Stone</span></span>
+          <span class="mt-cast-weights__sr" data-label>Stone, 29 dollars a month</span>
+        </label>
+      </div>
+      <div class="mt-cast-weights__slot" data-w="large" data-i="2">
+        <i class="mt-cast-weights__wallshadow" aria-hidden="true"></i>
+        <div class="mt-cast-weights__ground" aria-hidden="true"><i class="mt-cast-weights__contact"></i></div>
+        <label class="mt-cast-weights__weight">
+          <input type="radio" name="{{uid}}-plan" value="2">
+          <span class="mt-cast-weights__body"><img src="/assets/parts/cast-weights/weight-large.webp" alt="" draggable="false" decoding="async">
+            <span class="mt-cast-weights__price" aria-hidden="true"><span class="mt-cast-weights__cur">$</span><span class="mt-cast-weights__num">89</span></span>
+            <span class="mt-cast-weights__nm" aria-hidden="true">Ton</span></span>
+          <span class="mt-cast-weights__sr" data-label>Ton, 89 dollars a month</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="mt-cast-weights__plate" role="group" aria-label="What the chosen plan includes" aria-live="polite">
+      <i class="mt-cast-weights__screw mt-cast-weights__screw--tl" aria-hidden="true"></i><i class="mt-cast-weights__screw mt-cast-weights__screw--tr" aria-hidden="true"></i><i class="mt-cast-weights__screw mt-cast-weights__screw--bl" aria-hidden="true"></i><i class="mt-cast-weights__screw mt-cast-weights__screw--br" aria-hidden="true"></i>
+      <section class="mt-cast-weights__sheet" data-for="0">
+        <div class="mt-cast-weights__s-name"><h3 data-name>Pound</h3><p>One person, one project.</p></div>
+        <ul class="mt-cast-weights__s-list"><li>One project</li><li>Ten parts a month</li><li>Copy as plain code</li><li>Answers within a week</li></ul>
+        <div class="mt-cast-weights__s-buy">
+          <p class="mt-cast-weights__s-price"><span data-price>9</span><span class="mt-cast-weights__s-per">a month</span></p>
+          <p class="mt-cast-weights__s-fine" data-fine>Billed monthly</p>
+          <button class="mt-cast-weights__act" type="button"><span data-text="action">Take this weight</span></button>
+        </div>
+      </section>
+      <section class="mt-cast-weights__sheet" data-for="1">
+        <div class="mt-cast-weights__s-name"><h3 data-name>Stone</h3><p>A small studio, a few projects.</p></div>
+        <ul class="mt-cast-weights__s-list"><li>Five projects</li><li>Sixty parts a month</li><li>Copy for React and plain code</li><li>Answers within a day</li></ul>
+        <div class="mt-cast-weights__s-buy">
+          <p class="mt-cast-weights__s-price"><span data-price>29</span><span class="mt-cast-weights__s-per">a month</span></p>
+          <p class="mt-cast-weights__s-fine" data-fine>Billed monthly</p>
+          <button class="mt-cast-weights__act" type="button"><span data-text="action">Take this weight</span></button>
+        </div>
+      </section>
+      <section class="mt-cast-weights__sheet" data-for="2">
+        <div class="mt-cast-weights__s-name"><h3 data-name>Ton</h3><p>A whole studio, no counting.</p></div>
+        <ul class="mt-cast-weights__s-list"><li>Unlimited projects</li><li>Every part, every month</li><li>Copy for React and plain code</li><li>Answers within the hour</li></ul>
+        <div class="mt-cast-weights__s-buy">
+          <p class="mt-cast-weights__s-price"><span data-price>89</span><span class="mt-cast-weights__s-per">a month</span></p>
+          <p class="mt-cast-weights__s-fine" data-fine>Billed monthly</p>
+          <button class="mt-cast-weights__act" type="button"><span data-text="action">Take this weight</span></button>
+        </div>
+      </section>
+      <p class="mt-cast-weights__foot" role="status" data-foot>Lift a weight by its ring, or use the arrow keys. Sample plans and prices: nothing is sold here.</p>
+    </div>
+  </div>
+</section>

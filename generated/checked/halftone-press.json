@@ -1,0 +1,17 @@
+{
+ "passed": true,
+ "score": 8.5,
+ "comparedWith": [
+  "Igloo",
+  "Oryzo",
+  "Shopify Renaissance Edition",
+  "Why Zero",
+  "Lusion"
+ ],
+ "closest": "Shopify Renaissance Edition",
+ "failed": [],
+ "why": "Any picture printed in four inks, with real misprint, register marks and a loupe that shows the dots.",
+ "open": [],
+ "by": "lead",
+ "day": "2026-12-24"
+}

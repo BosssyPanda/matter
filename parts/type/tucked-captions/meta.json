@@ -1,0 +1,140 @@
+{
+  "slug": "tucked-captions",
+  "name": "Tucked captions",
+  "library": "type",
+  "links": [
+    "interaction",
+    "layout"
+  ],
+  "line": "One huge word fills the whole box, and small notes sit in the gaps of its letters. Touch a note and its letter steps aside.",
+  "why": "The pockets are found by measuring the drawn letters, so any word you type gets its own rooms for small text, lined up with the letter edge beside them.",
+  "meantToBe": [
+    "The word fills its box from edge to edge, in one to four lines, and nothing is cut off, for any title of 1 to 8 words and any box from 190 px high to 300 px wide",
+    "The big letters are at least 14 times the size of the small text, which is 14 to 16 px",
+    "Small text sits only in empty pockets of the letters, 11 px or more away from them, with its rule on a straight letter edge",
+    "Changing the word or the box finds new pockets by itself",
+    "Touching or focusing a note makes the letter beside it step aside with weight, and the note grows to as much as 20 px in the room it won",
+    "Colours come from the page when there is one, and the notes stay readable on any ground"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 6
+  },
+  "settle": 900,
+  "demoMs": 2400,
+  "fonts": [
+    "Boldonse",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Words (up to 8)",
+      "type": "text",
+      "default": "Type",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Notes, one sentence each",
+      "type": "text",
+      "default": "The hole inside an o is called a counter. The dot on an i is a tittle. Leading is named after the lead strips set between lines of metal type. An ampersand began as the Latin word et, written fast. Capitals lived in the upper case of the printer's type cabinet. Kerning pulls two letters closer, as in AV. Helvetica was first called Neue Haas Grotesk, in 1957. A ligature joins two letters into one shape, like fi. A pica is twelve points, one sixth of an inch. Font once meant a set of metal type in one size.",
+      "target": "text"
+    },
+    {
+      "key": "paper",
+      "label": "Background",
+      "type": "color",
+      "default": "#350610"
+    },
+    {
+      "key": "letters",
+      "label": "Letters",
+      "type": "color",
+      "default": "#FF5C8A"
+    },
+    {
+      "key": "depth",
+      "label": "Slab thickness",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js"
+    },
+    {
+      "key": "gap",
+      "label": "Space between letters",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 35,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Note size",
+      "type": "range",
+      "min": 14,
+      "max": 16,
+      "step": 1,
+      "default": 15,
+      "unit": "px",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-tucked-captions__cap"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "hover": ".mt-tucked-captions__cap:nth-of-type(2)"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Mona Sans\"",
+      "--mt-display-weight": "900",
+      "--mt-display-stretch": "75%",
+      "--mt-display-spacing": "-0.005em",
+      "--mt-display-case": "uppercase",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "500"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Oxblood carries about 70 per cent and stays dark. Hot pink is the one loud shape, about a quarter of the picture, and a pale blush for the small text, about 3 per cent, is the only light that is not pink.",
+    "feeling": "A poster in a dark room: heavy, warm and a little loud, with fine print that you have to lean in for.",
+    "fits": "Studios, magazines, shops and anything with one big name and a few things to say quietly."
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Room to read",
+    "text": "Big letters have empty corners. We put the fine print there.",
+    "action": "See the corners"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: poster headlines leave their counters and notches empty. This one measures the drawn letters and tucks small text into them, lined up with the letter edge beside it."
+  },
+  "views": {
+    "standout": "The small text is placed by measuring the pixels of the word, so every word has different rooms.",
+    "pattern": null
+  },
+  "stage": {
+    "bg": "#350610",
+    "ink": "#FF5C8A"
+  }
+}

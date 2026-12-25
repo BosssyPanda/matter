@@ -1,0 +1,53 @@
+{
+  "slug": "torch",
+  "name": "Torch",
+  "library": "interaction",
+  "links": ["materials", "effects"],
+  "line": "The pointer is a torch in a dark room. Its light rakes across raised letters and old brick, and every letter throws a shadow.",
+  "why": "Spotlight effects are a flat hole in a dark layer. This one lights real relief, so shadows swing round the letters as the light moves and stretch when you hold the torch low.",
+  "meantToBe": [
+    "A hot centre and a soft spill light the wall; the light falls off with distance, and the rest of the wall stays visible in a faint blue night light",
+    "Raised letters throw shadows away from the torch: short when it is held high, long and grazing when the pointer is held down",
+    "Brick, flaking paint and plaster letters are lit by their own slope: edges catch the light only on the torch side, never from two directions",
+    "Tab carries the torch to the focused control; the wall switch turns the room lights on with a tube flicker, then the torch fades to a ghost, and off again",
+    "The words stay real text, sized to fit at any length, and the letters follow the wall paint the visitor picks"
+  ],
+  "fit": "fill",
+  "size": { "w": 9, "h": 6 },
+  "stage": { "bg": "#0a1111", "ink": "#efe2c6" },
+  "fonts": ["Gloock", "Schibsted Grotesk"],
+  "deps": {},
+  "settle": 1500,
+  "demoMs": 2600,
+  "controls": [
+    { "key": "title", "label": "Heading (shrinks to fit, 30 letters read best)", "type": "text", "default": "Mind the step.", "target": "text" },
+    { "key": "text", "label": "Small line (about 60 letters)", "type": "text", "default": "Raised letters, one torch, no other light.", "target": "text" },
+    { "key": "relief", "label": "Letter height", "type": "range", "min": 6, "max": 48, "step": 1, "default": 34, "unit": "px", "target": "js", "acts": "motion" },
+    { "key": "beam", "label": "Beam width", "type": "range", "min": 60, "max": 170, "step": 5, "default": 100, "unit": "%", "target": "js", "acts": "motion" },
+    { "key": "paint", "label": "Wall paint", "type": "color", "default": "#1d5f5a" },
+    { "key": "lamp", "label": "Lamp colour", "type": "color", "default": "#ffb25a" },
+    { "key": "lights", "label": "Room lights", "type": "toggle", "default": false, "target": "js" }
+  ],
+  "demo": [
+    { "hover": [150, 150] },
+    { "wait": 350 },
+    { "hover": [560, 190] },
+    { "wait": 350 },
+    { "hover": [330, 330] },
+    { "wait": 300 }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Bring a torch.",
+    "text": "Every letter on this wall stands a hand's width off the brick. Sweep the light and the shadows swing round them.",
+    "action": "Find the switch"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: pointer spotlights are a flat hole in a dark layer. This one lights a real height map with a raymarched shadow, so relief answers the light."
+  },
+  "views": { "standout": null, "pattern": null },
+  "simplified": "Not a slot part: the relief and its shadows are built from the part's own words, which cannot be done for arbitrary pictures or parts placed inside."
+}

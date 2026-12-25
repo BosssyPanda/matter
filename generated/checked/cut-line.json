@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 8.6,
+ "comparedWith": [
+  "Stripe Press",
+  "Why Zero",
+  "Lusion",
+  "Rauno Freiberg Craft",
+  "Bruno Simon"
+ ],
+ "closest": "Why Zero",
+ "failed": [],
+ "why": "The line you draw is where it is cut: steel edge, blade in two frames, the half hangs, tips and shows its thick foam edge, and the cutting mat lies under it. Scissors on a dashed corner say what to do, a click on them already cuts.",
+ "open": [
+  "With a finger only flat lines cut, steep ones scroll the page",
+  "On the pot shop the scissors stand on the small print number"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "elbow-room",
+  "name": "Elbow room",
+  "library": "type",
+  "links": [
+    "interaction",
+    "layout"
+  ],
+  "line": "A headline that always fills its box: press one letter and its neighbours give way.",
+  "why": "The words are the layout. Every letter trades width, height and weight with the others, so the block stays full whatever you write or press.",
+  "meantToBe": [
+    "The words fill the box: the ink of every line meets the left and right edges exactly, gaps between letters are equal and lines never touch, for any text of one to twelve words",
+    "The letter under the pointer grows wider, taller and heavier; the others give up exactly that much room",
+    "Letters change through Anybody's own width and weight axes, so strokes stay true; only the last few per cent are a slight stretch",
+    "The letters take their colour from the background, so words stay readable on any background a visitor picks",
+    "Follows the pointer without lag, settles when it stops and returns home when the pointer leaves",
+    "Read by a screen reader as normal words"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#0b3b2e",
+    "ink": "#d9f24f"
+  },
+  "fonts": [
+    "Anybody"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Words",
+      "type": "text",
+      "default": "Make some room",
+      "target": "text"
+    },
+    {
+      "key": "ground",
+      "label": "Background (letters follow)",
+      "type": "color",
+      "default": "#0b3b2e"
+    },
+    {
+      "key": "push",
+      "label": "Push",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "target": "js"
+    },
+    {
+      "key": "reach",
+      "label": "Reach",
+      "type": "range",
+      "min": 15,
+      "max": 80,
+      "step": 5,
+      "default": 35,
+      "target": "js"
+    },
+    {
+      "key": "gap",
+      "label": "Space between",
+      "type": "range",
+      "min": 8,
+      "max": 28,
+      "step": 1,
+      "default": 12,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        140,
+        90
+      ]
+    },
+    {
+      "hover": [
+        640,
+        260
+      ]
+    },
+    {
+      "hover": [
+        420,
+        480
+      ]
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Anybody\"",
+      "--mt-display-weight": "900",
+      "--mt-display-stretch": "75%",
+      "--mt-display-spacing": "-0.02em",
+      "--mt-display-case": "uppercase",
+      "--mt-text": "\"Anybody\"",
+      "--mt-text-weight": "500"
+    },
+    "layer": false
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: variable-type headlines usually wobble inside a loose line. This one conserves space, so the box is always full."
+  },
+  "views": {
+    "standout": "Conserved space: one letter's gain is exactly its neighbours' loss, in both directions.",
+    "pattern": null
+  },
+  "simplified": "Left out the separate letter-colour control (letters now follow the background so words cannot vanish), the support for other page typefaces and the synthetic stretch for typefaces without a width axis: the idea needs Anybody's width and weight axes, and a fallback could not be made to look right."
+}

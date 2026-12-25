@@ -1,0 +1,297 @@
+@property --mt-sp-ax { syntax: "<number>"; inherits: true; initial-value: 5; }
+@property --mt-sp-ay { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --mt-sp-aw { syntax: "<number>"; inherits: true; initial-value: 7; }
+@property --mt-sp-ah { syntax: "<number>"; inherits: true; initial-value: 5; }
+@property --mt-sp-bx { syntax: "<number>"; inherits: true; initial-value: 2; }
+@property --mt-sp-by { syntax: "<number>"; inherits: true; initial-value: 2; }
+@property --mt-sp-bw { syntax: "<number>"; inherits: true; initial-value: 5; }
+@property --mt-sp-bh { syntax: "<number>"; inherits: true; initial-value: 6; }
+@property --mt-sp-px { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --mt-sp-py { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --mt-sp-kx { syntax: "<number>"; inherits: true; initial-value: 9; }
+@property --mt-sp-ky { syntax: "<number>"; inherits: true; initial-value: 7; }
+@property --mt-sp-sd { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --mt-sp-ks { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --mt-sp-lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --mt-sp-lx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.mt-shifted-plates {
+  --paper: var(--mt-surface, var(--ground, #f1e400));
+  --ink: var(--mt-ink, oklch(from var(--paper) clamp(.14, (.62 - l) * 100000, .97) .02 h));
+  --on-a: var(--c-a, var(--paper));
+  --on-b: var(--c-b, var(--paper));
+  --on-o: var(--c-o, var(--paper));
+  --spot: var(--mt-accent, #2a49b5);
+  --spot-ink: var(--mt-on-accent, #f6f1d4);
+  --focus: var(--mt-focus, var(--ink));
+  --spring: linear(0, 0.0196, 0.0714, 0.146, 0.2353, 0.3325, 0.4321, 0.5299, 0.6225, 0.7077, 0.7841, 0.8507, 0.9075, 0.9545, 0.9923, 1.0216, 1.0432, 1.0582, 1.0675, 1.0721, 1.0729, 1.0708, 1.0666, 1.0608, 1.0541, 1.0469, 1.0396, 1.0326, 1.0259, 1.0199, 1.0145, 1.0098, 1.0058, 1.0026, 1, 0.998, 0.9965, 0.9955, 0.995, 0.9947, 0.9947, 0.9949, 0.9952, 0.9957, 1);
+  --u: calc(100cqi / 12);
+  --v: calc(100cqb / 8);
+  --m: clamp(10px, 1.7cqi, 26px);
+  /* whole pixels, so every edge of a picture and every colour change in the title lands on the same pixel */
+  --a-l: round(calc(var(--mt-sp-ax) * var(--u)), 1px);
+  --a-t: round(calc(var(--mt-sp-ay) * var(--v)), 1px);
+  --a-w: calc(round(calc((var(--mt-sp-ax) + var(--mt-sp-aw)) * var(--u)), 1px) - var(--a-l));
+  --a-h: calc(round(calc((var(--mt-sp-ay) + var(--mt-sp-ah)) * var(--v)), 1px) - var(--a-t));
+  --b-l: round(calc(var(--mt-sp-bx) * var(--u)), 1px);
+  --b-t: round(calc(var(--mt-sp-by) * var(--v)), 1px);
+  --b-w: calc(round(calc((var(--mt-sp-bx) + var(--mt-sp-bw)) * var(--u)), 1px) - var(--b-l));
+  --b-h: calc(round(calc((var(--mt-sp-by) + var(--mt-sp-bh)) * var(--v)), 1px) - var(--b-t));
+  --ol: max(var(--a-l), var(--b-l));
+  --ot: max(var(--a-t), var(--b-t));
+  --or: min(calc(var(--a-l) + var(--a-w)), calc(var(--b-l) + var(--b-w)));
+  --ob: min(calc(var(--a-t) + var(--a-h)), calc(var(--b-t) + var(--b-h)));
+  --o-w: max(0px, calc(var(--or) - var(--ol)));
+  --o-h: max(0px, calc(var(--ob) - var(--ot)));
+  --t-a: --mt-sp-ax .92s var(--spring), --mt-sp-ay .92s var(--spring), --mt-sp-aw .92s var(--spring), --mt-sp-ah .92s var(--spring);
+  --t-b: --mt-sp-bx .78s var(--spring), --mt-sp-by .78s var(--spring), --mt-sp-bw .78s var(--spring), --mt-sp-bh .78s var(--spring);
+  --t-c: --mt-sp-px .8s var(--spring), --mt-sp-py .8s var(--spring), --mt-sp-kx .8s var(--spring), --mt-sp-ky .8s var(--spring), --mt-sp-ks .8s var(--spring), --mt-sp-sd .8s var(--spring);
+  position: relative;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--mt-surface-image, none) var(--paper);
+  color: var(--ink);
+  font-family: var(--mt-text, "Chivo Mono"), monospace;
+  transition: var(--t-a), var(--t-b), var(--t-c);
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-shifted-plates[data-drag~="a"] { --t-a: --mt-sp-ax 0s, --mt-sp-ay 0s, --mt-sp-aw .92s var(--spring), --mt-sp-ah .92s var(--spring); }
+.mt-shifted-plates[data-drag~="b"] { --t-b: --mt-sp-bx 0s, --mt-sp-by 0s, --mt-sp-bw .78s var(--spring), --mt-sp-bh .78s var(--spring); }
+.mt-shifted-plates[data-quiet], .mt-shifted-plates[data-quiet] * { transition: none !important; }
+
+/* the unit lattice only shows while something is being moved */
+.mt-shifted-plates::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(to right, var(--ink) 1px, transparent 1px) 0 0 / var(--u) 100%,
+    linear-gradient(to bottom, var(--ink) 1px, transparent 1px) 0 0 / 100% var(--v);
+  transition: opacity .25s cubic-bezier(.3, 0, .2, 1);
+}
+.mt-shifted-plates[data-drag]::before { opacity: .2; }
+.mt-shifted-plates:has(:focus-visible)::before { opacity: .2; }
+
+.mt-shifted-plates__plates { position: absolute; inset: 0; z-index: 1; isolation: isolate; }
+.mt-shifted-plates__plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  outline: none;
+  transition: --mt-sp-lift .42s cubic-bezier(.2, .9, .2, 1);
+}
+.mt-shifted-plates__plate.is-held { --mt-sp-lift: 14px; transition-duration: .16s; }
+.mt-shifted-plates__plate.is-fresh { --mt-sp-lift: 22px; }
+.mt-shifted-plates__plate--a { width: var(--a-w); height: var(--a-h); transform: translate(var(--a-l), var(--a-t)); z-index: 1; }
+.mt-shifted-plates__plate--b { width: var(--b-w); height: var(--b-h); transform: translate(var(--b-l), var(--b-t)); z-index: 2; mix-blend-mode: multiply; }
+.mt-shifted-plates__plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: translate(var(--mt-sp-lift), var(--mt-sp-lift));
+}
+.mt-shifted-plates[data-drag~="a"] .mt-shifted-plates__plate--a,
+.mt-shifted-plates[data-drag~="b"] .mt-shifted-plates__plate--b { cursor: grabbing; }
+.mt-shifted-plates__plate:focus-visible { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--focus); }
+.mt-shifted-plates__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.mt-shifted-plates__plate--a .mt-shifted-plates__img { object-position: 50% 42%; }
+.mt-shifted-plates__plate--b .mt-shifted-plates__img { object-position: 50% 0%; object-view-box: inset(0 0 44% 0); }
+
+.mt-shifted-plates__tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  gap: .8em;
+  align-items: baseline;
+  margin: 0;
+  padding: 6px 10px 6px 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11.5px;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.mt-shifted-plates__tag--a { transform: translate(var(--a-l), var(--a-t)); }
+.mt-shifted-plates__tag--b { transform: translate(var(--b-l), var(--b-t)); }
+.mt-shifted-plates__tag b { font-weight: 800; }
+
+/* the title, the small text and the button take the paper colour wherever a picture is under them */
+.mt-shifted-plates__title,
+.mt-shifted-plates__text {
+  --ox: 0px;
+  --oy: 0px;
+  color: transparent;
+  background-image:
+    linear-gradient(var(--on-o), var(--on-o)),
+    linear-gradient(var(--on-b), var(--on-b)),
+    linear-gradient(var(--on-a), var(--on-a)),
+    linear-gradient(var(--ink), var(--ink));
+  background-repeat: no-repeat;
+  background-size:
+    var(--o-w) var(--o-h),
+    var(--b-w) var(--b-h),
+    var(--a-w) var(--a-h),
+    100% 100%;
+  background-position:
+    calc(var(--ol) - var(--ox)) calc(var(--ot) - var(--oy)),
+    calc(var(--b-l) - var(--ox)) calc(var(--b-t) - var(--oy)),
+    calc(var(--a-l) - var(--ox)) calc(var(--a-t) - var(--oy)),
+    0 0;
+  background-origin: border-box;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.mt-shifted-plates__title {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+  font-family: var(--mt-display, "Anybody"), sans-serif;
+  font-weight: var(--mt-display-weight, 900);
+  font-stretch: var(--mt-display-stretch, 150%);
+  letter-spacing: var(--mt-display-spacing, -.02em);
+  text-transform: var(--mt-display-case, uppercase);
+  font-size: 12cqi;
+  line-height: .8;
+  padding-top: var(--sp-top, 36cqb);
+}
+.mt-shifted-plates__title > span { display: block; }
+.mt-shifted-plates__line {
+  display: block;
+  white-space: nowrap;
+  margin-left: var(--mt-sp-lx);
+  transition: --mt-sp-lx .8s var(--spring);
+}
+.mt-shifted-plates__measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  white-space: pre;
+  font-size: 100px;
+  line-height: 1;
+  letter-spacing: var(--mt-display-spacing, -.02em);
+  pointer-events: none;
+}
+.mt-shifted-plates__text {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--mt-sp-px) * var(--u) + var(--mt-sp-sd) * var(--m));
+  top: calc(var(--mt-sp-py) * var(--v) + var(--m));
+  --ox: calc(var(--mt-sp-px) * var(--u) + var(--mt-sp-sd) * var(--m));
+  --oy: calc(var(--mt-sp-py) * var(--v) + var(--m));
+  width: calc(var(--sp-pw, 4) * var(--u) - var(--m));
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-weight: 500;
+  pointer-events: none;
+  text-wrap: pretty;
+}
+
+.mt-shifted-plates__action {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  transform: translate(clamp(var(--m), calc(var(--mt-sp-kx) * var(--u) - var(--mt-sp-ks) * 100%), calc(100cqi - 100% - var(--m))), calc(var(--mt-sp-ky) * var(--v)));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: 800 15px/1 var(--mt-display, "Anybody"), sans-serif;
+  font-stretch: 150%;
+  cursor: pointer;
+}
+.mt-shifted-plates__action > span {
+  position: relative;
+  display: block;
+  padding: 16px 24px 15px;
+  background: var(--ink);
+  transition: transform .22s cubic-bezier(.2, .9, .2, 1);
+}
+.mt-shifted-plates__action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--spot);
+  transform: translate(6px, 6px);
+  transition: transform .22s cubic-bezier(.2, .9, .2, 1);
+}
+.mt-shifted-plates__action:hover > span,
+.mt-shifted-plates__action:focus-visible > span { transform: translate(6px, 6px); }
+.mt-shifted-plates__action:active > span { transform: translate(6px, 6px) scale(.98); transition-duration: .08s; }
+.mt-shifted-plates__action:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+
+.mt-shifted-plates__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .mt-shifted-plates__plate:hover:not(.is-held, .is-fresh) { --mt-sp-lift: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-shifted-plates, .mt-shifted-plates * { transition-duration: .01ms !important; }
+}
+
+.mt-shifted-plates__overlap {
+  --arm: 16px;
+  --in: 9px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: var(--o-w);
+  height: var(--o-h);
+  transform: translate(var(--ol), var(--ot));
+  pointer-events: none;
+  color: var(--on-o);
+  background:
+    linear-gradient(currentColor, currentColor) var(--in) var(--in) / var(--arm) 2px,
+    linear-gradient(currentColor, currentColor) var(--in) var(--in) / 2px var(--arm),
+    linear-gradient(currentColor, currentColor) right var(--in) top var(--in) / var(--arm) 2px,
+    linear-gradient(currentColor, currentColor) right var(--in) top var(--in) / 2px var(--arm),
+    linear-gradient(currentColor, currentColor) left var(--in) bottom var(--in) / var(--arm) 2px,
+    linear-gradient(currentColor, currentColor) left var(--in) bottom var(--in) / 2px var(--arm),
+    linear-gradient(currentColor, currentColor) right var(--in) bottom var(--in) / var(--arm) 2px,
+    linear-gradient(currentColor, currentColor) right var(--in) bottom var(--in) / 2px var(--arm);
+  background-repeat: no-repeat;
+}
+@container (max-width: 700px) {
+  .mt-shifted-plates__tag span { display: none; }
+  .mt-shifted-plates__overlap { --arm: 10px; --in: 6px; }
+  .mt-shifted-plates__text { width: calc(5 * var(--u) - var(--m)); font-size: 11px; line-height: 1.35; }
+}

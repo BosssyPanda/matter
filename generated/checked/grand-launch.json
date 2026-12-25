@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "score": 8.8,
+  "comparedWith": [
+    "Oryzo",
+    "PP Neue Montreal",
+    "Shopify Renaissance Edition",
+    "Daylight",
+    "Daddy Yankee"
+  ],
+  "closest": "Oryzo",
+  "failed": [],
+  "why": "One steel bolt, drawn live, gets a rocket's launch in four scenes: the bolt, its thread from close by, its size as a measured drawing, the order. Between two scenes the light goes out for a blink, then the bolt falls in, lands and the words slam down. Every scene has a floor and a light of its own. A click goes on, a drag turns the bolt, the pointer moves the lamp.",
+  "open": [
+    "The thing that is launched is always the bolt: another object would need its own drawing",
+    "The scenes follow clicks and keys, not the scrolling of the page"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

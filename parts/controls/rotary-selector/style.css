@@ -1,0 +1,140 @@
+.mt-rotary-selector {
+  --ground: var(--mt-surface, var(--plate, #a9c9b6));
+  --ink: var(--mt-ink, #14201a);
+  --body: var(--knob, #1a1c1b);
+  --mark: var(--mt-accent, var(--pointer, #ff4b26));
+  --wash: rgb(255 255 255 / .5);
+  --well: rgb(0 0 0 / .1);
+  --ring: var(--mt-focus, var(--ink));
+  container-type: size; /* its own size is always known: the width and the shape below */
+  position: relative;
+  width: min(400px, 100%);
+  aspect-ratio: 1 / 1.06;
+  max-height: 100%; /* in a low block the plate gets wider than tall and everything on it follows the shorter side */
+  border-radius: 22px;
+  color: var(--ink);
+  font-family: var(--mt-display, "Saira"), sans-serif;
+  background:
+    var(--mt-surface-image, radial-gradient(110% 80% at 16% 0%, var(--wash), transparent 52%)),
+    var(--ground);
+  box-shadow: var(--mt-surface-shadow,
+    inset 0 2px 1px rgb(255 255 255 / .6),
+    inset 2px 0 1px rgb(255 255 255 / .28),
+    inset 0 -3px 3px rgb(10 30 20 / .3),
+    2px 3px 0 rgb(8 16 12 / .55),
+    16px 22px 26px rgb(6 14 10 / .45));
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Ink and the lamp's wash follow the plate: light ink on a dark plate, dark ink on a light one. */
+@supports (color: oklch(from red l c h)) {
+  .mt-rotary-selector {
+    --ink: var(--mt-ink, oklch(from var(--ground) clamp(.1, calc((.64 - l) * 100000), .97) .03 h));
+    --wash: oklch(from var(--ground) calc(l + clamp(.02, abs(l - .6) * .5, .13)) c h); /* weak on middle tones, where the words need every bit of contrast */
+    --well: oklch(from var(--ground) calc(l - .09) c h / .55);
+  }
+}
+.mt-rotary-selector__title {
+  margin: 0;
+  padding: 7.5cqmin 12cqmin 0;
+  text-align: center;
+  font-size: clamp(17px, 6.4cqmin, 26px);
+  font-weight: 700;
+  font-stretch: 125%;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.mt-rotary-selector__screw {
+  --a: 24deg;
+  position: absolute;
+  top: 4cqmin;
+  left: 4cqmin;
+  width: 4.6cqmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--a), transparent 43%, #20262a 43% 57%, transparent 57%),
+    radial-gradient(circle at 34% 28%, #fdfefe, #aab2b4 46%, #6d7678);
+  box-shadow:
+    0 0 0 .55cqmin rgb(0 0 0 / .16),
+    .3cqmin .4cqmin 0 .55cqmin rgb(255 255 255 / .22),
+    0 1px 1px rgb(255 255 255 / .6),
+    1px 2px 3px rgb(0 0 0 / .5),
+    inset 0 0 0 1px rgb(0 0 0 / .2);
+}
+.mt-rotary-selector__screw:nth-of-type(2) { --a: 71deg; left: auto; right: 4cqmin; }
+.mt-rotary-selector__screw:nth-of-type(3) { --a: 118deg; top: auto; bottom: 4cqmin; }
+.mt-rotary-selector__screw:nth-of-type(4) { --a: 9deg; top: auto; bottom: 4cqmin; left: auto; right: 4cqmin; }
+.mt-rotary-selector__dial { position: absolute; inset: 17% 0 0; display: grid; grid-template: 100% / 100%; place-items: center; }
+.mt-rotary-selector__scale { grid-area: 1 / 1; width: 100%; height: 100%; overflow: visible; } /* the scale keeps its shape and takes whichever side is shorter */
+.mt-rotary-selector__scale text {
+  font-size: 13.5px;
+  font-weight: 600;
+  font-stretch: 100%;
+  fill: var(--ink);
+  pointer-events: none;
+  stroke: var(--ink);
+  stroke-width: 0;
+}
+.mt-rotary-selector__scale text[data-on] { stroke-width: .55px; }
+.mt-rotary-selector__scale rect { fill: transparent; cursor: pointer; }
+.mt-rotary-selector__scale path { stroke: var(--ink); stroke-width: 2.2; fill: none; }
+.mt-rotary-selector__scale path[data-on] { stroke: var(--mark); stroke-width: 5; }
+.mt-rotary-selector__scale path[data-arc] { stroke: var(--ink); stroke-width: .9; opacity: .55; }
+.mt-rotary-selector__scale path[data-arc-lit] { stroke: #fff; stroke-width: .9; opacity: .42; }
+.mt-rotary-selector__knob {
+  grid-area: 1 / 1;
+  position: relative;
+  isolation: isolate;
+  width: 42cqmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  box-shadow:
+    .5cqmin .7cqmin .5cqmin rgb(6 16 10 / .62),
+    2cqmin 2.8cqmin 2.4cqmin rgb(6 16 10 / .46),
+    5.5cqmin 7.5cqmin 7.5cqmin rgb(6 16 10 / .34);
+}
+.mt-rotary-selector__knob:active { cursor: grabbing; }
+.mt-rotary-selector__knob:focus-visible { outline: 4px solid var(--ring); outline-offset: 2.4cqmin; }
+/* The well the knob sits in: shaded on its upper left lip, lit on its lower right. */
+.mt-rotary-selector__knob::before {
+  content: "";
+  position: absolute;
+  inset: -3cqmin;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--well);
+  box-shadow:
+    inset .9cqmin 1.2cqmin 1cqmin rgb(0 0 0 / .32),
+    .3cqmin .42cqmin 0 rgb(255 255 255 / .3);
+}
+.mt-rotary-selector__metal { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; display: block; }
+.mt-rotary-selector__turn {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: rotate(var(--turn, 0deg));
+}
+.mt-rotary-selector__pointer {
+  position: absolute;
+  left: 50%;
+  top: 5.5%;
+  width: 5.6%;
+  height: 31%;
+  border-radius: .9cqmin;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--mark), #fff 22%), var(--mark) 45%, color-mix(in oklab, var(--mark), #000 30%));
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 .5px rgb(255 255 255 / .55), 0 0 0 1px rgb(0 0 0 / .45), inset 0 0 0 1px rgb(255 255 255 / .2);
+}
+.mt-rotary-selector__light {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(34% 26% at 31% 25%, rgb(255 255 255 / .16), rgb(255 255 255 / 0));
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-rotary-selector__turn { transition: none; }
+}

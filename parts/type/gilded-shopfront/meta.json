@@ -1,0 +1,58 @@
+{
+  "slug": "gilded-shopfront",
+  "name": "Gilded shop sign",
+  "library": "type",
+  "links": ["materials", "interaction"],
+  "line": "Your headline in real gold leaf behind dark glass. The gold mirrors a street at dusk and catches a glint where your pointer is.",
+  "why": "Gold type on the web is a yellow gradient. Here every leaf is a square of its own that mirrors a street, with a matt rim, a painted shade and a drawn border, the way signwriters do it.",
+  "meantToBe": [
+    "The gold is laid in square leaves: you see the seams, and every leaf mirrors the street a little differently",
+    "A matt rim runs round a mirror-bright centre, with a fine dark line between the two",
+    "The painted shade falls to one side at one constant angle, in two tones, joined to the letter at every corner",
+    "A glint travels over the gold with the pointer and leaves the paint untouched; a click lays the gold again, leaf by leaf",
+    "The glass in front carries a faint reflection of the same street",
+    "Any name from one to five words fits inside the border, and stays real text for readers"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 4 },
+  "stage": { "bg": "#0b2019", "ink": "#f0d9a0" },
+  "settle": 3000,
+  "demoMs": 2600,
+  "fonts": ["Piazzolla", "Pinyon Script"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Name (one to five words)", "type": "text", "default": "Open late", "target": "text" },
+    { "key": "line", "label": "Line on the ribbon", "type": "text", "default": "Come in, the kettle is on", "target": "text" },
+    { "key": "pane", "label": "Glass", "type": "color", "default": "#0b2019" },
+    { "key": "paint", "label": "Shade and ribbon", "type": "color", "default": "#cf3a1f" },
+    { "key": "second", "label": "Second tone of the shade", "type": "color", "default": "#1d3f7c" },
+    { "key": "length", "label": "Length of the shade", "type": "range", "min": 40, "max": 180, "step": 10, "default": 100, "unit": "%", "target": "js" },
+    { "key": "wear", "label": "Age of the gold", "type": "range", "min": 0, "max": 100, "step": 5, "default": 20, "unit": "%", "target": "js" }
+  ],
+  "demo": [{ "hover": [260, 120] }, { "wait": 500 }, { "hover": [900, 230] }, { "wait": 500 }, { "click": ".mt-gilded-shopfront__key" }, { "wait": 1300 }],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Piazzolla\"",
+      "--mt-display-weight": "900",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "0.01em",
+      "--mt-display-case": "none",
+      "--mt-text": "\"Piazzolla\"",
+      "--mt-text-weight": "600"
+    },
+    "layer": false
+  },
+  "worn": { "line": "" },
+  "preview": {
+    "interactive": true,
+    "title": "Put it in gold.",
+    "text": "Every leaf is laid on its own and mirrors a street at dusk. Move along the sign and the glint goes with you.",
+    "action": "Lay it again"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: gold lettering on the web is a yellow gradient. This one lays square leaves of gold that mirror a painted street, with a matt rim, a two-tone block shade and a drawn border."
+  },
+  "views": { "standout": "The gold is a mirror: a street at dusk lies in it, leaf by leaf, and a glint follows the pointer.", "pattern": null }
+}

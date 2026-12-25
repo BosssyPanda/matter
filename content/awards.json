@@ -1,0 +1,442 @@
+[
+ {
+  "name": "Lando Norris",
+  "url": "https://landonorris.com",
+  "maker": "OFF+BRAND.",
+  "award": "Awwwards Site of the Year",
+  "when": "2025",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_year/",
+  "best": "Acid yellow, huge leaning capitals and a gallery of helmets you can play with.",
+  "try": "Open the helmets and move the pointer over them.",
+  "kinds": [
+   "layout",
+   "type",
+   "interaction"
+  ],
+  "parts": [
+   "shifted-plates",
+   "diagonal-axis",
+   "elbow-room"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Messenger",
+  "url": "https://messenger.abeto.co",
+  "maker": "abeto",
+  "award": "Awwwards Site of the Year",
+  "when": "2025",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_year/",
+  "best": "A small round planet to walk on, inside an ordinary web page.",
+  "try": "Deliver one parcel.",
+  "kinds": [
+   "interaction",
+   "motion",
+   "backgrounds"
+  ],
+  "parts": [
+   "block-field",
+   "depth-photograph",
+   "dead-drop"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Igloo",
+  "url": "https://www.igloo.inc",
+  "maker": "abeto, Bureaux",
+  "award": "Awwwards Site of the Year",
+  "when": "2024",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_year/",
+  "best": "A company page that is a snowy place. Every chip in the ice is there.",
+  "try": "Let it load, then scroll slowly.",
+  "kinds": [
+   "motion",
+   "imagery",
+   "backgrounds"
+  ],
+  "parts": [
+   "depth-photograph",
+   "block-field",
+   "shatter"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Lusion",
+  "url": "https://lusion.co",
+  "maker": "Lusion",
+  "award": "Awwwards Site of the Year",
+  "when": "2023",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_year/",
+  "best": "A studio shows what it can do by making the page itself the toy.",
+  "try": "Move the pointer around the first screen.",
+  "kinds": [
+   "effects",
+   "interaction",
+   "motion"
+  ],
+  "parts": [
+   "iron-filings",
+   "liquid-metal",
+   "heavy-tilt"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Grids by Obys",
+  "url": "https://grids03.obys.agency",
+  "maker": "Obys, with Viacheslav Olianishyn and Olha Olianishyna",
+  "award": "Awwwards Site of the Month",
+  "when": "November 2026",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+  "best": "Teaches how pages are laid out by letting the page do it in front of you.",
+  "try": "Open one lecture and watch the grid move.",
+  "kinds": [
+   "layout",
+   "type",
+   "interaction"
+  ],
+  "parts": [
+   "weighted-tiles",
+   "diagonal-axis",
+   "shifted-plates"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Santioni Spirits",
+  "url": "https://santionispirits.com",
+  "maker": "Active Theory, with plan8",
+  "award": "Awwwards Site of the Month",
+  "when": "October 2026",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+  "best": "Introduces a drink as an illustrated journey, drawn like a comic.",
+  "try": "Follow the story from the first drawing.",
+  "kinds": [
+   "imagery",
+   "motion",
+   "sections"
+  ],
+  "parts": [
+   "halftone-press",
+   "torn-collage",
+   "one-room-one-day"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Why Zero",
+  "url": "https://why.zero.university",
+  "maker": "Sindhur Dutta, with Zero",
+  "award": "Awwwards Site of the Month",
+  "when": "September 2026",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+  "best": "Sea foam that looks filmed, and opens under your pointer.",
+  "try": "Push the foam aside.",
+  "kinds": [
+   "backgrounds",
+   "interaction",
+   "effects"
+  ],
+  "parts": [
+   "pool-floor",
+   "liquid-metal",
+   "brushed-velvet"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "ERA Residence",
+  "url": "https://www.era-residence.com",
+  "maker": "The First The Last, with Maksym Stepenko and Ivan Chopei",
+  "award": "Awwwards Site of the Month",
+  "when": "August 2026",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+  "best": "Two typefaces with enormous contrast, and one handwritten word in the right place.",
+  "try": "Look at the headline before you scroll.",
+  "kinds": [
+   "type",
+   "colour",
+   "imagery"
+  ],
+  "parts": [
+   "tucked-captions",
+   "window-light",
+   "chiselled"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Lama Lama",
+  "url": "https://lamalama.com",
+  "maker": "Lama Lama",
+  "award": "Awwwards Site of the Month",
+  "when": "July 2026",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+  "best": "A plain list of names becomes a wall of work.",
+  "try": "Browse the work and watch the pictures run off the edge.",
+  "kinds": [
+   "sections",
+   "navigation"
+  ],
+  "parts": [
+   "tall-doors",
+   "weighted-tiles",
+   "prism-billboard"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Floema",
+  "url": "https://www.floema.com/en",
+  "maker": "Bürocratik",
+  "award": "Awwwards Site of the Month",
+  "when": "May 2026",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+  "best": "Outdoor furniture in calm, perfectly ordered collections.",
+  "try": "Go through the five collections.",
+  "kinds": [
+   "layout",
+   "sections",
+   "imagery"
+  ],
+  "parts": [
+   "weighted-tiles",
+   "tall-doors",
+   "annotated-object"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Oryzo",
+  "url": "https://oryzo.ai",
+  "maker": "Lusion",
+  "award": "Awwwards Site of the Month",
+  "when": "April 2026",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+  "best": "Gives one cork coaster the launch of a luxury product. You can feel the cork.",
+  "try": "Compare the coaster with its Pro version.",
+  "kinds": [
+   "materials",
+   "imagery",
+   "sections"
+  ],
+  "parts": [
+   "grand-launch",
+   "annotated-object",
+   "hammered-copper"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Shopify Renaissance Edition",
+  "url": "https://www.shopify.com/editions/winter2026",
+  "maker": "Shopify Design",
+  "award": "Awwwards Site of the Month",
+  "when": "February 2026",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+  "best": "A long list of product news told inside old paintings, with one shocking pink.",
+  "try": "Look for the pink.",
+  "kinds": [
+   "colour",
+   "imagery",
+   "sections"
+  ],
+  "parts": [
+   "neighbours",
+   "two-inks",
+   "colour-by-the-hour"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Bruno Simon",
+  "url": "https://bruno-simon.com",
+  "maker": "Bruno Simon",
+  "award": "Awwwards Site of the Month",
+  "when": "January 2026",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+  "best": "A portfolio you drive through in a small car.",
+  "try": "Drive. Knock something over.",
+  "kinds": [
+   "interaction",
+   "motion",
+   "imagery"
+  ],
+  "parts": [
+   "block-field",
+   "last-domino",
+   "heavy-tilt"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "MindMarket",
+  "url": "https://mindmarket.com",
+  "maker": "Louis Paquet, KOKI-KIKO, Kim Levan, Deven Caron, Pier-Luc Cossette, Marie-Christine Dion, Domaine Public",
+  "award": "Awwwards Site of the Month",
+  "when": "December 2025",
+  "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+  "best": "Explains a company with one drawn line that unfolds as you scroll.",
+  "try": "Scroll slowly and follow the line.",
+  "kinds": [
+   "motion",
+   "sections",
+   "imagery"
+  ],
+  "parts": [
+   "one-room-one-day",
+   "raked-sand",
+   "torn-collage"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "100 Years Without Monet",
+  "url": "https://100yearsmonet.com",
+  "maker": "übernatural, Egor Galiy",
+  "award": "Awwwards Site of the Day",
+  "when": "6 December 2026",
+  "proof": "https://www.awwwards.com/sites/monet-100",
+  "best": "You walk through paintings on water into a room of water lilies.",
+  "try": "Go all the way to the last room.",
+  "kinds": [
+   "imagery",
+   "backgrounds",
+   "interaction"
+  ],
+  "parts": [
+   "depth-photograph",
+   "pool-floor",
+   "window-light"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Daddy Yankee",
+  "url": "https://daddyyankee.com",
+  "maker": "Yes Chef Studio, Ravi Klaassens",
+  "award": "Awwwards Site of the Day",
+  "when": "1 December 2026",
+  "proof": "https://www.awwwards.com/sites/daddy-yankee",
+  "best": "A whole career as one long timeline, with letters drawn only for this page.",
+  "try": "Scroll from 1990 to today.",
+  "kinds": [
+   "sections",
+   "motion",
+   "layout"
+  ],
+  "parts": [
+   "one-room-one-day",
+   "wood-type",
+   "dead-drop"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "PP Neue Montreal",
+  "url": "https://neuemontreal.com",
+  "maker": null,
+  "award": "Awwwards Site of the Day",
+  "when": "13 July 2026",
+  "proof": "https://www.awwwards.com/sites/pp-neue-montreal",
+  "best": "Letters so large that you see how they are drawn.",
+  "try": "Jump between the weights.",
+  "kinds": [
+   "type",
+   "layout",
+   "navigation"
+  ],
+  "parts": [
+   "elbow-room",
+   "wood-type",
+   "letter-windows"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "SAKAZUKI",
+  "url": "https://sakazuki.io",
+  "maker": "Shun_Kudo, Yuta Aoki",
+  "award": "Awwwards Site of the Day",
+  "when": "14 June 2026",
+  "proof": "https://www.awwwards.com/Shun_Kudo",
+  "best": "One shape is a letter, then a window, then the page itself. Red, bone and black.",
+  "try": "Watch the shape while you scroll.",
+  "kinds": [
+   "type",
+   "colour",
+   "sections"
+  ],
+  "parts": [
+   "letter-windows",
+   "two-inks",
+   "elbow-room"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Aether 1",
+  "url": "https://www.aether1.ai",
+  "maker": "OFF+BRAND.",
+  "award": "Awwwards Site of the Day",
+  "when": "14 August 2025",
+  "proof": "https://www.awwwards.com/sites/aether-1",
+  "best": "The background shows sound, and moves with the earbuds it sells.",
+  "try": "Scroll through sound, craft and power.",
+  "kinds": [
+   "backgrounds",
+   "effects",
+   "interaction"
+  ],
+  "parts": [
+   "iron-filings",
+   "reel-deck",
+   "annotated-object"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Telepathic Instruments",
+  "url": "https://telepathicinstruments.com",
+  "maker": "Love and Money, digitec IT",
+  "award": "Awwwards Site of the Day",
+  "when": "28 March 2025",
+  "proof": "https://www.awwwards.com/sites/telepathic-instruments",
+  "best": "A shop that feels like the instrument it sells.",
+  "try": "Open the instrument and look at its keys.",
+  "kinds": [
+   "controls",
+   "imagery",
+   "interaction"
+  ],
+  "parts": [
+   "reel-deck",
+   "rotary-selector",
+   "annotated-object"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Daylight",
+  "url": "https://daylightcomputer.com",
+  "maker": "basement studio",
+  "award": "Awwwards Site of the Day",
+  "when": "18 June 2024",
+  "proof": "https://www.awwwards.com/sites/daylight",
+  "best": "The background is only light through blinds, and it is enough.",
+  "try": "Do nothing for five seconds and watch the wall.",
+  "kinds": [
+   "backgrounds",
+   "imagery",
+   "effects"
+  ],
+  "parts": [
+   "window-light",
+   "colour-by-the-hour",
+   "depth-photograph"
+  ],
+  "checked": "2026-12-23"
+ }
+]

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "score": 8.9,
+  "comparedWith": [
+    "Stripe Press",
+    "Why Zero",
+    "Lusion",
+    "Rauno Freiberg Craft",
+    "Bruno Simon"
+  ],
+  "closest": "Why Zero",
+  "failed": [],
+  "why": "Fifteen thousand drawn splinters stand on a word like fur on a magnet. A bar magnet follows the pointer under the card: letters bend towards it, chains of iron trace the curved lines between its two poles, and every splinter sticks until the pull is strong enough, then snaps. A click knocks on the card, a drag turns the magnet. On a dark page the iron turns pale.",
+  "open": [
+    "Filings do not push each other away; the chains come from the lines of force",
+    "Needs WebGL 2; without it the word is simply printed"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

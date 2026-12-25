@@ -1,0 +1,100 @@
+{
+  "slug": "knife-switch",
+  "name": "Knife switch",
+  "library": "controls",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A copper blade you throw into spring jaws: a spark, a shudder, then a row of lamps flickers up and lights the metal.",
+  "why": "Switching something on feels like closing a circuit: the blade falls with weight, the jaws spring and clamp, and the lamps answer a moment later. Thrown off, everything goes dark in one frame.",
+  "meantToBe": [
+    "A copper blade hangs on a hinge at one end and falls between spring jaws at the other, photographed from the front like a real switch",
+    "One white-blue spark jumps as the blade meets the jaw, once, and lights the base and the block for two frames while the plate shakes",
+    "Thrown on, three filament lamps come up one after another with a warm flicker and light the copper; thrown off, they go dark in a single frame",
+    "Thrown by drag, click, Space and Enter; let go halfway and it falls to the nearer side; arrow keys throw it too",
+    "A real switch to assistive technology, with the state also printed in words; open and closed differ by blade position and by a filled or hollow tab, not by colour"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#1d4a52",
+    "ink": "#f3ead8"
+  },
+  "fonts": [
+    "Science Gothic"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Printed title",
+      "type": "text",
+      "default": "Main line",
+      "target": "text"
+    },
+    {
+      "key": "floor",
+      "label": "Ground",
+      "type": "color",
+      "default": "#1d4a52"
+    },
+    {
+      "key": "lamp",
+      "label": "Lamp light",
+      "type": "color",
+      "default": "#ffab45",
+      "acts": "motion"
+    },
+    {
+      "key": "weight",
+      "label": "Weight of the blade",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "thrown",
+      "label": "Thrown on",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-knife-switch__handle",
+      "ms": 900
+    }
+  ],
+  "demoMs": 1300,
+  "settle": 600,
+  "slot": false,
+  "page": null,
+  "worn": {
+    "title": ""
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Throw it, light the room.",
+    "text": "Drop the blade into its jaws and three lamps wake up, one flicker at a time. Nothing here is wired to anything. We checked.",
+    "action": "Try the switch"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: switches in catalogues are pills and sliders; none is a heavy object whose throw has a spark, a shudder and a payoff."
+  },
+  "views": {
+    "standout": "The payoff: a spark, then lamps that flicker up and light the copper that threw them.",
+    "pattern": null
+  },
+  "notes": "Click the handle to throw it."
+}

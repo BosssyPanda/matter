@@ -1,0 +1,133 @@
+.mt-halftone-press {
+  --ground: var(--mt-surface, var(--sheet, #ddd1ab));
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.14, (.62 - l) * 100000, .97) .02 h));
+  --ink-soft: var(--mt-ink-2, color-mix(in oklab, var(--ink) 72%, var(--ground)));
+  --hit: var(--mt-accent, var(--ink));
+  --on-hit: var(--mt-on-accent, var(--ground));
+  --rule: var(--mt-line, var(--ink));
+  --focus: var(--mt-focus, var(--ink));
+  --mx: 51px;
+  --mtop: 46px;
+  --mbot: 64px;
+  --type-o: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--mt-surface-image, none) var(--ground);
+  color: var(--ink);
+  font-family: "Martian Mono", monospace;
+  font-stretch: 75%;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-halftone-press__stack { position: absolute; inset: 0; transform-origin: 50% 40%; }
+
+/* The picture stays in the page for screen readers. Without WebGL it also stands in the frame, cut into coarse dots. */
+.mt-halftone-press__source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+.mt-halftone-press--still .mt-halftone-press__source {
+  left: var(--mx);
+  top: var(--mtop);
+  width: calc(100% - var(--mx) * 2);
+  height: calc(100% - var(--mtop) - var(--mbot));
+  clip-path: none;
+  opacity: 1;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 58%);
+  mask-image: radial-gradient(circle, #000 52%, transparent 58%);
+  -webkit-mask-size: 7px 7px;
+  mask-size: 7px 7px;
+}
+.mt-halftone-press__sheet { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+.mt-halftone-press--live .mt-halftone-press__sheet { opacity: 1; }
+.mt-halftone-press__bench {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: none;
+  outline: none;
+}
+.mt-halftone-press__bench:focus-visible { outline: 2px solid var(--focus); outline-offset: -7px; }
+.mt-halftone-press--still .mt-halftone-press__bench { cursor: default; }
+
+/* Printed words sit on the sheet; under the loupe they are covered, as they would be on paper. */
+.mt-halftone-press__type {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--type-o);
+  -webkit-mask-image: radial-gradient(circle at var(--lx, -999px) var(--ly, -999px), transparent var(--lr, 0px), #000 calc(var(--lr, 0px) + 1.5px));
+  mask-image: radial-gradient(circle at var(--lx, -999px) var(--ly, -999px), transparent var(--lr, 0px), #000 calc(var(--lr, 0px) + 1.5px));
+}
+.mt-halftone-press__slug {
+  position: absolute;
+  left: var(--mx);
+  bottom: 14px;
+  margin: 0;
+  max-width: calc(100% - var(--mx) * 2 - 168px);
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  mix-blend-mode: multiply;
+  white-space: nowrap;
+}
+.mt-halftone-press__label { color: var(--ink-soft); margin-right: .9em; font-weight: 400; }
+.mt-halftone-press__slug [data-plate] { margin-right: .9em; }
+.mt-halftone-press__run {
+  position: absolute;
+  right: calc(var(--mx) - 6px);
+  bottom: 2px;
+  height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.mt-halftone-press__stamp {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--rule);
+  transition: transform 90ms cubic-bezier(.3, 0, .2, 1);
+}
+.mt-halftone-press__stamp > span { display: grid; place-items: center; height: 26px; padding: 0 10px; transition: background-color 120ms cubic-bezier(.3, 0, .2, 1), color 120ms cubic-bezier(.3, 0, .2, 1); }
+.mt-halftone-press__count { border-left: 1.5px solid var(--rule); font-weight: 500; font-variant-numeric: tabular-nums; min-width: 6.2em; }
+.mt-halftone-press__run:hover .mt-halftone-press__stamp > span:first-child { background: var(--hit); color: var(--on-hit); }
+.mt-halftone-press__run:active .mt-halftone-press__stamp { transform: translate(1px, 2px); }
+.mt-halftone-press__run:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+@container (max-width: 640px) {
+  .mt-halftone-press__label { display: none; }
+}
+@container (max-width: 520px) {
+  .mt-halftone-press__slug { display: none; }
+}
+@container (max-width: 760px) {
+  .mt-halftone-press__stamp > .mt-halftone-press__count { display: none; }
+  .mt-halftone-press__run { right: auto; left: calc(var(--mx) - 6px); } /* the lower right corner stays free for what an Interaction part keeps there */
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-halftone-press__stamp, .mt-halftone-press__stamp > span { transition-duration: 1ms; }
+  .mt-halftone-press__stack { transform: none !important; }
+}

@@ -1,0 +1,24 @@
+.mt-window-light {
+  --wall: #ebb48c;
+  --shade: #7a5545;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  container-type: size;
+  /* The still that shows until the canvas has drawn, or when there is no WebGL: panes of sun on a wall in shade. */
+  background:
+    linear-gradient(90deg, var(--shade) 0 36cqw, transparent 42cqw),
+    repeating-linear-gradient(17deg, transparent 0 34cqmin, var(--shade) 34cqmin 37cqmin),
+    repeating-linear-gradient(98deg, #f6c08e 0 30cqmin, var(--shade) 30cqmin 33cqmin);
+}
+.mt-window-light__light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}

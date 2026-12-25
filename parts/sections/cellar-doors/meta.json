@@ -1,0 +1,116 @@
+{
+  "slug": "cellar-doors",
+  "name": "Cellar doors",
+  "library": "sections",
+  "role": "questions",
+  "links": [
+    "materials",
+    "interaction",
+    "motion",
+    "colour"
+  ],
+  "line": "Questions as steel hatches in a pavement. Pull the ring, the door swings up on its hinges, and the answer is lit from the cellar below.",
+  "why": "A questions section where opening one is an event. The door has weight, the light that comes up is the brightest thing on the page, and several can stay open at once.",
+  "meantToBe": [
+    "Five steel hatches of different sizes, two of them diamond plate, set in dark wet basalt setts seen from straight above, under one low warm lamp at the top left",
+    "Every hatch is a real button with aria-expanded and its answer straight after it; the answer is at least 18 px, near-black, on strong yellow light, and open doors are the brightest thing on the page",
+    "Pulling the ring lifts it first, then the door follows heavy on its hinges with thickness and a shadow that grows with it, stops with one visible jump and a little dust",
+    "Several doors can be open at once; the paving makes room smoothly; one door is open when the page arrives; the website's own title and text sit on the first door",
+    "Questions are painted in white on the steel in big letters that never go under 14 px; setts and steel take the page's colours and stay stone and metal"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#2a2d32",
+    "ink": "#f1eee6"
+  },
+  "settle": 300,
+  "demoMs": 1900,
+  "fonts": [
+    "Big Shoulders",
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Question on the first door",
+      "type": "text",
+      "default": "Why does steel rust?",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Answer under the first door",
+      "type": "text",
+      "default": "Iron, water and air slowly turn into iron oxide. Paint, zinc or oil keep the water away from the metal.",
+      "target": "text"
+    },
+    {
+      "key": "more",
+      "label": "The other doors: question? answer | question? answer",
+      "type": "text",
+      "default": "What is diamond plate for? The raised lugs give boots grip, even when the floor is wet or oily. That is why loading ramps and hatches use it. | Why is basalt used for paving? It is cooled lava: dense, hard and slow to wear. When wet, it turns almost black. | Why leave gaps between stones? Gaps let rain drain away and give the stones room to move with frost and heat without cracking. | Why paint letters white on steel? White reflects the most light, so it stays the easiest colour to read on dark metal, by day or at night.",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Word painted by the ring",
+      "type": "text",
+      "default": "Pull",
+      "target": "text"
+    },
+    {
+      "key": "basalt",
+      "label": "Paving",
+      "type": "color",
+      "default": "#2a2d32"
+    },
+    {
+      "key": "metal",
+      "label": "Steel",
+      "type": "color",
+      "default": "#5d6872"
+    },
+    {
+      "key": "light",
+      "label": "Light from below",
+      "type": "color",
+      "default": "#ffc55a"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-cellar-doors__hatch--3 .mt-cellar-doors__door"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-cellar-doors__hatch--5 .mt-cellar-doors__door"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Ask the pavement.",
+    "text": "Five hatches, five answers. Pull a ring.",
+    "action": "Pull"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: a questions block that is a physical place. Every answer sits under a steel door that opens on its own hinges and lights the paving around it."
+  },
+  "views": {
+    "standout": "The door lifts heavy, hits its stop with one jump and a puff of dust, and the cellar light spills over the setts and the next door.",
+    "pattern": null
+  },
+  "simplified": "Light and shadow of steel and stone come from Blender pictures, the staircase is drawn. A door's shadow on the ground is a slanted copy of the door."
+}

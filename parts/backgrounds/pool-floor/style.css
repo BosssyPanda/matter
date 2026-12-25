@@ -1,0 +1,14 @@
+.mt-pool-floor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  background-color: #59cdc4;
+  background-image: linear-gradient(#c9f4ec 2px, transparent 2px), linear-gradient(90deg, #c9f4ec 2px, transparent 2px);
+  background-size: 64px 64px;
+}
+.mt-pool-floor__water { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+@media (prefers-reduced-motion: reduce) {
+  .mt-pool-floor__water { touch-action: auto; }
+}

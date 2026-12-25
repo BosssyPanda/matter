@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 8.7,
+ "comparedWith": [
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "ERA Residence",
+  "SAKAZUKI",
+  "Bruno Simon"
+ ],
+ "closest": "SAKAZUKI",
+ "failed": [],
+ "why": "A flat, hard-edged courtyard whose sun you drag. Walls, stairs, arches, shadows and the one word on the wall go from Tender to Hard to Rich to Hushed, and the whole page around it wears the same hour. It shows better than any text what a colour mix does to a feeling.",
+ "open": [
+  "On a phone the courtyard is small and the ground below it empty",
+  "The amounts in the strip change little between the hours"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

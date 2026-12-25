@@ -1,0 +1,117 @@
+.mt-colour-by-the-hour {
+  --u: 1;
+  --ox: 0px;
+  --oy: 0px;
+  --c-sky: #b9e4d6; --c-sky2: #fde2c4; --c-halo1: #cfe5d0; --c-halo2: #d9e4cf; --c-sun: #ff7f5e; --c-moon: #efe6cf;
+  --c-wall: #f2a9a6; --c-wallt: #f6bcb8; --c-wall-s: #c98f9d;
+  --c-floor: #dd8a6d; --c-floor-s: #b57a7c;
+  --c-stair: #f4d58d; --c-staird: #f7e2ae; --c-stair-s: #cdb78d; --c-stair-r: #e7c08c; --c-wall-r: #dd98a0; --c-sky2-s: #c9b6b8;
+  --c-glass: #6f6a9a; --c-streak: #ffffff; --c-mull: #f2a9a6; --c-glass-s: #4f4a7c; --c-pool: #ff7f5e;
+  --c-word: #1a1020; --c-plate: #1c1740; --c-plate-hi: #2a2460; --c-plate-ink: #fff6e8; --c-chev: #1a1020; --c-ring: #1a1020;
+  --lit: 0; --streak-o: .24; --pool-o: 0; --halo-o: 1;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--c-sky);
+  color: var(--c-plate-ink);
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: 600;
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-colour-by-the-hour[data-drag="on"] { cursor: grabbing; }
+.mt-colour-by-the-hour__scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.mt-colour-by-the-hour__sky { fill: var(--c-sky); }
+.mt-colour-by-the-hour__band { fill: var(--c-sky2); }
+.mt-colour-by-the-hour__halo2 { fill: var(--c-halo2); opacity: var(--halo-o); }
+.mt-colour-by-the-hour__halo1 { fill: var(--c-halo1); opacity: var(--halo-o); }
+.mt-colour-by-the-hour__disc { fill: var(--c-sun); }
+.mt-colour-by-the-hour__moon { fill: var(--c-moon); }
+.mt-colour-by-the-hour__chev { fill: var(--c-chev); opacity: .8; }
+.mt-colour-by-the-hour__wall { fill: var(--c-wall); }
+.mt-colour-by-the-hour__wallt { fill: var(--c-wallt); }
+.mt-colour-by-the-hour__floor { fill: var(--c-floor); }
+.mt-colour-by-the-hour__stairf { fill: var(--c-stair); }
+.mt-colour-by-the-hour__tread { fill: var(--c-staird); }
+.mt-colour-by-the-hour__riser { fill: var(--c-stair-r); }
+.mt-colour-by-the-hour__jamb { fill: var(--c-stair-s); }
+.mt-colour-by-the-hour__inside { fill: var(--c-floor-s); }
+.mt-colour-by-the-hour__wallr { fill: var(--c-wall-r); }
+.mt-colour-by-the-hour__glass { fill: var(--c-glass); }
+.mt-colour-by-the-hour__streak { fill: var(--c-streak); opacity: var(--streak-o); }
+.mt-colour-by-the-hour__mull { fill: var(--c-mull); }
+.mt-colour-by-the-hour__pool { fill: var(--c-pool); opacity: var(--pool-o); }
+.mt-colour-by-the-hour__sh--wall path { fill: var(--c-wall-s); }
+.mt-colour-by-the-hour__sh--floor path { fill: var(--c-floor-s); }
+.mt-colour-by-the-hour__sh--glass path { fill: var(--c-glass-s); }
+.mt-colour-by-the-hour__sh--side path, .mt-colour-by-the-hour__sh--tread path { fill: var(--c-stair-s); }
+.mt-colour-by-the-hour__sh--band path { fill: var(--c-sky2-s); }
+.mt-colour-by-the-hour__sh--tower path { fill: var(--c-wall-s); }
+
+/* the word: big, flat, on the wall. The wall behind it never takes a shadow, so one ink always reads. */
+.mt-colour-by-the-hour__word {
+  position: absolute; z-index: 1; pointer-events: none;
+  left: var(--wx, 40px); top: calc(var(--oy) + var(--u) * 174px);
+  width: var(--ww, 552px); height: calc(var(--u) * 226px);
+  overflow: hidden; color: var(--c-word);
+  font-weight: 900; letter-spacing: -.04em; line-height: .92; font-size: var(--fs, 100px);
+  font-kerning: normal; overflow-wrap: anywhere; hyphens: none;
+  padding-bottom: .02em;
+}
+.mt-colour-by-the-hour__reel { display: block; will-change: transform; }
+.mt-colour-by-the-hour__measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; font-weight: 900; letter-spacing: -.04em; line-height: .92; overflow-wrap: anywhere; hyphens: none; white-space: normal; z-index: -1; }
+.mt-colour-by-the-hour__count { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* the hand on the sun: invisible, 56 px, keyboard ring only */
+.mt-colour-by-the-hour__sun {
+  position: absolute; z-index: 2; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: grab; will-change: transform; touch-action: none;
+}
+.mt-colour-by-the-hour__sun:focus { outline: none; }
+.mt-colour-by-the-hour__sun:focus-visible { outline: 3px solid var(--c-ring); outline-offset: 6px; }
+
+/* the plaque: an enamel sign on the floor, flat, with one hard shadow */
+.mt-colour-by-the-hour__plaque {
+  position: absolute; z-index: 3; left: clamp(12px, 3.23cqi, 64px); bottom: clamp(12px, 3cqb, 30px);
+  width: min(408px, 100% - 2 * clamp(12px, 3.23cqi, 64px)); box-sizing: border-box;
+  display: grid; gap: 10px; padding: 14px 14px 12px;
+  background: var(--c-plate); color: var(--c-plate-ink);
+  box-shadow: 8px 8px 0 var(--c-floor-s);
+  font-size: 14px; line-height: 1.25; font-weight: 600; letter-spacing: 0;
+}
+.mt-colour-by-the-hour__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
+.mt-colour-by-the-hour__title { margin: 0; min-width: 0; font-size: 15px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mt-colour-by-the-hour__clock { flex: none; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.mt-colour-by-the-hour__strip { display: flex; margin: 0; padding: 0; list-style: none; height: 40px; gap: 2px; }
+.mt-colour-by-the-hour__seg { position: relative; min-width: 3px; display: flex; flex-direction: column; overflow: hidden; flex-basis: 0; }
+.mt-colour-by-the-hour__seg-top { flex: 1 1 auto; display: grid; align-items: center; padding: 0 5px; min-height: 0; font-size: 14px; font-weight: 800; line-height: 1; white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.mt-colour-by-the-hour__seg-sh { flex: none; height: 7px; background: var(--c-lit); }
+.mt-colour-by-the-hour__seg-sh i { display: block; height: 100%; width: var(--sh, 0%); background: var(--c-dim); }
+.mt-colour-by-the-hour__stations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.mt-colour-by-the-hour__station {
+  position: relative; min-height: 40px; padding: 0 2px; border: 0; border-radius: 0; background: var(--c-plate-hi); color: var(--c-plate-ink);
+  font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: transform .12s cubic-bezier(.2, .7, .2, 1);
+}
+.mt-colour-by-the-hour__station:active { transform: translateY(2px); }
+.mt-colour-by-the-hour__station[aria-pressed="true"] { background: var(--c-plate-ink); color: var(--c-plate); }
+.mt-colour-by-the-hour__station:focus-visible { outline: 3px solid var(--c-plate-ink); outline-offset: 2px; z-index: 1; }
+.mt-colour-by-the-hour__hint { margin: 0; font-size: 14px; font-weight: 600; opacity: .92; }
+.mt-colour-by-the-hour__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+/* small boxes: the plaque keeps only what a hand needs */
+.mt-colour-by-the-hour[data-fit="short"] .mt-colour-by-the-hour__hint { display: none; }
+.mt-colour-by-the-hour[data-fit="tiny"] .mt-colour-by-the-hour__hint, .mt-colour-by-the-hour[data-fit="tiny"] .mt-colour-by-the-hour__strip { display: none; }
+.mt-colour-by-the-hour[data-fit="narrow"] .mt-colour-by-the-hour__plaque { width: calc(100% - 20px); left: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-colour-by-the-hour__station { transition: none; }
+}

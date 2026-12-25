@@ -1,0 +1,15 @@
+/* the tray's names are never under 15 px */
+.home .tray .cut { font-size: 15px; letter-spacing: -.045em; font-stretch: 82%; }
+.home .tray #lib-backgrounds .cut { letter-spacing: -.12em; left: 5px; }
+/* The sentence always ends above the red key, however low the window is. */
+.film .home .say { font-size: min(4.86vw, calc((100svh - var(--name) - 305px) / 4.7)); }
+@media (max-width: 1279px) and (min-width: 900px) { .home .tray .cut { font-size: calc((100vw - 136px) * .0128); left: 6px; } .home .tray #lib-backgrounds .cut { left: 4px; } }
+/* phones and short windows: the sentence has the width of the screen */
+@media (max-width: 899px), (max-height: 559px) { .home .say.big, .film .home .say { width: auto; right: 28px; font-size: clamp(22px, 7vw, 40px); } }
+/* narrow windows: the twelve names stand in rows, so each can be read in full */
+@media (max-width: 899px) { .home .tray .block { --n: 6; --rows: 1; --tall: 56px; --col: calc((100vw - 40px) / var(--n)); --row: round(down, var(--i) / var(--n), 1);
+    left: calc(24px + mod(var(--i), var(--n)) * var(--col)); width: calc(var(--col) - 8px); height: var(--tall); bottom: calc(24px + (var(--rows) - var(--row)) * (var(--tall) + 8px)); }
+  .home .tray .cut { font-size: min(15px, 1.86vw); } .home .go { bottom: 178px; } .home .hm-under { bottom: 158px; } .home .room { left: 24px; right: 24px; top: calc(var(--name) + 57px + 17vw); bottom: 298px; } }
+/* on a phone: three rows of four, the live part across the whole width, and no name under the red key */
+@media (max-width: 599px) { .home .say.big { width: auto; font-size: 7.4vw; line-height: 1; right: 20px; top: calc(var(--name) + 44px); } .home .hm-under { display: none; }
+  .home .tray .block { --n: 4; --rows: 2; --tall: 44px; } .home .tray .cut { font-size: min(15px, 2.95vw); left: 6px; bottom: 7px; } .home .go { bottom: 196px; height: 84px; width: min(300px, calc(100vw - 64px)); } .home .room { top: calc(var(--name) + 44px + 25vw); bottom: 304px; } }

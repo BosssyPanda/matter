@@ -1,0 +1,133 @@
+{
+  "slug": "tall-doors",
+  "name": "Tall doors",
+  "library": "layout",
+  "links": [
+    "interaction",
+    "imagery"
+  ],
+  "line": "Five tall doors side by side. Open one and the rest fold into spines, each with a slit of its picture and its name running up.",
+  "why": "A row of choices that is also the page: the open door is the poster, the closed ones are an index you can still read and still reach, and the width never changes.",
+  "meantToBe": [
+    "The five doors always add up to exactly the width of the box: whatever one gains in width the others lose",
+    "Closed doors are spines: a number at the top, a slit of their picture, and the name set large, running upward, whatever its length",
+    "The picture never stretches: at every frame it has the same scale and the open door only uncovers more of it",
+    "One door is always open; click, hover, arrow keys, Home and End all open a door and do the same thing",
+    "Light comes from the top left: each door throws a shadow on its right-hand neighbour, and the picture sits in a recess shadowed along its top and left edges",
+    "Text on every door picks light or dark ink to suit that door's colour, whichever palette is chosen"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#1b0f0a",
+    "ink": "#f6e9c4"
+  },
+  "fonts": [
+    "Big Shoulders",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "names",
+      "label": "Names, separated by commas. With a sentence each: Name: sentence | Name: sentence",
+      "type": "text",
+      "default": "Plaster, Enamel, Stack, Petal, Chrome",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "First door picture",
+      "type": "image",
+      "default": "/assets/pictures/staircase.webp",
+      "target": "image"
+    },
+    {
+      "key": "palette",
+      "label": "Colours",
+      "type": "select",
+      "options": [
+        "Enamel",
+        "Earth",
+        "Night"
+      ],
+      "default": "Enamel",
+      "target": "attr"
+    },
+    {
+      "key": "spine",
+      "label": "Closed door width",
+      "type": "range",
+      "min": 5,
+      "max": 10,
+      "step": 0.5,
+      "default": 7,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "slit",
+      "label": "Picture slit",
+      "type": "range",
+      "min": 25,
+      "max": 80,
+      "step": 5,
+      "default": 46,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "frame",
+      "label": "Margin",
+      "type": "range",
+      "min": 10,
+      "max": 48,
+      "step": 2,
+      "default": 30,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "shadow",
+      "label": "Shadow",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        1259,
+        330
+      ],
+      "wait": 1000
+    },
+    {
+      "click": [
+        148,
+        300
+      ],
+      "wait": 900
+    }
+  ],
+  "demoMs": 2400,
+  "settle": 1100,
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in layout: accordions usually grow a box and squeeze a label, here the doors keep a fixed total width, closed ones keep a live slit of their picture and their names become the index."
+  },
+  "views": {
+    "standout": "Fixed total width: one door's gain is exactly the others' loss, and the picture is uncovered, never scaled.",
+    "pattern": null
+  }
+}

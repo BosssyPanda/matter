@@ -1,0 +1,21 @@
+{
+ "passed": true,
+ "score": 8.4,
+ "comparedWith": [
+  "Igloo",
+  "Oryzo",
+  "Shopify Renaissance Edition",
+  "Why Zero",
+  "Lusion"
+ ],
+ "closest": "Lusion",
+ "failed": [],
+ "why": "Cracks race out from the exact point you hit, the middle caves in, and thick stone plates tip and fall in order. Then the slab puts itself back together, piece by piece. It also works on pictures that are drawn live.",
+ "open": [
+  "At rest it is only a picture with a small scar",
+  "About 0.5 s of empty dark between the last plate and the mend",
+  "9.4 ms of work per frame on a busy Mac, over the 8 ms goal: measure again on the built site"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

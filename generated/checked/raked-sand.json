@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "score": 8.9,
+  "comparedWith": [
+    "Why Zero",
+    "Igloo",
+    "Daylight",
+    "Aether 1",
+    "100 Years Without Monet"
+  ],
+  "closest": "Igloo",
+  "failed": [],
+  "why": "A raked garden in low sun: grooves bend round three stones, warm sand against cool shadows. The pointer pulls a real rake behind it: five tines bite in one after the other, cut the old lines and leave crumbling banks.",
+  "open": [
+    "Small text straight on the sand needs the calm corner at the lower left",
+    "Without WebGL it shows plain sand colour",
+    "The stone surface is made by formula, not scanned"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

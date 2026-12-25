@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 8.5,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "A roadside billboard at night: steel frame, five lamps, three-sided slats that turn one after another and build the next picture from strips. You can stop it halfway by hand.",
+ "open": [
+  "The steel frame is a little soft on screens wider than 1900",
+  "On a phone the board is small"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

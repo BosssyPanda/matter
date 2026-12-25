@@ -1,0 +1,22 @@
+{
+  "slug": "arcade",
+  "file": "/assets/pictures/arcade.webp",
+  "small": "/assets/pictures/arcade-800.webp",
+  "depth": "/assets/pictures/arcade-depth.webp",
+  "width": 2000,
+  "height": 1000,
+  "alt": "A long white arcade of round arches stands on an ochre terrace above the sea, with very long evening shadows of the columns striping the ground.",
+  "title": "Arcade",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#bcb1a1",
+    "#5f4c1c",
+    "#877c64",
+    "#936d2f",
+    "#d9cebe"
+  ],
+  "focus": {
+    "x": 0.55,
+    "y": 0.45
+  }
+}

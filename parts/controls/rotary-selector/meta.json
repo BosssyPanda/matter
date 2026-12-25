@@ -1,0 +1,98 @@
+{
+  "slug": "rotary-selector",
+  "name": "Rotary selector",
+  "library": "controls",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A heavy knob that clicks between named choices, for picking one of a few options.",
+  "why": "Choosing feels like turning real equipment: the knob sticks at each stop, jumps past the middle, and the light stays still while the metal turns.",
+  "meantToBe": [
+    "Turns around its own centre when dragged, and only ever comes to rest on a named stop",
+    "Sticks near a stop, then jumps across the halfway point like a sprung detent",
+    "The lamp stays on the upper left while the ridges and pointer turn: ridges toward the lamp are bright, those away from it fall dark",
+    "Up to eight choices are engraved around the dial and can be clicked directly; long names shrink or wrap and never leave the plate or touch each other",
+    "Ink follows the plate, so labels stay readable on a light or a dark plate",
+    "Works with arrow keys, Home and End, and announces the chosen name"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 4,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#2c3a34",
+    "ink": "#eaf2ea"
+  },
+  "fonts": [
+    "Saira"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading",
+      "type": "text",
+      "default": "Surface",
+      "target": "text"
+    },
+    {
+      "key": "choices",
+      "label": "Choices, up to eight, separated by commas",
+      "type": "text",
+      "default": "Raw, Sanded, Honed, Satin, Gloss, Mirror",
+      "target": "js"
+    },
+    {
+      "key": "plate",
+      "label": "Plate",
+      "type": "color",
+      "default": "#a9c9b6"
+    },
+    {
+      "key": "knob",
+      "label": "Knob",
+      "type": "color",
+      "default": "#1a1c1b"
+    },
+    {
+      "key": "pointer",
+      "label": "Pointer",
+      "type": "color",
+      "default": "#ff4b26"
+    },
+    {
+      "key": "sweep",
+      "label": "Sweep",
+      "type": "range",
+      "min": 160,
+      "max": 320,
+      "step": 10,
+      "default": 270,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-rotary-selector__knob",
+        [
+          150,
+          -20
+        ]
+      ],
+      "ms": 620
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: catalogues offer drop-downs and segmented bars for choosing one of a few, not a control with physical stops."
+  },
+  "views": {
+    "standout": "The detent curve: it resists, then jumps, so the choice is felt before it is read.",
+    "pattern": null
+  }
+}

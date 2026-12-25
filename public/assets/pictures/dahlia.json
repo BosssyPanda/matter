@@ -1,0 +1,22 @@
+{
+  "slug": "dahlia",
+  "file": "/assets/pictures/dahlia.webp",
+  "small": "/assets/pictures/dahlia-800.webp",
+  "depth": "/assets/pictures/dahlia-depth.webp",
+  "width": 1600,
+  "height": 1600,
+  "alt": "A single huge coral-to-crimson dahlia seen close up, its cupped petals spiralling from a deep red heart to pale rims against a dark aubergine background.",
+  "title": "Dahlia",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#240715",
+    "#6e0504",
+    "#ee9788",
+    "#ae0d06",
+    "#d26856"
+  ],
+  "focus": {
+    "x": 0.5,
+    "y": 0.45
+  }
+}

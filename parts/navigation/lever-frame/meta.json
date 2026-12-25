@@ -1,0 +1,128 @@
+{
+  "slug": "lever-frame",
+  "name": "Lever frame",
+  "library": "navigation",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A menu of signal box levers. Pull one: the last one falls back, and a painted steel door slams in behind it.",
+  "why": "Tabs you can feel. The catch lifts, the lever throws over and hits its stop, the old one drops back at the same moment, and a door in the colour of your lever runs in on its rail.",
+  "meantToBe": [
+    "A real tab list: arrow keys, Home and End move and pull, one door per lever, only one lever over at a time",
+    "Every lever is a rendered steel bar with a turned grip on an iron quadrant: the catch lifts out of its notch, the lever swings over in 165 ms, hits its stop, bounces once, the catch drops in; the old one falls back at the same moment",
+    "The levers are locked to each other: pull one slowly by hand and the one that is over comes back exactly as far, while the door follows",
+    "Tall blocks: every lever has its own steel door in the same paint, with its name, a sentence and a picture, hung on wheels from the rail of the head beam; it runs in under a steady pull and hits the stop hard. Low blocks, such as a menu bar: a row of bays, and a leaf in the lever's paint drops behind the lever that is over",
+    "One lamp, top left: long shadows to the lower right on the door, the floor and the ironwork; it gets darker away from the lamp",
+    "Names get narrower letters before anything is cut and never go under 14 px; iron, name and lamps follow the page"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#1a1c1b",
+    "ink": "#f1e9d6"
+  },
+  "settle": 500,
+  "demoMs": 2400,
+  "fonts": [
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name cast into the iron",
+      "type": "text",
+      "default": "Matter",
+      "target": "text"
+    },
+    {
+      "key": "links",
+      "label": "Levers: up to 6 names, separated by commas",
+      "type": "text",
+      "default": "Materials, Process, Journal, About",
+      "target": "js"
+    },
+    {
+      "key": "at",
+      "label": "Lever pulled, counted from the left",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 2,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "text",
+      "label": "Words on the doors, one per lever, separated by |",
+      "type": "text",
+      "default": "Cast iron, painted by hand and left to age.|Heavy at the bottom, light at the top.|Steel goes bright where hands go.|Two ends, two notches, nothing in between.",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "Picture on the doors",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/brass-gears.webp",
+        "alt": "Close view of meshing brass gears and steel shafts on a dark green oiled plate."
+      },
+      "target": "image"
+    },
+    {
+      "key": "paint",
+      "label": "Paint of the levers and doors",
+      "type": "select",
+      "options": [
+        "Signal box",
+        "Earth",
+        "Harbour",
+        "My colours"
+      ],
+      "default": "Signal box",
+      "target": "attr"
+    },
+    {
+      "key": "iron",
+      "label": "Iron",
+      "type": "color",
+      "default": "#26332e"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-lever-frame__tab[data-i=\"0\"]",
+      "ms": 900
+    },
+    {
+      "click": ".mt-lever-frame__tab[data-i=\"2\"]",
+      "ms": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "at": 1,
+    "paint": "My colours"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: tabs and menus are flat labels; none has the weight of a mechanism that locks one choice and releases the other."
+  },
+  "views": {
+    "standout": "Rendered steel levers, locked to each other: throw one over, the last one falls back, and a painted steel door runs in on its rail and slams.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Pull one. The rest let go.",
+    "text": "Only one lever can be over at a time. The others are locked, and they let you know it.",
+    "action": "Pull a lever"
+  }
+}

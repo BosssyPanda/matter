@@ -1,0 +1,125 @@
+{
+  "slug": "grand-launch",
+  "name": "Grand launch for a small thing",
+  "library": "sections",
+  "role": "opening",
+  "links": [
+    "type",
+    "colour",
+    "effects",
+    "motion"
+  ],
+  "line": "One steel bolt, launched like a rocket: four scenes, four lights, and a hard cut to black between them.",
+  "why": "One live-lit object carries the whole section. Every scene has its own floor and its own light, so four clicks feel like a film, and the drawing with the measures is the same bolt.",
+  "meantToBe": [
+    "The bolt is drawn live as steel: a chamfered head, a real thread, turned rings and scratches, lit by softboxes",
+    "Between two scenes the light goes out for a blink, then the bolt lands and the words slam onto the floor",
+    "Four scenes: the bolt, its thread from close by, its size as a measured drawing, the order",
+    "Moving the pointer moves the lamp, dragging turns the bolt like a heavy ratchet, a click goes to the next scene",
+    "One big thought for each scene, no table and no small print"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#b9850a",
+    "ink": "#17110a"
+  },
+  "settle": 2300,
+  "demoMs": 2600,
+  "fonts": [
+    "Special Gothic Expanded One",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name of the thing",
+      "type": "text",
+      "default": "Hex bolt",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "First sentence",
+      "type": "text",
+      "default": "Forty millimetres of steel, launched like a rocket.",
+      "target": "text"
+    },
+    {
+      "key": "detail",
+      "label": "Big words, second scene",
+      "type": "text",
+      "default": "32 turns",
+      "target": "text"
+    },
+    {
+      "key": "last",
+      "label": "Big words, last scene",
+      "type": "text",
+      "default": "Need one?",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Button",
+      "type": "text",
+      "default": "Take the bolt",
+      "target": "text"
+    },
+    {
+      "key": "ground",
+      "label": "Floor",
+      "type": "color",
+      "default": "#b9850a",
+      "target": "js"
+    },
+    {
+      "key": "light",
+      "label": "Light of the first scene",
+      "type": "select",
+      "options": [
+        "Top left",
+        "Raking",
+        "Overhead",
+        "Behind",
+        "Split"
+      ],
+      "default": "Top left",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-grand-launch__key[data-go=detail]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": ".mt-grand-launch__key[data-go=measure]"
+    },
+    {
+      "wait": 1700
+    },
+    {
+      "click": ".mt-grand-launch__key[data-go=take]"
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: an opening that treats one ordinary object as a world launch, with a real lit 3D subject, chapters that move the camera, and a specification that is the same object measured."
+  },
+  "views": {
+    "standout": "The specification drawing is the lit bolt itself, flattened by a dolly zoom into a measured elevation.",
+    "pattern": null
+  }
+}

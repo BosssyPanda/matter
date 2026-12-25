@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.5,
+ "comparedWith": [
+  "Igloo",
+  "Oryzo",
+  "Shopify Renaissance Edition",
+  "Why Zero",
+  "Lusion"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "A heavy pane of ribbed glass that slides over anything. Every rib is a lens and turns its slice around. It bends live pictures too, and they keep moving behind it.",
+ "open": [
+  "Safari and Firefox show small copies of live pictures instead of bending the page (not tested)"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

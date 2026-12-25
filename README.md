@@ -1,0 +1,62 @@
+# MATTER
+
+A library of ready-made website parts that feel like real things: heavy, lit, alive. Twelve kinds of part, each part a small working piece you can use as it is. Come back to it whenever you make a website.
+
+## Open it
+
+```bash
+npm run build && npm start
+```
+
+Then go to http://localhost:4401. While you change things, use `npm run dev` (http://localhost:4400) instead.
+
+| Page | What you do there |
+| --- | --- |
+| `/` | Scroll. The intro shows all twelve kinds, each with its parts working, and ends with a website that builds itself. |
+| `/parts` | The map. Twelve kinds in fixed places; press one and use its parts right there. `/parts/<name>` is the page of one part: settings on the right, the code on the back. |
+| `/mix` | The fitting room. A website in the middle; tap a part and the website wears it. "Take the code" gives you the finished page. |
+| `/websites` | Finished websites made of these parts. Pair two of them with twelve levers. Also 21 award winners we studied (links only). |
+| `/connect` | The address an AI tool plugs into, and what to say to it. |
+
+## Use it for a new website
+
+1. **By hand:** make it in `/mix` or pair two websites, press "Take the code", save the file. It is one page with everything in it, as plain HTML or as React.
+2. **With an AI tool:** connect it once (`mcp/README.md`), then say what you want: "Use MATTER: find me a menu that feels heavy and put it on my page."
+3. **From the files:** every part is a folder in `parts/<kind>/<name>/` with `index.html`, `style.css` and, when it moves, `script.js`.
+
+## Add a part
+
+Read `docs/PART-CONTRACT.md` and `docs/QUALITY-BAR.md`. Then:
+
+```bash
+node scripts/check.mjs <kind>/<name>
+```
+
+It opens the part at every size and with every setting at its end, and writes pictures to `.cache/look/`. A part counts as passed when somebody has looked at those pictures next to the award winners of its kind and written `generated/checked/<name>.json`. Also add one line to `content/hints.json` (what a visitor does with it) and, for a layout, its page plan to `content/plans.json`.
+
+## Where things are
+
+| Folder | What |
+| --- | --- |
+| `parts/` | The parts. |
+| `lib/` | How parts become a website: `outfit.mjs` (twelve choices make a page, see `docs/MASHUP.md`), `wear.js` (the live website), `export.mjs` (the code you take away), `connector.mjs` (the AI connector). |
+| `content/` | Finished websites, winners, page plans, hints, the twelve kinds. |
+| `app/` | The site itself (Next.js). |
+| `public/parts/`, `public/wear.js`, `generated/` | Written by `npm run registry`; never edit by hand. |
+| `studio/` | The Blender scenes behind the pictures and materials. |
+
+## Prove that it works
+
+```bash
+npm test
+```
+
+runs the type check, opens every page at three sizes (errors, keyboard, contrast), talks to the connector like an AI tool, dresses websites at random, and checks that no part jumps while its page moves. The site has to be running (`npm start`), and it should be the finished build: that one shrinks and renames things, so it can break where the development version works.
+
+```bash
+npm run test:copies
+```
+
+opens every part and every finished website as copied code from another address and compares it with the live one (about 7 minutes).
+
+Sample websites, names, prices and boards in the parts are samples and say so. MATTER is not published anywhere; it runs on this computer.

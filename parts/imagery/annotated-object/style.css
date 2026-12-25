@@ -1,0 +1,84 @@
+.mt-annotated-object {
+  --focus: var(--mt-focus, #fff);
+  --pw: 244px;
+  --u: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  overflow: hidden;
+  background: #1c1916;
+  color: #fff;
+  font-family: var(--mt-text, "Familjen Grotesk"), sans-serif;
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Before the script is ready the picture itself is the first coat; the chips stand at the right. */
+.mt-annotated-object__source { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.mt-annotated-object[data-live] .mt-annotated-object__source { inset: auto; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+.mt-annotated-object__view, .mt-annotated-object__strings { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.mt-annotated-object[data-live] .mt-annotated-object__view, .mt-annotated-object[data-live] .mt-annotated-object__strings { display: block; }
+.mt-annotated-object__strings { pointer-events: none; overflow: visible; }
+.mt-annotated-object__notes { position: absolute; inset: 0; margin: 0; padding: 20px; list-style: none; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 10px; pointer-events: none; }
+.mt-annotated-object__notes li { display: contents; }
+.mt-annotated-object__notes li[hidden] { display: none; }
+.mt-annotated-object[data-live] .mt-annotated-object__notes { padding: 0; display: block; }
+
+/* A note is a solid chip of the colour that was measured at its detail. */
+.mt-annotated-object__note {
+  pointer-events: auto;
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: calc(3px * var(--u));
+  box-sizing: border-box;
+  width: var(--pw);
+  margin: 0;
+  padding: calc(13px * var(--u)) calc(16px * var(--u) + 22px) calc(14px * var(--u)) calc(15px * var(--u));
+  border: 0;
+  border-radius: 3px;
+  background: var(--chip);
+  color: var(--on);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transform-origin: 0 0;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--on) 34%, transparent), 3px 5px 0 rgb(0 0 0 / .26), 6px 12px 20px rgb(0 0 0 / .4);
+  touch-action: manipulation;
+}
+.mt-annotated-object[data-live] .mt-annotated-object__note { position: absolute; left: 0; top: 0; }
+.mt-annotated-object__name { font-family: var(--mt-display, "Familjen Grotesk"), sans-serif; font-size: calc(25px * var(--u)); font-weight: 700; line-height: 1; letter-spacing: -.022em; text-wrap: balance; }
+.mt-annotated-object__hex { font-family: var(--mt-mono, "Martian Mono"), monospace; font-size: max(14px, calc(14px * var(--u))); font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.mt-annotated-object__num { display: none; }
+.mt-annotated-object__mark { position: absolute; right: calc(13px * var(--u)); top: 50%; width: calc(15px * var(--u)); height: calc(15px * var(--u)); margin-top: calc(-7.5px * var(--u)); }
+.mt-annotated-object__mark::before, .mt-annotated-object__mark::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: currentColor; transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
+.mt-annotated-object__mark::after { transform: rotate(90deg); }
+.mt-annotated-object__note[aria-pressed="true"] .mt-annotated-object__mark::after { transform: rotate(0deg); }
+.mt-annotated-object__note:focus { outline: none; }
+.mt-annotated-object__note:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; box-shadow: 0 0 0 4px #000, 6px 12px 20px rgb(0 0 0 / .4); }
+
+/* Layouts, set by the script from the size of the block it stands in. */
+.mt-annotated-object[data-layout="rail"] .mt-annotated-object__note { padding: 10px 32px 11px 12px; }
+.mt-annotated-object[data-layout="rail"] .mt-annotated-object__name { font-size: 20px; }
+.mt-annotated-object[data-layout="strip"] .mt-annotated-object__note { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 36px; padding: 0 10px 0 12px; }
+.mt-annotated-object[data-layout="strip"] .mt-annotated-object__name { font-size: 17px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+.mt-annotated-object[data-layout="strip"] .mt-annotated-object__mark, .mt-annotated-object[data-layout="chip"] .mt-annotated-object__mark { display: none; }
+.mt-annotated-object[data-layout="chip"] .mt-annotated-object__note { height: 46px; padding: 0; place-items: center; }
+.mt-annotated-object[data-layout="chip"] .mt-annotated-object__name, .mt-annotated-object[data-layout="chip"] .mt-annotated-object__hex { display: none; }
+.mt-annotated-object[data-layout="chip"] .mt-annotated-object__num { display: block; font-family: var(--mt-mono, "Martian Mono"), monospace; font-size: 19px; font-weight: 700; }
+.mt-annotated-object__caption { display: none; position: absolute; left: 10px; right: 10px; bottom: 10px; box-sizing: border-box; margin: 0; padding: 10px 14px 11px; border-radius: 3px; background: var(--chip); color: var(--on); font-family: var(--mt-display, "Familjen Grotesk"), sans-serif; font-size: 20px; font-weight: 700; line-height: 1.1; box-shadow: 0 0 0 1px color-mix(in srgb, var(--on) 34%, transparent), 4px 8px 16px rgb(0 0 0 / .4); pointer-events: none; }
+.mt-annotated-object[data-layout="chip"][data-active] .mt-annotated-object__caption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.mt-annotated-object__caption b { font-family: var(--mt-mono, "Martian Mono"), monospace; font-weight: 600; font-size: 14px; }
+
+/* Ring and line in the colour of the detail, with one hair of contrast round them and a hard shadow below. */
+.mt-annotated-object__shade { fill: none; stroke: rgb(0 0 0 / .3); stroke-width: calc(var(--lw) * 1px); stroke-linejoin: round; }
+.mt-annotated-object__case { fill: none; stroke: var(--on); stroke-width: calc(var(--lw) * 1px + 2px); stroke-linejoin: round; }
+.mt-annotated-object__cord { fill: none; stroke: var(--chip); stroke-width: calc(var(--lw) * 1px); stroke-linejoin: round; }
+.mt-annotated-object__line.is-hot .mt-annotated-object__case { stroke-width: calc(var(--lw) * 1px + 6px); }
+.mt-annotated-object__hit { fill: transparent; pointer-events: all; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-annotated-object__mark::before, .mt-annotated-object__mark::after { transition-duration: .01s; }
+}

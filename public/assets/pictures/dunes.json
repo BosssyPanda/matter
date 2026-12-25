@@ -1,0 +1,22 @@
+{
+  "slug": "dunes",
+  "file": "/assets/pictures/dunes.webp",
+  "small": "/assets/pictures/dunes-800.webp",
+  "depth": "/assets/pictures/dunes-depth.webp",
+  "width": 2000,
+  "height": 1000,
+  "alt": "Sharp-crested sand dunes with fine wind ripples in low sun, the lit slopes glowing apricot and the lee sides in violet-brown shadow, with a thin line of footprints crossing the foreground under a pale sky.",
+  "title": "Dune Light",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#d4d1ce",
+    "#592c36",
+    "#b56657",
+    "#924d4c",
+    "#e6906d"
+  ],
+  "focus": {
+    "x": 0.5,
+    "y": 0.62
+  }
+}

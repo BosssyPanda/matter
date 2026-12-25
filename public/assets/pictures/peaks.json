@@ -1,0 +1,22 @@
+{
+  "slug": "peaks",
+  "file": "/assets/pictures/peaks.webp",
+  "small": "/assets/pictures/peaks-800.webp",
+  "depth": "/assets/pictures/peaks-depth.webp",
+  "width": 2000,
+  "height": 1000,
+  "alt": "A mountain range at first light in six receding layers of pale mist, cold blue in shadow, with a single ridge catching pink-orange sun.",
+  "title": "First Light",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#1d2e44",
+    "#c4b8b9",
+    "#374862",
+    "#fad6ca",
+    "#cc968b"
+  ],
+  "focus": {
+    "x": 0.62,
+    "y": 0.45
+  }
+}

@@ -1,0 +1,92 @@
+.mt-chiselled {
+  --ground: var(--mt-surface, var(--tint, #a63a2b));
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.14, (.62 - l) * 100000, .97) .03 h));
+  --focus: var(--mt-focus, var(--ink));
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--mt-display, "Gloock"), serif;
+  font-weight: var(--mt-display-weight, 400);
+  font-stretch: var(--mt-display-stretch, 100%);
+  container-type: size;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-chiselled__stone,
+.mt-chiselled__dust {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mt-chiselled__dust { z-index: 1; }
+/* The words stay real text for readers, the search and the clipboard; the stone is what people see. */
+.mt-chiselled__words,
+.mt-chiselled__small {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 100px;
+  font-weight: inherit;
+  line-height: 1;
+  letter-spacing: var(--mt-display-spacing, .05em);
+  text-transform: var(--mt-display-case, uppercase);
+}
+.mt-chiselled__key {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: none;
+  pointer-events: none;
+}
+.mt-chiselled:has(.mt-chiselled__key:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 2;
+  border: 2px solid var(--focus);
+  outline: 2px solid color-mix(in oklab, var(--ground) 70%, white);
+  outline-offset: 2px;
+  pointer-events: none;
+}
+/* Without WebGL the words stay readable, plainly cut into a flat face. */
+.mt-chiselled[data-flat] .mt-chiselled__stone,
+.mt-chiselled[data-flat] .mt-chiselled__dust { display: none; }
+.mt-chiselled[data-flat] .mt-chiselled__words {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  display: grid;
+  place-items: center;
+  clip-path: none;
+  white-space: normal;
+  text-align: center;
+  padding: 8cqmin;
+  font-size: clamp(24px, 17cqmin, 220px);
+  color: color-mix(in oklab, var(--ground) 62%, black);
+  text-shadow: 1px 1px 0 color-mix(in oklab, var(--ground) 40%, white), -1px -1px 0 color-mix(in oklab, var(--ground) 40%, black);
+}
+.mt-chiselled[data-flat] .mt-chiselled__small { display: none; }

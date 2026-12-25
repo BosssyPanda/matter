@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 8.2,
+ "comparedWith": [
+  "Teenage Engineering",
+  "Linear",
+  "Daylight",
+  "Stripe Press"
+ ],
+ "closest": "Teenage Engineering",
+ "failed": [],
+ "why": "A real split-flap board on brushed steel. Press a heading and every flap falls round to its new letter, row after row, done in 0.7 s. The filter works too.",
+ "open": [
+  "A tall block shows empty flap rows under the list",
+  "The colour of the row lamps changes only six small dots",
+  "Under about 300 px wide the names are cut short"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

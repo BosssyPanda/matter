@@ -1,0 +1,161 @@
+{
+  "slug": "brushed-velvet",
+  "name": "Brushed velvet",
+  "library": "materials",
+  "links": [
+    "interaction",
+    "colour"
+  ],
+  "line": "Heavy velvet in soft folds. Brush the pile one way and it glows, brush it back and it goes dark. The strokes stay until you undo them.",
+  "why": "The pile is a real direction field: every patch of fibre leans somewhere, and light, rim and sheen follow the lean. Words sit on a flat patch pressed into the nap.",
+  "meantToBe": [
+    "At thumbnail size it reads as velvet at once: broad glowing ridges, valleys that are nearly black, one lamp from the top left",
+    "A stroke changes brightness by direction: with the pile it is light, against the pile it is dark, and it stays until brushed again or smoothed",
+    "The edge of every fold glows where the cloth turns away, in a lighter and more saturated tint of the cloth colour",
+    "At real pixels there are single fibres, clumps of fibres and fine bristle marks along the lean",
+    "Words sit on a flat pressed patch and stay readable on any velvet colour, with the thread's shadow falling to the lower right",
+    "Worn by a website it gives every block a still of the same cloth that tiles without a seam and keeps its ink at 4.5 to 1"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#062a1d",
+    "ink": "#d9efe4"
+  },
+  "settle": 900,
+  "demoMs": 2400,
+  "fonts": [
+    "Bodoni Moda",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading",
+      "type": "text",
+      "default": "Against the grain",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Words",
+      "type": "text",
+      "default": "Brush it one way and it glows. Brush it back and it goes dark.",
+      "target": "text"
+    },
+    {
+      "key": "velvet",
+      "label": "Velvet",
+      "type": "color",
+      "default": "#0c5b3f"
+    },
+    {
+      "key": "folds",
+      "label": "Depth of folds",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 62,
+      "target": "js"
+    },
+    {
+      "key": "sheen",
+      "label": "Glow at the edges",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "pile",
+      "label": "How far the pile lies",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "hand",
+      "label": "Hand",
+      "type": "select",
+      "options": [
+        "Brush",
+        "Smooth"
+      ],
+      "default": "Brush",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          170,
+          400
+        ],
+        [
+          380,
+          -150
+        ]
+      ],
+      "ms": 650
+    },
+    {
+      "wait": 160
+    },
+    {
+      "drag": [
+        [
+          600,
+          190
+        ],
+        [
+          -340,
+          160
+        ]
+      ],
+      "ms": 650
+    }
+  ],
+  "slot": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {velvet} calc(l * .42) c h)",
+      "--mt-surface": "oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h)",
+      "--mt-surface-image": "linear-gradient(oklch(from var(--mt-surface) l c h / clamp(.36, calc(.5 * pow(l, -1.364) - (.56 - l) * 100000), .9)), oklch(from var(--mt-surface) l c h / clamp(.36, calc(.5 * pow(l, -1.364) - (.56 - l) * 100000), .9))), url(/assets/parts/brushed-velvet/fibre.webp), image-set(url(/assets/parts/brushed-velvet/cloth.webp) 0.5x)",
+      "--mt-surface-shadow": "inset 2px 2px 0 rgb(255 255 255 / .14), inset -2px -3px 0 rgb(0 0 0 / .55), inset 0 0 30px rgb(0 0 0 / .3)",
+      "--mt-ink": "oklch(from oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h) clamp(.14, calc((.56 - l) * 100000), .97) .02 h)",
+      "--mt-ink-2": "oklch(from oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h) clamp(.2, calc((.56 - l) * 100000), .86) .02 h)",
+      "--mt-accent": "oklch(from oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h) clamp(.14, calc((.56 - l) * 100000), .97) .02 h)",
+      "--mt-on-accent": "oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h)",
+      "--mt-line": "oklch(from oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h) clamp(.14, calc((.56 - l) * 100000), .97) .02 h / .55)",
+      "--mt-focus": "oklch(from oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h) clamp(.14, calc((.56 - l) * 100000), .97) .02 h)"
+    },
+    "layer": true,
+    "face": true
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Brush it the wrong way.",
+    "text": "Velvet remembers every stroke until somebody brushes it back. Curtains, cushions and one very smug armchair all work the same way.",
+    "action": "See the swatches"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: cloth on the web is a noise texture under a gradient. This one keeps a direction for every patch of pile, so strokes light and darken it the way a hand does."
+  },
+  "views": {
+    "standout": "The pile has a memory: the same cloth reads light or dark depending on the way it was last brushed.",
+    "pattern": null
+  }
+}

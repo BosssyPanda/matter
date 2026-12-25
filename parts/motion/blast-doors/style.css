@@ -1,0 +1,162 @@
+.mt-blast-doors {
+  --steel: var(--mt-surface, var(--paint, #1b3a2d));
+  --signal: var(--mt-accent, var(--edge, #f2b90c));
+  --on-signal: oklch(from var(--signal) clamp(.14, (.62 - l) * 100000, .97) .02 h);
+  --ground: var(--mt-surface, #0d1511);
+  --focus: #ffffff;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: var(--mt-surface-image, none) var(--ground);
+  font-family: "Big Shoulders", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The stage is 14 px larger than the box on every side, so the shudder never shows an edge. */
+.mt-blast-doors__stage {
+  position: absolute;
+  inset: -14px;
+  will-change: transform;
+}
+.mt-blast-doors__pages {
+  position: absolute;
+  inset: 14px;
+  display: grid;
+}
+.mt-blast-doors__pages > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+  visibility: hidden;
+}
+.mt-blast-doors__pages > :first-child { visibility: visible; }
+.mt-blast-doors[data-live] .mt-blast-doors__pages > :first-child:not([data-on]) { visibility: hidden; }
+.mt-blast-doors__pages > [data-on] { visibility: visible; }
+.mt-blast-doors[data-busy] .mt-blast-doors__pages { pointer-events: none; }
+.mt-blast-doors__doors,
+.mt-blast-doors__fx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---- the three sample pages: a picture, and the words on a flat block of colour so they read on any crop ---- */
+.mt-blast-doors__page {
+  --g: #ff5a1f;
+  --i: #1a0d06;
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+  background: #10241b;
+}
+.mt-blast-doors__page[data-tone="chalk"] { --g: #e9e5d8; --i: #10251c; }
+.mt-blast-doors__page[data-tone="cobalt"] { --g: #2a46d6; --i: #f4efe1; }
+.mt-blast-doors__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 50%;
+  display: block;
+}
+.mt-blast-doors__card {
+  --side: clamp(20px, 17cqi, 300px);
+  position: absolute;
+  left: var(--side);
+  bottom: clamp(16px, 6cqh, 60px);
+  max-width: min(calc(100% - var(--side) * 2), 64cqi);
+  padding: clamp(14px, 3cqh, 30px) clamp(16px, 2.4cqi, 34px) clamp(16px, 3.4cqh, 36px);
+  background: var(--g);
+  color: var(--i);
+}
+.mt-blast-doors__kicker {
+  margin: 0 0 clamp(6px, 1.4cqh, 14px);
+  font-size: clamp(16px, 2.2cqh, 22px);
+  font-weight: 800;
+  line-height: 1;
+}
+.mt-blast-doors__title {
+  margin: 0;
+  font-size: clamp(42px, min(17cqh, 9cqi), 168px);
+  font-weight: 900;
+  line-height: .84;
+  letter-spacing: -.012em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.mt-blast-doors__text {
+  margin: clamp(10px, 2cqh, 20px) 0 0;
+  max-width: 19em;
+  font-size: clamp(17px, 2.6cqh, 26px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: .01em;
+}
+.mt-blast-doors[data-button="false"] .mt-blast-doors__go { display: none; }
+
+/* ---- the call plate: stamped yellow, hard shadow towards the lower right, away from the lamp ---- */
+.mt-blast-doors__go {
+  --lift: 0px;
+  position: absolute;
+  z-index: 3;
+  right: calc(14px + var(--peek-px, 0px) + clamp(14px, 3cqi, 34px));
+  top: calc(14px + clamp(14px, 3.4cqh, 34px));
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  max-width: calc(100% - 28px - var(--peek-px, 0px) - 28px);
+  padding: 0 20px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--signal);
+  color: var(--on-signal);
+  font: inherit;
+  font-family: "Big Shoulders Stencil", "Big Shoulders", sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: .05em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 #0b120e;
+  translate: var(--lift) var(--lift);
+  transition: translate .09s cubic-bezier(.2, .8, .2, 1), box-shadow .09s cubic-bezier(.2, .8, .2, 1);
+}
+.mt-blast-doors__go span { overflow: hidden; text-overflow: ellipsis; padding-top: 2px; }
+.mt-blast-doors__hazard {
+  align-self: stretch;
+  flex: none;
+  width: 22px;
+  background: repeating-linear-gradient(135deg, #0b120e 0 5px, var(--signal) 5px 10px);
+}
+.mt-blast-doors__go:hover { --lift: -2px; box-shadow: 7px 7px 0 #0b120e; }
+.mt-blast-doors__go:active { --lift: 4px; box-shadow: 1px 1px 0 #0b120e; transition-duration: .04s; }
+.mt-blast-doors__go:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 3px #0b120e, 5px 5px 0 3px #0b120e; }
+.mt-blast-doors__go:focus:not(:focus-visible) { outline: none; }
+.mt-blast-doors__say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Before the script has taken over the doors are simply not there, and the first page shows. */
+.mt-blast-doors:not([data-live]) .mt-blast-doors__go { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mt-blast-doors__go { transition: none; }
+}

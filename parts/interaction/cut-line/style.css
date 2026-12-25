@@ -1,0 +1,110 @@
+/* The treatment: whatever stands inside can be cut along a straight line. The figure below is only a sample of what can sit inside. */
+.mt-cut-line {
+  --mat: #14634c;
+  --edge: #f1ead8;
+  --T: 22px;
+  --focus: var(--mt-focus, #fff3c8);
+  --steel-ink: #0b1d16;
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  touch-action: pan-y pinch-zoom;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cg fill='none' stroke-linecap='square'%3E%3Cpath d='M15 2v8M15 20v8M2 15h8M20 15h8' stroke='%230b1d16' stroke-width='4.4' opacity='.6'/%3E%3Cpath d='M15 2v8M15 20v8M2 15h8M20 15h8' stroke='%23fffaf0' stroke-width='1.6'/%3E%3Cpath d='M12 18l6-6' stroke='%230b1d16' stroke-width='3.6' opacity='.6'/%3E%3Cpath d='M12 18l6-6' stroke='%23fffaf0' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E") 15 15, crosshair;
+}
+.mt-cut-line > * { min-width: 0; min-height: 0; }
+.mt-cut-line[data-off] { cursor: auto; }
+.mt-cut-line[data-cut] > :not(.mt-cut-line__own) { visibility: hidden; }
+.mt-cut-line[data-drawing] { -webkit-user-select: none; user-select: none; }
+
+.mt-cut-line__warm { position: absolute; inset: 0; z-index: -1; opacity: .02; overflow: hidden; pointer-events: none; }
+.mt-cut-line__rig { position: absolute; inset: 0; z-index: 2; visibility: hidden; pointer-events: none; -webkit-user-select: none; user-select: none; background: var(--mat); }
+.mt-cut-line[data-cut] .mt-cut-line__rig { visibility: visible; }
+.mt-cut-line__mat, .mt-cut-line__shade, .mt-cut-line__shade-b, .mt-cut-line__rim, .mt-cut-line__fx, .mt-cut-line__stay, .mt-cut-line__persp {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.mt-cut-line__persp { transform-style: flat; }
+.mt-cut-line__fx { z-index: 3; }
+
+/* One slab: its top face is the content cut to a polygon, its sides are the foam core. */
+.mt-cut-line__shell { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transform-origin: 0 0; will-change: transform; }
+.mt-cut-line__top { position: absolute; left: 0; top: 0; overflow: hidden; backface-visibility: hidden; }
+.mt-cut-line__host { position: absolute; left: 0; top: 0; display: block; container-type: size; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.mt-cut-line__lo, .mt-cut-line__hi { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+.mt-cut-line__lo { background: #000; }
+.mt-cut-line__hi { background: linear-gradient(120deg, #fffaf0, rgb(255 250 240 / 0) 70%); }
+.mt-cut-line__face { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.mt-cut-line__face canvas { display: block; width: 100%; height: 100%; }
+.mt-cut-line__face i { position: absolute; inset: 0; background: #000; opacity: 0; }
+.mt-cut-line__back { position: absolute; left: 0; top: 0; background: #cdbf9f; }
+
+/* At rest: a dashed line across one corner, with scissors on it. A click on them cuts along it. */
+.mt-cut-line__cue { position: absolute; z-index: 4; right: 0; bottom: 0; overflow: hidden; pointer-events: none; transition: opacity .16s; }
+.mt-cut-line__cue svg { display: block; width: 100%; height: 100%; }
+.mt-cut-line__cue line { stroke: #fffaf0; stroke-width: 3; stroke-dasharray: 13 9; }
+.mt-cut-line__cue .b { stroke: rgb(14 8 6 / .62); stroke-width: 6; stroke-dasharray: 15 7; stroke-dashoffset: 1; }
+.mt-cut-line:hover .mt-cut-line__cue g { animation: mt-cut-line-run .5s linear infinite; }
+@keyframes mt-cut-line-run { to { transform: translate(var(--dx), var(--dy)); } }
+.mt-cut-line__mark {
+  position: absolute; z-index: 4; left: 0; top: 0; width: 66px; height: 52px; margin: 0; padding: 5px 0; border: 0; border-radius: 4px; background: none; cursor: pointer; outline: none;
+  transform: var(--at); transition: opacity .16s; filter: drop-shadow(0 2px 2px rgb(14 8 6 / .45));
+}
+.mt-cut-line__mark svg { display: block; width: 66px; height: 42px; overflow: visible; }
+.mt-cut-line__mark g { transform-origin: 26px 21px; transform: rotate(-13deg); transition: transform .12s cubic-bezier(.3, .7, .2, 1); }
+.mt-cut-line__mark .b { transform: scaleY(-1) rotate(-13deg); }
+.mt-cut-line__mark path { fill: none; stroke-linecap: round; }
+.mt-cut-line__mark .r { stroke: #1d0d0a; stroke-width: 7; }
+.mt-cut-line__mark .w { stroke: #fffaf0; stroke-width: 3.8; }
+.mt-cut-line__mark .l { fill: #fffaf0; stroke: #1d0d0a; stroke-width: 3.2; stroke-linejoin: round; paint-order: stroke; }
+.mt-cut-line__mark circle { fill: #1d0d0a; }
+.mt-cut-line__mark:hover .a { animation: mt-cut-line-a .3s cubic-bezier(.4, 0, .3, 1) infinite alternate; }
+.mt-cut-line__mark:hover .b { animation: mt-cut-line-b .3s cubic-bezier(.4, 0, .3, 1) infinite alternate; }
+@keyframes mt-cut-line-a { to { transform: rotate(-2deg); } }
+@keyframes mt-cut-line-b { to { transform: scaleY(-1) rotate(-2deg); } }
+.mt-cut-line__mark:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px #1d0d0a; }
+.mt-cut-line[data-cut] .mt-cut-line__cue, .mt-cut-line[data-drawing] .mt-cut-line__cue, .mt-cut-line[data-cut] .mt-cut-line__mark:not(:focus-visible), .mt-cut-line[data-drawing] .mt-cut-line__mark { opacity: 0; }
+.mt-cut-line[data-cut] .mt-cut-line__mark { pointer-events: none; }
+.mt-cut-line[data-cut] .mt-cut-line__mark:focus-visible { transform: translate(14px, 14px); }
+
+.mt-cut-line__chip {
+  position: absolute; z-index: 4; left: 0; top: 0; padding: 5px 8px 4px; pointer-events: none; opacity: 0; visibility: hidden;
+  background: #0b1d16; color: #f1f6dd; border-radius: 2px;
+  font: 600 14px/1.15 var(--mt-ui, "Hubot Sans"), sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .03em;
+  box-shadow: 0 0 0 1px rgb(241 246 221 / .28), 0 3px 8px rgb(3 14 9 / .5);
+  will-change: transform;
+}
+.mt-cut-line__chip[data-on] { opacity: 1; visibility: visible; }
+
+.mt-cut-line__undo {
+  position: absolute; z-index: 5; right: max(12px, 2.4cqmin); bottom: max(12px, 2.4cqmin);
+  min-height: 40px; min-width: 40px; margin: 0; padding: 0 16px; border: 0; border-radius: 2px;
+  background: #ffc91f; color: #17120a; cursor: pointer;
+  font: 700 14px/1 var(--mt-ui, "Hubot Sans"), sans-serif; letter-spacing: .05em; text-transform: uppercase;
+  box-shadow: 0 3px 0 #a97a00, 0 9px 16px rgb(3 14 9 / .5);
+  display: none; transition: background-color .12s;
+}
+.mt-cut-line[data-cut] .mt-cut-line__undo { display: block; animation: mt-cut-line-in .26s cubic-bezier(.3, .7, .2, 1) .12s backwards; }
+@keyframes mt-cut-line-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.mt-cut-line__undo:hover { background: #ffd74f; }
+.mt-cut-line__undo:active { transform: translateY(3px); box-shadow: 0 0 0 #a97a00, 0 3px 6px rgb(3 14 9 / .5); }
+.mt-cut-line__undo:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.mt-cut-line__undo[data-nope] { animation: mt-cut-line-nope .32s cubic-bezier(.3, .7, .2, 1); }
+@keyframes mt-cut-line-nope { 0% { transform: translateX(0); } 22% { transform: translateX(-5px); } 55% { transform: translateX(4px); } 100% { transform: translateX(0); } }
+
+.mt-cut-line__say { position: absolute; z-index: -1; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Sample content: a poster ---- */
+.mt-cut-line__demo { position: relative; display: block; width: 100%; height: 100%; margin: 0; overflow: hidden; background: #ee7a85; }
+.mt-cut-line__pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.mt-cut-line__label { position: absolute; left: 3.2cqi; right: 3.2cqi; bottom: max(12px, 2.6cqi); mix-blend-mode: multiply; }
+.mt-cut-line__title { margin: 0; color: #43020f; font-family: var(--mt-display, "Boldonse"), sans-serif; font-weight: 400; font-size: 12cqi; line-height: 1.12; text-box: trim-both cap alphabetic; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-cut-line__mark, .mt-cut-line__undo { transition-duration: .01s; }
+  .mt-cut-line__undo[data-nope], .mt-cut-line[data-cut] .mt-cut-line__undo, .mt-cut-line:hover .mt-cut-line__cue g, .mt-cut-line__mark:hover g { animation: none; }
+}

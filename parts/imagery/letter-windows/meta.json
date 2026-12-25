@@ -1,0 +1,40 @@
+{
+  "slug": "letter-windows",
+  "name": "Letter windows",
+  "library": "imagery",
+  "links": ["type", "materials"],
+  "line": "A word cut clean through a thick painted board, with one picture seen through every letter.",
+  "why": "The picture is one piece behind all the letters, and the cut walls and shadows are worked out from the letter shapes, so the depth is real and it holds for any word.",
+  "meantToBe": [
+    "One continuous picture shows through every letter and slides against the board when the viewpoint moves",
+    "The cut has real thickness: the inner walls show on the side away from the viewer, lit where they face the top-left lamp and dark where they face away",
+    "The board throws a soft shadow onto the picture inside each letter; holding the pointer down pulls the picture back and the shadows grow longer",
+    "Any word fits: it wraps and shrinks inside the margins, and it is real text for screen readers",
+    "The board colour can be changed: the cut edge takes a deeper shade of it and everything stays readable",
+    "Arrow keys move the viewpoint and Space or Enter pulls the picture back, the same as the pointer"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 6 },
+  "stage": { "bg": "#f2b8a6", "ink": "#2b0d08" },
+  "settle": 1300,
+  "demoMs": 2400,
+  "fonts": ["Gasoek One", "Familjen Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Word (wraps and shrinks to fit, 80 characters at most)", "type": "text", "default": "LOOK", "target": "text" },
+    { "key": "image", "label": "Picture", "type": "image", "default": "/assets/pictures/pocket-radio.webp", "target": "image" },
+    { "key": "focusx", "label": "Focus, left to right", "type": "range", "min": 0, "max": 100, "step": 1, "default": 80, "unit": "%", "target": "js" },
+    { "key": "focusy", "label": "Focus, top to bottom", "type": "range", "min": 0, "max": 100, "step": 1, "default": 70, "unit": "%", "target": "js" },
+    { "key": "thick", "label": "Board thickness", "type": "range", "min": 8, "max": 120, "step": 2, "default": 72, "unit": "px", "target": "js" },
+    { "key": "board", "label": "Board (the cut edge follows it)", "type": "color", "default": "#f2b8a6" },
+    { "key": "flip", "label": "Flip the picture", "type": "toggle", "default": false, "target": "js" }
+  ],
+  "demo": [{ "drag": [[330, 150], [820, 270]], "ms": 1000 }],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: knock-out type is usually a flat mask over a picture. Here the word is cut through a board that has thickness, a lamp and a picture behind, so it behaves like a real object."
+  },
+  "views": { "standout": null, "pattern": null }
+}

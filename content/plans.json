@@ -1,0 +1,329 @@
+{
+  "plain": {
+    "first": {
+      "rows": 8,
+      "cells": {
+        "headline": [
+          1,
+          1,
+          7,
+          4
+        ],
+        "words": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "action": [
+          1,
+          7,
+          4,
+          2
+        ],
+        "picture": [
+          8,
+          1,
+          5,
+          8
+        ]
+      },
+      "withControl": {
+        "headline": [
+          1,
+          1,
+          7,
+          4
+        ],
+        "words": [
+          1,
+          5,
+          4,
+          2
+        ],
+        "action": [
+          1,
+          7,
+          4,
+          2
+        ],
+        "control": [
+          5,
+          5,
+          3,
+          4
+        ],
+        "picture": [
+          8,
+          1,
+          5,
+          8
+        ]
+      }
+    }
+  },
+  "tall-doors": {
+    "first": {
+      "rows": 8,
+      "cells": {
+        "headline": [
+          1,
+          1,
+          12,
+          3
+        ],
+        "picture": [
+          1,
+          4,
+          7,
+          5
+        ],
+        "words": [
+          8,
+          4,
+          5,
+          2
+        ],
+        "action": [
+          8,
+          6,
+          5,
+          2
+        ]
+      },
+      "withControl": {
+        "headline": [
+          1,
+          1,
+          12,
+          3
+        ],
+        "picture": [
+          1,
+          4,
+          5,
+          5
+        ],
+        "control": [
+          6,
+          4,
+          3,
+          5
+        ],
+        "words": [
+          9,
+          4,
+          4,
+          2
+        ],
+        "action": [
+          9,
+          6,
+          4,
+          2
+        ]
+      }
+    },
+    "second": {
+      "h": 7
+    }
+  },
+  "shifted-plates": {
+    "first": {
+      "rows": 8,
+      "cells": {
+        "headline": [
+          1,
+          1,
+          8,
+          4
+        ],
+        "words": [
+          9,
+          1,
+          4,
+          2
+        ],
+        "action": [
+          9,
+          3,
+          4,
+          2
+        ],
+        "picture": [
+          1,
+          5,
+          12,
+          4
+        ]
+      },
+      "withControl": {
+        "headline": [
+          1,
+          1,
+          5,
+          4
+        ],
+        "control": [
+          6,
+          1,
+          3,
+          4
+        ],
+        "words": [
+          9,
+          1,
+          4,
+          2
+        ],
+        "action": [
+          9,
+          3,
+          4,
+          2
+        ],
+        "picture": [
+          1,
+          5,
+          12,
+          4
+        ]
+      }
+    },
+    "second": {
+      "h": 8
+    }
+  },
+  "weighted-tiles": {
+    "first": {
+      "rows": 8,
+      "cells": {
+        "headline": [
+          1,
+          1,
+          8,
+          6
+        ],
+        "picture": [
+          9,
+          1,
+          4,
+          8
+        ],
+        "words": [
+          1,
+          7,
+          5,
+          2
+        ],
+        "action": [
+          6,
+          7,
+          3,
+          2
+        ]
+      },
+      "withControl": {
+        "headline": [
+          1,
+          1,
+          8,
+          6
+        ],
+        "picture": [
+          9,
+          1,
+          4,
+          4
+        ],
+        "control": [
+          9,
+          5,
+          4,
+          4
+        ],
+        "words": [
+          1,
+          7,
+          5,
+          2
+        ],
+        "action": [
+          6,
+          7,
+          3,
+          2
+        ]
+      }
+    },
+    "second": {
+      "h": 8
+    }
+  },
+  "diagonal-axis": {
+    "first": {
+      "rows": 8,
+      "cells": {
+        "headline": [
+          1,
+          1,
+          8,
+          3
+        ],
+        "words": [
+          3,
+          4,
+          6,
+          2
+        ],
+        "action": [
+          5,
+          6,
+          4,
+          2
+        ],
+        "picture": [
+          9,
+          1,
+          4,
+          8
+        ]
+      },
+      "withControl": {
+        "headline": [
+          1,
+          1,
+          8,
+          3
+        ],
+        "words": [
+          3,
+          4,
+          6,
+          2
+        ],
+        "action": [
+          5,
+          6,
+          4,
+          2
+        ],
+        "picture": [
+          9,
+          1,
+          4,
+          4
+        ],
+        "control": [
+          9,
+          5,
+          4,
+          4
+        ]
+      }
+    },
+    "second": {
+      "h": 8
+    }
+  }
+}

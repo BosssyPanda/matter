@@ -1,0 +1,153 @@
+{
+  "slug": "window-light",
+  "name": "Window light",
+  "library": "backgrounds",
+  "links": [
+    "effects",
+    "materials"
+  ],
+  "line": "Late sun through a window and a tree, falling across a plaster wall. Click it and a gust runs through the leaves.",
+  "why": "The wall stands in shade and only the sun is bright, so every gap between your blocks shows a piece of a real afternoon. The tree is still until the wind comes, so nothing loops.",
+  "meantToBe": [
+    "The wall is in shade; sunlit panes 260 to 420 px wide fall across it, slanted, with a strip of wall between one window and the next",
+    "Edges are sharp where the sun has come a short way and soft where it has come far; near leaves are sharp, the crown of the tree throws round spots of sun",
+    "Leaves rest, then a gust crosses the tree from one side and dies away; a click sends one at once",
+    "The plaster has trowel swipes and ridges that catch the low sun, and almost none in the shade",
+    "One side stays in shade so words sit on calm wall (left by default)",
+    "The hour runs from cold early morning to red evening: the window moves, leans and changes colour, and the page colours follow"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#7a5545",
+    "ink": "#fff1df"
+  },
+  "continuous": false,
+  "settle": 1800,
+  "demoMs": 3600,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "wall",
+      "label": "Wall colour",
+      "type": "color",
+      "default": "#ebb48c",
+      "target": "js"
+    },
+    {
+      "key": "hour",
+      "label": "Hour (cold dawn to red evening)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "pane",
+      "label": "Pane width",
+      "type": "range",
+      "min": 260,
+      "max": 420,
+      "step": 10,
+      "default": 340,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "leaves",
+      "label": "Leaves",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "wind",
+      "label": "Wind (0 = never stirs by itself)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "relief",
+      "label": "Plaster relief",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "quiet",
+      "label": "Calm side for text",
+      "type": "select",
+      "options": [
+        "left",
+        "right",
+        "none"
+      ],
+      "default": "left",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": [
+        980,
+        300
+      ]
+    },
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {wall} calc(l * .56) calc(c * .72) h)",
+      "--mt-surface": "oklch(from {wall} calc(l * .3 + .02) calc(c * .5) h)",
+      "--mt-ink": "oklch(from {wall} .955 calc(c * .28) h)",
+      "--mt-ink-2": "oklch(from {wall} .87 calc(c * .4) h)",
+      "--mt-accent": "oklch(from {wall} clamp(.76, l, .88) clamp(.1, calc(c * 1.25), .16) h)",
+      "--mt-on-accent": "oklch(from {wall} .19 calc(c * .4) h)",
+      "--mt-line": "oklch(from {wall} .955 calc(c * .28) h)",
+      "--mt-focus": "oklch(from {wall} .955 calc(c * .28) h)"
+    },
+    "layer": true
+  },
+  "mix": {
+    "why": "One colour does everything: the wall's own, lit by a warm sun and by a cool sky. That is why the light and the shade belong together and never turn grey.",
+    "feeling": "A warm room late in the afternoon with the window open. At dawn it is cold and pale, in the evening red and close.",
+    "fits": "Homes, studios, hotels, food, anything made by hand. Words stand on the side in shade, in a light colour."
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Late sun, quiet wall",
+    "text": "Afternoon comes through the window and a tree that will not hold still. The words sit where it stays calm.",
+    "action": "See the room"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: sun-through-window backgrounds are usually one blurred photo. This one is worked out live: the window, two layers of leaves, round pictures of the sun and the troweled plaster each get their own softness, light and wind."
+  },
+  "views": {
+    "standout": "A wall in shade with real sun on it, wind that comes in gusts, and a tree that rests in between.",
+    "pattern": null
+  },
+  "worn": {
+    "quiet": "none"
+  }
+}

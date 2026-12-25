@@ -1,0 +1,120 @@
+{
+  "slug": "blast-doors",
+  "name": "Blast doors",
+  "library": "motion",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "Two heavy steel doors shut over the page, the frame shudders, and they open on the next one. Put any pages inside.",
+  "why": "Page changes usually fade or slide. This one has two tons of weight: the doors speed up into a slam with interlocking teeth, sparks and a shudder that dies away, and the page changes only once nothing can be seen. Each piece you put inside is one page.",
+  "meantToBe": [
+    "The two doors have diagonal teeth that fit into each other exactly, with no gap and no overlap you can see",
+    "They speed up all the way into the slam, then the whole frame shakes, a little less with every swing",
+    "The page and the number on the doors change only while the doors are completely shut",
+    "They open more slowly than they shut, starting slow like a motor taking the load",
+    "Pressing again at any time, also halfway through, never leaves it stuck or half-open",
+    "Light comes from the top left: the edges facing it are bright, the edges facing away are dark"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#0d1511",
+    "ink": "#f2b90c"
+  },
+  "settle": 1500,
+  "demoMs": 1900,
+  "fonts": [
+    "Big Shoulders Stencil",
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "teeth",
+      "label": "Teeth on each door",
+      "type": "range",
+      "min": 3,
+      "max": 9,
+      "step": 1,
+      "default": 5,
+      "target": "js"
+    },
+    {
+      "key": "paint",
+      "label": "Door steel",
+      "type": "color",
+      "default": "#1b3a2d"
+    },
+    {
+      "key": "edge",
+      "label": "Edge paint",
+      "type": "color",
+      "default": "#f2b90c"
+    },
+    {
+      "key": "weight",
+      "label": "Weight of the slam",
+      "type": "range",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 6,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "peek",
+      "label": "Door left showing when open (0 hides it)",
+      "type": "range",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "button",
+      "label": "Show the call button (hide it to start the doors from your own button)",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "action",
+      "label": "Button words (a short line fits best)",
+      "type": "text",
+      "default": "Next page",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-blast-doors__go"
+    }
+  ],
+  "slot": true,
+  "page": null,
+  "worn": {
+    "button": false,
+    "peek": 3
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Close one door, open another.",
+    "text": "Two tons of green steel shut, shudder and open on the next room. Nobody was hurt, the page is fine.",
+    "action": "Shut the doors"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: page transitions in catalogues are fades, wipes and slides. This one is a pair of heavy doors with interlocking teeth that slam, shake the frame and open on a new page."
+  },
+  "views": {
+    "standout": "The instant of the slam: the teeth lock, the frame shakes, sparks fly and the number on the doors changes.",
+    "pattern": null
+  }
+}

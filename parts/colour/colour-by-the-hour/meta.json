@@ -1,0 +1,139 @@
+{
+  "slug": "colour-by-the-hour",
+  "name": "Colour by the hour",
+  "library": "colour",
+  "links": [
+    "backgrounds",
+    "interaction"
+  ],
+  "line": "One courtyard in four moods. Drag the sun and every colour, every shadow and the one word on the wall turn with the hour.",
+  "why": "Nothing changes between morning and night except the colours, so you see that the mix is what makes the feeling. The whole page wears the hour too, and stays readable.",
+  "meantToBe": [
+    "The sun's place on its arc sets every colour. The four hours are blended by hue, so no mix goes grey on the way",
+    "Morning is tender, noon is hard, evening is rich, night is hushed: four mixes chosen on purpose, none a darker copy of another",
+    "One big word on the wall names the feeling and rolls over with a short, weighty snap when the hour crosses into the next one",
+    "Shadows are flat, hard and clipped to what they fall on. They change length and direction with the sun and fade out at night. At night the sky is dark, one arched window is lit and the word turns to light ink",
+    "A strip shows the five colours of the hour in the amounts they really fill, counted from the picture, with the shaded share under each",
+    "Arrow keys, Home, End and the four hour buttons reach every hour, and the word reads at every hour on a wall that never takes a shadow"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#1b1c1a",
+    "ink": "#efe9dc"
+  },
+  "settle": 1200,
+  "demoMs": 4200,
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "hour",
+      "label": "Time of day (morning to night)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 33,
+      "target": "js"
+    },
+    {
+      "key": "feelings",
+      "label": "Four words (comma between, one per hour)",
+      "type": "text",
+      "default": "Tender, Hard, Rich, Hushed",
+      "target": "js"
+    },
+    {
+      "key": "turn",
+      "label": "Turn all hues (degrees)",
+      "type": "range",
+      "min": -40,
+      "max": 40,
+      "step": 5,
+      "default": 0,
+      "target": "js"
+    },
+    {
+      "key": "shadow",
+      "label": "Shadow depth",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Plaque title",
+      "type": "text",
+      "default": "Four feelings, one courtyard",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-colour-by-the-hour__sun",
+        [
+          300,
+          40
+        ]
+      ],
+      "ms": 1100
+    },
+    {
+      "wait": 500
+    },
+    {
+      "drag": [
+        ".mt-colour-by-the-hour__sun",
+        [
+          -520,
+          -20
+        ]
+      ],
+      "ms": 1500
+    }
+  ],
+  "slot": false,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from color-mix(in oklch, color-mix(in oklch, color-mix(in oklch, #f2a9a6, #ee3f84 clamp(0%, calc({hour} * 3%), 100%)), #b3265f clamp(0%, calc(({hour} - 33.3333) * 3%), 100%)), #2b2f73 clamp(0%, calc(({hour} - 66.6667) * 3%), 100%)) l c calc(h + {turn}))",
+      "--mt-surface": "oklch(from color-mix(in oklch, color-mix(in oklch, color-mix(in oklch, #b9e4d6, #1f5fe0 clamp(0%, calc({hour} * 3%), 100%)), #3d1f7a clamp(0%, calc(({hour} - 33.3333) * 3%), 100%)), #0f1030 clamp(0%, calc(({hour} - 66.6667) * 3%), 100%)) l c calc(h + {turn}))",
+      "--mt-accent": "oklch(from color-mix(in oklch, color-mix(in oklch, color-mix(in oklch, #ff7f5e, #fff4c2 clamp(0%, calc({hour} * 3%), 100%)), #ffae2b clamp(0%, calc(({hour} - 33.3333) * 3%), 100%)), #ffb54a clamp(0%, calc(({hour} - 66.6667) * 3%), 100%)) l c calc(h + {turn}))",
+      "--mt-ink": "oklch(from var(--mt-bg) clamp(0, calc((.59 - l) * 100000), 1) 0 h)",
+      "--mt-ink-2": "color-mix(in oklab, var(--mt-ink) 88%, var(--mt-bg))",
+      "--mt-on-accent": "oklch(from var(--mt-accent) clamp(0, calc((.563 - l) * 100000), 1) 0 h)",
+      "--mt-line": "color-mix(in oklab, var(--mt-ink) 55%, var(--mt-bg))",
+      "--mt-focus": "var(--mt-ink)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Each hour is its own mix, not a darker copy of the last. Morning pairs coral with mint at pastel strength, noon sets hot pink and yellow against cobalt, evening puts saffron and wine under violet, night leaves one amber window in indigo. Amounts at noon: wall 24 per cent, sky 30, floor 20, stair 8, light 2, the rest shade.",
+    "feeling": "Tender, hard, rich, hushed. The colours blend by hue, so between two hours they pass through colours of their own, like a real sky, and never through grey.",
+    "fits": "Anything that changes with time or mood: weather, a day planner, a playlist, a menu with breakfast and dinner, a hotel, a meditation app."
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Same walls. Four moods.",
+    "text": "Between breakfast and midnight nothing moves but the colours. The mood does the rest.",
+    "action": "Pick an hour"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: colour parts show palettes or pairs, but none shows that one set of walls takes on four different feelings, only because the mix changes with the light."
+  },
+  "views": {
+    "standout": "Drag the sun and the walls, shadows, word and the page around it all change colour together.",
+    "pattern": null
+  }
+}

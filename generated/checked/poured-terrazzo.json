@@ -1,0 +1,18 @@
+{
+ "passed": true,
+ "score": 8.1,
+ "comparedWith": [
+  "Oryzo",
+  "Igloo",
+  "Stripe Press",
+  "Teenage Engineering"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "A real poured floor: chips with veins, a brass strip, a crack in the cement, and a window that shines in it and moves with the pointer.",
+ "open": [
+  "The small typewriter text on the bare half is plain"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

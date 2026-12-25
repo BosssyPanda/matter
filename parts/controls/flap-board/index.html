@@ -1,0 +1,35 @@
+<div class="mt-flap-board">
+  <div class="mt-flap-board__frame">
+    <canvas class="mt-flap-board__steel" aria-hidden="true"></canvas>
+    <canvas class="mt-flap-board__flaps" aria-hidden="true"></canvas>
+    <canvas class="mt-flap-board__cast" aria-hidden="true"></canvas>
+    <div class="mt-flap-board__top">
+      <div class="mt-flap-board__plate mt-flap-board__namep"><h3 class="mt-flap-board__title" id="{{uid}}-title" data-text="title">Workshop board</h3></div>
+      <div class="mt-flap-board__plate mt-flap-board__tagp"><span class="mt-flap-board__tag">Sample data</span></div>
+    </div>
+    <table class="mt-flap-board__table" role="table" aria-labelledby="{{uid}}-title" aria-describedby="{{uid}}-hint">
+      <thead class="mt-flap-board__head" role="rowgroup">
+        <tr class="mt-flap-board__tr" role="row">
+          <th class="mt-flap-board__th" role="columnheader" scope="col" aria-sort="none"><button type="button" class="mt-flap-board__sort" data-col="0"><span class="mt-flap-board__label">Due</span><i class="mt-flap-board__arrows" aria-hidden="true"></i></button></th>
+          <th class="mt-flap-board__th" role="columnheader" scope="col" aria-sort="none"><button type="button" class="mt-flap-board__sort" data-col="1"><span class="mt-flap-board__label">Job</span><i class="mt-flap-board__arrows" aria-hidden="true"></i></button></th>
+          <th class="mt-flap-board__th" role="columnheader" scope="col" aria-sort="none"><button type="button" class="mt-flap-board__sort" data-col="2"><span class="mt-flap-board__label">Bench</span><i class="mt-flap-board__arrows" aria-hidden="true"></i></button></th>
+          <th class="mt-flap-board__th" role="columnheader" scope="col" aria-sort="none"><button type="button" class="mt-flap-board__sort" data-col="3"><span class="mt-flap-board__label">State</span><i class="mt-flap-board__arrows" aria-hidden="true"></i></button></th>
+        </tr>
+      </thead>
+      <tbody class="mt-flap-board__body" role="rowgroup">
+        <tr class="mt-flap-board__tr" role="row"><td class="mt-flap-board__td" role="cell">06:40</td><td class="mt-flap-board__td" role="cell">Terrazzo slab</td><td class="mt-flap-board__td" role="cell">B4</td><td class="mt-flap-board__td" role="cell">Curing</td></tr>
+        <tr class="mt-flap-board__tr" role="row"><td class="mt-flap-board__td" role="cell">07:15</td><td class="mt-flap-board__td" role="cell">Brass dial</td><td class="mt-flap-board__td" role="cell">A1</td><td class="mt-flap-board__td" role="cell">Casting</td></tr>
+        <tr class="mt-flap-board__tr" role="row"><td class="mt-flap-board__td" role="cell">08:05</td><td class="mt-flap-board__td" role="cell">Walnut shelf</td><td class="mt-flap-board__td" role="cell">C2</td><td class="mt-flap-board__td" role="cell">Drying</td></tr>
+        <tr class="mt-flap-board__tr" role="row"><td class="mt-flap-board__td" role="cell">09:30</td><td class="mt-flap-board__td" role="cell">Linen sample</td><td class="mt-flap-board__td" role="cell">A3</td><td class="mt-flap-board__td" role="cell">Ready</td></tr>
+        <tr class="mt-flap-board__tr" role="row"><td class="mt-flap-board__td" role="cell">10:10</td><td class="mt-flap-board__td" role="cell">Oak door</td><td class="mt-flap-board__td" role="cell">B1</td><td class="mt-flap-board__td" role="cell">Cutting</td></tr>
+        <tr class="mt-flap-board__tr" role="row"><td class="mt-flap-board__td" role="cell">11:45</td><td class="mt-flap-board__td" role="cell">Glass panel</td><td class="mt-flap-board__td" role="cell">C4</td><td class="mt-flap-board__td" role="cell">Waiting</td></tr>
+      </tbody>
+    </table>
+    <p class="mt-flap-board__hint" id="{{uid}}-hint">These rows are sample data. Select a column heading to sort by it. Select it again to reverse, and once more to go back to the order given.</p>
+    <div class="mt-flap-board__foot">
+      <label class="mt-flap-board__plate mt-flap-board__filter"><span class="mt-flap-board__filterlabel">Filter</span><input class="mt-flap-board__input" type="search" placeholder="A word" autocomplete="off" spellcheck="false" maxlength="24"></label>
+      <div class="mt-flap-board__plate mt-flap-board__countp"><span class="mt-flap-board__count" aria-hidden="true">6 rows</span></div>
+    </div>
+    <p class="mt-flap-board__live" role="status">Sample data. 6 rows.</p>
+  </div>
+</div>

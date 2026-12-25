@@ -1,0 +1,22 @@
+{
+  "slug": "folded-cloth",
+  "file": "/assets/pictures/folded-cloth.webp",
+  "small": "/assets/pictures/folded-cloth-800.webp",
+  "depth": "/assets/pictures/folded-cloth-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "Heavy vermilion wool folded into deep rolling creases with a visible twill weave, lit from the side so each fold casts a soft shadow into the next.",
+  "title": "Vermilion Wool",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#cf3204",
+    "#8e0c00",
+    "#e6512f",
+    "#f16b4f",
+    "#540200"
+  ],
+  "focus": {
+    "x": 0.45,
+    "y": 0.5
+  }
+}

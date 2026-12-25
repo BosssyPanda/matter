@@ -1,0 +1,504 @@
+[
+ {
+  "v": 1,
+  "slug": "radio-launch",
+  "name": "Loud for its size",
+  "kind": "launch",
+  "draft": false,
+  "line": "The loudest page here: two inks, poured chrome, everything on a slant.",
+  "choices": {
+   "type": {
+    "part": "tucked-captions",
+    "values": {}
+   },
+   "colour": {
+    "part": "two-inks",
+    "values": {
+     "pair": "Hot"
+    }
+   },
+   "materials": {
+    "part": "liquid-metal"
+   },
+   "backgrounds": {
+    "part": "block-field"
+   },
+   "layout": {
+    "part": "diagonal-axis"
+   },
+   "sections": [
+    {
+     "part": "cellar-doors"
+    }
+   ],
+   "navigation": {
+    "part": "lever-frame",
+    "values": {}
+   },
+   "controls": {
+    "part": "reel-deck",
+    "values": {}
+   },
+   "imagery": {
+    "part": "torn-collage"
+   },
+   "effects": {
+    "part": "shatter"
+   },
+   "motion": {
+    "part": "blast-doors"
+   },
+   "interaction": {
+    "part": "iron-filings"
+   }
+  },
+  "words": {
+   "name": "Little Set",
+   "kicker": "One dial, no screen",
+   "title": "Loud for its size.",
+   "text": "A radio that fits a coat pocket and fills a kitchen. Turn the red dial and it is on.",
+   "action": "Hear it",
+   "caption": "Radio",
+   "image": "/assets/pictures/pocket-radio.webp",
+   "links": "Sound, Size, Visit",
+   "more": {
+    "diagonal-axis": {
+     "title": "Turn it up",
+     "text": "One red dial does everything. Drag it and the whole page goes with it.",
+     "action": "Louder",
+     "image": "/assets/pictures/pocket-radio.webp"
+    },
+    "cellar-doors": {
+     "title": "How loud is it?",
+     "text": "Loud enough for a kitchen with the tap running. After that the neighbours know the song too.",
+     "action": "Pull",
+     "more": "Why only one dial? Two would make you choose. | Where does the sound come from? One paper cone, the size of a saucer. | Does it need the internet? No. It needs a battery and a window. | Can it get wet? It likes a kitchen. It does not like a bath."
+    },
+    "iron-filings": {
+     "title": "LOUD"
+    },
+    "torn-collage": {
+     "title": "Play it loud",
+     "image": "/assets/pictures/pocket-radio.webp",
+     "image2": "/assets/pictures/brass-gears.webp",
+     "image3": "/assets/pictures/arcade.webp"
+    },
+    "tucked-captions": {
+     "text": "One dial. One speaker. No screen to look at. The battery lasts a long weekend. It weighs less than a loaf of bread. The aerial folds flat into its back."
+    }
+   }
+  }
+ },
+ {
+  "v": 1,
+  "slug": "fruit-shop",
+  "name": "By the crate",
+  "kind": "shop",
+  "draft": false,
+  "line": "A still life you can shop in: gold letters, velvet, lamps over the prices.",
+  "choices": {
+   "type": {
+    "part": "gilded-shopfront"
+   },
+   "colour": {
+    "part": "two-inks",
+    "values": {
+     "pair": "Fresh"
+    }
+   },
+   "materials": {
+    "part": "brushed-velvet"
+   },
+   "backgrounds": {
+    "part": "window-light"
+   },
+   "layout": {
+    "part": "weighted-tiles"
+   },
+   "sections": [
+    {
+     "part": "cast-weights"
+    }
+   ],
+   "navigation": {
+    "part": "shutter-menu"
+   },
+   "controls": {
+    "part": "scale-basket",
+    "values": {}
+   },
+   "imagery": {
+    "part": "depth-photograph"
+   },
+   "effects": {
+    "part": "halftone-press"
+   },
+   "motion": {
+    "part": "prism-billboard"
+   },
+   "interaction": {
+    "part": "cut-line"
+   }
+  },
+  "words": {
+   "name": "By the crate",
+   "kicker": "In season now",
+   "title": "Fruit by the crate.",
+   "text": "Lemons, limes, oranges and whatever else is ripe this week. You say how many people, we say how much.",
+   "action": "Fill a crate",
+   "caption": "Ripe",
+   "image": "/assets/pictures/citrus.webp",
+   "links": "Crates, Season, Visit",
+   "more": {
+    "weighted-tiles": {
+     "kicker": "This week",
+     "title": "The ripe ones first",
+     "text": "Every fruit gets the room it has earned this week. Drag a number and the rest give way.",
+     "action": "Weigh again",
+     "image": "/assets/pictures/citrus.webp",
+     "image2": "/assets/pictures/bottles.webp"
+    },
+    "cast-weights": {
+     "title": "Priced by the crate.",
+     "text": "Three sizes, one visit a week. The bigger the crate, the bigger the bill.",
+     "action": "Take this crate",
+     "plans": "Half 18: For one person / Four kilos a week / Six kinds of fruit / Swap what you dislike | Full 32: For two or three / Eight kilos a week / Ten kinds of fruit / Swap what you dislike | Party 58: For a full house / Sixteen kilos a week / Everything that is ripe / Brought twice a week"
+    },
+    "gilded-shopfront": {
+     "line": "In season now"
+    },
+    "scale-basket": {
+     "title": "Your crate"
+    }
+   }
+  }
+ },
+ {
+  "v": 1,
+  "slug": "pot-shop",
+  "name": "Small goods",
+  "kind": "shop",
+  "draft": false,
+  "line": "A pot shop at noon: terrazzo, hanging signs, light through the trees.",
+  "choices": {
+   "type": {
+    "part": "wood-type"
+   },
+   "colour": {
+    "part": "colour-by-the-hour"
+   },
+   "materials": {
+    "part": "poured-terrazzo"
+   },
+   "backgrounds": {
+    "part": "window-light"
+   },
+   "layout": {
+    "part": "shifted-plates"
+   },
+   "sections": [
+    {
+     "part": "last-domino"
+    }
+   ],
+   "navigation": {
+    "part": "hanging-signs"
+   },
+   "controls": {
+    "part": "rotary-selector"
+   },
+   "imagery": {
+    "part": "letter-windows"
+   },
+   "effects": {
+    "part": "shatter"
+   },
+   "motion": {
+    "part": "hoist",
+    "values": {}
+   },
+   "interaction": {
+    "part": "heavy-tilt"
+   }
+  },
+  "words": {
+   "name": "Small goods",
+   "kicker": "Made to order",
+   "title": "Made one at a time.",
+   "text": "Enamel pots in tomato, leaf and butter. Each one is pressed, glazed and fired by hand.",
+   "action": "Choose a pot",
+   "caption": "Pots",
+   "image": "/assets/pictures/enamel-pots.webp",
+   "links": "Pots, Care, Visit",
+   "more": {
+    "shifted-plates": {
+     "title": "Red, green, butter",
+     "text": "Three colours, one kiln. Drag a picture over the words.",
+     "image": "/assets/pictures/enamel-pots.webp",
+     "image2": "/assets/pictures/folded-cloth.webp"
+    },
+    "rotary-selector": {
+     "title": "How big?",
+     "choices": "One egg, Two eggs, Soup for two, Soup for four, Stew, The whole street"
+    },
+    "last-domino": {
+     "title": "One pot leads to five.",
+     "text": "They stack.",
+     "action": "Push the first one",
+     "caption": "Stand them up again"
+    },
+    "letter-windows": {
+     "title": "POTS & LIDS"
+    }
+   }
+  }
+ },
+ {
+  "v": 1,
+  "slug": "lamp-launch",
+  "name": "First light",
+  "kind": "launch",
+  "draft": false,
+  "line": "A lamp launch in a dark house: hammered copper, morning light, one big switch.",
+  "choices": {
+   "type": {
+    "part": "elbow-room"
+   },
+   "colour": {
+    "part": "enamel-chart",
+    "values": {
+     "chip": "Soot"
+    }
+   },
+   "materials": {
+    "part": "hammered-copper"
+   },
+   "backgrounds": {
+    "part": "window-light",
+    "values": {
+     "hour": 12
+    }
+   },
+   "layout": {
+    "part": "shifted-plates"
+   },
+   "sections": [
+    {
+     "part": "one-room-one-day"
+    }
+   ],
+   "navigation": {
+    "part": "floor-dial"
+   },
+   "controls": {
+    "part": "knife-switch"
+   },
+   "imagery": {
+    "part": "depth-photograph"
+   },
+   "effects": {
+    "part": "reeded-glass"
+   },
+   "motion": {
+    "part": "dead-drop"
+   },
+   "interaction": {
+    "part": "torch"
+   }
+  },
+  "words": {
+   "name": "Morning lamp",
+   "kicker": "Now in the workshop",
+   "title": "First light",
+   "text": "A lamp that wakes you the way the sun does: slowly, from one side of the room.",
+   "action": "See it switched on",
+   "caption": "Morning",
+   "image": "/assets/pictures/dunes.webp",
+   "links": "Story, Details, Visit",
+   "more": {
+    "shifted-plates": {
+     "title": "Dawn, on time",
+     "text": "The hour outside and the lamp inside. Drag one picture over the words.",
+     "image": "/assets/pictures/dunes.webp",
+     "image2": "/assets/pictures/desk-lamp.webp"
+    },
+    "one-room-one-day": {
+     "title": "The room wakes first",
+     "text": "It starts at the edge of the window and takes half an hour to reach you.",
+     "action": "Set it for tomorrow"
+    },
+    "torch": {
+     "title": "Find the switch.",
+     "text": "A dark room, one lamp. Move the light."
+    },
+    "rotary-selector": {
+     "title": "Wake me at",
+     "choices": "05:30, 06:00, 06:30, 07:00, 07:30, 08:00"
+    },
+    "knife-switch": {
+     "title": "First light"
+    }
+   }
+  }
+ },
+ {
+  "v": 1,
+  "slug": "chair-study",
+  "name": "Bent once",
+  "kind": "portfolio",
+  "draft": false,
+  "line": "One steel chair beside a swimming pool.",
+  "choices": {
+   "type": {
+    "part": "elbow-room"
+   },
+   "colour": {
+    "part": "colour-by-the-hour"
+   },
+   "materials": {
+    "part": "liquid-metal"
+   },
+   "backgrounds": {
+    "part": "pool-floor"
+   },
+   "layout": {
+    "part": "shifted-plates"
+   },
+   "sections": [
+    {
+     "part": "grand-launch"
+    }
+   ],
+   "navigation": {
+    "part": "floor-dial"
+   },
+   "controls": {
+    "part": "rotary-selector"
+   },
+   "imagery": {
+    "part": "annotated-object"
+   },
+   "effects": {
+    "part": "reeded-glass",
+    "values": {
+     "pos": 42,
+     "width": 28
+    }
+   },
+   "motion": {
+    "part": "prism-billboard"
+   },
+   "interaction": {
+    "part": "cut-line"
+   }
+  },
+  "words": {
+   "name": "One tube",
+   "kicker": "A study",
+   "title": "Bent once.",
+   "text": "One steel tube, one bend, one piece of leather. How little does a chair need?",
+   "action": "See how it stands",
+   "caption": "Chair",
+   "image": "/assets/pictures/tube-chair.webp",
+   "links": "Study, Material, Contact",
+   "more": {
+    "shifted-plates": {
+     "title": "One line, no end",
+     "text": "The tube starts at the floor and comes back to it. Drag a picture over the words.",
+     "image": "/assets/pictures/tube-chair.webp",
+     "image2": "/assets/pictures/folded-cloth.webp"
+    },
+    "rotary-selector": {
+     "title": "Bend at",
+     "choices": "0, 15, 30, 45, 60, 90 degrees"
+    },
+    "grand-launch": {
+     "title": "One bolt",
+     "text": "It holds the whole chair together. So it gets a launch of its own.",
+     "detail": "32 turns",
+     "last": "Need one?",
+     "action": "Take the bolt"
+    }
+   }
+  }
+ },
+ {
+  "v": 1,
+  "slug": "studio-notes",
+  "name": "Studio notes",
+  "kind": "portfolio",
+  "draft": false,
+  "line": "A quiet portfolio in sand, copper and gold: carved stone, big doors, a row of dominoes.",
+  "choices": {
+   "type": {
+    "part": "chiselled"
+   },
+   "colour": {
+    "part": "neighbours",
+    "values": {}
+   },
+   "materials": {
+    "part": "hammered-copper"
+   },
+   "backgrounds": {
+    "part": "raked-sand",
+    "values": {}
+   },
+   "layout": {
+    "part": "tall-doors"
+   },
+   "sections": [
+    {
+     "part": "last-domino"
+    }
+   ],
+   "navigation": {
+    "part": "floor-dial"
+   },
+   "controls": {
+    "part": "flap-board"
+   },
+   "imagery": {
+    "part": "depth-photograph"
+   },
+   "effects": {
+    "part": "banknote-engraving"
+   },
+   "motion": {
+    "part": "dead-drop"
+   },
+   "interaction": {
+    "part": "torch"
+   }
+  },
+  "words": {
+   "name": "Studio notes",
+   "kicker": "Recent work",
+   "title": "Things made, in order.",
+   "text": "A short record of what was made, what it was for and what we would change next time.",
+   "action": "See the work",
+   "caption": "Work",
+   "image": "/assets/pictures/staircase.webp",
+   "links": "Work, About, Contact",
+   "more": {
+    "tall-doors": {
+     "names": "Stairs: A tower that is all stairs. Built in clay, one floor a day. | Pots: Three colours, one kiln. | Stack: Five heavy blocks, balanced by eye. | Dahlia: Four hundred petals cut from paper. | Chair: One tube, one bend, one piece of leather."
+    },
+    "last-domino": {
+     "title": "One thing leads to the next.",
+     "text": "That is how it goes.",
+     "action": "Push the first one",
+     "caption": "Stand them up again"
+    },
+    "flap-board": {
+     "title": "On the bench",
+     "rows": "09:00 | Stacked blocks | Room 2 | Setting; 10:30 | Dahlia cut | Table | Drying; 11:15 | Tube chair | Workshop | Bending; 13:00 | Enamel pots | Kiln | Firing; 15:40 | Red poster | Press | Second pull; 17:00 | Bins | Yard | Out"
+    },
+    "torch": {
+     "title": "Lights off, then look.",
+     "text": "Move the light. The rough bits are the good bits."
+    }
+   }
+  }
+ }
+]

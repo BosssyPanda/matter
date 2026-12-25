@@ -1,0 +1,22 @@
+{
+  "slug": "citrus",
+  "file": "/assets/pictures/citrus.webp",
+  "small": "/assets/pictures/citrus-800.webp",
+  "depth": "/assets/pictures/citrus-depth.webp",
+  "width": 1600,
+  "height": 1600,
+  "alt": "Halved grapefruit, orange, lemon and lime packed tightly together and seen from directly above on a hot pink surface, with wet glossy segments, white pith and hard noon shadows.",
+  "title": "Citrus Halves",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#ee7a85",
+    "#ee8b53",
+    "#93080d",
+    "#e8ddd7",
+    "#e45557"
+  ],
+  "focus": {
+    "x": 0.5,
+    "y": 0.5
+  }
+}

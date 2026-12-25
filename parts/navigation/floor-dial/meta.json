@@ -1,0 +1,120 @@
+{
+  "slug": "floor-dial",
+  "name": "Floor dial",
+  "library": "navigation",
+  "links": [
+    "materials",
+    "interaction"
+  ],
+  "line": "The brass dial above an old lift, as a menu. A heavy arrow swings to the floor you press, you scroll, drag it, or step with the arrow keys.",
+  "why": "A menu that shows where you are as well as where you can go. The arrow has mass, passes the floor by a hair and settles, and the lamp behind the floor lights as it lands.",
+  "meantToBe": [
+    "A half-round brass fan on black marble: turned brass with streaks that follow the arc, bright bevelled edges, raised numerals, pierced rays through which the marble shows, and a marble that catches a little sheen and warm bounce from the brass",
+    "One heavy arrow with a counterweight: it starts a moment late, passes the floor by a few degrees and settles once; heavier weight swings slower and further",
+    "Names and the number of floors (3 to 5) come from the controls; every name stays whole or ends in a visible dot-dot-dot, and the full name of the current floor is engraved on the plate below",
+    "Pressing a floor, the arrow keys, dragging the arrow and scrolling the page all reach the same place; on a page with sections named like the floors it scrolls the page and follows it, without them it keeps its own position",
+    "One lamp, top left: the arrow, the numerals and the whole dial are lit from there and every shadow falls to the lower right; the floor lamp behind the pierced rays is the only warm light",
+    "Engraved names and the plate read at 4.5 to 1 or better on any metal colour; touch targets 40 px or more; no text under 14 px"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#7c1f1b",
+    "ink": "#f8ead2"
+  },
+  "settle": 700,
+  "demoMs": 3600,
+  "fonts": [
+    "Special Gothic Expanded One",
+    "Gloock",
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name of the site",
+      "type": "text",
+      "default": "Matter",
+      "target": "text"
+    },
+    {
+      "key": "links",
+      "label": "Floors: 3 to 5 names, separated by commas",
+      "type": "text",
+      "default": "Lobby, Materials, Process, Journal, Contact",
+      "target": "js"
+    },
+    {
+      "key": "at",
+      "label": "Floor the arrow points at",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "brass",
+      "label": "Metal",
+      "type": "color",
+      "default": "#c4964a"
+    },
+    {
+      "key": "stone",
+      "label": "Marble",
+      "type": "color",
+      "default": "#0b0c10"
+    },
+    {
+      "key": "lamp",
+      "label": "Floor lamp",
+      "type": "color",
+      "default": "#ffa238"
+    },
+    {
+      "key": "weight",
+      "label": "Weight of the arrow (0 is light and quick)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-floor-dial__zone[data-i=\"3\"]",
+      "ms": 1100
+    },
+    {
+      "click": ".mt-floor-dial__zone[data-i=\"0\"]",
+      "ms": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: menus are strips of links, none shows where you are on the page as an instrument with a heavy needle, lamps and a name plate."
+  },
+  "views": {
+    "standout": "A brass needle with real mass over a pierced fan: it lags, overshoots by a hair and a lamp lights the floor behind the rays.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Going up, slowly.",
+    "text": "Press a floor and the arrow takes its time. It overshoots by a hair, then the lamp comes on.",
+    "action": "Press a floor",
+    "height": 330
+  }
+}

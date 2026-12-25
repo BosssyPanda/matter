@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 8.8,
+ "comparedWith": [
+  "Shopify Renaissance Edition",
+  "Oryzo",
+  "ERA Residence",
+  "Teenage Engineering",
+  "Lusion"
+ ],
+ "closest": "Shopify Renaissance Edition",
+ "failed": [],
+ "why": "Whole sheets are thrown on the board and their edges ripped off one after the other; the white torn core, the fold cracks and the paper-thin shadow hold up at full size, and any picture you put in is torn the same way.",
+ "open": [
+  "The strips that are ripped off are rigid, they do not curl",
+  "Without WebGL three plain prints and a painted strip are shown instead"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

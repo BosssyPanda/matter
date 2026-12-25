@@ -1,0 +1,68 @@
+<div class="mt-wood-type">
+  <svg class="mt-wood-type__defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <filter id="{{uid}}-ink" x="-1%" y="-2%" width="102%" height="104%" color-interpolation-filters="sRGB">
+        <feTurbulence class="mt-wood-type__edge" type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="4" result="e"/>
+        <feDisplacementMap class="mt-wood-type__shove" in="SourceGraphic" in2="e" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feGaussianBlur in="rough" stdDeviation="2.8" result="soft"/>
+        <feColorMatrix class="mt-wood-type__round" in="soft" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 8 -2.9" result="rounded"/>
+        <feComposite in="rough" in2="rounded" operator="in" result="shape"/>
+        <feTurbulence class="mt-wood-type__salt" type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" result="n1"/>
+        <feColorMatrix class="mt-wood-type__holes" in="n1" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  15 0 0 0 -4.4" result="specks"/>
+        <feTurbulence class="mt-wood-type__streak" type="fractalNoise" baseFrequency=".34 .011" numOctaves="2" seed="11" result="n2"/>
+        <feColorMatrix class="mt-wood-type__grain" in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .6 0 0 0 .7" result="grain"/>
+        <feTurbulence class="mt-wood-type__cloud" type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="2" result="n3"/>
+        <feColorMatrix class="mt-wood-type__starve" in="n3" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .7 0 0 0 .65" result="blot"/>
+        <feComposite in="specks" in2="grain" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="m1"/>
+        <feComposite in="m1" in2="blot" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="mask"/>
+        <feComposite in="shape" in2="mask" operator="in" result="inked"/>
+        <feOffset in="shape" dx="1.1" dy="1.1" result="o1"/>
+        <feComposite in="o1" in2="shape" operator="out" result="e1"/>
+        <feFlood class="mt-wood-type__lit" result="f1"/>
+        <feComposite in="f1" in2="e1" operator="in" result="lit"/>
+        <feOffset in="shape" dx="-1" dy="-1" result="o2"/>
+        <feComposite in="o2" in2="shape" operator="out" result="e2"/>
+        <feFlood class="mt-wood-type__shade" result="f2"/>
+        <feComposite in="f2" in2="e2" operator="in" result="shade"/>
+        <feMerge><feMergeNode in="shade"/><feMergeNode in="lit"/><feMergeNode in="inked"/></feMerge>
+      </filter>
+      <filter id="{{uid}}-fine" x="-2%" y="-8%" width="104%" height="116%" color-interpolation-filters="sRGB">
+        <feTurbulence class="mt-wood-type__edge" type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="9" result="e"/>
+        <feDisplacementMap class="mt-wood-type__shove" in="SourceGraphic" in2="e" scale=".8" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+        <feTurbulence class="mt-wood-type__salt" type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="5" result="n1"/>
+        <feColorMatrix class="mt-wood-type__holes" in="n1" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  15 0 0 0 -4"  result="specks"/>
+        <feComposite in="shape" in2="specks" operator="in" result="inked"/>
+        <feOffset in="shape" dx="1" dy="1" result="o1"/>
+        <feComposite in="o1" in2="shape" operator="out" result="e1"/>
+        <feFlood class="mt-wood-type__lit" result="f1"/>
+        <feComposite in="f1" in2="e1" operator="in" result="lit"/>
+        <feOffset in="shape" dx="-.9" dy="-.9" result="o2"/>
+        <feComposite in="o2" in2="shape" operator="out" result="e2"/>
+        <feFlood class="mt-wood-type__shade" result="f2"/>
+        <feComposite in="f2" in2="e2" operator="in" result="shade"/>
+        <feMerge><feMergeNode in="shade"/><feMergeNode in="lit"/><feMergeNode in="inked"/></feMerge>
+      </filter>
+      <filter id="{{uid}}-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="5" result="t1"/>
+        <feColorMatrix in="t1" type="matrix" values="0 0 0 0 .03  0 0 0 0 .07  0 0 0 0 .09  -2.6 0 0 0 1.12" result="tooth"/>
+        <feColorMatrix in="t1" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 0 0 0 -1.28" result="toothLit"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".006 .2" numOctaves="2" seed="9" result="t2"/>
+        <feColorMatrix in="t2" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.32" result="fibre"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".0035" numOctaves="3" seed="2" result="t3"/>
+        <feColorMatrix in="t3" type="matrix" values="0 0 0 0 .03  0 0 0 0 .07  0 0 0 0 .09  -1 0 0 0 .5" result="cloud"/>
+        <feMerge><feMergeNode in="cloud"/><feMergeNode in="fibre"/><feMergeNode in="toothLit"/><feMergeNode in="tooth"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+  <div class="mt-wood-type__shadow mt-wood-type__shadow--far"></div>
+  <div class="mt-wood-type__shadow mt-wood-type__shadow--near"></div>
+  <div class="mt-wood-type__sheet">
+    <div class="mt-wood-type__paper"></div>
+    <div class="mt-wood-type__frame" aria-hidden="true"></div>
+    <div class="mt-wood-type__forme">
+      <div class="mt-wood-type__furn" aria-hidden="true"></div>
+      <h2 class="mt-wood-type__words" data-text="title">Large letters wanted. Apply within.</h2>
+    </div>
+    <button class="mt-wood-type__pull" type="button" aria-label="Pull another proof"></button>
+  </div>
+</div>

@@ -1,0 +1,219 @@
+.mt-diagonal-axis {
+  /* Unbleached paper, one red, one black. The red follows the page accent, the paper the page surface. */
+  --ground: var(--mt-surface, #e6ddcb);
+  --signal: var(--mt-accent, var(--red, #d7261e));
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.14, (.62 - l) * 100000, .97) .02 h));
+  --on-signal: var(--mt-on-accent, oklch(from var(--signal) clamp(.14, (.62 - l) * 100000, .97) .02 h));
+  --shade: oklch(from var(--ink) l c h / .54);
+  --focus: var(--mt-focus, var(--ink));
+  --f-disp: var(--mt-display, "Gasoek One"), sans-serif;
+  --f-cond: "Big Shoulders", sans-serif;
+  --f-text: var(--mt-text, "Big Shoulders"), sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --rot: -18;
+  --lx: .7;
+  --ly: .7;
+  --d1: 8px;
+  --d2: 5px;
+  --d3: 6px;
+  --d4: 9px;
+  --d5: 2px;
+  --d6: 5px;
+  --R: 60px;
+  --halo: 5px;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--mt-surface-image, none) var(--ground);
+  color: var(--ink);
+  font-family: var(--f-text);
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: geometricPrecision;
+}
+.mt-diagonal-axis ::selection { background: var(--signal); color: var(--on-signal); }
+.mt-diagonal-axis.is-turning { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+
+.mt-diagonal-axis__world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; visibility: hidden; }
+.mt-diagonal-axis[data-ready] .mt-diagonal-axis__world { visibility: visible; }
+.mt-diagonal-axis__world > * { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; }
+
+/* the two bars: the red one runs off both sides, the black one stands across it at a right angle */
+.mt-diagonal-axis__red {
+  background: var(--signal);
+  transform-origin: 50% 50%;
+  box-shadow: calc(var(--lx) * var(--d2)) calc(var(--ly) * var(--d2)) 0 var(--shade);
+  pointer-events: none;
+}
+.mt-diagonal-axis__ticks {
+  --pitch: 12px;
+  background:
+    repeating-linear-gradient(90deg, var(--on-signal) 0 2px, transparent 2px calc(var(--pitch) * 5)) left bottom / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--on-signal) 0 1.5px, transparent 1.5px var(--pitch)) left bottom / 100% 58% no-repeat;
+  opacity: .72;
+  pointer-events: none;
+}
+.mt-diagonal-axis__black {
+  background: var(--ink);
+  transform-origin: 50% 50%;
+  box-shadow: calc(var(--lx) * var(--d3)) calc(var(--ly) * var(--d3)) 0 var(--shade);
+  pointer-events: none;
+}
+.mt-diagonal-axis__kick {
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  color: var(--ground);
+  font-family: var(--f-cond);
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.mt-diagonal-axis__kick-text { display: block; writing-mode: vertical-rl; transform: rotate(180deg); margin-top: .05em; }
+
+/* the cut-out picture: one clip path, a hard shadow of the same shape under it */
+.mt-diagonal-axis__pic { margin: 0; }
+.mt-diagonal-axis__cut { position: absolute; inset: 0; overflow: hidden; }
+.mt-diagonal-axis__pic-shadow { background: var(--shade); pointer-events: none; }
+.mt-diagonal-axis__img { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+
+/* the words stand on the bar; each layer throws the same short hard shadow towards the lower right of the screen */
+.mt-diagonal-axis__title,
+.mt-diagonal-axis__probe[data-f="disp"] {
+  font-family: var(--f-disp);
+  font-weight: var(--mt-display-weight, 400);
+  font-stretch: var(--mt-display-stretch, 100%);
+  letter-spacing: var(--mt-display-spacing, -.012em);
+  text-transform: var(--mt-display-case, uppercase);
+  font-kerning: normal;
+}
+.mt-diagonal-axis__title[data-font="cond"],
+.mt-diagonal-axis__probe[data-f="cond"] {
+  font-family: var(--f-cond);
+  font-weight: 900;
+  font-stretch: 100%;
+  letter-spacing: -.004em;
+  text-transform: var(--mt-display-case, uppercase);
+}
+.mt-diagonal-axis__title {
+  color: var(--ink);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: calc(var(--lx) * var(--d5)) calc(var(--ly) * var(--d5)) 0 var(--shade);
+}
+.mt-diagonal-axis__title > span { position: absolute; left: 0; display: block; white-space: nowrap; }
+.mt-diagonal-axis__text,
+.mt-diagonal-axis__probe[data-f="text"] {
+  font-family: var(--f-text);
+  font-weight: var(--mt-text-weight, 600);
+  font-stretch: 100%;
+  letter-spacing: .005em;
+}
+.mt-diagonal-axis__text { color: var(--ink); white-space: nowrap; }
+.mt-diagonal-axis__text > span { display: block; white-space: nowrap; }
+
+.mt-diagonal-axis__go,
+.mt-diagonal-axis__probe[data-f="go"] {
+  font-family: var(--f-cond);
+  font-weight: 800;
+  font-stretch: 100%;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.mt-diagonal-axis__probe[data-f="kick"] {
+  font-family: var(--f-cond);
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.mt-diagonal-axis__go {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ground);
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mt-diagonal-axis__go:focus-visible { outline: 3px solid var(--signal); outline-offset: 5px; }
+.mt-diagonal-axis__go-shade { position: absolute; inset: 0; background: var(--shade); transform: translate(calc(var(--lx) * var(--d6)), calc(var(--ly) * var(--d6))); }
+.mt-diagonal-axis__go-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-a, 10px);
+  padding: 0 var(--pad, 18px);
+  background: var(--ink);
+  white-space: nowrap;
+  transition: transform .14s var(--ease);
+}
+.mt-diagonal-axis__go:hover .mt-diagonal-axis__go-face { transform: translate(calc(var(--lx) * var(--d6) * -.55), calc(var(--ly) * var(--d6) * -.55)); }
+.mt-diagonal-axis__go:active .mt-diagonal-axis__go-face { transform: translate(calc(var(--lx) * var(--d6) * .85), calc(var(--ly) * var(--d6) * .85)); transition-duration: .05s; }
+.mt-diagonal-axis__go-text { display: block; }
+.mt-diagonal-axis__arrow { display: block; flex: none; width: var(--arrow-w, 14px); height: var(--arrow-w, 14px); fill: var(--signal); transition: transform .18s var(--ease); }
+.mt-diagonal-axis__go:hover .mt-diagonal-axis__arrow { transform: translateX(calc(var(--arrow-w, 14px) * .22)); }
+
+/* the circle on the crossing: the handle of the whole page */
+.mt-diagonal-axis__disc { border-radius: 50%; cursor: grab; touch-action: none; outline: none; user-select: none; -webkit-user-select: none; }
+.mt-diagonal-axis__disc:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.mt-diagonal-axis__face {
+  position: absolute;
+  inset: var(--halo);
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 var(--halo) var(--ground), calc(var(--lx) * var(--d1)) calc(var(--ly) * var(--d1)) 0 var(--halo) var(--shade);
+  transition: transform .16s var(--ease);
+}
+.mt-diagonal-axis__disc:hover .mt-diagonal-axis__face { transform: scale(1.035); }
+.mt-diagonal-axis.is-turning .mt-diagonal-axis__face { transform: scale(1.05); }
+.mt-diagonal-axis__grip {
+  position: absolute;
+  left: calc(50% + var(--R) * .5);
+  top: calc(50% - var(--R) * .15);
+  width: calc(var(--R) * .47);
+  height: calc(var(--R) * .3);
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.mt-diagonal-axis__nub {
+  position: absolute;
+  left: calc(50% - var(--R) * .95);
+  top: calc(50% - var(--R) * .045);
+  width: calc(var(--R) * .26);
+  height: calc(var(--R) * .09);
+  background: var(--ink);
+}
+.mt-diagonal-axis__read {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%) rotate(calc(var(--rot) * -1deg));
+  color: var(--on-signal);
+  font-family: var(--f-cond);
+  font-weight: 800;
+  font-size: calc(var(--R) * .45);
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.mt-diagonal-axis__read[hidden] { display: none; }
+
+.mt-diagonal-axis__ring { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 3px solid var(--signal); opacity: 0; pointer-events: none; box-sizing: border-box; }
+.mt-diagonal-axis__chips { pointer-events: none; }
+.mt-diagonal-axis__chips > i { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+
+.mt-diagonal-axis__grain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.mt-diagonal-axis__probe { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; white-space: nowrap; font-size: 100px; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-diagonal-axis__face, .mt-diagonal-axis__go-face, .mt-diagonal-axis__arrow { transition-duration: .01ms; }
+}

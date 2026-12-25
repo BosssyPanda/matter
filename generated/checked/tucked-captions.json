@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "score": 8.7,
+  "comparedWith": [
+    "ERA Residence",
+    "PP Neue Montreal",
+    "100 Years Without Monet",
+    "Lando Norris",
+    "SAKAZUKI"
+  ],
+  "closest": "PP Neue Montreal",
+  "failed": [],
+  "why": "The word fills its box like a poster and is cut as a thick slab under one lamp. Small notes find the gaps in the letters by themselves; touch one and its letter turns away like a door, darker, while the note steps out beside it, larger.",
+  "open": [
+    "Low blocks under about 250 px show the word without notes",
+    "A one-letter title leaves wide empty sides",
+    "Titles longer than 8 words are cut"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

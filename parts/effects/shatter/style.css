@@ -1,0 +1,138 @@
+/* The treatment: a slab that can be struck. The figure below it is only a sample of what can sit inside. */
+.mt-shatter {
+  --edge: #e8dfcc;
+  --void: #0b0a11;
+  --T: 12px;
+  --focus: var(--mt-focus, #fbf1df);
+  --tintc: #ffffff;
+  --tintk: 0%;
+  --edge-m: color-mix(in oklab, var(--edge) calc(100% - var(--tintk)), var(--tintc));
+  --edge-back: color-mix(in oklab, var(--edge-m) 66%, #2b2233);
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none'%3E%3Ccircle cx='16' cy='16' r='7.5' stroke='%230b0a11' stroke-width='4' opacity='.55'/%3E%3Cpath d='M16 2v8M16 22v8M2 16h8M22 16h8' stroke='%230b0a11' stroke-width='4' opacity='.55'/%3E%3Ccircle cx='16' cy='16' r='7.5' stroke='%23fbf1df' stroke-width='1.6'/%3E%3Cpath d='M16 3v7M16 22v7M3 16h7M22 16h7' stroke='%23fbf1df' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") 16 16, crosshair;
+}
+.mt-shatter > * { min-width: 0; min-height: 0; }
+.mt-shatter[data-off] { cursor: auto; }
+.mt-shatter[data-material="glass"] { --tintc: #86e2cf; --tintk: 46%; }
+.mt-shatter[data-material="ice"] { --tintc: #a6d6f4; --tintk: 58%; }
+
+/* While it is broken the live content waits, hidden but in place, so nothing around it moves. */
+.mt-shatter[data-broken] > :not(.mt-shatter__own) { visibility: hidden; }
+
+.mt-shatter__rig {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--void);
+}
+.mt-shatter[data-broken] .mt-shatter__rig { visibility: visible; pointer-events: auto; }
+.mt-shatter__void, .mt-shatter__fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mt-shatter__fx { z-index: 3; }
+.mt-shatter__persp {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: var(--px, 50%) var(--py, 45%);
+  pointer-events: none;
+}
+.mt-shatter__world { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+.mt-shatter__piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 0;
+  display: none;
+  will-change: transform;
+}
+.mt-shatter__piece[data-on] { display: block; }
+
+/* The face: the real content, cut to the piece, with the light that lands on it as it tilts. */
+.mt-shatter__top { position: absolute; backface-visibility: hidden; }
+.mt-shatter__face { position: absolute; inset: 0; overflow: hidden; }
+.mt-shatter__host { position: absolute; display: block; container-type: inline-size; pointer-events: none; user-select: none; }
+.mt-shatter__lo, .mt-shatter__hi { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; will-change: opacity; }
+/* The broken edge and the back of the slab are drawn on a flat sheet under the face, leaning the way the thickness leans. */
+.mt-shatter__edge { position: absolute; pointer-events: none; }
+
+/* Keyboard: a ring that sits where the blow will land. It is invisible until the keyboard is used. */
+.mt-shatter__key {
+  position: absolute;
+  z-index: 4;
+  left: calc(var(--tx, 50%) - 22px);
+  top: calc(var(--ty, 50%) - 22px);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  pointer-events: none;
+  outline: none;
+}
+.mt-shatter__key:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 5px rgb(11 10 17 / .6); }
+.mt-shatter__say { position: absolute; z-index: -1; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Sample content ---- */
+.mt-shatter__demo { position: relative; display: grid; align-items: end; width: 100%; height: 100%; margin: 0; overflow: hidden; background: #0d3f86; }
+.mt-shatter__pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.mt-shatter__demo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(11 8 18 / .88) 0, rgb(11 8 18 / .55) 30%, rgb(11 8 18 / 0) 58%); pointer-events: none; }
+.mt-shatter__copy { position: relative; z-index: 1; display: grid; justify-items: start; gap: clamp(8px, 1.6cqi, 16px); max-width: min(34rem, 82%); padding: clamp(16px, 3.4cqi, 40px); color: #fbf1df; }
+.mt-shatter__title {
+  margin: 0;
+  font-family: var(--mt-display, "Young Serif"), serif;
+  font-weight: 400;
+  font-size: clamp(30px, 7.4cqi, 92px);
+  line-height: .96;
+  letter-spacing: -.012em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  max-height: 4.1em;
+  overflow: hidden;
+}
+.mt-shatter__note { margin: 0; font-family: var(--mt-text, "Atkinson Hyperlegible Next"), sans-serif; font-size: clamp(14px, 1.7cqi, 19px); line-height: 1.4; color: #e9dfcd; }
+.mt-shatter__keep {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 3px;
+  background: #fbf1df;
+  color: #1a100d;
+  font-family: var(--mt-text, "Atkinson Hyperlegible Next"), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  cursor: pointer;
+  transition: transform .14s cubic-bezier(.3, .7, .2, 1), background-color .14s;
+}
+.mt-shatter__keep:hover { background: #fff8ec; }
+.mt-shatter__keep:active { transform: translateY(1px); }
+.mt-shatter__keep:focus-visible { outline: 2px solid #fbf1df; outline-offset: 3px; }
+.mt-shatter__keep[aria-pressed="true"] { background: #e8602f; color: #1a0c07; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-shatter__keep { transition: none; }
+}

@@ -1,0 +1,123 @@
+{
+  "slug": "cast-weights",
+  "name": "Cast-iron prices",
+  "library": "sections",
+  "role": "price",
+  "links": [
+    "materials",
+    "interaction",
+    "motion",
+    "colour"
+  ],
+  "line": "A price section made of three iron weights, each as big as its price. Lift one, set it down, and the enamel plate shows what you get.",
+  "why": "You see the comparison before you read it: the dearest plan is the heaviest thing in the room. Choosing is a real act, with a slow lift, a hard landing and a counter that shivers.",
+  "meantToBe": [
+    "A real price section: three plans with names, prices, what is included, one action, and a monthly and yearly switch, with sample prices marked as samples",
+    "Size follows price: each weight is as tall as the cube root of its price, so the comparison is seen before it is read, and the weights shrink when the yearly price is lower",
+    "A weight lifts slowly by its handle, hangs, falls and lands hard: the counter shivers, a glint runs along the enamel, the shadow tightens, and only then does the plate print the new plan",
+    "The iron looks cast: sand grain, pits, rounded edges, a seam where the mould met, worn bright high spots, raised numerals lit from the top left",
+    "Choosing is a radio group: arrow keys move and choose, the choice lifts and lands exactly as it does for the pointer, and a weight can be dragged up by its handle with a mouse",
+    "Words follow the page: the ink follows the wall colour, long names and titles shrink to fit, and the enamel and iron stay readable on any wall"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#f2c230",
+    "ink": "#17110a"
+  },
+  "settle": 700,
+  "demoMs": 5200,
+  "fonts": [
+    "Jaro",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading",
+      "type": "text",
+      "default": "Priced by the pound.",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Text under the heading",
+      "type": "text",
+      "default": "Three plans cast to size. The bigger the weight, the bigger the bill.",
+      "target": "text"
+    },
+    {
+      "key": "plans",
+      "label": "Plans: name and monthly price, one to three, with commas. With lines: Name 9: sentence / line / line | Name 29: …",
+      "type": "text",
+      "default": "Pound 9, Stone 29, Ton 89",
+      "target": "js"
+    },
+    {
+      "key": "bill",
+      "label": "Billing",
+      "type": "select",
+      "options": [
+        "Monthly",
+        "Yearly"
+      ],
+      "default": "Monthly",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Button",
+      "type": "text",
+      "default": "Take this weight",
+      "target": "text"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#f2c230",
+      "target": "js"
+    },
+    {
+      "key": "accent",
+      "label": "Button colour",
+      "type": "color",
+      "default": "#1d3fb0",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-cast-weights__slot[data-w=large] .mt-cast-weights__weight"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "click": ".mt-cast-weights__slot[data-w=small] .mt-cast-weights__weight"
+    },
+    {
+      "wait": 2200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: price tables are three equal cards with a toggle; none lets the size of the thing be the price, or makes choosing a physical act with weight."
+  },
+  "views": {
+    "standout": "Each weight is rendered iron with raised numerals, and its size is the cube root of its price: pick one up and the counter answers.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Heavier plans cost more.",
+    "text": "Three weights cast in iron, sized to the bill. Lift one and the counter tells you what is inside.",
+    "action": "Pick your weight"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "slug": "banknote-engraving",
+  "name": "Banknote engraving",
+  "library": "effects",
+  "links": [
+    "imagery",
+    "materials"
+  ],
+  "line": "A picture redrawn as a steel engraving: one ink, only lines, thick in the dark and hair-thin in the light.",
+  "why": "The lines are real lines: they follow the depth of the picture, a second and third set cross in the darkest parts, and a brass glass redraws the plate three times larger instead of blowing up pixels.",
+  "meantToBe": [
+    "There is no grey: only lines of one ink that swell in the shadows, thin out in the light and disappear in the highlights",
+    "The lines bend with the form of the subject, using its depth map when it has one and its softened brightness when it has not",
+    "The darkest areas get a second and a third set of lines crossing the first; between light and middle the lines break into dashes and dots",
+    "Amount 0 gives the untouched picture, with no frame and no glass",
+    "The frame is a true guilloche of sine and rose curves, thin and closed at the corners; the brass glass shows the same plate three times as large",
+    "Ink and paper follow the page, and a light ink on a dark paper turns the picture into a white-line engraving"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#e6e8d0",
+    "ink": "#0a3f2e"
+  },
+  "settle": 2100,
+  "demoMs": 2200,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "amount",
+      "label": "Amount",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "pitch",
+      "label": "Line spacing",
+      "type": "range",
+      "min": 3,
+      "max": 14,
+      "step": 0.5,
+      "default": 5,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "relief",
+      "label": "Line bend",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 70,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "frame",
+      "label": "Frame width",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "zoom",
+      "label": "Glass zoom",
+      "type": "range",
+      "min": 2,
+      "max": 6,
+      "step": 0.5,
+      "default": 3,
+      "unit": "x",
+      "target": "js"
+    },
+    {
+      "key": "engrave",
+      "label": "Ink",
+      "type": "color",
+      "default": "#0a3f2e"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#e6e8d0"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        380,
+        300
+      ]
+    },
+    {
+      "click": ".mt-banknote-engraving__photo"
+    },
+    {
+      "wait": 1100
+    },
+    {
+      "hover": [
+        560,
+        420
+      ]
+    }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Printed without a single grey.",
+    "text": "A steel plate cannot print grey, so every shadow is a thicker line and every highlight a thinner one.",
+    "action": "See the plate",
+    "inside": "/assets/pictures/dahlia.webp"
+  },
+  "slot": true,
+  "page": null,
+  "worn": {
+    "frame": 70
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: picture effects are usually filters. This one rebuilds the picture the way an engraver does, from lines of one ink that follow the form, framed by a computed guilloche."
+  },
+  "views": {
+    "standout": "A brass glass that redraws the engraving three times larger, so the hair-thin lines are visibly lines.",
+    "pattern": null
+  }
+}

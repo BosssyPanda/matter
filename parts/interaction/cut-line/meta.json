@@ -1,0 +1,136 @@
+{
+  "slug": "cut-line",
+  "name": "Cut along the line",
+  "library": "interaction",
+  "links": [
+    "effects",
+    "motion"
+  ],
+  "line": "Draw a line across a picture, a block of text or a live canvas and it is cut right there: the loose half tips and drops away.",
+  "why": "Most break effects are rubble. This one is a clean knife cut: a steel edge on the picture, a blade that runs in two frames, a thick foam-board edge on the half that falls, and a printed cutting mat where it was.",
+  "meantToBe": [
+    "While you draw, a steel straightedge with a lit bevel and tiny ticks lies on the content, with a pin where you started and the angle written beside it",
+    "On release a bright glint runs the whole line in two or three frames, and the loose half shears a few pixels along the cut at once",
+    "The loose half hangs for a moment, tips so its thick pale foam edge shows, then drops out of the frame with a turn, throwing a soft shadow that grows as it falls",
+    "A deep green cutting mat with printed measuring lines is left where it was, and the stay throws a long shadow onto it from the lamp at the top left",
+    "Up to six cuts, each on what is left; a button, a click or Escape puts every half back; arrow keys turn the line, Enter cuts",
+    "Anything works inside: a picture, text, or a running canvas; the live original is back after the repair"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#0b1d16",
+    "ink": "#f1ead8"
+  },
+  "settle": 1200,
+  "demoMs": 3600,
+  "fonts": [
+    "Boldonse",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "cuts",
+      "label": "Most cuts",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 6,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "thickness",
+      "label": "Board thickness",
+      "type": "range",
+      "min": 6,
+      "max": 30,
+      "step": 1,
+      "default": 22,
+      "unit": "px",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "hang",
+      "label": "Hang before it drops",
+      "type": "range",
+      "min": 0,
+      "max": 700,
+      "step": 10,
+      "default": 300,
+      "unit": "ms",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "mat",
+      "label": "Cutting mat",
+      "type": "color",
+      "default": "#14634c",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "edge",
+      "label": "Cut edge",
+      "type": "color",
+      "default": "#f1ead8",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "auto",
+      "label": "Close up again by itself",
+      "type": "toggle",
+      "default": false,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "title",
+      "label": "Words on the print",
+      "type": "text",
+      "default": "Fresh cut",
+      "target": "text"
+    }
+  ],
+  "worn": {
+    "auto": true
+  },
+  "demo": [
+    {
+      "drag": [
+        ".mt-cut-line__mark",
+        [
+          -520,
+          -170
+        ]
+      ],
+      "ms": 420
+    }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Cut along the line.",
+    "text": "Draw a straight line over the print and the blade does the rest. Measure twice anyway.",
+    "action": "Make a cut",
+    "inside": "/assets/pictures/citrus.webp"
+  },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: the library breaks things (shatter) but nothing cuts. This is one straight deliberate cut at any angle, with a thick foam-board edge, a mat with printed measuring lines and a way back."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

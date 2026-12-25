@@ -1,0 +1,1618 @@
+{
+ "groups": [
+  {
+   "group": "months-a",
+   "rows": [
+    {
+     "site": "Bruno's Portfolio",
+     "url": "https://bruno-simon.com",
+     "opened": true,
+     "studio": "Bruno Simon",
+     "country": "France",
+     "award": {
+      "name": "Site of the Month",
+      "date": "Jan 2026",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+      "confirmed": false
+     },
+     "picture": "/Users/ps/Developer/matter/.cache/study/months-a/bruno-scroll.jpg",
+     "libraries": {
+      "colour": "Scene regrades over time: orange dusk, near-black, violet, deep blue night. Floor stays blue-violet with small x marks; island rim glows white; lamp turns on amber at night.",
+      "backgrounds": "Isometric floor of tiny blue-violet x marks with faint perspective guide lines, vignetted dark at the edges, on a gradient from navy to wine.",
+      "effects": "White glowing ring (bloom) outlines the circular island platform; a 3D scene with real-time lighting and a day/night cycle.",
+      "motion": "Opening is blank dark grey for about 3 s, then a white glowing arc draws on the floor, then the world fades in.",
+      "interaction": "Click to start; the island disappears leaving only the glowing ring, and the visitor then drives a car around. Arrow keys did not visibly move the car in my one burst.",
+      "ui-components": "Handwritten 'CLICK TO START' with a curved arrow and a small speaker icon next to the island, about 40 px tall."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "no",
+      "scroll-scrub": "no",
+      "pinned-chapter": "no",
+      "horizontal-run": "no",
+      "drawn-cursor": "no",
+      "pointer-label": "no",
+      "masked-type-entrance": "no",
+      "counted-opening": "yes",
+      "sound-switch": "yes",
+      "live-3d-first-screen": "yes",
+      "picture-on-hover": "no",
+      "running-line": "no",
+      "screen-wipe": "no",
+      "theme-change": "yes",
+      "free-drag-surface": "unknown",
+      "visible-grid": "yes",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "colour",
+       "name": "Time-of-day grade",
+       "observation": "One scene regraded across four frames: orange-lit dusk, almost black, violet, deep blue. The same floor, island and tree keep their shapes; only light colour and lamp state change. Lamp glows amber only at night.",
+       "exceptional": "Colour changes the mood of one fixed object without touching layout, and a warm accent appears only when the grade is cold.",
+       "meantToBe": [
+        "Palette that shifts by hour or timer",
+        "Warm light only in the cold states",
+        "Same layout under every grade"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "motion",
+       "name": "Arc that becomes the ring",
+       "observation": "Loader is a single white glowing arc, about 120 px radius, drawn on the floor grid. Later the same line is the complete ring that edges the island platform and survives after the island is removed.",
+       "exceptional": "The loader is not discarded; it becomes a permanent object of the scene.",
+       "meantToBe": [
+        "Loader reused as the page's outline",
+        "Single stroke with bloom",
+        "Arc completes as loading completes"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "backgrounds",
+       "name": "Floor of x marks",
+       "observation": "Perspective floor covered in small blue-violet x marks, spaced wider toward the camera, crossed by two faint diagonal guide lines, with a dark vignette at the edges.",
+       "exceptional": "Reads as a drafting sheet and gives depth without any image.",
+       "meantToBe": [
+        "Cross-mark grid background",
+        "Perspective guide lines",
+        "Vignette toward edges"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "ui-components",
+       "name": "Hand-lettered start prompt",
+       "observation": "Condensed hand-drawn caps 'CLICK TO START' in white, stacked on two lines, with a curved hand-drawn arrow pointing at the object and a small speaker icon below as the sound control.",
+       "exceptional": "The instruction is drawn into the world and points at the thing to act on, instead of a button in a corner.",
+       "meantToBe": [
+        "Prompt with drawn arrow",
+        "Sound icon grouped with the prompt",
+        "Handwritten caption style"
+       ],
+       "evidence": "seen still"
+      }
+     ]
+    },
+    {
+     "site": "Shopify Renaissance Edition",
+     "url": "https://www.shopify.com/editions/winter2026",
+     "opened": true,
+     "studio": "Shopify",
+     "country": "Canada",
+     "award": {
+      "name": "Site of the Month",
+      "date": "Feb 2026",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+      "confirmed": false
+     },
+     "picture": "/Users/ps/Developer/matter/.cache/study/months-a/shopify-scroll.jpg",
+     "libraries": {
+      "typography": "Title 'The Ren//ssance Edition' in tight bold grotesque with an italic serif double slash replacing the a, about 24 px. Body copy in a light serif; chapter index in about 11 px bold sans with roman numerals right-aligned.",
+      "colour": "Black opening, then oil-painting palette of forest green, terracotta and cream, with one hot-pink shopping bag and skateboard as the loud accent. Content sections on warm cream (about #f4f1e6).",
+      "layout": "A fixed left rail holds the title and the twelve-chapter index while content cards scroll in an offset masonry to the right, cards about 250 px wide with captions beneath.",
+      "imagery": "Classical paintings recomposed with modern products (skateboards, shopping bag, trainers). 3D renders of a POS hub placed over painted ceilings and shelves of painted skate decks.",
+      "backgrounds": "Black screen with hairline golden-ratio spiral and nested rectangles, about 10 percent white, behind the opening title.",
+      "motion": "Opening draws a golden-ratio construction on black, then a 1 px outlined box around the title, then the painting fades in. The 3D hub is at a different angle at each scroll position.",
+      "art-direction": "Renaissance painting meets commerce UI; product screenshots sit inside painted frames and cards."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "unknown",
+      "scroll-scrub": "yes",
+      "pinned-chapter": "yes",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "unknown",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "yes",
+      "sound-switch": "no",
+      "live-3d-first-screen": "no",
+      "picture-on-hover": "unknown",
+      "running-line": "unknown",
+      "screen-wipe": "unknown",
+      "theme-change": "yes",
+      "free-drag-surface": "unknown",
+      "visible-grid": "yes",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "art-direction",
+       "name": "Golden-ratio construction opening",
+       "observation": "On black, hairline lines draw a golden-ratio spiral and nested rectangles at low opacity; a 1 px white box about 150 by 200 px frames the title; the painting then replaces the black while the box stays as the text container.",
+       "exceptional": "The opening explains the theme (proportion, Renaissance) and leaves behind the frame the content sits in.",
+       "meantToBe": [
+        "Construction lines as intro",
+        "Outline box that stays as the title frame",
+        "Black to image reveal"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "ui-components",
+       "name": "Pinned chapter index",
+       "observation": "Left rail, fixed through the whole scroll: title, then twelve chapter names (Sidekick, Agentic, Online ... Developer) stacked at about 8 px line gap with roman numerals I to XII right-aligned, and legal links at the bottom.",
+       "exceptional": "A long page keeps a table of contents that doubles as a poster, in the same type as the title.",
+       "meantToBe": [
+        "Sticky left index with numerals",
+        "Active chapter highlight",
+        "Footer links at rail bottom"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "imagery",
+       "name": "Product placed in painting",
+       "observation": "A grey POS hub rendered in 3D sits on a photographed painted ceiling and a shelf of painted skate decks; at a later scroll position it is rotated and the ceiling fills the screen with the caption in white at the top.",
+       "exceptional": "Photoreal product and oil painting share one lighting direction so the join is hard to see.",
+       "meantToBe": [
+        "3D product over painted background",
+        "Background changes per feature",
+        "Caption in small serif over image"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "typography",
+       "name": "Route-path word cloud",
+       "observation": "Cream section with slash-prefixed words (/brand-image, /discount-strategy, /return-patterns) scattered at 8 to 22 px, bigger ones darker, small ones faded, linked by faint hairlines.",
+       "exceptional": "Turns feature names into a visible map of prompts without any chart.",
+       "meantToBe": [
+        "Scattered words sized by importance",
+        "Faded outliers",
+        "Hairline connections"
+       ],
+       "evidence": "seen still"
+      }
+     ]
+    },
+    {
+     "site": "Oryzo AI",
+     "url": "https://oryzo.ai",
+     "opened": true,
+     "studio": "Unconfirmed",
+     "country": "Unconfirmed",
+     "award": {
+      "name": "Site of the Month",
+      "date": "Apr 2026",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+      "confirmed": false
+     },
+     "picture": "/Users/ps/Developer/matter/.cache/study/months-a/oryzo-scroll.jpg",
+     "libraries": {
+      "typography": "Halyard Display variable. Sizes from 7.1 px to 409.5 px on the page. Headline 'ISN'T JUST A COASTER.' in caps about 22 px on the left, 12 px body on the right; later 'it's wearable' set huge in cream.",
+      "colour": "Dark espresso (#100904) with cream text (#ffedd7) and burnt-orange accent (#dc5000) for the small label 'ORYZO-1'. The cork object is the only saturated mass.",
+      "materials": "Cork coaster rendered with visible grain and an inner rim, lit warmly from the left, rotating in real time.",
+      "imagery": "Dark-skinned hand holding the coaster rises from the bottom; a person wearing the coaster as a badge in a blurred brown hoodie photograph.",
+      "effects": "One frame shows a blurred rainbow glow (magenta, blue, yellow) filling the screen edge inside a rounded frame, linked to the 'try to hover hand' hint.",
+      "motion": "Headlines enter blurred and cropped ('Powered by AI' with its right end blurred) then sharpen; 'it's wearable' slides in from the right with a soft glow.",
+      "layout": "Product centred, copy pushed to far left and far right edges, section label small at bottom centre 'SCROLL TO CONTINUE'.",
+      "ui-components": "Dotted rectangle with four tick marks and a thin circle around the rotating coaster, like a camera viewfinder."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "unknown",
+      "scroll-scrub": "yes",
+      "pinned-chapter": "yes",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "unknown",
+      "pointer-label": "yes",
+      "masked-type-entrance": "yes",
+      "counted-opening": "no",
+      "sound-switch": "unknown",
+      "live-3d-first-screen": "yes",
+      "picture-on-hover": "unknown",
+      "running-line": "unknown",
+      "screen-wipe": "unknown",
+      "theme-change": "unknown",
+      "free-drag-surface": "unknown",
+      "visible-grid": "yes",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "typography",
+       "name": "Statement word that overflows",
+       "observation": "A small caption 'SO PORTABLE,' about 11 px sits above a cream word group 'it's wearable' about 100 px tall that enters from the right edge, cropped by the viewport, with a soft white glow behind the letters.",
+       "exceptional": "Scale jump from 11 px to a word that fills the screen width makes one sentence feel like an event.",
+       "meantToBe": [
+        "Tiny lead-in plus huge finish",
+        "Word enters from screen edge",
+        "Soft glow on large text"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "ui-components",
+       "name": "Viewfinder frame",
+       "observation": "3D model sits inside a dotted rectangle about 210 by 200 px with a dot at the top-right corner, four edge ticks and a thin circle, so it looks like a measured specimen.",
+       "exceptional": "The frame carries the technical mood without a single label.",
+       "meantToBe": [
+        "Dotted bracket around any object",
+        "Tick marks on edges",
+        "Circle guide"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "effects",
+       "name": "Screen-edge colour flare",
+       "observation": "For one frame the viewport edge is filled with a blurred magenta, blue and yellow gradient inside a rounded frame while the centre stays dark, as the hand hint 'TRY TO HOVER HAND' is visible.",
+       "exceptional": "A rainbow burst on a dark brown page signals magic without changing the layout.",
+       "meantToBe": [
+        "Edge-only glow overlay",
+        "Rounded inner frame",
+        "Triggered by a hint action"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "interaction",
+       "name": "Hover hand prompt",
+       "observation": "A hand icon with a hairline and the words 'TRY TO HOVER HAND' in 6 px caps sits at bottom-left of a photographic hand holding the coaster, telling the visitor to point at the image.",
+       "exceptional": "The hint names the exact target of the gesture and sits beside it.",
+       "meantToBe": [
+        "Icon plus line plus caps hint",
+        "Hint beside target",
+        "Hint disappears after use"
+       ],
+       "evidence": "seen still"
+      }
+     ]
+    },
+    {
+     "site": "Floema",
+     "url": "https://www.floema.com/en",
+     "opened": true,
+     "studio": "Buro (credited in footer)",
+     "country": "Portugal",
+     "award": {
+      "name": "Site of the Month",
+      "date": "May 2026",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+      "confirmed": false
+     },
+     "picture": "/Users/ps/Developer/matter/.cache/study/months-a/floema-scroll.jpg",
+     "libraries": {
+      "typography": "Zimula, 11 px to 57 px. Hero line 'Spaces for people, made for life.' at 57 px, two lines, sat on warm grey. Manifesto text larger and wraps around small inline photos.",
+      "colour": "Warm off-white (#f2efea) base, charcoal text (#241f21), acid yellow-green (#e9e778) used for panels, buttons and the footer.",
+      "layout": "Full-bleed photo stages numbered 03, 04, 05 with a label at the left edge ('Made to Last') and a hairline rule, then cream sections, a dark green block and a yellow footer.",
+      "imagery": "Photography of the furniture in real landscapes (forest stairs, timber building, signage), plus a line drawing of street furniture in the footer.",
+      "ui-components": "White rounded pill navigation grouped in one rounded container, and a white corner card 'Golf Catalogue / Download Now' with a small illustrated icon.",
+      "art-direction": "Footer: huge black registered 'R' mark cropped at the left edge on acid yellow, with outline illustrations of bins and posts beside address text."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "no",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "unknown",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "no",
+      "sound-switch": "no",
+      "live-3d-first-screen": "no",
+      "picture-on-hover": "unknown",
+      "running-line": "unknown",
+      "screen-wipe": "unknown",
+      "theme-change": "yes",
+      "free-drag-surface": "unknown",
+      "visible-grid": "no",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "art-direction",
+       "name": "Cropped registered mark footer",
+       "observation": "Footer panel acid yellow (#e9e778); a black cropped 'R' with registered circle fills the left 300 px and runs off the edge; thin line drawings of bins and posts stand at right beside 11 px address columns.",
+       "exceptional": "Brand mark used as architecture; addresses and drawings share the same line weight.",
+       "meantToBe": [
+        "Giant cropped brand letter",
+        "Line drawings in the footer",
+        "Small address columns"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "layout",
+       "name": "Numbered photo stages",
+       "observation": "Full-width photograph with a small number (03, 04, 05) and a label 'Made to Last' at the left edge above a hairline; a 'Scroll to Explore' note at bottom centre; the photo changes while the label count advances.",
+       "exceptional": "Chapter numbering is in the page margin, not over the image.",
+       "meantToBe": [
+        "Margin chapter counter",
+        "Hairline under label",
+        "Image swaps per chapter"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "typography",
+       "name": "Text wrapping around thumbnails",
+       "observation": "Large manifesto paragraph about 30 px with several small photos (about 70 px wide) inserted inline between words, and a dated news card at right.",
+       "exceptional": "Images become words in the sentence.",
+       "meantToBe": [
+        "Inline photo chips in a paragraph",
+        "Dated card beside it"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "ui-components",
+       "name": "Corner download card",
+       "observation": "White rounded card bottom-right, about 130 by 55 px, title 'Golf Catalogue' with 'Download Now' and a small illustrated cover icon; it changes to 'Details Catalogue' with a different icon as the photo changes.",
+       "exceptional": "A call to action that changes with the chapter it sits on.",
+       "meantToBe": [
+        "Contextual corner card",
+        "Icon changes per chapter"
+       ],
+       "evidence": "seen moving"
+      }
+     ]
+    }
+   ],
+   "notStudied": [
+    {
+     "site": "Lando Norris https://landonorris.com",
+     "why": "Tool run hit its time limit in the shared queue, no pictures saved. Facts only: Mona Sans Variable and Brier fonts, acid yellow #d2ff00 on olive-dark #282c20, page height 13583 px. Needs a re-run; no observations recorded."
+    },
+    {
+     "site": "Messenger https://messenger.abeto.co",
+     "why": "Two tries ended 'time limit reached' with no pictures (3D site, 224 s). Nothing seen; address not checked."
+    },
+    {
+     "site": "Son Daven by The First The Last",
+     "why": "Not reached: queue exhausted the time budget; address not found."
+    },
+    {
+     "site": "GQ Extraordinary Lab https://www.gq.com/sponsored/story/the-extraordinary-lab",
+     "why": "Not reached: time budget exhausted."
+    },
+    {
+     "site": "Award proofs for all eight",
+     "why": "No proof page was opened, so every award is confirmed:false (the orchestrator states they were already confirmed). Studio names for Oryzo not read; Floema studio taken from the footer 'Made by Buro'."
+    },
+    {
+     "site": "Interactions",
+     "why": "Only Bruno was exercised (click, key burst). Shopify, Oryzo and Floema were seen by scroll only; Floema's cookie banner stayed open and covered the pages."
+    }
+   ]
+  },
+  {
+   "group": "months-b",
+   "rows": [
+    {
+     "site": "Lama Lama",
+     "url": "https://lamalama.com",
+     "studio": "Lama Lama",
+     "country": "Netherlands",
+     "opened": true,
+     "award": {
+      "name": "Site of the Month",
+      "date": "Jul 2026",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+      "confirmed": true
+     },
+     "libraries": {
+      "typography": "SuisseBPIntl up to 80px with Sometype mono captions at 10px; tiny bracketed mono labels like [ FEATURED WORK ] next to large sentence-case body copy with indented first line.",
+      "backgrounds": "Full-screen canvas of dithered halftone reaction-diffusion blobs, charcoal rgb(26,28,28) on slightly lighter grey, filling the hero.",
+      "motion": "Opening counter reads 0%, 33%, 62% in 10px type centred on black, then a pixel-block L logo in cream rgb(249,244,235) appears before the hero.",
+      "ui-components": "Nav is a small dark pill whose centre label changes per section (LET'S DO DAMAGE, CASES WITH TEETH, OUR PARTY TRICKS, BLAME THESE PEOPLE); top right a stack of collapsible video tabs (THIS IS US, PITCHDECK, AWARDS TALK).",
+      "layout": "Case list as full-width ruled rows: name left, tag chips, then a strip of five or more thumbnails running off the right edge.",
+      "colour": "Near-black with one cream text colour rgb(249,244,235) used on 799 text nodes; no accent."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "yes",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "yes",
+      "drawn-cursor": "unknown",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "yes",
+      "sound-switch": "no",
+      "live-3d-first-screen": "no",
+      "picture-on-hover": "unknown",
+      "running-line": "yes",
+      "screen-wipe": "unknown",
+      "theme-change": "no",
+      "free-drag-surface": "no",
+      "visible-grid": "yes",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "ui-components",
+       "name": "Mood-label nav pill",
+       "observation": "A 195 px wide dark pill pinned top centre holds logo, a 9 px mono label and a menu icon. The label text swaps with each section scrolled into view: LET'S DO DAMAGE, CASES WITH TEETH, OUR PARTY TRICKS, BLAME THESE PEOPLE.",
+       "exceptional": "Nav doubles as a running section caption with personality, costing no extra space.",
+       "meantToBe": [
+        "a nav that narrates the section",
+        "a tiny status bar",
+        "a section caption"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "ui-components",
+       "name": "Stacked video tabs",
+       "observation": "Top-right column of small collapsed cards, each with a 60 px portrait video thumbnail, a mono title (THIS IS US, PITCHDECK, OUR AWARDS TALK) and a ( + ) toggle; the first sits open at about 70x95 px showing a looping portrait.",
+       "exceptional": "Gives video, deck and contact entry points a permanent home without a hero takeover.",
+       "meantToBe": [
+        "a floating media drawer",
+        "a persistent side menu of media",
+        "a mini player stack"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "backgrounds",
+       "name": "Dithered blob field",
+       "observation": "Canvas 1440x900 renders organic reaction-diffusion blobs in two close charcoal tones, with a visible halftone dot grain inside the lighter areas, behind a 2-line pixel logo and nav.",
+       "exceptional": "Texture reads as printed or screen-dithered, yet stays low contrast so type stays legible.",
+       "meantToBe": [
+        "a dark textured backdrop",
+        "a grain background",
+        "a generative pattern"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "layout",
+       "name": "Strip-row case list",
+       "observation": "Each project is a 75 px tall ruled row: name at x=15, tag chips near centre, ( + ) toggle, then 5 to 6 square thumbnails flush right and cropped by the edge. Thin rules between rows.",
+       "exceptional": "Shows the whole portfolio as a scannable table where images, not text, carry the weight.",
+       "meantToBe": [
+        "a project index",
+        "a table of work",
+        "a portfolio list"
+       ],
+       "evidence": "seen still"
+      }
+     ]
+    },
+    {
+     "site": "ERA Residence",
+     "url": "https://www.era-residence.com",
+     "studio": "The First The Last",
+     "country": "Spain / Estepona",
+     "opened": true,
+     "award": {
+      "name": "Site of the Month",
+      "date": "Aug 2026",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+      "confirmed": true
+     },
+     "libraries": {
+      "typography": "Condensed high-contrast serif (Ambroise Francois) up to 172.8px in navy rgb(23,35,59), paired with Maison Neue Extended caps at 8px letterspaced and a Sloop script for 'Estepona' overlapping the wordmark.",
+      "colour": "Section backgrounds change between aubergine rgb(52,12,36), powder blue rgb(181,206,219) and cream rgb(243,243,236); text stays navy rgb(23,35,59) or white.",
+      "imagery": "Cut-out magenta bougainvillea photographs overlap section edges and image corners, anchoring pictures to the page.",
+      "layout": "Fixed vertical rail at left with page counter (18, 66, 67, 90) beside a hairline and a SCROLL label; right rail has SELECT AN APARTMENT, Book a call, Contact in 8px caps.",
+      "motion": "Opening holds aubergine with ghost script 'Estepona' about 1100px wide at low contrast, then the wordmark, flower emblem and 'A place to return to' fade in around 2 s.",
+      "ui-components": "Cookie banner designed as a cream card with the word 'Cookies' in huge script cropped by the card edge and ACCEPT / DECLINE as underlined serif."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "yes",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "yes",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "unknown",
+      "pointer-label": "yes",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "yes",
+      "sound-switch": "no",
+      "live-3d-first-screen": "no",
+      "picture-on-hover": "unknown",
+      "running-line": "no",
+      "screen-wipe": "unknown",
+      "theme-change": "yes",
+      "free-drag-surface": "no",
+      "visible-grid": "no",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "backgrounds",
+       "name": "Section-tinted page",
+       "observation": "The page background itself switches between aubergine, powder blue #b5cedb and cream #f3f3ec as sections scroll in, with navy type kept constant on the light two. Sections are blocks, not gradients.",
+       "exceptional": "A pastel and a deep tone alternate so a real-estate page feels like rooms, not a long scroll.",
+       "meantToBe": [
+        "a section colour change",
+        "a page theme per chapter",
+        "a colour block"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "imagery",
+       "name": "Cut-out flora overlap",
+       "observation": "Transparent PNG bougainvillea clusters, about 280 to 400 px, hang off the top-left or bottom-right of images and section edges, covering part of the photo and the background beneath.",
+       "exceptional": "Real foliage breaks the rectangle of every photo and links separate sections.",
+       "meantToBe": [
+        "a decorative overlap",
+        "an image corner ornament",
+        "a cut-out sticker"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "ui-components",
+       "name": "Script cookie card",
+       "observation": "Cookie notice is a 120x150 px cream card, soft shadow, 'Cookies' set in a flourished script at about 60 px and cropped by the card, 7 px caps text, ACCEPT / DECLINE underlined serif.",
+       "exceptional": "Turns a legal chore into a branded object.",
+       "meantToBe": [
+        "a consent banner",
+        "a notice card",
+        "a small corner popup"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "layout",
+       "name": "Side-rail counter",
+       "observation": "Left rail: circular rotating text logo at top, a numeric counter (18, 66, 67, 90) on a vertical hairline about 120px long, then rotated SCROLL caption and arrow at bottom. Right rail lists nav in 8px caps.",
+       "exceptional": "Frames the viewport like a printed page and tells the visitor their progress in numbers.",
+       "meantToBe": [
+        "a progress rail",
+        "a page margin furniture",
+        "a scroll indicator"
+       ],
+       "evidence": "seen still"
+      }
+     ]
+    },
+    {
+     "site": "Why Zero",
+     "url": "https://why.zero.university",
+     "studio": "Sindhur Dutta",
+     "country": "unknown",
+     "opened": true,
+     "award": {
+      "name": "Site of the Month",
+      "date": "Sep 2026",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+      "confirmed": true
+     },
+     "libraries": {
+      "interaction": "Prompt 'DRAW A ZERO' in 10px mono sits centre; dragging leaves a glowing white ink trail with a filled white blob at the pointer, trail fading within about 1 s.",
+      "typography": "Supply Sans to 150px with PP Supply Mono 10px; 'zero' in rough distressed letters at lower left.",
+      "colour": "Single teal-green rgb(28,72,57) to mint field with white text at 0.35 to 0.7 alpha.",
+      "motion": "Counter runs 99 then 03 over the opening while a green and blue thumb-like liquid shape rises from the bottom edge.",
+      "backgrounds": "Marble or ice texture in teal, Three.js canvas 1440x900, fully covering the page."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "yes",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "no",
+      "drawn-cursor": "yes",
+      "pointer-label": "yes",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "yes",
+      "sound-switch": "no",
+      "live-3d-first-screen": "yes",
+      "picture-on-hover": "unknown",
+      "running-line": "no",
+      "screen-wipe": "unknown",
+      "theme-change": "no",
+      "free-drag-surface": "no",
+      "visible-grid": "no",
+      "one-loud-colour": "yes"
+     },
+     "ideas": [
+      {
+       "library": "interaction",
+       "name": "Draw to enter",
+       "observation": "Page waits with a 10px mono 'DRAW A ZERO' prompt; mouse drag in a loop leaves a soft glowing white stroke with a solid white head, and a thin ring progress arc appeared around the prompt while drawing.",
+       "exceptional": "Entry gesture replaces a button with the brand's own shape, and gives instant visual response.",
+       "meantToBe": [
+        "a gesture gate",
+        "a drawing input",
+        "a playful entry step"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "effects",
+       "name": "Glowing ink trail",
+       "observation": "Pointer path becomes a feathered white glow with a bright solid core about 40 px wide; older stroke fades from a hard outline to a cloud within six frames (about 1.2 s).",
+       "exceptional": "Trail looks wet and luminous over the marble, not a plain line.",
+       "meantToBe": [
+        "a cursor trail",
+        "a drawing stroke",
+        "a light painting effect"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "backgrounds",
+       "name": "Teal marble stage",
+       "observation": "Full-bleed marble or ice texture in desaturated teal, brighter toward bottom-right with dark vignette top-left; white translucent mono text sits directly on it.",
+       "exceptional": "One hue carries the whole page with real depth.",
+       "meantToBe": [
+        "a monochrome textured backdrop",
+        "a stone background",
+        "a single-colour environment"
+       ],
+       "evidence": "seen moving"
+      }
+     ]
+    },
+    {
+     "site": "Santioni Spirits",
+     "url": "https://santionispirits.com",
+     "studio": "Active Theory",
+     "country": "unknown",
+     "opened": true,
+     "award": {
+      "name": "Site of the Month",
+      "date": "Oct 2026",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+      "confirmed": true
+     },
+     "libraries": {
+      "typography": "Age gate set in PP Nikkei Maru Ultrabold caps, about 159px, two lines 'ARE YOU OF' top and 'LEGAL AGE?' bottom, with YES / NO 10px caps in outlined boxes between.",
+      "ui-components": "Gate offers two outlined rectangles (70x30px) either side of a tiny engraved figure; hand-drawn rough outline around the boxes.",
+      "motion": "Gate text appears after distorted mirrored lettering glitches in at about 1 s.",
+      "colour": "Charcoal rgb(18,18,18) with white; only links in rgb(0,0,238) and rgb(200,41,36) hint at accents."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "yes",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "unknown",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "yes",
+      "counted-opening": "no",
+      "sound-switch": "unknown",
+      "live-3d-first-screen": "unknown",
+      "picture-on-hover": "unknown",
+      "running-line": "unknown",
+      "screen-wipe": "unknown",
+      "theme-change": "unknown",
+      "free-drag-surface": "unknown",
+      "visible-grid": "no",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "ui-components",
+       "name": "Split-question age gate",
+       "observation": "Question is split across the screen: 'ARE YOU OF' pinned to the top edge, 'LEGAL AGE?' at the bottom, both about 159px, with YES and NO boxes small in the empty middle band.",
+       "exceptional": "The empty gap makes two small buttons feel important.",
+       "meantToBe": [
+        "an age check",
+        "a binary choice screen",
+        "a confirm gate"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "typography",
+       "name": "Mirrored glitch type",
+       "observation": "First frame shows the headline letters as a grey, vertically mirrored and clipped band about 50 px tall before resolving to white upright caps.",
+       "exceptional": "Type resolves from a flipped reflection, an unusual entrance.",
+       "meantToBe": [
+        "a text reveal",
+        "a glitch entrance",
+        "a loading wordmark"
+       ],
+       "evidence": "seen moving"
+      }
+     ]
+    },
+    {
+     "site": "Grids by Obys",
+     "url": "https://grids03.obys.agency",
+     "studio": "Obys",
+     "country": "unknown",
+     "opened": false,
+     "award": {
+      "name": "Site of the Month",
+      "date": "Nov 2026",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+      "confirmed": true
+     },
+     "libraries": {},
+     "patterns": {
+      "oversized-name": "unknown",
+      "huge-and-tiny": "unknown",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "unknown",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "unknown",
+      "sound-switch": "unknown",
+      "live-3d-first-screen": "unknown",
+      "picture-on-hover": "unknown",
+      "running-line": "unknown",
+      "screen-wipe": "unknown",
+      "theme-change": "unknown",
+      "free-drag-surface": "unknown",
+      "visible-grid": "unknown",
+      "one-loud-colour": "unknown"
+     },
+     "ideas": []
+    },
+    {
+     "site": "MindMarket",
+     "url": "https://mindmarket.com",
+     "studio": "Louis Paquet (with KOKI-KIKO, Domaine Public)",
+     "country": "Canada",
+     "opened": true,
+     "award": {
+      "name": "Site of the Month (also Site of the Day 29 Dec 2025)",
+      "date": "Dec 2025",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_month/",
+      "confirmed": true
+     },
+     "libraries": {
+      "imagery": "Flat vector characters in blue, yellow, coral, lilac, drawn around a huge green creature that spans several screens, cut across by scroll; cream rgb(245,241,228) ground.",
+      "colour": "Full-bleed section blocks switch between cream, lime green, coral, yellow (final footer) with charcoal rgb(44,46,42) type; Inter only.",
+      "ui-components": "White rounded nav bar with a round green icon button and a 'Get a quote' pill with avatar; stat cards (green '400+', coral '50+') overlap like a fanned stack.",
+      "typography": "Inter up to 144px sentence case with a hand-drawn lilac wavy underline under key words ('insights', 'Connect').",
+      "layout": "White text cards sit offset over the artwork, bottom right or bottom left, alternating with each screen."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "yes",
+      "scroll-scrub": "yes",
+      "pinned-chapter": "yes",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "unknown",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "unknown",
+      "sound-switch": "no",
+      "live-3d-first-screen": "no",
+      "picture-on-hover": "unknown",
+      "running-line": "unknown",
+      "screen-wipe": "unknown",
+      "theme-change": "yes",
+      "free-drag-surface": "no",
+      "visible-grid": "no",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "imagery",
+       "name": "Giant illustrated creature",
+       "observation": "A single green creature illustration, several viewport heights long, is revealed in pieces as the page scrolls; people-figures climb on and around it while text cards slide over.",
+       "exceptional": "One drawing becomes the whole page's spine, not a set of spot illustrations.",
+       "meantToBe": [
+        "a long illustration",
+        "a scroll-through artwork",
+        "a mascot backdrop"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "typography",
+       "name": "Wavy marker underline",
+       "observation": "Key words in 60 px Inter sentence case carry a lilac hand-drawn wavy underline about 6 px thick set slightly below the baseline; green wave under the final 'Connect'.",
+       "exceptional": "Warm hand-made emphasis on clean grotesque type.",
+       "meantToBe": [
+        "a text highlight",
+        "an emphasis underline",
+        "a hand-drawn accent"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "ui-components",
+       "name": "Fanned stat cards",
+       "observation": "Two colour cards, lime and coral, about 190x250 px, overlap at a slight angle; each has a big 80px number ('400+', '50+'), a round white icon badge and small caption.",
+       "exceptional": "Numbers feel like physical cards, not a grid.",
+       "meantToBe": [
+        "a stats block",
+        "a number card",
+        "a proof point"
+       ],
+       "evidence": "seen still"
+      }
+     ]
+    },
+    {
+     "site": "100 Years Without Monet (Monet 100)",
+     "url": "https://100yearsmonet.com",
+     "studio": "\u00fcbernatural",
+     "country": "unknown",
+     "opened": true,
+     "award": {
+      "name": "Site of the Day",
+      "date": "Dec 6, 2026",
+      "proof": "https://www.awwwards.com/websites/sites_of_the_day/",
+      "confirmed": true
+     },
+     "libraries": {
+      "typography": "Thin high-contrast display serif Quelia with 432px numerals in pale gold rgb(239,226,191) over a painted-wall scene; 'WITHOUT MONET' in the same face with decorative swash letters.",
+      "motion": "Counter climbs 012, 073, 089 across 1.5 s while the image beneath resolves from a painted cloud wash to a wireframe house to a photoreal facade with moving willow leaves, then settles on 100.",
+      "backgrounds": "Real-time scene of a house front with swaying foliage and depth blur, dark vignette edges (Three.js canvases 1440x900).",
+      "ui-components": "ENTER shown inside a thin ring over the green door, with a Sound on toggle with 4-bar level icon below it.",
+      "art-direction": "Muted green, ochre and cream palette with a pale-gold type colour keeps a painting feel."
+     },
+     "patterns": {
+      "oversized-name": "yes",
+      "huge-and-tiny": "yes",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "yes",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "yes",
+      "sound-switch": "yes",
+      "live-3d-first-screen": "yes",
+      "picture-on-hover": "unknown",
+      "running-line": "unknown",
+      "screen-wipe": "unknown",
+      "theme-change": "no",
+      "free-drag-surface": "unknown",
+      "visible-grid": "no",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "motion",
+       "name": "Counter that develops the image",
+       "observation": "Giant 432 px numerals count to 100 while the background moves through three renders: painted wash, wireframe house lines, finished photo. Number fades to a ghost and then the final title sets.",
+       "exceptional": "The loader is also a tour of how the scene is made.",
+       "meantToBe": [
+        "a loading counter",
+        "a reveal sequence",
+        "a number-led intro"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "ui-components",
+       "name": "Ring enter with sound",
+       "observation": "A 70 px thin ring with the word ENTER in script sits on the door, red dots beneath it; a 'Sound on' toggle with equaliser-bar icon is the only other control on the first screen.",
+       "exceptional": "Entry and sound choice sit on the artwork itself.",
+       "meantToBe": [
+        "an enter button",
+        "a sound opt-in",
+        "an intro gate"
+       ],
+       "evidence": "seen moving"
+      }
+     ]
+    }
+   ],
+   "notStudied": [
+    {
+     "site": "Grids by Obys (grids03.obys.agency)",
+     "why": "Both runs landed on an adm.tools 'Security check' captcha page in front of the site. Not bypassed. Award is confirmed (Site of the Month Nov 2026) but the site itself was not seen."
+    },
+    {
+     "site": "Second extra Site of the Day (Nov or Dec 2026)",
+     "why": "Out of time, with the shared study queue running slow. Only one extra (100 Years Without Monet, SOTD 6 Dec 2026) was studied. Candidates from the Awwwards SOTD list for next time: booleanSequence (niceunderground, 18 Dec), Yogi Suria One Thread (14 Dec), Quynh Folio (17 Dec)."
+    },
+    {
+     "site": "Santioni Spirits beyond the age gate",
+     "why": "Only the legal-age gate was seen. Clicking YES is a self-declaration I did not make on your behalf, so the collection and experience pages were not seen. Two rows of its observations come from the gate only."
+    },
+    {
+     "site": "Interaction runs for Lama Lama, ERA Residence, MindMarket, Monet 100",
+     "why": "Only opening and scroll sheets were taken. No hover, click or inner-page runs, so all behaviour claims there are 'seen still' except openings that were filmed second by second. Monet 100 scroll sheet was not produced."
+    }
+   ]
+  },
+  {
+   "group": "type-colour-culture",
+   "rows": [
+    {
+     "site": "PP Neue Montreal",
+     "url": "https://neuemontreal.com/",
+     "studio": "Demande Sp\u00e9ciale (country not stated on proof page)",
+     "country": "unconfirmed (studio credited as Demande Sp\u00e9ciale; typeface by Pangram Pangram; site language English, lang en-CA)",
+     "opened": true,
+     "award": {
+      "name": "Awwwards Site of the Day, 13 Jul 2026 (score 7.41), plus Developer Award and Typography Honors Jun 2026",
+      "proof": "https://www.awwwards.com/sites/pp-neue-montreal and https://www.awwwards.com/inspiration_search/winner_category_typography/",
+      "date": "2026-07-13",
+      "confirmed": true
+     },
+     "libraries": {
+      "typography": "One grotesque shown from 14 px text to 240 px display; 'Neue Montreal' set two lines, tight leading, ~62% of the first-screen width, over 11 px-class captions on hairline rules.",
+      "colour": "Warm cream (240,231,212) and near-black (26,26,26) base, with one hot red-orange (255,64,0 / 255,110,62) used as whole-screen sections and as a label box over a photograph.",
+      "layout": "Travel-guide framing: hairline horizontal rules divide the first screen into title band, intro line and giant name; small photo sits at the bottom right of the name.",
+      "materials": "Red-orange field carries visible fine paper grain in the opening frames.",
+      "imagery": "Archival Expo-67-style colour photographs (flags, highways, towers) cut in as a small cycling window beside the name, later as a full-bleed picture under a red label box.",
+      "backgrounds": "Section background flips black, cream, red-orange down the page, matching the guide-book metaphor.",
+      "effects": "Not tested.",
+      "ui-components": "Floating pill nav with 7 anchors plus a dark 'Get' button; nav letters are split per character (hover roll).",
+      "motion": "Opening: black screen, white ring of M glyphs, then the red title slides up and the photo window starts cycling every ~1.5 s.",
+      "interaction": "Not tested beyond scroll.",
+      "art-direction": "A type specimen told as a city travel guide: story, in use, weights, ligatures, languages, accents, variants map to guide chapters.",
+      "usability": "Anchored section nav with 7 targets on a 23,000 px page; smooth scroll library detected."
+     },
+     "patterns": {
+      "oversized-name": "yes",
+      "huge-and-tiny": "yes",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "no",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "yes",
+      "sound-switch": "no",
+      "live-3d-first-screen": "no",
+      "picture-on-hover": "unknown",
+      "running-line": "unknown",
+      "screen-wipe": "unknown",
+      "theme-change": "yes",
+      "free-drag-surface": "unknown",
+      "visible-grid": "yes",
+      "one-loud-colour": "yes"
+     },
+     "ideas": [
+      {
+       "library": "typography",
+       "name": "Weight spectrum strip",
+       "observation": "Section shows the typeface's weights as upright rotated numerals 1 to 11, each in its own saturated column (magenta, orange, yellow, green, blue, violet, grey), columns of equal width cropped by the viewport, with a text block left and paragraph at 8-10 px inside the orange column.",
+       "exceptional": "Weights become a rainbow of numbered spines like book bindings, so choosing a weight is also a colour choice.",
+       "meantToBe": [
+        "a weight or size picker",
+        "a colour-coded scale",
+        "a specimen section"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "imagery",
+       "name": "Scattered poster pile",
+       "observation": "On black, five small printed pieces (stamp sheet, flyer reading 'Already in Use, Worldwide!', bucket-list card, numeral poster) lie rotated at different angles and sizes, overlapping, each with a visible edge and colour block, in a diagonal drift.",
+       "exceptional": "Real printed ephemera at random rotation read as use-cases, far less sterile than a mockup grid.",
+       "meantToBe": [
+        "a gallery of applications",
+        "a case-study teaser",
+        "a dropped-objects collage"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "typography",
+       "name": "Giant glyph crop",
+       "observation": "A single numeral '8' about 900 px tall, black on cream, cropped by the viewport on three sides; labels 'Display Extrabold' and 'Text Medium' sit at 14 px on hairline rules at the left edge.",
+       "exceptional": "The counterforms become the picture; tiny captions give scale.",
+       "meantToBe": [
+        "a specimen hero",
+        "a section divider",
+        "a weight comparison"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "art-direction",
+       "name": "Guide-book chapters",
+       "observation": "Sections are named like travel-guide chapters; a ring of M glyphs acts as logo and loader; red label boxes overlay full-bleed archive photos listing 506 languages in two columns at 10 px.",
+       "exceptional": "One metaphor drives nav, loader, captions and photography, not just the hero.",
+       "meantToBe": [
+        "a product story direction",
+        "a specimen page direction"
+       ],
+       "evidence": "seen still"
+      }
+     ]
+    },
+    {
+     "site": "Daddy Yankee",
+     "url": "https://daddyyankee.com/",
+     "studio": "Yes Chef Studio, Ravi Klaassens (country not stated on proof page)",
+     "country": "unconfirmed; content is Puerto Rican, site has an EN / ES switch",
+     "opened": true,
+     "award": {
+      "name": "Awwwards Site of the Day, 1 Dec 2026 (score 7.42), plus Developer Award 7.65",
+      "proof": "https://www.awwwards.com/sites/daddy-yankee",
+      "date": "2026-12-01",
+      "confirmed": true
+     },
+     "libraries": {
+      "typography": "ABC Diatype Compressed caps up to 880 px high (page range 14 to 880 px), yellow 'LA POSTAL' about 70% of the screen width; secondary face Inter Tight 500 for body, a script (Ayer) for dates.",
+      "colour": "Cobalt blue (36,74,152 and 23,55,111), cream (236,232,220), signal red (228,51,42) and acid yellow (239,238,50), each taking whole screens in turn.",
+      "layout": "Name split 'DADDY' left, 'YANKEE' right with a framed photo between, edges cropped; era list 'FOUNDATIONS / GLOBALIZATION / CRYSTALLIZATION' stacked small and centred with years in a script.",
+      "materials": "Not seen.",
+      "imagery": "Red-dyed grainy figures dissolving into a cloud and a beach; the red pixel-smear imagery repeats through the page.",
+      "backgrounds": "Full-screen flat colour changes per chapter (blue, cream, blue).",
+      "effects": "Red figures smear horizontally like a datamosh on the first screen; a canvas 1440x900 is present.",
+      "ui-components": "Round sound button bottom right; EN / ES toggle; MENU and STORE at the corners.",
+      "motion": "Loader counts a percentage (71%) then becomes an 'ENTER' with yellow dashes; gated until clicked.",
+      "interaction": "Click ENTER to start; page then scrolls with smooth scroll.",
+      "art-direction": "Music release (La Postal) staged as a stamp-and-postcard, with the career told in three named eras.",
+      "usability": "Cookie panel offers Reject All; start gate doubles as audio-consent click."
+     },
+     "patterns": {
+      "oversized-name": "yes",
+      "huge-and-tiny": "yes",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "unknown",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "yes",
+      "sound-switch": "yes",
+      "live-3d-first-screen": "no",
+      "picture-on-hover": "unknown",
+      "running-line": "unknown",
+      "screen-wipe": "unknown",
+      "theme-change": "yes",
+      "free-drag-surface": "unknown",
+      "visible-grid": "no",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "typography",
+       "name": "Split name around a picture",
+       "observation": "Cream screen: 'DADDY' in red compressed caps at left, 'YANKEE' at right, each about 320 px high and cropped by the edges, a red-bordered photo frame (about 510 x 400 px) centred between them, three small stacked era titles under it.",
+       "exceptional": "The name wraps the portrait so it reads as one lockup and stays legible when cropped.",
+       "meantToBe": [
+        "a hero lockup",
+        "a section title",
+        "an artist or brand name display"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "ui-components",
+       "name": "Start gate with percent",
+       "observation": "Before content: full blue screen with a cream monogram behind the portrait, a small centred label counts a percentage, then swaps to yellow 'ENTER' between two short yellow rules; content and sound start on click.",
+       "exceptional": "Loader, enter button and audio consent are one small element, not a separate splash.",
+       "meantToBe": [
+        "an opening screen",
+        "an audio-permission gate"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "colour",
+       "name": "Four-colour chapter cycle",
+       "observation": "Cobalt, cream, red and acid yellow are used as whole-screen fields and as type colours; yellow only for the headline on blue, red only for type on cream; never mixed in gradients.",
+       "exceptional": "Each chapter owns one pair of colours, so scrolling feels like turning sleeves.",
+       "meantToBe": [
+        "a section palette",
+        "a theme-per-chapter scheme"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "effects",
+       "name": "Red smear figures",
+       "observation": "Dyed red grainy figures streak horizontally into white cloud mass, edges stepped like pixels, with an image sequence from beach to cloud across chapters.",
+       "exceptional": "A cheap pixel-smear gives a single red motif that holds across photos.",
+       "meantToBe": [
+        "an image treatment",
+        "a transition filler"
+       ],
+       "evidence": "seen still"
+      }
+     ]
+    },
+    {
+     "site": "SAKAZUKI",
+     "url": "https://sakazuki.io/",
+     "studio": "Shun_Kudo and Yuta Aoki (country not stated on proof page)",
+     "country": "Japan by subject and content; studio country unconfirmed. Site language English (lang en).",
+     "opened": true,
+     "award": {
+      "name": "Awwwards Site of the Day, 14 Jun 2026 (score 7.23); Typography Honors May 2026",
+      "proof": "https://www.awwwards.com/sites/sakazuki and https://www.awwwards.com/inspiration_search/winner_category_typography/",
+      "date": "2026-06-14",
+      "confirmed": true
+     },
+     "libraries": {
+      "typography": "Hagrid in 13.8 px text up to 317 px caps ('BENEFITS' about 85% of the width, 'SAKA...' cropped at the bottom).",
+      "colour": "Lacquer red (195,13,35), black, and warm bone (225,214,206 / 243,234,228); red is the only chromatic colour, applied as whole screens.",
+      "layout": "Cropped giant caps with a diamond/chevron shape cut into the word; 2-column benefit cards with a square photo left and text right.",
+      "materials": "Not seen.",
+      "imagery": "Patterned washi-style collage and craft close-ups clipped to a downward triangle or chevron, repeating the logo shape.",
+      "backgrounds": "Black, bone and red full-screen panels with a clipped bone shape in the red opening.",
+      "effects": "WebGL canvas 1440x900 present; the opening picture is clipped to a small polygon on solid red.",
+      "ui-components": "Footer bar always visible: social labels (X)(IG)(OS) left, local Japan clock in the centre, MINT button with five arrows right; pill SHOP button top right.",
+      "motion": "Opening on plain red: a small pointed polygon with an image grows into the page (three frames show it expanding).",
+      "interaction": "Not tested beyond scroll.",
+      "art-direction": "Sake membership told with red, black and bone only, a chevron shape that replaces a letter in section titles.",
+      "usability": "Nav appears only after the opening; live local-time readout gives place context."
+     },
+     "patterns": {
+      "oversized-name": "yes",
+      "huge-and-tiny": "yes",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "unknown",
+      "drawn-cursor": "unknown",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "yes",
+      "sound-switch": "unknown",
+      "live-3d-first-screen": "no",
+      "picture-on-hover": "unknown",
+      "running-line": "unknown",
+      "screen-wipe": "unknown",
+      "theme-change": "yes",
+      "free-drag-surface": "unknown",
+      "visible-grid": "no",
+      "one-loud-colour": "yes"
+     },
+     "ideas": [
+      {
+       "library": "typography",
+       "name": "Shape inside the word",
+       "observation": "Section title 'BEN [chevron] FITS' in black at about 200 px on bone, a red downward triangle (about 150 px wide) replaces the letter, sitting on the baseline gap, with 'ACCESS TO' at 30 px beneath; the same triangle holds a photo elsewhere.",
+       "exceptional": "The brand shape takes a letter's place, so every title carries the logo without a badge.",
+       "meantToBe": [
+        "a section title",
+        "a brand glyph substitution"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "imagery",
+       "name": "Clipped-to-logo picture",
+       "observation": "A patterned red-and-gold collage is cut to a wide downward triangle (about 540 px wide) with 'Creative' and 'Artist' as 13 px captions on a hairline below; the giant word CTIVE crosses over the top edge.",
+       "exceptional": "Photo shape equals the logo shape, so images feel owned and the cropping is deliberate.",
+       "meantToBe": [
+        "an image mask",
+        "a feature picture"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "ui-components",
+       "name": "Place clock footer",
+       "observation": "Fixed bottom bar: three bracketed social labels at 24 px left, 'JAPAN, 20:08:51' running clock at 10 px centre, boxed MINT button with five arrow glyphs right.",
+       "exceptional": "A running local clock and bracketed labels give a quiet sense of place instead of a standard footer.",
+       "meantToBe": [
+        "a persistent footer bar",
+        "a place and time readout"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "motion",
+       "name": "Shape-grow opening",
+       "observation": "Plain red screen, then a small polygon showing a photo appears centre (about 170 x 90 px), grows, and reveals the page; nothing else is on screen until it finishes.",
+       "exceptional": "The entrance is the logo shape itself, held on one colour, so the wait looks designed.",
+       "meantToBe": [
+        "a page opening",
+        "a logo reveal"
+       ],
+       "evidence": "seen moving"
+      }
+     ]
+    }
+   ],
+   "notStudied": [
+    {
+     "site": "Planeto\u00f1o (planetono.space, Tubik, SOTD 14 Mar 2026)",
+     "why": "Award confirmed on its Awwwards page but the capture run produced no pictures: the shared queue was slow and the background run died empty. Not retried because time ran out. It is a Blender/three.js space menu, so it is also close to the 3D exclusion."
+    },
+    {
+     "site": "Pr\u00e4gen H\u00e4tlen (pragenhatlen.com, cher ami, SOTD 27 Nov 2026)",
+     "why": "Candidate only; not opened, out of time. Award confirmed in the Awwwards list."
+    },
+    {
+     "site": "100 Years Monet (100yearsmonet.com, \u00fcbernatural, SOTD 6 Dec 2026)",
+     "why": "Candidate museum site; not opened, out of time. Award confirmed in the Awwwards list."
+    },
+    {
+     "site": "Exat typeface (exat.hottype.co, Studio Size, SOTD 3 Apr 2025)",
+     "why": "Candidate type foundry; not opened, out of time."
+    },
+    {
+     "site": "Seasoned (seasoned.koto.studio, Koto, SOTD 21 Mar 2025)",
+     "why": "Candidate; not opened, out of time."
+    },
+    {
+     "site": "Overall brief gaps",
+     "why": "Only 3 of the 8 required sites were studied, so these were not met: at least three outside the US and UK, at least two non-English main language (all three studied sites are English; Daddy Yankee has an ES switch I did not open), at least two bright and colourful (only Daddy Yankee and Neue Montreal qualify). Studio countries were not on any proof page and were not confirmed. No hover, click-through or inner-page runs were done on Neue Montreal or Sakazuki, so interaction and scroll-scrub patterns are marked unknown. Daddy Yankee was entered by clicking ENTER once, then scrolled 3 times. Files are in /Users/ps/Developer/matter/.cache/study/type-colour-culture/."
+    }
+   ]
+  },
+  {
+   "group": "product-craft",
+   "rows": [
+    {
+     "site": "Daylight (DC-1 e-paper computer shop)",
+     "url": "https://daylightcomputer.com/",
+     "opened": true,
+     "studio": "listed as Daylight (studio not read)",
+     "country": "US",
+     "award": {
+      "name": "Site of the Day (Jun 18, 2024) + Developer Award",
+      "proof": "https://www.awwwards.com/sites/daylight (proof page opened, title 'Daylight - Awwwards SOTD'); Developer Award and the Jun 18, 2024 date read from https://www.awwwards.com/websites/winner_category_ecommerce/",
+      "confirmed": true,
+      "date": "2024-06-18"
+     },
+     "libraries": {
+      "typography": "Arizona Flare serif for headlines (117 px max on page) set tight, with italic emphasis words ('a computer you can use outside'); ABC Room sans at 12-14 px for specs.",
+      "colour": "Warm paper whites (250,244,242) and peach, near-black olive text (23,25,15), one orange (255,157,0) reserved for Order Now buttons and outlines.",
+      "materials": "Product shown as pale matte e-paper slab with soft contact shadow; spec cards are flat beige tiles with 12 px radius.",
+      "imagery": "Device photographed tilted on grass and in sunlit fields, always in real daylight, never on white studio sweep.",
+      "backgrounds": "Window-blind shadow stripes (diagonal, soft) laid over pale grey, then over peach, across scroll sections.",
+      "ui-components": "Floating nav pill with orange CTA; a bundle-promo card stacked under it with a round yellow sticker; bottom-right newsletter card with 2 px orange outline.",
+      "layout": "Specs in three columns (Display, Performance, Connectivity) with 40 px serif headings and rows split by hairline rules.",
+      "usability": "Order Now stays in the nav pill and again bottom-right with stock line 'In stock, ships in 3-5 business days'."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "yes",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "yes",
+      "drawn-cursor": "no",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "no",
+      "sound-switch": "no",
+      "live-3d-first-screen": "no",
+      "picture-on-hover": "unknown",
+      "running-line": "yes",
+      "screen-wipe": "unknown",
+      "theme-change": "yes",
+      "free-drag-surface": "no",
+      "visible-grid": "no",
+      "one-loud-colour": "yes"
+     },
+     "ideas": [
+      {
+       "library": "backgrounds",
+       "name": "Window-blind light",
+       "picture": "scroll sheet frames 1 and 4",
+       "observation": "Full-bleed backdrop of diagonal soft shadow stripes like sun through blinds, drifting over pale grey in one section and warm peach in another. Text sits on top unchanged. Colour of the light changes per chapter.",
+       "exceptional": "Gives a flat page a time-of-day feeling and a physical room, without a photo or gradient blob.",
+       "meantToBe": [
+        "background",
+        "section",
+        "hero"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "ui-components",
+       "name": "Stacked promo pill",
+       "picture": "daylight-task-steps frames",
+       "observation": "Nav pill (Home, Product, FAQ, orange ORDER NOW) with a second card hanging under it: 'Meet Daylight Kids', 11 px caps caption, round yellow sticker overlapping the corner. Stays fixed while page scrolls.",
+       "exceptional": "Promotion rides on the nav instead of a banner, so it never pushes content down.",
+       "meantToBe": [
+        "nav",
+        "promotion",
+        "sticker"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "typography",
+       "name": "Hairline spec columns",
+       "picture": "daylight-task-steps frame 2",
+       "observation": "Three columns, each headed by a 40 px serif word (Display, Performance, Connectivity); rows 14 px sans, each separated by a 1 px rule, key words bolded (RAM, CPU).",
+       "exceptional": "Reads as a printed datasheet while staying scannable; the serif heading carries the product character.",
+       "meantToBe": [
+        "spec table",
+        "comparison",
+        "data"
+       ],
+       "evidence": "seen still"
+      },
+      {
+       "library": "imagery",
+       "name": "Product in daylight",
+       "picture": "daylight-open.jpg",
+       "observation": "Hero is a tilted device on dark grass with leaves, headline top left in 56 px serif, a small video thumbnail with orange outline bottom left, order button bottom right.",
+       "exceptional": "Proves the product claim (readable outdoors) with the picture itself.",
+       "meantToBe": [
+        "hero",
+        "product shot"
+       ],
+       "evidence": "seen moving"
+      }
+     ]
+    },
+    {
+     "site": "Telepathic Instruments (Orchid synth shop)",
+     "url": "https://telepathicinstruments.com/",
+     "opened": true,
+     "studio": "Love and Money",
+     "country": "AU (listed company is Telepathic Instruments Pty Ltd, not verified for studio)",
+     "award": {
+      "name": "Site of the Day (Mar 28, 2025) + Developer Award",
+      "proof": "https://www.awwwards.com/sites/telepathic-instruments (proof page opened: SOTD Mar 28, 2025, live link telepathicinstruments.com); Developer Award read from https://www.awwwards.com/websites/winner_category_ecommerce/",
+      "confirmed": true,
+      "date": "2025-03-28"
+     },
+     "libraries": {
+      "typography": "Pixel typeface headline in CRT hero, Chunky Roll display, Editorial Old Ultralight serif for 'Orchid V', Suisse Intl Mono 12 px caps for buttons and ticker; max text 70 px.",
+      "colour": "Neon green ticker and CTA against brown (#6b3f2a-ish card), saturated electric blue and orange backdrops per product chapter.",
+      "materials": "Beige retro monitor bezel with inner shadow around black screen; product photographed matte on orange seamless.",
+      "imagery": "Retro-computer and 80s family collage tiles with rounded corners around a central logo tile.",
+      "backgrounds": "Whole-screen colour changes per section (black, blue, orange, cream).",
+      "ui-components": "Bottom sticky buy bar 'Sold Out | JOIN THE WAITLIST' neon pill appears over content after scroll; region-picker toast bottom left.",
+      "motion": "Headline types out letter by letter with a block cursor: 'Step into a world' then '...beyond the physical...'.",
+      "usability": "Sold-out state replaces Add to bag with waitlist in both the buy panel and sticky bar, and offers the alternative product link."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "no",
+      "scroll-scrub": "unknown",
+      "pinned-chapter": "unknown",
+      "horizontal-run": "no",
+      "drawn-cursor": "no",
+      "pointer-label": "no",
+      "masked-type-entrance": "no",
+      "counted-opening": "no",
+      "sound-switch": "no",
+      "live-3d-first-screen": "no",
+      "picture-on-hover": "unknown",
+      "running-line": "yes",
+      "screen-wipe": "unknown",
+      "theme-change": "yes",
+      "free-drag-surface": "no",
+      "visible-grid": "no",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "art-direction",
+       "name": "CRT monitor stage",
+       "picture": "telepathic-open.jpg and task steps last frame",
+       "observation": "Hero is a beige monitor bezel filling the viewport with a dark screen; pixel-font line types out with a block cursor, two small pills (SHOP NOW, WATCH FILM) bottom centre, knob and button row bottom right on the bezel.",
+       "exceptional": "The page becomes the product's own world; the site frame is a physical object.",
+       "meantToBe": [
+        "hero",
+        "frame"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "ui-components",
+       "name": "Sold-out sticky bar",
+       "picture": "telepathic-task-steps frames 2-4",
+       "observation": "After scrolling past the buy panel, a translucent grey bar docks bottom right: 'Sold Out' label plus neon green pill 'JOIN THE WAITLIST'. Same state in the main panel above with the sub-link 'Want the case?'.",
+       "exceptional": "Handles an out-of-stock product honestly and keeps the one action reachable.",
+       "meantToBe": [
+        "buy bar",
+        "stock state"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "motion",
+       "name": "Neon ticker strip",
+       "picture": "telepathic-scroll frames",
+       "observation": "Full-width neon green strip, 24 px tall, mono caps 12 px black text 'GIFTING? ORCHID V LANDS IN YOUR INBOX INSTANTLY' repeating; offset differs between frames, it moves continuously above a floating dark nav pill.",
+       "exceptional": "Announcement bar that is a design element, not a grey notice.",
+       "meantToBe": [
+        "announcement bar",
+        "ticker"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "layout",
+       "name": "Logo tile collage",
+       "picture": "telepathic-scroll frame 3",
+       "observation": "Blue chapter shows rounded tiles of mixed media (screens, family at a keyboard, CRT with wireframe hand) tightly packed with the Orchid V logo tile and 'ACCESS GRANTED' caption centred over them.",
+       "exceptional": "Dense media mosaic with one anchored tile gives focus without a hero image.",
+       "meantToBe": [
+        "gallery",
+        "collage"
+       ],
+       "evidence": "seen still"
+      }
+     ]
+    },
+    {
+     "site": "Aether 1 (wireless earbuds)",
+     "url": "https://www.aether1.ai/",
+     "opened": true,
+     "studio": "OFF+BRAND.",
+     "country": "unknown",
+     "award": {
+      "name": "Site of the Day (Aug 14, 2025) + Developer Award",
+      "proof": "https://www.awwwards.com/sites/aether-1 (proof page opened: SOTD Aug 14, 2025, live link aether1.ai); Developer Award read from https://www.awwwards.com/websites/winner_category_ecommerce/",
+      "confirmed": true,
+      "date": "2025-08-14"
+     },
+     "libraries": {
+      "typography": "Light grotesque headline about 24-28 px left, 9 px caption copy; text swaps between chapters ('Sound Without Boundaries', 'Unrivalled audio quality', 'Crafted for pure clarity').",
+      "colour": "Navy and electric blue monochrome, glass-blue highlights.",
+      "backgrounds": "Concentric sound-ripple rings with particle dust, then a dark wireframe grid with a light streak arc.",
+      "ui-components": "Top bar with 'Sound' toggle and MENU field with grid icon; 'Ask Aether' pill bottom centre; '[ DISCOVER SPECS ]' bracket link bottom right.",
+      "interaction": "Hint '[CLICK TO ENABLE SOUND]' under the product.",
+      "effects": "Hairline leader lines pointing from the earbud to labels (HEART RATE MONITOR, HIGH RESOLUTION MICROPHONES)."
+     },
+     "patterns": {
+      "oversized-name": "no",
+      "huge-and-tiny": "no",
+      "scroll-scrub": "yes",
+      "pinned-chapter": "yes",
+      "horizontal-run": "no",
+      "drawn-cursor": "unknown",
+      "pointer-label": "unknown",
+      "masked-type-entrance": "unknown",
+      "counted-opening": "unknown",
+      "sound-switch": "yes",
+      "live-3d-first-screen": "yes",
+      "picture-on-hover": "unknown",
+      "running-line": "no",
+      "screen-wipe": "unknown",
+      "theme-change": "no",
+      "free-drag-surface": "unknown",
+      "visible-grid": "yes",
+      "one-loud-colour": "no"
+     },
+     "ideas": [
+      {
+       "library": "interaction",
+       "name": "Scroll-turned product",
+       "picture": "aether1-scroll.jpg (9 frames)",
+       "observation": "One 3D earbud model stays centred while scroll rotates and swaps case, single bud and pair; headline text at left changes each stage while model never leaves frame.",
+       "exceptional": "One continuous object tells the whole feature story with no cuts.",
+       "meantToBe": [
+        "product story",
+        "hero"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "effects",
+       "name": "Callout leader lines",
+       "picture": "aether1-scroll frame 9",
+       "observation": "Thin lines run from points on the 3D model to 9 px caps labels placed off the object (HEART RATE MONITOR, HIGH RESOLUTION MICROPHONES), appearing with the Crafted for pure clarity chapter.",
+       "exceptional": "Technical annotation that follows the rotating object instead of fixed hotspots.",
+       "meantToBe": [
+        "annotation",
+        "spec callout"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "backgrounds",
+       "name": "Sound ripple field",
+       "picture": "aether1-scroll frames 1-3",
+       "observation": "Opening backdrop of concentric blue rings spreading around the case with floating particles; later swaps to dark wireframe grid with a bright arc line.",
+       "exceptional": "Backdrop illustrates the product function (sound) instead of decoration.",
+       "meantToBe": [
+        "background",
+        "hero"
+       ],
+       "evidence": "seen moving"
+      },
+      {
+       "library": "ui-components",
+       "name": "Ask pill and bracket link",
+       "picture": "aether1-scroll frame 1",
+       "observation": "Bottom-centre rounded dark pill 'Ask Aether' with small icon, and bottom-right link in square brackets '[ DISCOVER SPECS ]' at 8 px caps.",
+       "exceptional": "Quiet persistent controls that do not cover the 3D object.",
+       "meantToBe": [
+        "assistant button",
+        "link"
+       ],
+       "evidence": "seen still"
+      }
+     ]
+    }
+   ],
+   "notStudied": [
+    {
+     "site": "Monolith (monolith.nyc), SOTD Dec 11, 2024 with Developer Award per listing",
+     "why": "Capture started but not finished inside the time limit; the shared queue took 2-4 minutes per run."
+    },
+    {
+     "site": "Qudrix, Outfit, Bucks Sauce, P448, Luminaire Authentik, Urban Jurgensen",
+     "why": "Shortlisted from the Awwwards e-commerce winners listing but not opened; out of time. Only 3 of the 8 requested sites were studied, and no site had a full inner-page-and-back run apart from Telepathic (product page, scroll, back) and Daylight (product page, scroll, back)."
+    },
+    {
+     "site": "Developer Award proof",
+     "why": "The individual proof pages show Site of the Day and date but the Developer Award text was not in the fetched HTML; it comes from the Awwwards e-commerce winners listing page. Requirement of 2 developer-award winners is met only on that basis, and only 2 shops (Daylight, Telepathic) were studied, so the minimum of 8 sites is not met."
+    }
+   ]
+  }
+ ],
+ "patterns": [
+  [
+   "oversized-name",
+   "The name or main headline is wider than 60% of the first screen"
+  ],
+  [
+   "huge-and-tiny",
+   "The largest text on the first screen is at least 8 times the size of the smallest"
+  ],
+  [
+   "scroll-scrub",
+   "A scene, picture or film moves forward and back with the scroll position"
+  ],
+  [
+   "pinned-chapter",
+   "A section stays in place while its content changes with scroll"
+  ],
+  [
+   "horizontal-run",
+   "A section moves sideways while the visitor scrolls down"
+  ],
+  [
+   "drawn-cursor",
+   "The normal pointer is replaced or joined by a drawn one"
+  ],
+  [
+   "pointer-label",
+   "Words follow the pointer over certain things"
+  ],
+  [
+   "masked-type-entrance",
+   "Headline lines, words or letters rise or slide in from behind a hidden edge"
+  ],
+  [
+   "counted-opening",
+   "A full-screen opening or loader before the content"
+  ],
+  [
+   "sound-switch",
+   "A visible control for sound"
+  ],
+  [
+   "live-3d-first-screen",
+   "A real-time 3D scene on the first screen"
+  ],
+  [
+   "picture-on-hover",
+   "Pointing at a list row or word brings up a picture"
+  ],
+  [
+   "running-line",
+   "A line of text or pictures that keeps moving sideways"
+  ],
+  [
+   "screen-wipe",
+   "A shape or curtain covers the screen between pages"
+  ],
+  [
+   "theme-change",
+   "The page changes its colours by a control or by section"
+  ],
+  [
+   "free-drag-surface",
+   "The visitor can drag a surface in any direction to explore"
+  ],
+  [
+   "visible-grid",
+   "Grid lines, rulers or registration marks are part of the look"
+  ],
+  [
+   "one-loud-colour",
+   "Exactly one saturated colour on an otherwise neutral first screen"
+  ]
+ ]
+}

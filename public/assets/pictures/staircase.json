@@ -1,0 +1,22 @@
+{
+  "slug": "staircase",
+  "file": "/assets/pictures/staircase.webp",
+  "small": "/assets/pictures/staircase-800.webp",
+  "depth": "/assets/pictures/staircase-depth.webp",
+  "width": 1200,
+  "height": 1600,
+  "alt": "Terracotta plaster stairs folding up and around a square tower under a deep clear blue sky, with sharp noon shadows and strong diagonals.",
+  "title": "Staircase",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#d4bba8",
+    "#1967ad",
+    "#d26c49",
+    "#913311",
+    "#4487bf"
+  ],
+  "focus": {
+    "x": 0.5,
+    "y": 0.45
+  }
+}

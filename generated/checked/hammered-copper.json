@@ -1,0 +1,18 @@
+{
+ "passed": true,
+ "score": 8.2,
+ "comparedWith": [
+  "Oryzo",
+  "Igloo",
+  "Stripe Press",
+  "Teenage Engineering"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "A sheet of beaten copper with green rust in the seams and a row of rivets. The lamp follows the hand, every click strikes a new dent.",
+ "open": [
+  "The dents are large; a finer hammer is a setting, not the default"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

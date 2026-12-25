@@ -1,0 +1,26 @@
+<section class="mt-grand-launch" data-view="arrival" data-tone="ground" data-gl="on" aria-label="A launch in four scenes">
+  <div class="mt-grand-launch__sheet" aria-hidden="true"></div>
+
+  <h2 class="mt-grand-launch__head" data-for="arrival" data-text="title">Hex bolt</h2>
+  <h3 class="mt-grand-launch__head" data-for="detail" data-text="detail">32 turns</h3>
+  <h3 class="mt-grand-launch__head" data-for="take" data-text="last">Need one?</h3>
+
+  <svg class="mt-grand-launch__flat" viewBox="0 0 400 160" aria-hidden="true"><path d="M30 80 L52 46 H92 L114 80 L92 114 H52 Z" fill="currentColor"/><path d="M114 62 H372 L384 80 L372 98 H114 Z" fill="currentColor" opacity=".55"/></svg>
+  <canvas class="mt-grand-launch__view" aria-hidden="true"></canvas>
+  <svg class="mt-grand-launch__dims" aria-hidden="true"></svg>
+  <div class="mt-grand-launch__dark" aria-hidden="true"></div>
+  <div class="mt-grand-launch__stage" tabindex="0" role="button" aria-label="Next scene. Drag, or use the left and right arrow keys, to turn the bolt."></div>
+
+  <p class="mt-grand-launch__line" data-for="arrival" data-text="text">Forty millimetres of steel, launched like a rocket.</p>
+  <p class="mt-grand-launch__line" data-for="detail">One groove, cut once, from the tip to the head.</p>
+  <p class="mt-grand-launch__line" data-for="measure">Forty millimetres long, eight wide, thirteen across the head.</p>
+  <button class="mt-grand-launch__cta" data-for="take" type="button"><span data-text="action">Take the bolt</span></button>
+
+  <nav class="mt-grand-launch__rail" aria-label="Scenes">
+    <button class="mt-grand-launch__key" type="button" data-go="arrival" aria-current="step">Bolt</button>
+    <button class="mt-grand-launch__key" type="button" data-go="detail">Thread</button>
+    <button class="mt-grand-launch__key" type="button" data-go="measure">Size</button>
+    <button class="mt-grand-launch__key" type="button" data-go="take">Order</button>
+  </nav>
+  <p class="mt-grand-launch__say" role="status" aria-live="polite"></p>
+</section>

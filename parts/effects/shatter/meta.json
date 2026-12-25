@@ -1,0 +1,39 @@
+{
+  "slug": "shatter",
+  "name": "Shatter",
+  "library": "effects",
+  "links": ["interaction", "motion"],
+  "line": "Hit any block and it breaks from that point like a stone slab, the pieces fall, then it all clicks back together.",
+  "why": "Most break effects are confetti. This one fractures like a real slab: small shards at the blow, big plates at the rim, thick pale edges, and live buttons again when it is whole.",
+  "meantToBe": [
+    "Cracks run out from the point that was struck: long ones first, then the rings between them, as bright hairlines with a dark side under the lamp at the top left",
+    "Pieces are small and many near the blow and large plates at the edges; each piece is a slab with a pale, gritty broken edge you can see when it tilts",
+    "The blow hits the middle piece back into the dark, throws its neighbours forward, and the rest tip and drop in order, one knocking the next",
+    "Pieces fall with weight and shadows on the dark behind them; then they return, the big plates first, and the last piece in the middle clicks home",
+    "Any content works: after the repair it is the live original, so buttons, links and text work again; amount 0 leaves nothing at all, no mark, no cursor"
+  ],
+  "fit": "fill",
+  "size": { "w": 8, "h": 7 },
+  "stage": { "bg": "#0d0a12", "ink": "#fbf1df" },
+  "settle": 1600,
+  "demoMs": 4200,
+  "fonts": ["Young Serif", "Atkinson Hyperlegible Next"],
+  "deps": {},
+  "controls": [
+    { "key": "amount", "label": "Force", "type": "range", "min": 0, "max": 100, "step": 1, "default": 80, "unit": "%", "target": "js", "acts": "motion" },
+    { "key": "pieces", "label": "Pieces", "type": "range", "min": 24, "max": 90, "step": 2, "default": 54, "unit": "", "target": "js", "acts": "motion" },
+    { "key": "material", "label": "Material", "type": "select", "options": ["Stone", "Glass", "Ice"], "default": "Stone", "target": "js", "acts": "motion" },
+    { "key": "edge", "label": "Broken edge", "type": "color", "default": "#e8dfcc", "acts": "motion" },
+    { "key": "auto", "label": "Repair by itself", "type": "toggle", "default": true, "target": "js", "acts": "motion" },
+    { "key": "title", "label": "Heading (up to 40 characters)", "type": "text", "default": "Handle with care.", "target": "text" }
+  ],
+  "demo": [{ "click": ".mt-shatter__key" }],
+  "preview": { "interactive": true, "title": "Handle with care.", "text": "A slab breaks where it is struck, and the smallest pieces are always at the blow. Then it all goes back, as if nothing happened.", "action": "Request a hammer", "inside": "/assets/pictures/staircase.webp" },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: break effects in this library would otherwise be confetti or a grid of squares. This one is a fracture pattern grown from the blow (radial cracks, then rings), cut into real slabs with thickness."
+  },
+  "views": { "standout": null, "pattern": null }
+}

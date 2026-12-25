@@ -1,0 +1,446 @@
+{
+ "type": [
+  {
+   "site": "ERA Residence",
+   "url": "https://www.era-residence.com",
+   "award": "Awwwards Site of the Month, August 2026",
+   "picture": ".cache/bar/refs/era-hero.jpg",
+   "lesson": "A condensed high-contrast serif crossed by one script word. Two faces, enormous contrast, perfect spacing."
+  },
+  {
+   "site": "PP Neue Montreal",
+   "url": "https://neuemontreal.com",
+   "award": "Awwwards Site of the Day, 13 July 2026",
+   "picture": ".cache/bar/refs/nm-a.jpg",
+   "lesson": "Two letters fill the screen. Curves so large you see how they are drawn."
+  },
+  {
+   "site": "100 Years Without Monet",
+   "url": "https://100yearsmonet.com",
+   "award": "Awwwards Site of the Day, 6 December 2026",
+   "picture": ".cache/bar/refs/monet.jpg",
+   "lesson": "Numerals as architecture above a real door. Pale gold on dark leaves; type and picture share one light."
+  },
+  {
+   "site": "Lando Norris",
+   "url": "https://landonorris.com",
+   "award": null,
+   "picture": ".cache/bar/refs/lando-type.jpg",
+   "lesson": "Heavy condensed capitals with single words in a contrasting serif in acid yellow on olive."
+  },
+  {
+   "site": "SAKAZUKI",
+   "url": "https://sakazuki.io",
+   "award": "Awwwards Site of the Day, 14 June 2026",
+   "picture": ".cache/bar/refs/saka-benefits.jpg",
+   "lesson": "A shape replaces a letter and then becomes the shape of the page. Lacquer red, bone, black, nothing else."
+  }
+ ],
+ "colour": [
+  {
+   "site": "PP Neue Montreal",
+   "url": "https://neuemontreal.com",
+   "award": "Awwwards Site of the Day, 13 July 2026",
+   "picture": ".cache/bar/refs/nm-bands.jpg",
+   "lesson": "Black, violet, orange, blue and green collide on tilted bands and still belong together: equal strength, black holds them."
+  },
+  {
+   "site": "Shopify Renaissance Edition",
+   "url": "https://www.shopify.com/editions/winter2026",
+   "award": "Awwwards Site of the Month, February 2026",
+   "picture": ".cache/bar/refs/shopify-hero.jpg",
+   "lesson": "One shocking pink inside a dark green and brown painting. The colour is chosen against its neighbours."
+  },
+  {
+   "site": "ERA Residence",
+   "url": "https://www.era-residence.com",
+   "award": "Awwwards Site of the Month, August 2026",
+   "picture": ".cache/bar/refs/era-flowers.jpg",
+   "lesson": "Magenta flowers cut out by hand break the edges of the pictures. The mix: bone, navy, one hot colour from nature."
+  },
+  {
+   "site": "SAKAZUKI",
+   "url": "https://sakazuki.io",
+   "award": "Awwwards Site of the Day, 14 June 2026",
+   "picture": ".cache/bar/refs/saka-benefits.jpg",
+   "lesson": "A shape replaces a letter and then becomes the shape of the page. Lacquer red, bone, black, nothing else."
+  },
+  {
+   "site": "Bruno Simon",
+   "url": "https://bruno-simon.com",
+   "award": "Awwwards Site of the Month, January 2026",
+   "picture": ".cache/bar/refs/bruno-dusk.jpg",
+   "lesson": "Pink trees against near-black, orange ground, one white rim of light. Every colour is there because of the light."
+  }
+ ],
+ "materials": [
+  {
+   "site": "Oryzo",
+   "url": "https://oryzo.ai",
+   "award": "Awwwards Site of the Month, April 2026",
+   "picture": ".cache/bar/refs/oryzo-desk.jpg",
+   "lesson": "You can feel the cork, the mat and the wood. One light, real contact shadows, objects cropped by the frame, one huge word."
+  },
+  {
+   "site": "Oryzo",
+   "url": "https://oryzo.ai",
+   "award": "Awwwards Site of the Month, April 2026",
+   "picture": ".cache/bar/refs/oryzo-object.jpg",
+   "lesson": "One small thing lit like a jewel, and the courage to leave the rest dark. Grain visible, edges catch light."
+  },
+  {
+   "site": "Igloo",
+   "url": "https://www.igloo.inc",
+   "award": null,
+   "picture": ".cache/bar/refs/igloo-rock.jpg",
+   "lesson": "One rock with every chip and edge visible, hanging in empty air."
+  },
+  {
+   "site": "Stripe Press",
+   "url": "https://press.stripe.com",
+   "award": null,
+   "picture": ".cache/bar/refs/press-book.jpg",
+   "lesson": "A real cloth-bound book leans out of an engraving. Olive, gold and stone."
+  },
+  {
+   "site": "Teenage Engineering",
+   "url": "https://teenage.engineering/products",
+   "award": null,
+   "picture": ".cache/bar/refs/te-tiles.jpg",
+   "lesson": "Hardware shot flat on plain colour. Grey, copper, one red machine: the mix does the selling."
+  }
+ ],
+ "backgrounds": [
+  {
+   "site": "Why Zero",
+   "url": "https://why.zero.university",
+   "award": "Awwwards Site of the Month, September 2026",
+   "picture": ".cache/bar/refs/zero-water.jpg",
+   "lesson": "Sea foam that looks filmed. The pointer opens it like a finger in milk."
+  },
+  {
+   "site": "Igloo",
+   "url": "https://www.igloo.inc",
+   "award": null,
+   "picture": ".cache/bar/refs/igloo-hill.jpg",
+   "lesson": "Ice blocks with weight on a hill in fog. Rough stone, soft air, light from inside."
+  },
+  {
+   "site": "Daylight",
+   "url": "https://daylightcomputer.com",
+   "award": "Awwwards Site of the Day, 18 June 2024",
+   "picture": ".cache/bar/refs/daylight-light.jpg",
+   "lesson": "Real blind shadows on peach. The background is only light, and it is enough."
+  },
+  {
+   "site": "Aether 1",
+   "url": "https://www.aether1.ai",
+   "award": "Awwwards Site of the Day, 14 August 2025",
+   "picture": ".cache/bar/refs/aether-rings.jpg",
+   "lesson": "The background shows sound. It means something, and it moves with the product."
+  },
+  {
+   "site": "100 Years Without Monet",
+   "url": "https://100yearsmonet.com",
+   "award": "Awwwards Site of the Day, 6 December 2026",
+   "picture": ".cache/bar/refs/monet.jpg",
+   "lesson": "Numerals as architecture above a real door. Pale gold on dark leaves; type and picture share one light."
+  }
+ ],
+ "layout": [
+  {
+   "site": "Lando Norris",
+   "url": "https://landonorris.com",
+   "award": null,
+   "picture": ".cache/bar/refs/lando-split.jpg",
+   "lesson": "Helmet left, face right, words where they meet. The layout is the idea."
+  },
+  {
+   "site": "ERA Residence",
+   "url": "https://www.era-residence.com",
+   "award": "Awwwards Site of the Month, August 2026",
+   "picture": ".cache/bar/refs/era-ground.jpg",
+   "lesson": "Headline runs off the screen, picture and small facts hang from it. Powder blue and navy, one warm picture."
+  },
+  {
+   "site": "PP Neue Montreal",
+   "url": "https://neuemontreal.com",
+   "award": "Awwwards Site of the Day, 13 July 2026",
+   "picture": ".cache/bar/refs/nm-poster.jpg",
+   "lesson": "Heavy black type on bone above a sky-blue sheet with orange type cropped by the screen."
+  },
+  {
+   "site": "Lama Lama",
+   "url": "https://lamalama.com",
+   "award": "Awwwards Site of the Month, July 2026",
+   "picture": ".cache/bar/refs/lama-list.jpg",
+   "lesson": "A plain list becomes a wall of work: names left, pictures running off the right edge, one text size."
+  },
+  {
+   "site": "Stripe Press",
+   "url": "https://press.stripe.com",
+   "award": null,
+   "picture": ".cache/bar/refs/press-shelf.jpg",
+   "lesson": "Books on a shelf that you push through by hand. The spines are the interface."
+  }
+ ],
+ "sections": [
+  {
+   "site": "Oryzo",
+   "url": "https://oryzo.ai",
+   "award": "Awwwards Site of the Month, April 2026",
+   "picture": ".cache/bar/refs/oryzo-desk.jpg",
+   "lesson": "You can feel the cork, the mat and the wood. One light, real contact shadows, objects cropped by the frame, one huge word."
+  },
+  {
+   "site": "PP Neue Montreal",
+   "url": "https://neuemontreal.com",
+   "award": "Awwwards Site of the Day, 13 July 2026",
+   "picture": ".cache/bar/refs/nm-hero.jpg",
+   "lesson": "Red-orange, black and one small sky-blue photograph. Three things, exact alignment, no decoration."
+  },
+  {
+   "site": "Shopify Renaissance Edition",
+   "url": "https://www.shopify.com/editions/winter2026",
+   "award": "Awwwards Site of the Month, February 2026",
+   "picture": ".cache/bar/refs/shopify-online.jpg",
+   "lesson": "Huge grotesque set straight on a painting, with one italic swash letter as the only ornament."
+  },
+  {
+   "site": "Daylight",
+   "url": "https://daylightcomputer.com",
+   "award": "Awwwards Site of the Day, 18 June 2024",
+   "picture": ".cache/bar/refs/daylight-buy.jpg",
+   "lesson": "Every choice for buying in one calm column: price, amount, one orange button, no doubt what to press."
+  },
+  {
+   "site": "Daddy Yankee",
+   "url": "https://daddyyankee.com",
+   "award": "Awwwards Site of the Day, 1 December 2026",
+   "picture": ".cache/bar/refs/yankee.jpg",
+   "lesson": "Cobalt, bone and black, a cut-out portrait overlapping letters drawn for this page only."
+  }
+ ],
+ "navigation": [
+  {
+   "site": "Stripe Press",
+   "url": "https://press.stripe.com",
+   "award": null,
+   "picture": ".cache/bar/refs/press-shelf.jpg",
+   "lesson": "Books on a shelf that you push through by hand. The spines are the interface."
+  },
+  {
+   "site": "Teenage Engineering",
+   "url": "https://teenage.engineering/products",
+   "award": null,
+   "picture": ".cache/bar/refs/te-remote.jpg",
+   "lesson": "Keys you want to press: exact spacing, one red dot, soft moulded light."
+  },
+  {
+   "site": "Shopify Renaissance Edition",
+   "url": "https://www.shopify.com/editions/winter2026",
+   "award": "Awwwards Site of the Month, February 2026",
+   "picture": ".cache/bar/refs/shopify-online.jpg",
+   "lesson": "Huge grotesque set straight on a painting, with one italic swash letter as the only ornament."
+  },
+  {
+   "site": "SAKAZUKI",
+   "url": "https://sakazuki.io",
+   "award": "Awwwards Site of the Day, 14 June 2026",
+   "picture": ".cache/bar/refs/saka-benefits.jpg",
+   "lesson": "A shape replaces a letter and then becomes the shape of the page. Lacquer red, bone, black, nothing else."
+  },
+  {
+   "site": "Linear",
+   "url": "https://linear.app",
+   "award": null,
+   "picture": ".cache/bar/refs/linear-ui.jpg",
+   "lesson": "Tiny controls drawn to the half pixel: one weight of line, one radius, one brightness step at a time."
+  }
+ ],
+ "controls": [
+  {
+   "site": "Teenage Engineering",
+   "url": "https://teenage.engineering/products",
+   "award": null,
+   "picture": ".cache/bar/refs/te-remote.jpg",
+   "lesson": "Keys you want to press: exact spacing, one red dot, soft moulded light."
+  },
+  {
+   "site": "Teenage Engineering",
+   "url": "https://teenage.engineering/products",
+   "award": null,
+   "picture": ".cache/bar/refs/te-tiles.jpg",
+   "lesson": "Hardware shot flat on plain colour. Grey, copper, one red machine: the mix does the selling."
+  },
+  {
+   "site": "Linear",
+   "url": "https://linear.app",
+   "award": null,
+   "picture": ".cache/bar/refs/linear-ui.jpg",
+   "lesson": "Tiny controls drawn to the half pixel: one weight of line, one radius, one brightness step at a time."
+  },
+  {
+   "site": "Daylight",
+   "url": "https://daylightcomputer.com",
+   "award": "Awwwards Site of the Day, 18 June 2024",
+   "picture": ".cache/bar/refs/daylight-buy.jpg",
+   "lesson": "Every choice for buying in one calm column: price, amount, one orange button, no doubt what to press."
+  },
+  {
+   "site": "Stripe Press",
+   "url": "https://press.stripe.com",
+   "award": null,
+   "picture": ".cache/bar/refs/press-shelf.jpg",
+   "lesson": "Books on a shelf that you push through by hand. The spines are the interface."
+  }
+ ],
+ "imagery": [
+  {
+   "site": "Shopify Renaissance Edition",
+   "url": "https://www.shopify.com/editions/winter2026",
+   "award": "Awwwards Site of the Month, February 2026",
+   "picture": ".cache/bar/refs/shopify-hero.jpg",
+   "lesson": "One shocking pink inside a dark green and brown painting. The colour is chosen against its neighbours."
+  },
+  {
+   "site": "Oryzo",
+   "url": "https://oryzo.ai",
+   "award": "Awwwards Site of the Month, April 2026",
+   "picture": ".cache/bar/refs/oryzo-desk.jpg",
+   "lesson": "You can feel the cork, the mat and the wood. One light, real contact shadows, objects cropped by the frame, one huge word."
+  },
+  {
+   "site": "ERA Residence",
+   "url": "https://www.era-residence.com",
+   "award": "Awwwards Site of the Month, August 2026",
+   "picture": ".cache/bar/refs/era-flowers.jpg",
+   "lesson": "Magenta flowers cut out by hand break the edges of the pictures. The mix: bone, navy, one hot colour from nature."
+  },
+  {
+   "site": "Teenage Engineering",
+   "url": "https://teenage.engineering/products",
+   "award": null,
+   "picture": ".cache/bar/refs/te-objects.jpg",
+   "lesson": "Three small machines on wooden blocks in the dark. Nothing else on the page."
+  },
+  {
+   "site": "Lusion",
+   "url": "https://lusion.co",
+   "award": null,
+   "picture": ".cache/bar/refs/lusion-work.jpg",
+   "lesson": "Each picture is a finished world. The layout gets out of the way."
+  }
+ ],
+ "effects": [
+  {
+   "site": "Igloo",
+   "url": "https://www.igloo.inc",
+   "award": null,
+   "picture": ".cache/bar/refs/igloo-lens.jpg",
+   "lesson": "The world bends through ice: colour splits at the edges only, like a real lens."
+  },
+  {
+   "site": "Oryzo",
+   "url": "https://oryzo.ai",
+   "award": "Awwwards Site of the Month, April 2026",
+   "picture": ".cache/bar/refs/oryzo-flare.jpg",
+   "lesson": "An effect used once, at the edge, as an answer to the visitor, then gone."
+  },
+  {
+   "site": "Shopify Renaissance Edition",
+   "url": "https://www.shopify.com/editions/winter2026",
+   "award": "Awwwards Site of the Month, February 2026",
+   "picture": ".cache/bar/refs/shopify-torn.jpg",
+   "lesson": "A torn edge with real fibres joins two worlds. It is a picture of paper, not a wavy line."
+  },
+  {
+   "site": "Why Zero",
+   "url": "https://why.zero.university",
+   "award": "Awwwards Site of the Month, September 2026",
+   "picture": ".cache/bar/refs/zero-water.jpg",
+   "lesson": "Sea foam that looks filmed. The pointer opens it like a finger in milk."
+  },
+  {
+   "site": "Lusion",
+   "url": "https://lusion.co",
+   "award": null,
+   "picture": ".cache/bar/refs/lusion-bend.jpg",
+   "lesson": "A film bends like a sheet in the wind as it arrives, then lies flat. Movement with mass."
+  }
+ ],
+ "motion": [
+  {
+   "site": "Lusion",
+   "url": "https://lusion.co",
+   "award": null,
+   "picture": ".cache/bar/refs/lusion-bend.jpg",
+   "lesson": "A film bends like a sheet in the wind as it arrives, then lies flat. Movement with mass."
+  },
+  {
+   "site": "Oryzo",
+   "url": "https://oryzo.ai",
+   "award": "Awwwards Site of the Month, April 2026",
+   "picture": ".cache/bar/refs/oryzo-wearable.jpg",
+   "lesson": "A word bigger than the screen moves in front of and behind a real object. Scale does the talking."
+  },
+  {
+   "site": "Stripe Press",
+   "url": "https://press.stripe.com",
+   "award": null,
+   "picture": ".cache/bar/refs/press-shelf.jpg",
+   "lesson": "Books on a shelf that you push through by hand. The spines are the interface."
+  },
+  {
+   "site": "Aether 1",
+   "url": "https://www.aether1.ai",
+   "award": "Awwwards Site of the Day, 14 August 2025",
+   "picture": ".cache/bar/refs/aether-object.jpg",
+   "lesson": "Glass, rubber and light on one object. Rim light separates it from a dark ground."
+  },
+  {
+   "site": "SAKAZUKI",
+   "url": "https://sakazuki.io",
+   "award": "Awwwards Site of the Day, 14 June 2026",
+   "picture": ".cache/bar/refs/saka-hero.jpg",
+   "lesson": "Copper light so close it is almost abstract, white type sits in the calm part of it."
+  }
+ ],
+ "interaction": [
+  {
+   "site": "Stripe Press",
+   "url": "https://press.stripe.com",
+   "award": null,
+   "picture": ".cache/bar/refs/press-shelf.jpg",
+   "lesson": "Books on a shelf that you push through by hand. The spines are the interface."
+  },
+  {
+   "site": "Why Zero",
+   "url": "https://why.zero.university",
+   "award": "Awwwards Site of the Month, September 2026",
+   "picture": ".cache/bar/refs/zero-water.jpg",
+   "lesson": "Sea foam that looks filmed. The pointer opens it like a finger in milk."
+  },
+  {
+   "site": "Lusion",
+   "url": "https://lusion.co",
+   "award": null,
+   "picture": ".cache/bar/refs/lusion-bend.jpg",
+   "lesson": "A film bends like a sheet in the wind as it arrives, then lies flat. Movement with mass."
+  },
+  {
+   "site": "Rauno Freiberg, Craft",
+   "url": "https://rauno.me/craft",
+   "award": null,
+   "picture": ".cache/bar/refs/rauno.jpg",
+   "lesson": "Small interface studies, each about one behaviour done to the end."
+  },
+  {
+   "site": "Bruno Simon",
+   "url": "https://bruno-simon.com",
+   "award": "Awwwards Site of the Month, January 2026",
+   "picture": ".cache/bar/refs/bruno-night.jpg",
+   "lesson": "A toy world lit like a film set: one warm lamp against violet night."
+  }
+ ]
+}

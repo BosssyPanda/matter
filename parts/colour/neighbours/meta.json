@@ -1,0 +1,58 @@
+{
+  "slug": "neighbours",
+  "name": "Neighbours",
+  "library": "colour",
+  "links": ["materials", "interaction"],
+  "line": "One strip of paint runs across two painted walls. It is the same colour on both, and still looks like two.",
+  "why": "A colour is judged by what sits beside it. Slide the board away and the strip proves it: one hex value, read off both ends.",
+  "meantToBe": [
+    "The strip is one flat colour from end to end, and its hex is read off the pixels at both ends and printed there",
+    "With the board over the join most people would swear the two halves of the strip are different colours",
+    "Five pairs of walls, each chosen for one strong effect, and each wall gets one plain line about what it does to the strip",
+    "The pine board is heavy: it follows the hand late, slides, and settles once. Arrow keys move it the same way",
+    "Any three colours of your own can be tried, and the words under the walls are worked out from the colours chosen"
+  ],
+  "fit": "fill",
+  "size": { "w": 9, "h": 6 },
+  "stage": { "bg": "#3e1c66", "ink": "#f1e8d6" },
+  "settle": 1100,
+  "demoMs": 2700,
+  "fonts": ["Familjen Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Heading", "type": "text", "default": "One strip, two walls.", "target": "text" },
+    { "key": "left", "label": "Left wall", "type": "color", "default": "#3b1a66", "target": "js" },
+    { "key": "strip", "label": "Strip", "type": "color", "default": "#7d772e", "target": "js" },
+    { "key": "right", "label": "Right wall", "type": "color", "default": "#d9a51f", "target": "js" },
+    { "key": "board", "label": "Board", "type": "range", "min": -100, "max": 100, "step": 1, "default": 0, "target": "js" },
+    { "key": "brush", "label": "Brush marks", "type": "range", "min": 0, "max": 100, "step": 5, "default": 80, "unit": "%", "target": "js" }
+  ],
+  "demo": [{ "drag": [".mt-neighbours__board", [-330, 0]], "ms": 900 }, { "wait": 250 }, { "drag": [".mt-neighbours__board", [330, 0]], "ms": 900 }],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{left}",
+      "--mt-surface": "{right}",
+      "--mt-accent": "{strip}",
+      "--mt-ink": "oklch(from {left} clamp(0.12, (0.64 - l) * 100000, 0.96) calc(c * 0.35) h)",
+      "--mt-ink-2": "oklch(from {left} clamp(0.2, (0.64 - l) * 100000, 0.84) calc(c * 0.5) h)",
+      "--mt-on-accent": "oklch(from {strip} clamp(0.12, (0.62 - l) * 100000, 0.96) calc(c * 0.35) h)",
+      "--mt-line": "oklch(from {left} clamp(0.12, (0.64 - l) * 100000, 0.96) calc(c * 0.4) h)",
+      "--mt-focus": "{right}"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Violet and mustard sit nearly opposite each other, one cold and dark, one warm and light. The olive strip is the quiet value between them, so each wall pushes it a different way. Amounts: walls 69 per cent (31 violet, 38 mustard), pine 14, strip 11, ink and paper cards 6.",
+    "feeling": "Dry, a little sour and very still, like a decorator's sample board seen in low sun. The strip never shouts: the walls do the talking.",
+    "fits": "Anything that sells a choice between two things: paint, fabric, a before and after, a price, a room."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: colour catalogues list swatches, and none of them lets a visitor see one colour change under two neighbours and then check the value."
+  },
+  "views": {
+    "standout": "The hex is read from the rendered pixels at both ends of the strip, so the proof is a measurement and not a caption.",
+    "pattern": null
+  }
+}

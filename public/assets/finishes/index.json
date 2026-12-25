@@ -1,0 +1,184 @@
+[
+ {
+  "name": "basalt",
+  "label": "Basalt",
+  "color": "#252729",
+  "ink": "#f4f5f2",
+  "contrast": 13.7,
+  "library": "typography",
+  "tile": "/assets/finishes/basalt.webp",
+  "map": {
+   "color": "/assets/finishes/basalt-color.webp",
+   "normal": "/assets/finishes/basalt-normal.webp",
+   "rough": "/assets/finishes/basalt-rough.webp"
+  }
+ },
+ {
+  "name": "signal-red-enamel",
+  "label": "Signal red enamel",
+  "color": "#de2a17",
+  "ink": "#f4f5f2",
+  "contrast": 4.31,
+  "library": "colour",
+  "tile": "/assets/finishes/signal-red-enamel.webp",
+  "map": {
+   "color": "/assets/finishes/signal-red-enamel-color.webp",
+   "normal": "/assets/finishes/signal-red-enamel-normal.webp",
+   "rough": "/assets/finishes/signal-red-enamel-rough.webp"
+  }
+ },
+ {
+  "name": "brushed-steel",
+  "label": "Brushed steel",
+  "color": "#a4a9ac",
+  "ink": "#101112",
+  "contrast": 7.97,
+  "library": "layout",
+  "tile": "/assets/finishes/brushed-steel.webp",
+  "map": {
+   "color": "/assets/finishes/brushed-steel-color.webp",
+   "normal": "/assets/finishes/brushed-steel-normal.webp",
+   "rough": "/assets/finishes/brushed-steel-rough.webp"
+  }
+ },
+ {
+  "name": "pale-granite",
+  "label": "Pale granite",
+  "color": "#b7b9b6",
+  "ink": "#101112",
+  "contrast": 9.57,
+  "library": "materials",
+  "tile": "/assets/finishes/pale-granite.webp",
+  "map": {
+   "color": "/assets/finishes/pale-granite-color.webp",
+   "normal": "/assets/finishes/pale-granite-normal.webp",
+   "rough": "/assets/finishes/pale-granite-rough.webp"
+  }
+ },
+ {
+  "name": "bottle-green-glass",
+  "label": "Bottle-green glass",
+  "color": "#0f5a40",
+  "ink": "#f4f5f2",
+  "contrast": 7.51,
+  "library": "imagery",
+  "tile": "/assets/finishes/bottle-green-glass.webp",
+  "map": {
+   "color": "/assets/finishes/bottle-green-glass-color.webp",
+   "normal": "/assets/finishes/bottle-green-glass-normal.webp",
+   "rough": "/assets/finishes/bottle-green-glass-rough.webp"
+  }
+ },
+ {
+  "name": "terrazzo",
+  "label": "Terrazzo",
+  "color": "#b8aea3",
+  "ink": "#101112",
+  "contrast": 8.66,
+  "library": "backgrounds",
+  "tile": "/assets/finishes/terrazzo.webp",
+  "map": {
+   "color": "/assets/finishes/terrazzo-color.webp",
+   "normal": "/assets/finishes/terrazzo-normal.webp",
+   "rough": "/assets/finishes/terrazzo-rough.webp"
+  }
+ },
+ {
+  "name": "smoked-glass",
+  "label": "Smoked glass",
+  "color": "#101317",
+  "ink": "#f4f5f2",
+  "contrast": 17.02,
+  "library": "effects",
+  "tile": "/assets/finishes/smoked-glass.webp",
+  "map": {
+   "color": "/assets/finishes/smoked-glass-color.webp",
+   "normal": "/assets/finishes/smoked-glass-normal.webp",
+   "rough": "/assets/finishes/smoked-glass-rough.webp"
+  }
+ },
+ {
+  "name": "black-rubber",
+  "label": "Black rubber",
+  "color": "#131515",
+  "ink": "#f4f5f2",
+  "contrast": 16.75,
+  "library": "ui-components",
+  "tile": "/assets/finishes/black-rubber.webp",
+  "map": {
+   "color": "/assets/finishes/black-rubber-color.webp",
+   "normal": "/assets/finishes/black-rubber-normal.webp",
+   "rough": "/assets/finishes/black-rubber-rough.webp"
+  }
+ },
+ {
+  "name": "cobalt-enamel",
+  "label": "Cobalt enamel",
+  "color": "#1437c8",
+  "ink": "#f4f5f2",
+  "contrast": 7.96,
+  "library": "motion",
+  "tile": "/assets/finishes/cobalt-enamel.webp",
+  "map": {
+   "color": "/assets/finishes/cobalt-enamel-color.webp",
+   "normal": "/assets/finishes/cobalt-enamel-normal.webp",
+   "rough": "/assets/finishes/cobalt-enamel-rough.webp"
+  }
+ },
+ {
+  "name": "oxide-rubber",
+  "label": "Oxide rubber",
+  "color": "#8e3324",
+  "ink": "#f4f5f2",
+  "contrast": 7.24,
+  "library": "interaction",
+  "tile": "/assets/finishes/oxide-rubber.webp",
+  "map": {
+   "color": "/assets/finishes/oxide-rubber-color.webp",
+   "normal": "/assets/finishes/oxide-rubber-normal.webp",
+   "rough": "/assets/finishes/oxide-rubber-rough.webp"
+  }
+ },
+ {
+  "name": "weathered-steel",
+  "label": "Weathered steel",
+  "color": "#794326",
+  "ink": "#f4f5f2",
+  "contrast": 7.26,
+  "library": "art-direction",
+  "tile": "/assets/finishes/weathered-steel.webp",
+  "map": {
+   "color": "/assets/finishes/weathered-steel-color.webp",
+   "normal": "/assets/finishes/weathered-steel-normal.webp",
+   "rough": "/assets/finishes/weathered-steel-rough.webp"
+  }
+ },
+ {
+  "name": "galvanised-steel",
+  "label": "Galvanised steel",
+  "color": "#9ba3a6",
+  "ink": "#101112",
+  "contrast": 7.37,
+  "library": "usability",
+  "tile": "/assets/finishes/galvanised-steel.webp",
+  "map": {
+   "color": "/assets/finishes/galvanised-steel-color.webp",
+   "normal": "/assets/finishes/galvanised-steel-normal.webp",
+   "rough": "/assets/finishes/galvanised-steel-rough.webp"
+  }
+ },
+ {
+  "name": "concrete",
+  "label": "Concrete",
+  "color": "#c9ccca",
+  "ink": "#101112",
+  "contrast": 11.68,
+  "library": "floor",
+  "tile": "/assets/finishes/concrete.webp",
+  "map": {
+   "color": "/assets/finishes/concrete-color.webp",
+   "normal": "/assets/finishes/concrete-normal.webp",
+   "rough": "/assets/finishes/concrete-rough.webp"
+  }
+ }
+]

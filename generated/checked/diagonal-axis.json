@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "score": 8.4,
+  "comparedWith": [
+    "Lando Norris",
+    "ERA Residence",
+    "PP Neue Montreal",
+    "Lama Lama",
+    "Stripe Press"
+  ],
+  "closest": "PP Neue Montreal",
+  "failed": [],
+  "why": "The whole page hangs on one tilted bar: a black word as big as the block, a ruler, a cut-out picture and the button, all at one angle. Drag the red circle and everything turns with it and is fitted to the block again. A click on the circle or the button swings the page over and lets it settle.",
+  "open": [
+    "In tall narrow blocks the picture, the text and the button are left out so that no letter goes under 14 pixels",
+    "Only the stacked blocks have a hand-traced cut; other pictures get a rectangle with two corners cut off"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

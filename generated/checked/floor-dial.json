@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "score": 8.5,
+  "comparedWith": [
+    "Stripe Press",
+    "Teenage Engineering",
+    "Shopify Renaissance Edition",
+    "SAKAZUKI",
+    "Linear"
+  ],
+  "closest": "Teenage Engineering",
+  "failed": [],
+  "why": "A lift's floor dial in turned brass on real veined marble: bow-tie light on the metal, raised numerals, a lamp behind the rays, a counterweighted arrow that starts late and settles once. Across a website it becomes a marble lintel with the name and the current page on two brass plates, and the marble takes the page's own colour.",
+  "open": [
+    "Five names at most: a website with six links needs another menu",
+    "At 360 wide the names along the arc are left out; the plate below still says where you are",
+    "On very pale marble the brass plates cast little shadow",
+    "The code is about 50 KB"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

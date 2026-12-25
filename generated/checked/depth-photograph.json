@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 8.2,
+ "comparedWith": [
+  "Shopify Renaissance Edition",
+  "Oryzo",
+  "ERA Residence",
+  "Teenage Engineering",
+  "Lusion"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "A photograph sunk behind a lacquered frame. Lean over it with the mouse and the near things slide past the far ones by their true distance; hold it and they step further apart.",
+ "open": [
+  "Only pictures with a depth map lean like this; any other photograph moves as one sheet",
+  "Pictures full of thin things (the arcade, pebbles) lean less, because their edges would tear"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

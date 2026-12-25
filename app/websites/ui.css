@@ -1,0 +1,18 @@
+/* Keys and plates shared by /websites and /connect. Class names start with w or ws or cn so nothing of the other pages is touched. */
+@property --high { syntax: "<number>"; inherits: true; initial-value: 40; }
+.wk { --high: var(--rest, 14); cursor: pointer; display: inline-grid; place-items: center; min-height: 40px; padding: 7px 16px 8px; font-size: 16px; font-weight: 800; font-stretch: 118%; line-height: 1.1; white-space: nowrap; border-radius: 4px; transition: --high 150ms ease-in, translate 150ms ease-in; }
+.wk:hover { --high: calc(var(--rest, 14) + 6); translate: -3px -3px; transition-duration: 90ms; transition-timing-function: ease-out; }
+.wk:active, .wk[aria-pressed="true"] { --high: 4; translate: 4px 4px; transition-duration: 60ms; }
+.wk[aria-pressed="true"]::after { border: 3px solid var(--focus); border-image: none; border-radius: 5px; }
+.wk:disabled { opacity: .5; cursor: default; --high: 6; translate: none; }
+.wk .face { border-radius: 4px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* A line of words cut into the floor. */
+.wcut { color: rgb(44 49 52 / .8); filter: url(#carve); }
+@media (prefers-reduced-motion: reduce) { .wk, .wk:hover, .wk:active { transition: none; } }
+.wsite { position: absolute; inset: 0; overflow: hidden; background: #c9ccc9; }
+.wsite iframe { position: absolute; left: 0; top: 0; border: 0; display: block; transform-origin: 0 0; background: #c9ccc9; }
+.ws-fx { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
+.ws-fx i { position: absolute; border-radius: 1px; }
+.ws-pwin { position: absolute; inset: 3px; overflow: hidden; }
+.ws-pwin iframe { position: absolute; border: 0; display: block; transform-origin: 0 0; }

@@ -1,0 +1,70 @@
+{
+  "slug": "chiselled",
+  "name": "Chiselled inscription",
+  "library": "type",
+  "links": ["materials", "interaction"],
+  "line": "Your headline cut into real coloured stone with a V-shaped chisel. The sun sits where your pointer is, and a click strikes the chisel again.",
+  "why": "Engraved type usually fakes depth with a shadow. Here every letter is a true V-cut, so the walls swap from white-hot to deep colour as the light crosses, and the stone takes the colour of your page.",
+  "meantToBe": [
+    "The groove is V-shaped: two flat walls meet in a sharp line along the middle of every stroke",
+    "The wall facing the light is nearly white, the other is deep and saturated, and they swap as the light crosses",
+    "Shadows lie only inside the cut, long and hard, with the colour of the stone in them",
+    "The stone is coloured and real: nodules, veins, fossils and pits, grain at two scales, small chips on the edges",
+    "Any words from one to five fill the block, the biggest letters it allows, and stay real text for readers",
+    "A click strikes the chisel once more: dust and chips fly and the letter is a little deeper there"
+  ],
+  "fit": "fill",
+  "size": { "w": 9, "h": 6 },
+  "stage": { "bg": "#a63a2b", "ink": "#fff1e0" },
+  "settle": 2200,
+  "demoMs": 2400,
+  "fonts": ["Gloock", "Literata"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Words (one to five)", "type": "text", "default": "Cut in stone", "target": "text" },
+    { "key": "caption", "label": "Small line", "type": "text", "default": "Light follows your pointer", "target": "text" },
+    { "key": "kind", "label": "Stone", "type": "select", "options": ["Rosso Verona", "Honey travertine"], "default": "Rosso Verona", "target": "js" },
+    { "key": "tint", "label": "Stone colour", "type": "color", "default": "#a63a2b" },
+    { "key": "depth", "label": "Depth of the cut", "type": "range", "min": 40, "max": 160, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "light", "label": "Sun height (low is raking)", "type": "range", "min": 12, "max": 40, "step": 1, "default": 22, "unit": "°", "target": "js" },
+    { "key": "paint", "label": "Paint in the cut", "type": "select", "options": ["Bare", "Red lead", "Gold leaf"], "default": "Bare", "target": "js" }
+  ],
+  "demo": [
+    { "hover": [180, 90] },
+    { "wait": 300 },
+    { "hover": [900, 380] },
+    { "wait": 500 },
+    { "click": [560, 250] },
+    { "wait": 700 }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Gloock\"",
+      "--mt-display-weight": "400",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "0.05em",
+      "--mt-display-case": "uppercase",
+      "--mt-text": "\"Literata\"",
+      "--mt-text-weight": "400"
+    },
+    "layer": false
+  },
+  "worn": { "caption": "" },
+  "preview": {
+    "interactive": true,
+    "title": "Cut in stone, lit by you.",
+    "text": "Every letter is a real V-cut, so the walls change as the light moves. The stone takes whatever colour your page brings.",
+    "action": "Strike it again"
+  },
+  "mix": {
+    "why": "Rosso Verona red carries about two thirds of the picture. Sunlit walls go nearly white with a warm cream edge, shaded walls fall to a deep oxblood that is still red, and a few calcite veins in pale rose stay close to the main colour.",
+    "feeling": "A sunny afternoon on an old church wall: warm, heavy and quiet until the light moves.",
+    "fits": "Restaurants, wineries, studios, galleries and anything meant to be remembered for a long time."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: engraved type on the web is a text shadow on grey. This one cuts a true V-groove into coloured stone, lights it with a raking sun that follows the pointer, and lets a click strike the chisel again."
+  },
+  "views": { "standout": "The cut is real geometry: walls swap between white-hot and deep colour as the sun crosses, with hard shadows inside the groove.", "pattern": null }
+}

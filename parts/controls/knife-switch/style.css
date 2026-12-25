@@ -1,0 +1,147 @@
+.mt-knife-switch {
+  --ground: var(--mt-surface, var(--floor, #1d4a52));
+  --glow: var(--mt-accent, var(--lamp, #ffab45));
+  --focus: var(--mt-focus, #ffe8b0);
+  --shade: color-mix(in oklab, var(--ground) 22%, black);
+  --print: #33241a;
+  --glaze: #e9e0c9;
+  --a: 52;
+  --l0: 0; --l1: 0; --l2: 0; --lit: 0; --fa: 0; --fb: 0; --wx: 0; --wy: 0;
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  aspect-ratio: 1340 / 810;
+  container-type: size;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--print);
+  --day: calc(.62 + .3 * var(--lit));   /* evening until the lamps burn */
+  background: var(--mt-surface-image, none), var(--ground);
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Light on the wall behind the board. It ends inside the part, so no edge shows on the page. */
+.mt-knife-switch__spill {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(48% 50% at 50% 50%, color-mix(in oklab, var(--ground) 72%, black) 0%, transparent 100%);
+}
+.mt-knife-switch__spill::after {
+  content: ""; position: absolute; inset: 0; opacity: var(--lit); mix-blend-mode: plus-lighter;
+  background: radial-gradient(34% 58% at 66% 42%, color-mix(in srgb, var(--glow) 62%, transparent) 0%, color-mix(in srgb, var(--glow) 20%, transparent) 45%, transparent 100%);
+}
+.mt-knife-switch__stage {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 1340 / 810));
+  aspect-ratio: 1340 / 810;
+  container-type: size;
+}
+.mt-knife-switch__rig {
+  --du: calc(100cqw / 1340);
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+.mt-knife-switch__rig img { display: block; position: absolute; max-width: none; pointer-events: none; -webkit-user-drag: none; }
+.mt-knife-switch__bed {
+  position: absolute; left: calc(var(--du) * 45); top: calc(var(--du) * 25); width: calc(var(--du) * 1250); height: calc(var(--du) * 760);
+  border-radius: calc(var(--du) * 30);
+  box-shadow:
+    0 calc(var(--du) * 2) calc(var(--du) * 3) rgb(0 0 0 / .6),
+    calc(var(--du) * 8) calc(var(--du) * 12) calc(var(--du) * 14) calc(var(--du) * -2) color-mix(in srgb, var(--shade) 80%, transparent),
+    calc(var(--du) * 34) calc(var(--du) * 46) calc(var(--du) * 40) calc(var(--du) * -8) color-mix(in srgb, var(--shade) 62%, transparent),
+    calc(var(--du) * 96) calc(var(--du) * 124) calc(var(--du) * 90) calc(var(--du) * -30) color-mix(in srgb, var(--shade) 55%, transparent);
+}
+.mt-knife-switch__base { left: calc(var(--du) * 30); top: calc(var(--du) * 12.667); width: calc(var(--du) * 1280); height: calc(var(--du) * 784.667); }
+.mt-knife-switch__lamp--0 { left: calc(var(--du) * 833); top: calc(var(--du) * 126.667); width: calc(var(--du) * 184); height: calc(var(--du) * 338.667); opacity: var(--l0, 0); }
+.mt-knife-switch__lamp--1 { left: calc(var(--du) * 957.667); top: calc(var(--du) * 126.667); width: calc(var(--du) * 184.667); height: calc(var(--du) * 338.667); opacity: var(--l1, 0); }
+.mt-knife-switch__lamp--2 { left: calc(var(--du) * 1083); top: calc(var(--du) * 126.667); width: calc(var(--du) * 184); height: calc(var(--du) * 338.667); opacity: var(--l2, 0); }
+.mt-knife-switch__bloom {
+  position: absolute; width: calc(var(--du) * 520); height: calc(var(--du) * 520); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--glow) 55%, white) 0%, color-mix(in srgb, var(--glow) 70%, transparent) 14%, color-mix(in srgb, var(--glow) 24%, transparent) 38%, transparent 70%);
+  mix-blend-mode: plus-lighter; opacity: calc(var(--l) * .3);
+}
+.mt-knife-switch__bloom--0 { left: calc(var(--du) * 665); top: calc(var(--du) * 0); --l: var(--l0); }
+.mt-knife-switch__bloom--1 { left: calc(var(--du) * 790); top: calc(var(--du) * 0); --l: var(--l1); }
+.mt-knife-switch__bloom--2 { left: calc(var(--du) * 915); top: calc(var(--du) * 0); --l: var(--l2); }
+/* The evening: cool light from a window at the top left, laid over the board as shade. */
+.mt-knife-switch__dusk {
+  position: absolute; left: calc(var(--du) * 30); top: calc(var(--du) * 12.667); width: calc(var(--du) * 1280); height: calc(var(--du) * 784.667); pointer-events: none;
+  background: linear-gradient(118deg, rgb(204 214 228) 0%, rgb(140 154 176) 42%, rgb(86 100 130) 100%);
+  -webkit-mask: url(/assets/parts/knife-switch/base.webp) 0 0 / 100% 100%; mask: url(/assets/parts/knife-switch/base.webp) 0 0 / 100% 100%;
+  mix-blend-mode: multiply;
+}
+/* The board as its own three lamps light it, and nothing else. */
+.mt-knife-switch__light { left: calc(var(--du) * 30); top: calc(var(--du) * 12.667); width: calc(var(--du) * 1280); height: calc(var(--du) * 784.667); opacity: var(--lit); mix-blend-mode: screen; }
+.mt-knife-switch__cast {
+  position: absolute; left: calc(var(--du) * 45); top: calc(var(--du) * 25); width: calc(var(--du) * 1250); height: calc(var(--du) * 760);
+  border-radius: calc(var(--du) * 30); overflow: hidden; pointer-events: none;
+}
+.mt-knife-switch__shade {
+  position: absolute; left: calc(var(--du) * -45); top: calc(var(--du) * -25); width: calc(var(--du) * 1340); height: calc(var(--du) * 810);
+  filter: brightness(0) blur(var(--b)); opacity: var(--o); translate: calc(var(--du) * 1) 0; 
+}
+.mt-knife-switch__shade--bw { --b: calc(var(--du) * 9); --o: .34; translate: calc(var(--du) * 34) calc(var(--du) * 30); }
+.mt-knife-switch__shade--bt { --b: calc(var(--du) * 2.4); --o: .5; translate: calc(var(--du) * 11) calc(var(--du) * 10); }
+.mt-knife-switch__shade--kw { --b: calc(var(--du) * 15); --o: .32; translate: calc(var(--du) * 74) calc(var(--du) * 66); }
+.mt-knife-switch__shade--kt { --b: calc(var(--du) * 4); --o: .4; translate: calc(var(--du) * 20) calc(var(--du) * 19); }
+.mt-knife-switch__shade--pl { --b: calc(var(--du) * 6); --o: .34; translate: calc(var(--du) * 30) calc(var(--du) * 28); }
+.mt-knife-switch__pivot {
+  position: absolute; left: calc(var(--du) * 200); top: calc(var(--du) * 600); width: 0; height: 0;
+  transform: rotate(calc(var(--a) * -1deg));
+}
+.mt-knife-switch__pivot .mt-knife-switch__blade { position: absolute; left: calc(var(--du) * -45.333); top: calc(var(--du) * -45.333); width: calc(var(--du) * 757.333); height: calc(var(--du) * 90.667); }
+.mt-knife-switch__knobpos { position: absolute; left: calc(var(--du) * 635); top: 0; width: 0; height: 0; transform: rotate(calc(var(--a) * 1deg)); }
+.mt-knife-switch__knobpos .mt-knife-switch__knob { position: absolute; left: calc(var(--du) * -72.333); top: calc(var(--du) * -72); width: calc(var(--du) * 144.667); height: calc(var(--du) * 144); }
+.mt-knife-switch__pivot--handle .mt-knife-switch__knob { filter: drop-shadow(calc(var(--du) * 5) calc(var(--du) * 6) calc(var(--du) * 3) rgb(10 4 0 / .38)) brightness(calc(.7 + var(--lit) * .45)); }
+.mt-knife-switch__pivot--blade .mt-knife-switch__blade { filter: brightness(var(--day)); }
+.mt-knife-switch__warm-blade {
+  position: absolute; left: calc(var(--du) * -45.333); top: calc(var(--du) * -45.333); width: calc(var(--du) * 757.333); height: calc(var(--du) * 90.667); pointer-events: none;
+  background: radial-gradient(circle calc(var(--du) * 620) at calc(var(--du) * var(--wx)) calc(var(--du) * var(--wy)), color-mix(in srgb, var(--glow) 66%, transparent) 0%, color-mix(in srgb, var(--glow) 30%, transparent) 40%, transparent 100%);
+    -webkit-mask: url(/assets/parts/knife-switch/blade.webp) 0 0 / 100% 100%; mask: url(/assets/parts/knife-switch/blade.webp) 0 0 / 100% 100%;
+  mix-blend-mode: plus-lighter; opacity: calc(var(--lit) * .7);
+}
+.mt-knife-switch__plate { position: absolute; transform-origin: 50% 92%; filter: drop-shadow(0 calc(var(--du) * 3) calc(var(--du) * 2) rgb(20 8 0 / .35)) brightness(var(--day)); }
+.mt-knife-switch__rig > .mt-knife-switch__plate--a { left: calc(var(--du) * 570); top: calc(var(--du) * 544.667); width: calc(var(--du) * 136); height: calc(var(--du) * 125.333); transform: scale(calc(1 + var(--fa) * .03), calc(1 + var(--fa) * .075)) translateY(calc(var(--du) * var(--fa) * -2)); }
+.mt-knife-switch__rig > .mt-knife-switch__plate--b { left: calc(var(--du) * 682); top: calc(var(--du) * 544.667); width: calc(var(--du) * 136); height: calc(var(--du) * 125.333); transform: scale(calc(1 + var(--fb) * .03), calc(1 + var(--fb) * .075)) translateY(calc(var(--du) * var(--fb) * -2)); }
+.mt-knife-switch__shade--pl .mt-knife-switch__plate--a { left: calc(var(--du) * 570); top: calc(var(--du) * 544.667); width: calc(var(--du) * 136); height: calc(var(--du) * 125.333); transform: scale(calc(1 + var(--fa) * .03), calc(1 + var(--fa) * .075)); }
+.mt-knife-switch__shade--pl .mt-knife-switch__plate--b { left: calc(var(--du) * 682); top: calc(var(--du) * 544.667); width: calc(var(--du) * 136); height: calc(var(--du) * 125.333); transform: scale(calc(1 + var(--fb) * .03), calc(1 + var(--fb) * .075)); }
+.mt-knife-switch__nut { left: calc(var(--du) * 138); top: calc(var(--du) * 538); width: calc(var(--du) * 124); height: calc(var(--du) * 124); filter: drop-shadow(calc(var(--du) * 7) calc(var(--du) * 8) calc(var(--du) * 3) rgb(10 4 0 / .4)) brightness(var(--day)); }
+.mt-knife-switch__handle {
+  position: absolute; left: calc(var(--du) * -70); width: calc(var(--du) * 800); top: 0; height: max(44px, calc(var(--du) * 112)); translate: 0 -50%;
+  margin: 0; padding: 0; border: 0; border-radius: calc(var(--du) * 30); background: none; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; appearance: none;
+}
+.mt-knife-switch__handle:active { cursor: grabbing; }
+.mt-knife-switch__handle:focus { outline: none; }
+.mt-knife-switch__handle:focus-visible { outline: 3px solid #1a1109; outline-offset: 3px; box-shadow: 0 0 0 6px var(--focus); }
+.mt-knife-switch__title {
+  --fs: 62;
+  position: absolute; left: calc(var(--du) * 150); top: calc(var(--du) * 92); width: calc(var(--du) * 290); height: calc(var(--du) * 104); margin: 0; overflow: hidden;
+  font-family: "Science Gothic", sans-serif; font-weight: 700; font-stretch: 150%; font-size: max(14px, calc(var(--fs) * var(--du)));
+  line-height: 1.06; letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; color: var(--print);
+  mix-blend-mode: multiply; text-shadow: 0 calc(var(--du) * 1.5) 0 rgb(255 255 255 / .45);
+}
+.mt-knife-switch__title[hidden] { display: none; }
+.mt-knife-switch__readout {
+  --fs: 31;
+  position: absolute; left: calc(var(--du) * 292); top: calc(var(--du) * 704); width: calc(var(--du) * 250); height: calc(var(--du) * 60); margin: 0; box-sizing: border-box; display: flex; overflow: hidden;
+  font-family: "Science Gothic", sans-serif; font-weight: 700; font-stretch: 125%; font-size: max(14px, calc(var(--fs) * var(--du))); line-height: 1; letter-spacing: .05em; text-transform: uppercase;
+  border: calc(var(--du) * 3.5) solid var(--print); border-radius: calc(var(--du) * 8); color: var(--print); mix-blend-mode: multiply;
+}
+.mt-knife-switch__word { flex: 1 1 50%; min-width: 0; display: block; box-sizing: border-box; line-height: calc(var(--du) * 53); text-align: center; padding: 0 .1em; overflow: hidden; white-space: nowrap; }
+.mt-knife-switch__word--on { border-left: calc(var(--du) * 3.5) solid var(--print); }
+.mt-knife-switch[data-state="on"] .mt-knife-switch__word--on, .mt-knife-switch[data-state="off"] .mt-knife-switch__word--off { background: var(--print); color: var(--glaze); }
+@container (max-width: 900px) {
+  .mt-knife-switch__word { display: none; }
+  .mt-knife-switch[data-state="off"] .mt-knife-switch__word--off, .mt-knife-switch[data-state="on"] .mt-knife-switch__word--on { display: block; }
+  .mt-knife-switch__word--on { border-left: 0; }
+}
+.mt-knife-switch__spark { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: plus-lighter; }
+.mt-knife-switch__flash {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--fx, 40%) var(--fy, 70%), rgb(240 247 255 / .95) 0%, rgb(170 205 255 / .6) 16%, rgb(80 130 240 / .24) 42%, transparent 74%);
+}

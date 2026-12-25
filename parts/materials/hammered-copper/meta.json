@@ -1,0 +1,63 @@
+{
+  "slug": "hammered-copper",
+  "name": "Hammered copper",
+  "library": "materials",
+  "links": ["interaction", "backgrounds"],
+  "line": "A sheet of copper beaten by hand. Move the lamp over it and each dent flashes by itself; click to strike a new one.",
+  "why": "Hundreds of overlapping flat dents, each lit on its own, with green patina gathering in the low places. Whatever you put on it sits on a smoothed patch, like a name engraved after the hammering.",
+  "meantToBe": [
+    "The marks are overlapping flat dents of three or four sizes with crisp creases where they meet, never a regular bump pattern",
+    "As the lamp moves, each dent flashes separately; there is no single hot spot",
+    "The highlights are copper coloured, never white",
+    "Verdigris gathers in the low places: dent floors, the groove behind the rim, the seam and the feet of the rivets",
+    "Words on the sheet sit on a smoothed patch and stay readable, dark on bright copper or light on a dark ground",
+    "A click strikes a new bright dent that breaks the patina and rings through the sheet"
+  ],
+  "fit": "fill",
+  "size": { "w": 7, "h": 6 },
+  "stage": { "bg": "#2a1a12", "ink": "#f4dcc6" },
+  "settle": 2300,
+  "demoMs": 2600,
+  "fonts": ["Science Gothic", "Kode Mono"],
+  "deps": {},
+  "controls": [
+    { "key": "copper", "label": "Metal", "type": "color", "default": "#b4623a" },
+    { "key": "patina", "label": "Patina", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
+    { "key": "verdigris", "label": "Patina colour", "type": "color", "default": "#4fa08b" },
+    { "key": "size", "label": "Hammer size", "type": "range", "min": 44, "max": 220, "step": 4, "default": 116, "unit": "px", "target": "js" },
+    { "key": "depth", "label": "Depth of marks", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
+    { "key": "polish", "label": "Polish", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
+    { "key": "seam", "label": "Seam and rivets", "type": "toggle", "default": true, "target": "js" }
+  ],
+  "demo": [
+    { "hover": [180, 150] },
+    { "wait": 160 },
+    { "hover": [640, 330] },
+    { "wait": 240 },
+    { "click": [560, 220] },
+    { "wait": 300 },
+    { "click": [330, 400] }
+  ],
+  "slot": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{copper}",
+      "--mt-surface": "{copper}",
+      "--mt-accent": "{verdigris}",
+      "--mt-ink": "oklch(from {copper} clamp(.1, (.45 - l) * 100000, .97) .03 h)",
+      "--mt-ink-2": "oklch(from {copper} clamp(.1, (.45 - l) * 100000, .97) .03 h / .75)",
+      "--mt-on-accent": "#10201b",
+      "--mt-line": "oklch(from {copper} clamp(.1, (.45 - l) * 100000, .97) .03 h / .55)",
+      "--mt-focus": "oklch(from {copper} clamp(.1, (.45 - l) * 100000, .97) .03 h)"
+    },
+    "layer": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: metal surfaces on the web are usually a gradient with noise over it. This one is lit per facet, so it behaves like a sheet you can tilt a lamp over."
+  },
+  "views": {
+    "standout": "Every dent catches the lamp separately; the patina follows the geometry instead of a noise mask.",
+    "pattern": null
+  }
+}

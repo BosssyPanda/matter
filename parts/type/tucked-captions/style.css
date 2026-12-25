@@ -1,0 +1,108 @@
+.mt-tucked-captions {
+  --ground: var(--mt-surface, var(--paper, #350610));
+  --signal: oklch(from var(--mt-accent, var(--letters, #FF5C8A)) calc(l + var(--lift, 0)) c h); /* --lift: a step lighter or darker, set by the script when letters and ground sit too close */
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.16, (.62 - l) * 100000, .94) clamp(.02, calc(c * .5), .06) h));
+  --side: oklch(from var(--signal) calc(l * .7) calc(c * .98) h);
+  --deep: oklch(from var(--signal) calc(l * .34) calc(c * .72) h);
+  --turned: oklch(from var(--signal) calc(l * .74) calc(c * 1.04) h);
+  --rim: oklch(from var(--signal) calc(l + (1 - l) * .62) calc(c * .4) h);
+  --umbra: oklch(from var(--ground) calc(l * .3) c h);
+  --pool: oklch(from var(--ground) calc(l + .05) calc(c * 1.05) h);
+  --far: oklch(from var(--ground) calc(l * clamp(.6, .42 + l * .5, .9)) c h);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  background-color: var(--ground);
+  background-image: var(--mt-surface-image, radial-gradient(125% 150% at 6% -8%, var(--pool), var(--ground) 50%, var(--far)));
+  color: var(--ink);
+  font-family: "Familjen Grotesk", sans-serif;
+  font-weight: 500;
+}
+.mt-tucked-captions__word {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  font-family: "Boldonse", sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 28cqmin, 400px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--signal);
+  pointer-events: none;
+  user-select: none;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 4cqmin;
+}
+.mt-tucked-captions__word[data-built] { display: block; padding: 0; font-size: 0; }
+.mt-tucked-captions__spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  font-size: 16px;
+}
+.mt-tucked-captions__ground,
+.mt-tucked-captions__slabs { position: absolute; inset: 0; }
+.mt-tucked-captions__g,
+.mt-tucked-captions__s {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  font-family: "Boldonse", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  white-space: pre;
+  transform-origin: 0 0;
+}
+.mt-tucked-captions__g { color: transparent; }
+.mt-tucked-captions__s {
+  color: color-mix(in oklab, color-mix(in oklab, var(--signal), var(--turned) calc(var(--dim, 0) * 1%)), white calc(var(--lit, 0) * 1%));
+}
+/* one lamp, top left: it falls across the faces of all letters together */
+.mt-tucked-captions__word[data-built]::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: soft-light;
+  background: radial-gradient(95% 130% at 8% -6%, rgb(255 255 255 / .62), rgb(255 255 255 / 0) 62%), linear-gradient(118deg, rgb(0 0 0 / 0) 42%, rgb(0 0 0 / .5) 100%);
+}
+.mt-tucked-captions__notes { position: absolute; inset: 0; pointer-events: none; }
+.mt-tucked-captions__cap {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-family: "Familjen Grotesk", sans-serif;
+  font-weight: 500;
+  line-height: 1.28;
+  text-align: left;
+  cursor: default;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  clip-path: inset(-10px);
+  transition: clip-path .46s cubic-bezier(.16, .84, .24, 1) var(--d, 0ms);
+}
+.mt-tucked-captions__cap::before { content: ""; position: absolute; inset: -13px; }
+.mt-tucked-captions__cap[data-edge="r"] { text-align: right; }
+.mt-tucked-captions__cap[data-tucked="l"] { clip-path: inset(-10px 100% -10px -10px); }
+.mt-tucked-captions__cap[data-tucked="r"] { clip-path: inset(-10px -10px -10px 100%); }
+.mt-tucked-captions__cap[data-tucked="t"] { clip-path: inset(-10px -10px 100% -10px); }
+.mt-tucked-captions__cap[data-tucked="b"] { clip-path: inset(100% -10px -10px -10px); }
+.mt-tucked-captions__t { display: block; }
+.mt-tucked-captions__cap[data-edge="l"] .mt-tucked-captions__t { border-left: 2px solid var(--signal); padding-left: 9px; }
+.mt-tucked-captions__cap[data-edge="r"] .mt-tucked-captions__t { border-right: 2px solid var(--signal); padding-right: 9px; }
+.mt-tucked-captions__cap[data-edge="t"] .mt-tucked-captions__t { border-top: 2px solid var(--signal); padding-top: 7px; }
+.mt-tucked-captions__cap[data-edge="b"] .mt-tucked-captions__t { border-bottom: 2px solid var(--signal); padding-bottom: 7px; }
+.mt-tucked-captions__cap:focus { outline: none; }
+.mt-tucked-captions__cap:focus-visible { outline: 2px solid var(--signal); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .mt-tucked-captions__cap { transition-duration: .01s; }
+}

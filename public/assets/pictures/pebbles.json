@@ -1,0 +1,22 @@
+{
+  "slug": "pebbles",
+  "file": "/assets/pictures/pebbles.webp",
+  "small": "/assets/pictures/pebbles-800.webp",
+  "depth": "/assets/pictures/pebbles-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "Tightly packed wet beach pebbles in slate, chalk, ochre and rust seen from directly above, with a single pure white stone among them.",
+  "title": "Wet Pebbles",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#6d7070",
+    "#b4b1ac",
+    "#d5d2cb",
+    "#505251",
+    "#90908d"
+  ],
+  "focus": {
+    "x": 0.5,
+    "y": 0.5
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.3,
+ "comparedWith": [
+  "Shopify Renaissance Edition",
+  "Oryzo",
+  "ERA Residence",
+  "Teenage Engineering",
+  "Lusion"
+ ],
+ "closest": "Shopify Renaissance Edition",
+ "failed": [],
+ "why": "A word cut clean through a thick painted board, with one picture running on behind all the letters. The cut walls have real depth and their own shade. Hold the pointer down and the picture pulls back.",
+ "open": [
+  "Long words get small in a low block"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

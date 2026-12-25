@@ -1,0 +1,28 @@
+<div class="mt-enamel-chart">
+  <canvas class="mt-enamel-chart__steel" aria-hidden="true"></canvas>
+  <section class="mt-enamel-chart__board" aria-labelledby="{{uid}}-name">
+    <div class="mt-enamel-chart__chips" role="radiogroup" aria-labelledby="{{uid}}-name"></div>
+    <div class="mt-enamel-chart__plate">
+      <h2 class="mt-enamel-chart__name" id="{{uid}}-name">What goes with what</h2>
+      <p class="mt-enamel-chart__hint">Pick a chip. What goes with it swings out. What fights it sinks back.</p>
+    </div>
+  </section>
+  <div class="mt-enamel-chart__side">
+    <figure class="mt-enamel-chart__sign">
+      <svg class="mt-enamel-chart__shop" viewBox="0 0 300 400" role="img" aria-labelledby="{{uid}}-shoplabel">
+        <title id="{{uid}}-shoplabel">A shopfront painted in the chosen mix</title>
+        <g class="mt-enamel-chart__layers"></g>
+      </svg>
+      <i class="mt-enamel-chart__bolt"></i><i class="mt-enamel-chart__bolt"></i>
+      <figcaption class="mt-enamel-chart__sr">The sign reads <span data-text="title">Paints</span>.</figcaption>
+    </figure>
+    <div class="mt-enamel-chart__readout">
+      <div class="mt-enamel-chart__mixes" role="group" aria-label="Mix"></div>
+      <div class="mt-enamel-chart__strip" aria-hidden="true"></div>
+      <ul class="mt-enamel-chart__amounts"></ul>
+      <p class="mt-enamel-chart__why"></p>
+      <p class="mt-enamel-chart__feel"></p>
+    </div>
+    <p class="mt-enamel-chart__status mt-enamel-chart__sr" role="status" aria-live="polite"></p>
+  </div>
+</div>

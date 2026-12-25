@@ -1,0 +1,61 @@
+/* The look of every page: blocks of real material on sunlit concrete, seen from above. Numbers are in docs/SITE.md. */
+:root { --floor: #c9ccca; --ink: #101112; --pale: #f4f5f2; --focus: #ffc400; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--floor); scroll-behavior: auto; overflow-x: clip; } /* the side of a thick block may stand past the edge, the page never moves sideways */
+body { margin: 0; overflow-x: clip; min-height: 100vh; color: var(--ink); font-family: "Science Gothic", sans-serif; font-stretch: 112%; font-weight: 520; font-size: 17px; line-height: 1.35;
+  background: radial-gradient(120% 900px at 0 0, rgb(255 236 200 / .34), transparent 60%) no-repeat, url(/assets/finishes/concrete.webp) 0 0 / 1100px; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 5px solid var(--focus); outline-offset: 3px; }
+
+/* A block: its finish, its worn edge and the hard shadow that starts at its own edge. --high is its height in px. */
+.block { --high: 40; position: relative; display: block; isolation: isolate; color: var(--ink); text-decoration: none; border: 0; padding: 0; background: none; font: inherit; text-align: left; }
+.block::before { content: ""; position: absolute; z-index: -2; left: 0; top: 0; --s: calc(var(--high) * 1.02px); width: calc(100% + var(--s)); height: calc(100% + var(--s)); background: rgb(0 3 8 / .38); clip-path: polygon(0 0, calc(100% - var(--s)) 0, 100% var(--s), 100% 100%, var(--s) 100%, 0 calc(100% - var(--s))); pointer-events: none; }
+.block > .face { position: absolute; inset: 0; z-index: -1; border-radius: 5px; background: var(--finish) var(--shift, 0 0) / 760px; }
+.block::after { content: ""; position: absolute; inset: 0; border: 8px solid transparent; border-image: var(--edge) 16 / 8px / 0 stretch; pointer-events: none; }
+.dark { color: var(--pale); }
+.cut { text-shadow: -1px -1px 1px rgb(0 0 0 / .42), 1px 1px 0 rgb(255 255 255 / .5); }
+.dark .cut, .dark.cut { text-shadow: -1px -1px 1px rgb(0 0 0 / .65), 1px 1px 0 rgb(255 255 255 / .2); }
+.big { font-weight: 800; font-stretch: 150%; line-height: .92; letter-spacing: -.01em; }
+
+/* The bar on every page (docs/SITE.md, the frame every page shares). */
+.bar { position: relative; z-index: 40; display: flex; align-items: flex-start; gap: 26px; padding: 20px 24px 0; height: 92px; }
+.bar nav { display: flex; gap: 16px; }
+.bar .block { height: 44px; padding: 0 16px; display: grid; align-items: center; font-size: 18px; font-weight: 800; font-stretch: 130%; line-height: 1; white-space: nowrap; }
+.bar .bar-home { width: 164px; }
+.bar-key { transition: transform 90ms ease-out; }
+.bar-key:hover { --high: 22 !important; transform: translate(-4px, -4px); }
+.bar-key:active, .bar-key[aria-current] { transform: translate(10px, 10px); }
+.bar-key[aria-current]::after { border: 3px solid var(--focus); border-image: none; border-radius: 5px; }
+.bar-tools { margin-left: auto; display: flex; gap: 20px; }
+/* a part's page: one step back, its kind, one step on */
+.bar .bar-step { width: 48px; padding: 0; text-align: center; font-size: 22px; font-stretch: 100%; }
+.bar-step:hover, .bar-kind:hover { --high: 22 !important; transform: translate(-4px, -4px); }
+.bar-step, .bar-kind { transition: transform 90ms ease-out; }
+.bar-step:active, .bar-kind:active { transform: translate(8px, 8px); --high: 6 !important; }
+.on-tape { padding: 3px 10px 5px; margin: 0 -8px; border-radius: 3px; background: #121314; color: var(--pale); box-shadow: inset 2px 2px 3px rgb(0 0 0 / .8), 1px 1px 0 rgb(255 255 255 / .35); }
+.bar-line { margin: 0; min-height: 44px; max-width: 640px; display: flex; align-items: center; font-size: clamp(15px, 1.15vw, 17px); font-weight: 800; font-stretch: 125%; line-height: 1.1; color: rgb(38 42 45 / .88); text-shadow: -1px -1px 1px rgb(0 0 0 / .45), 1px 1px 0 rgb(255 255 255 / .6); }
+@media (min-width: 900px) and (max-width: 1380px) { .bar-more { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* Phones: the bar takes as many rows as it needs and the line goes under the keys. */
+@media (max-width: 899px) { .bar { height: auto; flex-wrap: wrap; gap: 14px 16px; padding-bottom: 18px; } .bar nav { flex-wrap: wrap; gap: 8px; width: 100%; } .bar .block { padding: 0 10px; font-size: 15px; } .bar .bar-home { width: 140px; } .bar-line { order: 9; flex: 1 0 100%; height: auto; font-size: 15px; } }
+
+/* Words cut into the floor. */
+.carved { color: rgb(44 49 52 / .74); filter: url(#carve); }
+
+/* A live part, set into a block. --w and --h are its own size, --k how much smaller it is shown: never larger, a wider place gives it more room instead. */
+.live { container-type: inline-size; overflow: hidden; border-radius: 3px; }
+.live > div { --k: min(1, tan(atan2(100cqw, var(--w) * 1px))); position: relative; height: calc(var(--h) * var(--k) * 1px); }
+.live iframe { position: absolute; left: 0; top: 0; width: calc(100cqw / var(--k)); height: calc(var(--h) * 1px); border: 0; transform: scale(var(--k)); transform-origin: 0 0; }
+
+/* A component's own page. */
+.sheet { max-width: 1440px; margin: 0 auto; padding: 24px 24px 120px; }
+.trail { display: flex; gap: 8px; }
+.trail .block { padding: 14px 18px 15px; font-size: 19px; }
+.title { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: end; margin: 54px 0 34px; }
+.title h1 { font-size: clamp(56px, 8.6vw, 128px); margin-left: -4px; overflow-wrap: anywhere; }
+.title p { font-size: 21px; line-height: 1.28; padding-bottom: 8px; }
+.stage { padding: 3px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* very narrow phones: the keys of a part's page stay inside */
+@media (max-width: 479px) { .bar-tools { width: 100%; margin-left: 0; gap: 12px; } .bar .bar-kind { flex: 1; min-width: 0; font-stretch: 100%; } }

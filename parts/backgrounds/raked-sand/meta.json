@@ -1,0 +1,64 @@
+{
+  "slug": "raked-sand",
+  "name": "Raked sand",
+  "library": "backgrounds",
+  "links": ["effects", "materials"],
+  "line": "A raked sand garden seen from above in low morning sun. Your pointer is the rake: five grooves that bend round the stones.",
+  "why": "The light is computed from the shape of every groove, so each ridge, shadow and heap is real relief, and a new stroke really buries the old one.",
+  "meantToBe": [
+    "Every groove has a bright ridge on the sun side and a deep warm shadow on the other",
+    "The pointer rakes five parallel grooves, and a new stroke pushes sand over the old ones",
+    "Rings round each stone run parallel to its outline, and the lines outside bend round them",
+    "Grains of sand catch the light at one pixel, and the sun can be turned",
+    "The smooth button sends one board across the page and leaves the sand level"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#dcb584", "ink": "#24211e" },
+  "settle": 1900,
+  "demoMs": 2400,
+  "fonts": ["Michroma"],
+  "deps": {},
+  "controls": [
+    { "key": "sand", "label": "Sand", "type": "color", "default": "#dcb584" },
+    { "key": "stone", "label": "Stones", "type": "color", "default": "#2a2724" },
+    { "key": "accent", "label": "Persimmon", "type": "color", "default": "#b83a1b" },
+    { "key": "light", "label": "Sun from", "type": "range", "min": 0, "max": 360, "step": 5, "default": 315, "unit": "°", "target": "js" },
+    { "key": "depth", "label": "Groove depth", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
+    { "key": "grooves", "label": "Groove spacing", "type": "range", "min": 60, "max": 160, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "smooth", "label": "Level the sand", "type": "toggle", "default": false, "target": "js", "acts": "motion" }
+  ],
+  "demo": [
+    { "drag": [[220, 470], [560, -150]], "ms": 650 },
+    { "wait": 120 },
+    { "drag": [[900, 120], [-330, 330]], "ms": 600 }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{sand}",
+      "--mt-surface": "{stone}",
+      "--mt-ink": "oklch(from {sand} clamp(.14, calc((.62 - l) * 100), .97) calc(c * .3) h)",
+      "--mt-ink-2": "oklch(from {sand} clamp(.26, calc((.6 - l) * 100), .9) calc(c * .4) h)",
+      "--mt-accent": "{accent}",
+      "--mt-on-accent": "oklch(from {accent} clamp(.14, calc((.7 - l) * 100), .97) calc(c * .25) h)",
+      "--mt-line": "oklch(from {sand} clamp(.14, calc((.62 - l) * 100), .97) calc(c * .3) h)",
+      "--mt-focus": "oklch(from {sand} clamp(.14, calc((.62 - l) * 100), .97) calc(c * .3) h)"
+    },
+    "layer": true
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Raked at first light.",
+    "text": "The stones stay put and everything else is up for negotiation. Run the pointer across and the garden is yours to ruin.",
+    "action": "Book the garden"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: sand and dust backgrounds are usually a photograph with a blur. This one is a height field lit by a low sun, so every stroke you make is real relief with its own shadow."
+  },
+  "views": {
+    "standout": "Relief you can rake: ridges, shadows and heaps are computed, not painted.",
+    "pattern": null
+  }
+}

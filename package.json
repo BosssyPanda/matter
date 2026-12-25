@@ -1,0 +1,39 @@
+{
+  "name": "matter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "registry": "node scripts/build-registry.mjs",
+    "dev": "npm run registry && next dev -H localhost -p 4400",
+    "build": "npm run registry && next build",
+    "start": "next start -H localhost -p 4401",
+    "typecheck": "tsc --noEmit",
+    "test:parts": "node scripts/moving.mjs",
+    "test:pages": "node scripts/smoke.mjs",
+    "test:mix": "node scripts/test-outfit.mjs",
+    "test:connector": "node scripts/test-connector.mjs",
+    "test:copies": "node scripts/test-copies.mjs",
+    "test": "npm run typecheck && npm run test:pages && npm run test:connector && npm run test:mix && npm run test:parts"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "gsap": "^3.15.1",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^6.0.3"
+  }
+}

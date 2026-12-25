@@ -1,0 +1,131 @@
+.mt-last-domino {
+  --ground: var(--mt-surface, #19b5b0);
+  --slab: var(--mt-accent, #c4180f);
+  --bone: var(--mt-on-accent, #f1e9d6);
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.14, (.62 - l) * 100000, .97) .02 h));
+  --focus: var(--mt-focus, var(--ink));
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: var(--mt-surface-image, none) var(--ground);
+  color: var(--words, var(--ink)); /* --words: set by the script when the ink of the page cannot be read on this floor */
+  font-family: "Krona One", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-last-domino__gl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Before the script runs, or without it, the sentence is plain type and the button still works. */
+.mt-last-domino__sentence {
+  position: absolute;
+  left: 6cqi;
+  right: 6cqi;
+  top: 14cqh;
+  margin: 0;
+  font-size: clamp(28px, 7cqi, 96px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--bone);
+}
+.mt-last-domino__answer {
+  position: absolute;
+  left: 6cqi;
+  right: 6cqi;
+  bottom: 18cqh;
+  margin: 0;
+  font-size: clamp(14px, 2cqi, 26px);
+}
+.mt-last-domino[data-live] .mt-last-domino__sentence,
+.mt-last-domino[data-live] .mt-last-domino__answer,
+.mt-last-domino__say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The button is the brass stud: an empty hit area over it, and its words on the floor below. */
+.mt-last-domino__go {
+  position: absolute;
+  left: max(12px, var(--bx, 4cqi));
+  top: calc(var(--cy, 72cqh) - var(--br, 64px) / 2);
+  min-width: var(--br, 64px);
+  min-height: 44px;
+  max-width: min(46cqi, 380px);
+  margin: 0;
+  padding: calc(var(--br, 64px) + min(48px, 7cqh)) 14px 6px 6px; /* the words lie in front of the shadow of the stud */
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.mt-last-domino__go [hidden] { display: none; }
+.mt-last-domino__a,
+.mt-last-domino__b {
+  display: inline;
+  font-size: clamp(14px, 0.7cqi + 10px, 22px);
+  line-height: 1.6;
+  letter-spacing: 0;
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  transition: background-size 220ms cubic-bezier(.2, .8, .2, 1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.mt-last-domino__go:hover .mt-last-domino__a,
+.mt-last-domino__go:hover .mt-last-domino__b { background-size: 100% 5px; }
+.mt-last-domino__go:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; }
+/* Without WebGL: the same row, flat, and a push that lays it down. */
+.mt-last-domino__flat {
+  position: absolute;
+  left: 6cqi;
+  right: 6cqi;
+  top: 22cqh;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2cqi;
+  align-items: flex-end;
+  perspective: 900px;
+}
+.mt-last-domino__flat i {
+  display: block;
+  padding: 3.2cqi 2.4cqi 2.2cqi;
+  border-radius: 6px;
+  background: var(--slab);
+  color: var(--bone);
+  font-style: normal;
+  font-size: clamp(14px, 3cqi, 40px);
+  box-shadow: 18px 14px 0 color-mix(in oklab, var(--ground) 55%, black);
+  transform-origin: 100% 100%;
+  transition: transform 520ms cubic-bezier(.5, 0, .9, .4);
+}
+.mt-last-domino[data-state="down"] .mt-last-domino__flat i { transform: rotateZ(62deg); }
+.mt-last-domino[data-state="down"] .mt-last-domino__flat i:nth-child(2) { transition-delay: 120ms; }
+.mt-last-domino[data-state="down"] .mt-last-domino__flat i:nth-child(3) { transition-delay: 240ms; }
+.mt-last-domino[data-state="down"] .mt-last-domino__flat i:nth-child(4) { transition-delay: 360ms; }
+.mt-last-domino[data-state="down"] .mt-last-domino__flat i:nth-child(n+5) { transition-delay: 480ms; }
+@media (prefers-reduced-motion: reduce) {
+  .mt-last-domino__a, .mt-last-domino__b, .mt-last-domino__flat i { transition-duration: 1ms; transition-delay: 0s !important; }
+}

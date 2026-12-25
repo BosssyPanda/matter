@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "score": 8.8,
+  "comparedWith": [
+    "Shopify Renaissance Edition",
+    "Oryzo",
+    "ERA Residence",
+    "Teenage Engineering",
+    "Lusion"
+  ],
+  "closest": "Teenage Engineering",
+  "failed": [],
+  "why": "The picture labels itself: four colours are measured from the photograph and pulled out of it on lines of that very colour, each ending in a solid chip with its name and code. Choose one and the picture flies there on a heavy spring while the little ring grows into the lens. Tried on nine photographs. Your own words and points can replace what it finds.",
+  "open": [
+    "It finds places by colour, not by meaning: on some photographs a chip names a lit piece of table",
+    "Close up the picture is enlarged up to 2.6 times; a fine grain hides that, a larger file would be sharper"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

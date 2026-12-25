@@ -1,0 +1,22 @@
+{
+  "slug": "tube-chair",
+  "file": "/assets/pictures/tube-chair.webp",
+  "small": "/assets/pictures/tube-chair-800.webp",
+  "depth": "/assets/pictures/tube-chair-depth.webp",
+  "width": 1200,
+  "height": 1600,
+  "alt": "A chrome tubular cantilever chair with an oxblood leather sling seat and back, standing against a dusty pink plaster wall under a slanted grid of window light.",
+  "title": "Tube chair",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#e1c2b5",
+    "#dcbdaf",
+    "#894124",
+    "#451910",
+    "#bf8b74"
+  ],
+  "focus": {
+    "x": 0.5,
+    "y": 0.58
+  }
+}

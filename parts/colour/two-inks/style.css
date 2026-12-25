@@ -1,0 +1,146 @@
+.mt-two-inks {
+  --paper: #fffdf8;
+  --deep: #00255f;
+  --a: #ff48b0;
+  --b: #00838a;
+  --o: #00255f;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--a);
+  color: var(--deep);
+  font-family: "Sometype Mono", monospace;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 500;
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-two-inks__print { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 0; }
+.mt-two-inks[data-still] .mt-two-inks__print { display: none; }
+.mt-two-inks__still { position: absolute; inset: 0; display: none; z-index: 0; overflow: hidden; }
+.mt-two-inks[data-still] .mt-two-inks__still { display: block; }
+.mt-two-inks__still i { position: absolute; display: block; background: var(--b); mix-blend-mode: multiply; }
+.mt-two-inks__s1 { right: -6cqmin; bottom: -30cqmin; width: 62cqmin; height: 104cqmin; border-radius: 31cqmin 31cqmin 0 0; }
+.mt-two-inks__s2 { left: 10cqmin; top: 8cqmin; width: 26cqmin; height: 26cqmin; border-radius: 50%; }
+
+/* the sheet is the hand's: it covers the print and is the one thing that can be dragged or moved with the arrow keys */
+.mt-two-inks__sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: grab;
+  touch-action: pan-y;
+  appearance: none;
+}
+.mt-two-inks[data-drag] .mt-two-inks__sheet { cursor: grabbing; }
+.mt-two-inks__sheet:focus { outline: none; }
+.mt-two-inks__sheet:focus-visible { outline: 3px solid var(--deep); outline-offset: -11px; box-shadow: inset 0 0 0 8px var(--paper); }
+
+.mt-two-inks__caption {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  max-width: calc(100cqi - 20px);
+  margin: 0;
+  padding: 6px 10px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--deep);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.mt-two-inks__caption > span { display: inline-block; vertical-align: top; transform-origin: 0 50%; transform: scaleX(var(--sq, 1)); }
+.mt-two-inks__caption:has(> span:empty) { display: none; }
+@container (max-height: 259px) { .mt-two-inks__caption { display: none; } }
+@container (max-width: 699px) { .mt-two-inks__caption { display: none; } }
+
+.mt-two-inks__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mt-two-inks__bar {
+  position: absolute;
+  z-index: 2;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  pointer-events: none;
+}
+.mt-two-inks__pairs { display: flex; gap: 2px; padding: 4px; background: var(--paper); pointer-events: auto; }
+.mt-two-inks__pair {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--deep);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color .14s cubic-bezier(.2, .8, .2, 1), color .14s cubic-bezier(.2, .8, .2, 1);
+}
+.mt-two-inks__pair:hover { background: color-mix(in oklab, var(--deep) 14%, var(--paper)); }
+.mt-two-inks__pair[aria-pressed="true"] { background: var(--deep); color: var(--paper); }
+.mt-two-inks__pair:focus { outline: none; }
+.mt-two-inks__pair:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; z-index: 1; }
+.mt-two-inks__dots { position: relative; isolation: isolate; display: block; flex: none; width: 36px; height: 28px; background: var(--paper); }
+.mt-two-inks__dots i { position: absolute; top: 3px; display: block; width: 22px; height: 22px; border-radius: 50%; }
+.mt-two-inks__dots i:first-child { left: 4px; background: var(--a); }
+.mt-two-inks__dots i:last-child { left: 10px; background: var(--b); mix-blend-mode: multiply; }
+.mt-two-inks__word { display: none; padding-right: 6px; }
+@container (min-width: 1100px) { .mt-two-inks__word { display: block; } .mt-two-inks__pair { padding: 0 6px; } }
+@container (max-width: 339px) { .mt-two-inks__pair { min-width: 40px; } .mt-two-inks__dots { width: 32px; } .mt-two-inks__dots i { width: 20px; height: 20px; top: 4px; left: 3px; } .mt-two-inks__dots i:last-child { left: 9px; } .mt-two-inks__bar { left: 8px; right: 8px; } }
+
+.mt-two-inks__label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 4px 12px;
+  background: var(--paper);
+  color: var(--deep);
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.mt-two-inks__temper { font-family: "Bagel Fat One", sans-serif; font-size: 22px; font-weight: 400; line-height: 1.05; letter-spacing: .01em; }
+.mt-two-inks__hexes { font-size: 14px; font-weight: 500; }
+@container (max-width: 559px) { .mt-two-inks__label { display: none; } }
+@container (max-width: 639px) { .mt-two-inks__hexes { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-two-inks__pair { transition-duration: .01ms; }
+}

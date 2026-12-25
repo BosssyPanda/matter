@@ -1,0 +1,50 @@
+/* A shop sign: gold leaf behind dark glass, a painted shade, a drawn border. */
+.mt-gilded-shopfront {
+  --glass: var(--mt-surface, var(--pane, #0b2019));
+  --shade: var(--mt-accent, var(--paint, #cf3a1f));
+  --worn-side: color-mix(in oklab, var(--mt-accent) 42%, #070a14);
+  --side: var(--worn-side, var(--second, #1d3f7c));
+  --gold: #e9b04a;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: color-mix(in oklab, var(--glass) 55%, black);
+  color: var(--gold);
+  font-family: var(--mt-display, "Piazzolla"), serif;
+  font-weight: var(--mt-display-weight, 900);
+  font-stretch: var(--mt-display-stretch, 100%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-gilded-shopfront__glass { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+/* The words stay real text for readers and search. What people see is the gold. */
+.mt-gilded-shopfront__title,
+.mt-gilded-shopfront__line {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font: inherit;
+  letter-spacing: var(--mt-display-spacing, .02em);
+  text-transform: var(--mt-display-case, uppercase);
+}
+.mt-gilded-shopfront__line { font-family: "Pinyon Script", cursive; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.mt-gilded-shopfront__key { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; appearance: none; -webkit-tap-highlight-color: transparent; }
+.mt-gilded-shopfront__key:focus { outline: none; }
+.mt-gilded-shopfront__key:focus-visible { outline: 4px solid var(--mt-focus, #fff1c9); outline-offset: -8px; box-shadow: inset 0 0 0 3px #000; }
+/* Without WebGL the sign is painted plainly. */
+.mt-gilded-shopfront[data-flat] .mt-gilded-shopfront__glass { display: none; }
+.mt-gilded-shopfront[data-flat]::before { content: ""; position: absolute; inset: 18px; border: 5px double var(--gold); }
+.mt-gilded-shopfront[data-flat] .mt-gilded-shopfront__title {
+  inset: 0; width: auto; height: auto; display: grid; place-items: center; clip-path: none; white-space: normal; text-align: center; padding: 12cqh 6cqw;
+  font-size: clamp(28px, 26cqh, 200px); line-height: 1; text-shadow: -2px 2px 0 var(--shade), -4px 4px 0 var(--shade), -6px 6px 0 var(--side);
+}

@@ -1,0 +1,420 @@
+[
+ {
+  "slug": "ammonite",
+  "file": "/assets/pictures/ammonite.webp",
+  "small": "/assets/pictures/ammonite-800.webp",
+  "depth": "/assets/pictures/ammonite-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "A cream and umber fossil ammonite with tightly ribbed whorls lies half-sunk in dark graphite sand, lit by low raking sunlight from the left.",
+  "title": "Ammonite",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#302d2b",
+   "#080a0e",
+   "#53534d",
+   "#ac754a",
+   "#d7c6b4"
+  ],
+  "focus": {
+   "x": 0.58,
+   "y": 0.46
+  }
+ },
+ {
+  "slug": "arcade",
+  "file": "/assets/pictures/arcade.webp",
+  "small": "/assets/pictures/arcade-800.webp",
+  "depth": "/assets/pictures/arcade-depth.webp",
+  "width": 2000,
+  "height": 1000,
+  "alt": "A long white arcade of round arches stands on an ochre terrace above the sea, with very long evening shadows of the columns striping the ground.",
+  "title": "Arcade",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#bcb1a1",
+   "#5f4c1c",
+   "#877c64",
+   "#936d2f",
+   "#d9cebe"
+  ],
+  "focus": {
+   "x": 0.55,
+   "y": 0.45
+  }
+ },
+ {
+  "slug": "bottles",
+  "file": "/assets/pictures/bottles.webp",
+  "small": "/assets/pictures/bottles-800.webp",
+  "depth": "/assets/pictures/bottles-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "Three hand blown bottles in amber, bottle green and cobalt glass stand on white paper, lit from behind so they throw coloured shadows towards the camera.",
+  "title": "Bottles",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#938c86",
+   "#6e6b6b",
+   "#dcdbda",
+   "#a3a5ad",
+   "#141421"
+  ],
+  "focus": {
+   "x": 0.5,
+   "y": 0.45
+  }
+ },
+ {
+  "slug": "brass-gears",
+  "file": "/assets/pictures/brass-gears.webp",
+  "small": "/assets/pictures/brass-gears-800.webp",
+  "depth": "/assets/pictures/brass-gears-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "Close view of meshing brass gears, steel shafts and slotted screws on a dark green oiled plate, one gear tarnished, with a shallow depth of field.",
+  "title": "Brass gears",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#161004",
+   "#fbe8d0",
+   "#ab936c",
+   "#585845",
+   "#8a6224"
+  ],
+  "focus": {
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ {
+  "slug": "citrus",
+  "file": "/assets/pictures/citrus.webp",
+  "small": "/assets/pictures/citrus-800.webp",
+  "depth": "/assets/pictures/citrus-depth.webp",
+  "width": 1600,
+  "height": 1600,
+  "alt": "Halved grapefruit, orange, lemon and lime packed tightly together and seen from directly above on a hot pink surface, with wet glossy segments, white pith and hard noon shadows.",
+  "title": "Citrus Halves",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#ee7a85",
+   "#ee8b53",
+   "#93080d",
+   "#e8ddd7",
+   "#e45557"
+  ],
+  "focus": {
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ {
+  "slug": "crystals",
+  "file": "/assets/pictures/crystals.webp",
+  "small": "/assets/pictures/crystals-800.webp",
+  "depth": "/assets/pictures/crystals-depth.webp",
+  "width": 1200,
+  "height": 1600,
+  "alt": "A cluster of six-sided smoky and citrine quartz crystals rising from black slate, lit from behind so their tips glow, with frosted inner flaws and bubbles caught inside.",
+  "title": "Quartz Cluster",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#070607",
+   "#312b27",
+   "#554d4a",
+   "#fdfaf6",
+   "#6f6a72"
+  ],
+  "focus": {
+   "x": 0.5,
+   "y": 0.42
+  }
+ },
+ {
+  "slug": "dahlia",
+  "file": "/assets/pictures/dahlia.webp",
+  "small": "/assets/pictures/dahlia-800.webp",
+  "depth": "/assets/pictures/dahlia-depth.webp",
+  "width": 1600,
+  "height": 1600,
+  "alt": "A single huge coral-to-crimson dahlia seen close up, its cupped petals spiralling from a deep red heart to pale rims against a dark aubergine background.",
+  "title": "Dahlia",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#240715",
+   "#6e0504",
+   "#ee9788",
+   "#ae0d06",
+   "#d26856"
+  ],
+  "focus": {
+   "x": 0.5,
+   "y": 0.45
+  }
+ },
+ {
+  "slug": "desk-lamp",
+  "file": "/assets/pictures/desk-lamp.webp",
+  "small": "/assets/pictures/desk-lamp-800.webp",
+  "depth": "/assets/pictures/desk-lamp-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "A signal orange cone-shaded desk lamp on a jointed steel arm is switched on, throwing a warm pool of light over a deep green desk in an otherwise dim room.",
+  "title": "Desk lamp",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#1f201c",
+   "#18120c",
+   "#13100b",
+   "#8d714c",
+   "#0d0c09"
+  ],
+  "focus": {
+   "x": 0.52,
+   "y": 0.42
+  }
+ },
+ {
+  "slug": "dunes",
+  "file": "/assets/pictures/dunes.webp",
+  "small": "/assets/pictures/dunes-800.webp",
+  "depth": "/assets/pictures/dunes-depth.webp",
+  "width": 2000,
+  "height": 1000,
+  "alt": "Sharp-crested sand dunes with fine wind ripples in low sun, the lit slopes glowing apricot and the lee sides in violet-brown shadow, with a thin line of footprints crossing the foreground under a pale sky.",
+  "title": "Dune Light",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#d4d1ce",
+   "#592c36",
+   "#b56657",
+   "#924d4c",
+   "#e6906d"
+  ],
+  "focus": {
+   "x": 0.5,
+   "y": 0.62
+  }
+ },
+ {
+  "slug": "enamel-pots",
+  "file": "/assets/pictures/enamel-pots.webp",
+  "small": "/assets/pictures/enamel-pots-800.webp",
+  "depth": "/assets/pictures/enamel-pots-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "Three enamel cooking pots in tomato red, leaf green and butter yellow with black rims and loop handles, one lid leaning, on rumpled cobalt linen in late afternoon sun.",
+  "title": "Enamel pots",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#2b4da3",
+   "#153986",
+   "#140e1a",
+   "#527897",
+   "#d56843"
+  ],
+  "focus": {
+   "x": 0.45,
+   "y": 0.5
+  }
+ },
+ {
+  "slug": "folded-cloth",
+  "file": "/assets/pictures/folded-cloth.webp",
+  "small": "/assets/pictures/folded-cloth-800.webp",
+  "depth": "/assets/pictures/folded-cloth-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "Heavy vermilion wool folded into deep rolling creases with a visible twill weave, lit from the side so each fold casts a soft shadow into the next.",
+  "title": "Vermilion Wool",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#cf3204",
+   "#8e0c00",
+   "#e6512f",
+   "#f16b4f",
+   "#540200"
+  ],
+  "focus": {
+   "x": 0.45,
+   "y": 0.5
+  }
+ },
+ {
+  "slug": "heavy-on-soft",
+  "file": "/assets/pictures/heavy-on-soft.webp",
+  "small": "/assets/pictures/heavy-on-soft-800.webp",
+  "depth": "/assets/pictures/heavy-on-soft-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "A solid steel cube pressing deep into a fat bubblegum pink rubber cushion that bulges up around it, in a pale warm grey room.",
+  "title": "Heavy on soft",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#baa59f",
+   "#c77886",
+   "#94746d",
+   "#d8bcbc",
+   "#652a36"
+  ],
+  "focus": {
+   "x": 0.48,
+   "y": 0.45
+  }
+ },
+ {
+  "slug": "leaf-shadow",
+  "file": "/assets/pictures/leaf-shadow.webp",
+  "small": "/assets/pictures/leaf-shadow-800.webp",
+  "depth": "/assets/pictures/leaf-shadow-depth.webp",
+  "width": 1200,
+  "height": 1600,
+  "alt": "Three large split tropical leaves in hard sun against a peach plaster wall, their crisp shadows falling across it, one leaf with a torn edge.",
+  "title": "Leaf Shadow",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#e7b094",
+   "#ad4e27",
+   "#56862d",
+   "#8a9136",
+   "#adb691"
+  ],
+  "focus": {
+   "x": 0.42,
+   "y": 0.5
+  }
+ },
+ {
+  "slug": "peaks",
+  "file": "/assets/pictures/peaks.webp",
+  "small": "/assets/pictures/peaks-800.webp",
+  "depth": "/assets/pictures/peaks-depth.webp",
+  "width": 2000,
+  "height": 1000,
+  "alt": "A mountain range at first light in six receding layers of pale mist, cold blue in shadow, with a single ridge catching pink-orange sun.",
+  "title": "First Light",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#1d2e44",
+   "#c4b8b9",
+   "#374862",
+   "#fad6ca",
+   "#cc968b"
+  ],
+  "focus": {
+   "x": 0.62,
+   "y": 0.45
+  }
+ },
+ {
+  "slug": "pebbles",
+  "file": "/assets/pictures/pebbles.webp",
+  "small": "/assets/pictures/pebbles-800.webp",
+  "depth": "/assets/pictures/pebbles-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "Tightly packed wet beach pebbles in slate, chalk, ochre and rust seen from directly above, with a single pure white stone among them.",
+  "title": "Wet Pebbles",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#6d7070",
+   "#b4b1ac",
+   "#d5d2cb",
+   "#505251",
+   "#90908d"
+  ],
+  "focus": {
+   "x": 0.5,
+   "y": 0.5
+  }
+ },
+ {
+  "slug": "pocket-radio",
+  "file": "/assets/pictures/pocket-radio.webp",
+  "small": "/assets/pictures/pocket-radio-800.webp",
+  "depth": "/assets/pictures/pocket-radio-depth.webp",
+  "width": 1600,
+  "height": 1200,
+  "alt": "An ivory bakelite pocket radio with a perforated speaker grille, a red tuning dial and a brass aerial lies on a petrol teal table, photographed straight down in hard sun.",
+  "title": "Pocket radio",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#236c70",
+   "#0b100d",
+   "#40797a",
+   "#d1c9b9",
+   "#d72d14"
+  ],
+  "focus": {
+   "x": 0.55,
+   "y": 0.52
+  }
+ },
+ {
+  "slug": "raw-stack",
+  "file": "/assets/pictures/raw-stack.webp",
+  "small": "/assets/pictures/raw-stack-800.webp",
+  "depth": "/assets/pictures/raw-stack-depth.webp",
+  "width": 1200,
+  "height": 1600,
+  "alt": "Five heavy blocks of basalt, red enamel, steel, granite and cobalt enamel stacked off axis on a mustard backdrop, with a long shadow thrown to the right.",
+  "title": "Raw stack",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#b87707",
+   "#201917",
+   "#683707",
+   "#c0aaab",
+   "#d93c14"
+  ],
+  "focus": {
+   "x": 0.5,
+   "y": 0.45
+  }
+ },
+ {
+  "slug": "staircase",
+  "file": "/assets/pictures/staircase.webp",
+  "small": "/assets/pictures/staircase-800.webp",
+  "depth": "/assets/pictures/staircase-depth.webp",
+  "width": 1200,
+  "height": 1600,
+  "alt": "Terracotta plaster stairs folding up and around a square tower under a deep clear blue sky, with sharp noon shadows and strong diagonals.",
+  "title": "Staircase",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#d4bba8",
+   "#1967ad",
+   "#d26c49",
+   "#913311",
+   "#4487bf"
+  ],
+  "focus": {
+   "x": 0.5,
+   "y": 0.45
+  }
+ },
+ {
+  "slug": "tube-chair",
+  "file": "/assets/pictures/tube-chair.webp",
+  "small": "/assets/pictures/tube-chair-800.webp",
+  "depth": "/assets/pictures/tube-chair-depth.webp",
+  "width": 1200,
+  "height": 1600,
+  "alt": "A chrome tubular cantilever chair with an oxblood leather sling seat and back, standing against a dusty pink plaster wall under a slanted grid of window light.",
+  "title": "Tube chair",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+   "#e1c2b5",
+   "#dcbdaf",
+   "#894124",
+   "#451910",
+   "#bf8b74"
+  ],
+  "focus": {
+   "x": 0.5,
+   "y": 0.58
+  }
+ }
+]

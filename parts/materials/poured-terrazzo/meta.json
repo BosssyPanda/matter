@@ -1,0 +1,63 @@
+{
+  "slug": "poured-terrazzo",
+  "name": "Poured terrazzo",
+  "library": "materials",
+  "links": ["colour", "backgrounds"],
+  "line": "A polished terrazzo floor: marble chips in coloured cement, a brass divider, and a window you can slide across the shine.",
+  "why": "Every chip is its own stone and none touch. The window shows sharp in the marble and soft in the cement, which is how you can tell terrazzo from a texture.",
+  "meantToBe": [
+    "Chips are angular shards that vary in size by well over ten times, and no two touch",
+    "Each chip is its own stone with faint veins of its own",
+    "The surface is dead flat: no bumps, no shadows between chips, only the polish shows light",
+    "The window reflection is sharp in the stone and soft in the cement, and follows the pointer with some weight",
+    "The same pour number always gives the same floor, a new number pours a new one, and the floor tiles without a seam",
+    "Words sit on the plain cement beside the brass divider and stay readable on any cement colour"
+  ],
+  "fit": "fill",
+  "size": { "w": 7, "h": 6 },
+  "stage": { "bg": "#d98c7e", "ink": "#3a1a16" },
+  "settle": 1500,
+  "demoMs": 1900,
+  "fonts": ["Special Gothic Expanded One", "Chivo Mono"],
+  "deps": {},
+  "controls": [
+    { "key": "cement", "label": "Cement", "type": "color", "default": "#d98c7e" },
+    { "key": "stones", "label": "Stones", "type": "select", "options": ["Green and ochre", "Slate and white", "Oxblood and bone", "Lapis and white", "Sorbet"], "default": "Green and ochre", "target": "js" },
+    { "key": "size", "label": "Chip size", "type": "range", "min": 55, "max": 220, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "amount", "label": "Chips", "type": "range", "min": 30, "max": 100, "step": 5, "default": 85, "unit": "%", "target": "js" },
+    { "key": "polish", "label": "Polish, honed to mirror", "type": "range", "min": 0, "max": 100, "step": 5, "default": 70, "target": "js" },
+    { "key": "pour", "label": "Pour number", "type": "range", "min": 1, "max": 99, "step": 1, "default": 7, "target": "js", "acts": "motion" },
+    { "key": "divider", "label": "Divider strip", "type": "select", "options": ["Brass", "Zinc", "Copper"], "default": "Brass", "target": "js" }
+  ],
+  "demo": [
+    { "hover": [330, 150] },
+    { "wait": 260 },
+    { "hover": [700, 420] },
+    { "wait": 300 },
+    { "hover": [500, 200] }
+  ],
+  "slot": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{cement}",
+      "--mt-surface": "{cement}",
+      "--mt-ink": "oklch(from {cement} clamp(.17, (.6 - l) * 100000, .96) calc(c * .55) h)",
+      "--mt-ink-2": "oklch(from {cement} clamp(.3, (.6 - l) * 100000, .9) calc(c * .55) h)",
+      "--mt-accent": "oklch(from {cement} clamp(.17, (.6 - l) * 100000, .96) calc(c * .55) h)",
+      "--mt-on-accent": "{cement}",
+      "--mt-line": "oklch(from {cement} clamp(.17, (.6 - l) * 100000, .96) calc(c * .55) h)",
+      "--mt-focus": "oklch(from {cement} clamp(.17, (.6 - l) * 100000, .96) calc(c * .55) h)"
+    },
+    "layer": true
+  },
+  "mix": {
+    "why": "Rose cement is the ground and carries about two thirds of the colour. Green and black are the heavy shapes, cream the light ones, and a smaller amount of ochre sits close to the rose so it only shows up next to the green.",
+    "feeling": "A warm, old lobby floor: calm from a distance, busy when you lean in.",
+    "fits": "Restaurants, studios, shops and anything meant to feel built to last."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: terrazzo on the web is a seamless noise texture with random blobs. This one places real chips that never touch, and the polish decides what the light does."
+  },
+  "views": { "standout": "The reflection is sharp in the marble and soft in the cement, as on a real floor.", "pattern": null }
+}

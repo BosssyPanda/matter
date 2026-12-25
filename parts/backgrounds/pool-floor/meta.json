@@ -1,0 +1,135 @@
+{
+  "slug": "pool-floor",
+  "name": "Pool floor",
+  "library": "backgrounds",
+  "links": [
+    "effects",
+    "materials"
+  ],
+  "line": "The tiled floor of a swimming pool, seen through moving water with sunlight running over it.",
+  "why": "The bending tiles and the net of light come from the same waves, so it reads as water and not as a wavy filter.",
+  "meantToBe": [
+    "Tiles and the dark lane line bend by refraction: they wobble but never break",
+    "Sunlight gathers into thin bright lines that split and join",
+    "The light and the bending come from the same waves",
+    "Touching the water sends out a ring that fades",
+    "Calm enough for dark text to stay readable on it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#59cdc4",
+    "ink": "#04262c"
+  },
+  "continuous": true,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "tiles",
+      "label": "Tiles",
+      "type": "color",
+      "default": "#8be3d6",
+      "target": "js"
+    },
+    {
+      "key": "water",
+      "label": "Water",
+      "type": "color",
+      "default": "#12a3ae",
+      "target": "js"
+    },
+    {
+      "key": "lane",
+      "label": "Lane line",
+      "type": "color",
+      "default": "#0b2f4f",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Tile size",
+      "type": "range",
+      "min": 28,
+      "max": 140,
+      "step": 4,
+      "default": 64,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "waves",
+      "label": "Waves",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "target": "js"
+    },
+    {
+      "key": "sun",
+      "label": "Sunlight",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "speed",
+      "label": "Speed",
+      "type": "range",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": [
+        420,
+        330
+      ]
+    },
+    {
+      "wait": 240
+    },
+    {
+      "click": [
+        760,
+        460
+      ]
+    }
+  ],
+  "demoMs": 1500,
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{tiles}",
+      "--mt-ink": "#04262c",
+      "--mt-ink-2": "#0b4249",
+      "--mt-accent": "#04262c",
+      "--mt-on-accent": "#dffbf6",
+      "--mt-line": "#04262c",
+      "--mt-focus": "#04262c"
+    },
+    "layer": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: water backgrounds are usually a blurred film or a wavy filter over a photo. This one is computed: one set of waves bends the tiles and focuses the light."
+  },
+  "views": {
+    "standout": "Real focusing of light, cheap enough to run behind a whole page.",
+    "pattern": null
+  }
+}

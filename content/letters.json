@@ -1,0 +1,5 @@
+{
+ "anybody": { "file": "anybody.woff2", "axes": { "wdth": 150, "wght": 900 } },
+ "big-shoulders": { "file": "big-shoulders.woff2", "axes": { "wght": 900 } },
+ "bagel": { "file": "bagel-fat-one.woff2" }
+}

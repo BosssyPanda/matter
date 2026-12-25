@@ -1,0 +1,17 @@
+{
+ "passed": true,
+ "score": 8.3,
+ "comparedWith": [
+  "Lando Norris",
+  "ERA Residence",
+  "PP Neue Montreal",
+  "Lama Lama",
+  "Stripe Press"
+ ],
+ "closest": "Stripe Press",
+ "failed": [],
+ "why": "Five tall doors in five colours; one stands open with its picture and its name up the side. Slide another open and the room changes colour.",
+ "open": [],
+ "by": "lead",
+ "day": "2026-12-24"
+}

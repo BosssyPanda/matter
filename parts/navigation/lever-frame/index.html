@@ -1,0 +1,92 @@
+<nav class="mt-lever-frame" aria-label="Menu" data-paint="Signal box">
+  <svg class="mt-lever-frame__defs" width="0" height="0" focusable="false" aria-hidden="true">
+    <defs>
+      <filter id="{{uid}}-cast" x="-6%" y="-12%" width="114%" height="136%" color-interpolation-filters="sRGB">
+        <feGaussianBlur class="mt-lever-frame__bevel" in="SourceAlpha" stdDeviation="1.2" result="h"/>
+        <feSpecularLighting class="mt-lever-frame__spec" in="h" surfaceScale="4" specularConstant=".7" specularExponent="26" lighting-color="#fff4da" result="spec"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
+        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+        <feDiffuseLighting class="mt-lever-frame__dif" in="h" surfaceScale="4" diffuseConstant="1.2" lighting-color="#ffffff" result="dif"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+        <feComposite in="SourceGraphic" in2="dif" operator="arithmetic" k1="1.06" k2="0" k3="0" k4="0" result="lit"/>
+        <feComposite in="lit" in2="SourceAlpha" operator="in" result="face"/>
+        <feOffset class="mt-lever-frame__drop" in="SourceAlpha" dx="3" dy="4" result="o1"/>
+        <feGaussianBlur class="mt-lever-frame__soft" in="o1" stdDeviation="2" result="sh1"/>
+        <feFlood flood-color="#000" flood-opacity=".55" result="black"/>
+        <feComposite in="black" in2="sh1" operator="in" result="shadow"/>
+        <feMerge><feMergeNode in="shadow"/><feMergeNode in="face"/><feMergeNode in="specIn"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+  <div class="mt-lever-frame__stage">
+    <canvas class="mt-lever-frame__layer" data-layer="back" aria-hidden="true"></canvas>
+    <div class="mt-lever-frame__bays" aria-hidden="true">
+      <span class="mt-lever-frame__bay" data-i="0" hidden><i class="mt-lever-frame__leaf" data-i="0"></i></span>
+      <span class="mt-lever-frame__bay" data-i="1" hidden><i class="mt-lever-frame__leaf" data-i="1"></i></span>
+      <span class="mt-lever-frame__bay" data-i="2" hidden><i class="mt-lever-frame__leaf" data-i="2"></i></span>
+      <span class="mt-lever-frame__bay" data-i="3" hidden><i class="mt-lever-frame__leaf" data-i="3"></i></span>
+      <span class="mt-lever-frame__bay" data-i="4" hidden><i class="mt-lever-frame__leaf" data-i="4"></i></span>
+      <span class="mt-lever-frame__bay" data-i="5" hidden><i class="mt-lever-frame__leaf" data-i="5"></i></span>
+    </div>
+    <div class="mt-lever-frame__doors">
+      <section class="mt-lever-frame__door" role="tabpanel" id="{{uid}}-p0" aria-labelledby="{{uid}}-t0" data-i="0" hidden>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <div class="mt-lever-frame__leaf" data-i="0">
+          <img class="mt-lever-frame__pic" data-image="image" src="/assets/pictures/brass-gears.webp" alt="Close view of meshing brass gears and steel shafts on a dark green oiled plate." decoding="async" crossorigin="anonymous">
+          <div class="mt-lever-frame__words"><h3 class="mt-lever-frame__name">Materials</h3><p class="mt-lever-frame__text">Cast iron, painted by hand and left to age.</p></div>
+        </div>
+      </section>
+      <section class="mt-lever-frame__door" role="tabpanel" id="{{uid}}-p1" aria-labelledby="{{uid}}-t1" data-i="1">
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <div class="mt-lever-frame__leaf" data-i="1">
+          <img class="mt-lever-frame__pic" data-image="image" src="/assets/pictures/brass-gears.webp" alt="Close view of meshing brass gears and steel shafts on a dark green oiled plate." decoding="async" crossorigin="anonymous">
+          <div class="mt-lever-frame__words"><h3 class="mt-lever-frame__name">Process</h3><p class="mt-lever-frame__text">Heavy at the bottom, light at the top.</p></div>
+        </div>
+      </section>
+      <section class="mt-lever-frame__door" role="tabpanel" id="{{uid}}-p2" aria-labelledby="{{uid}}-t2" data-i="2" hidden>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <div class="mt-lever-frame__leaf" data-i="2">
+          <img class="mt-lever-frame__pic" data-image="image" src="/assets/pictures/brass-gears.webp" alt="Close view of meshing brass gears and steel shafts on a dark green oiled plate." decoding="async" crossorigin="anonymous">
+          <div class="mt-lever-frame__words"><h3 class="mt-lever-frame__name">Journal</h3><p class="mt-lever-frame__text">Steel goes bright where hands go.</p></div>
+        </div>
+      </section>
+      <section class="mt-lever-frame__door" role="tabpanel" id="{{uid}}-p3" aria-labelledby="{{uid}}-t3" data-i="3" hidden>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <div class="mt-lever-frame__leaf" data-i="3">
+          <img class="mt-lever-frame__pic" data-image="image" src="/assets/pictures/brass-gears.webp" alt="Close view of meshing brass gears and steel shafts on a dark green oiled plate." decoding="async" crossorigin="anonymous">
+          <div class="mt-lever-frame__words"><h3 class="mt-lever-frame__name">About</h3><p class="mt-lever-frame__text">Two ends, two notches, nothing in between.</p></div>
+        </div>
+      </section>
+      <section class="mt-lever-frame__door" role="tabpanel" id="{{uid}}-p4" aria-labelledby="{{uid}}-t4" data-i="4" hidden>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <div class="mt-lever-frame__leaf" data-i="4">
+          <img class="mt-lever-frame__pic" data-image="image" src="/assets/pictures/brass-gears.webp" alt="Close view of meshing brass gears and steel shafts on a dark green oiled plate." decoding="async" crossorigin="anonymous">
+          <div class="mt-lever-frame__words"><h3 class="mt-lever-frame__name"></h3><p class="mt-lever-frame__text"></p></div>
+        </div>
+      </section>
+      <section class="mt-lever-frame__door" role="tabpanel" id="{{uid}}-p5" aria-labelledby="{{uid}}-t5" data-i="5" hidden>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <i class="mt-lever-frame__hang" aria-hidden="true"><i class="mt-lever-frame__wheel"></i><i class="mt-lever-frame__strap"></i></i>
+        <div class="mt-lever-frame__leaf" data-i="5">
+          <img class="mt-lever-frame__pic" data-image="image" src="/assets/pictures/brass-gears.webp" alt="Close view of meshing brass gears and steel shafts on a dark green oiled plate." decoding="async" crossorigin="anonymous">
+          <div class="mt-lever-frame__words"><h3 class="mt-lever-frame__name"></h3><p class="mt-lever-frame__text"></p></div>
+        </div>
+      </section>
+    </div>
+    <canvas class="mt-lever-frame__layer" data-layer="floor" aria-hidden="true"></canvas>
+    <canvas class="mt-lever-frame__layer" data-layer="front" aria-hidden="true"></canvas>
+    <div class="mt-lever-frame__light" aria-hidden="true"></div>
+    <h2 class="mt-lever-frame__title" data-text="title">Matter</h2>
+    <div class="mt-lever-frame__tabs" role="tablist" aria-label="Pages" aria-orientation="horizontal">
+      <button class="mt-lever-frame__tab" type="button" role="tab" id="{{uid}}-t0" aria-controls="{{uid}}-p0" aria-selected="false" tabindex="-1" data-i="0"><span class="mt-lever-frame__plate"><i class="mt-lever-frame__lamp" aria-hidden="true"></i><span class="mt-lever-frame__label">Materials</span></span></button>
+      <button class="mt-lever-frame__tab" type="button" role="tab" id="{{uid}}-t1" aria-controls="{{uid}}-p1" aria-selected="true" tabindex="0" data-i="1"><span class="mt-lever-frame__plate"><i class="mt-lever-frame__lamp" aria-hidden="true"></i><span class="mt-lever-frame__label">Process</span></span></button>
+      <button class="mt-lever-frame__tab" type="button" role="tab" id="{{uid}}-t2" aria-controls="{{uid}}-p2" aria-selected="false" tabindex="-1" data-i="2"><span class="mt-lever-frame__plate"><i class="mt-lever-frame__lamp" aria-hidden="true"></i><span class="mt-lever-frame__label">Journal</span></span></button>
+      <button class="mt-lever-frame__tab" type="button" role="tab" id="{{uid}}-t3" aria-controls="{{uid}}-p3" aria-selected="false" tabindex="-1" data-i="3"><span class="mt-lever-frame__plate"><i class="mt-lever-frame__lamp" aria-hidden="true"></i><span class="mt-lever-frame__label">About</span></span></button>
+      <button class="mt-lever-frame__tab" type="button" role="tab" id="{{uid}}-t4" aria-controls="{{uid}}-p4" aria-selected="false" tabindex="-1" data-i="4" hidden><span class="mt-lever-frame__plate"><i class="mt-lever-frame__lamp" aria-hidden="true"></i><span class="mt-lever-frame__label"></span></span></button>
+      <button class="mt-lever-frame__tab" type="button" role="tab" id="{{uid}}-t5" aria-controls="{{uid}}-p5" aria-selected="false" tabindex="-1" data-i="5" hidden><span class="mt-lever-frame__plate"><i class="mt-lever-frame__lamp" aria-hidden="true"></i><span class="mt-lever-frame__label"></span></span></button>
+    </div>
+  </div>
+</nav>

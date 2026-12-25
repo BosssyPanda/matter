@@ -1,0 +1,22 @@
+.w-controls { background-color: #8a8d8c; background-image: url(/assets/finishes/concrete.webp); background-size: 760px; }
+.w-controls[data-surface="0"] { background-image: url(/assets/finishes/concrete.webp); }
+.w-controls[data-surface="1"] { background-image: url(/assets/finishes/brushed-steel.webp); }
+.w-controls[data-surface="2"] { background-image: url(/assets/finishes/pale-granite.webp); }
+.w-controls[data-surface="3"] { background-image: url(/assets/finishes/galvanised-steel.webp); }
+.w-controls[data-surface="4"] { background-image: linear-gradient(115deg, rgb(255 255 255 / .22) 0 8%, transparent 9% 40%, rgb(255 255 255 / .1) 41% 44%, transparent 45%), url(/assets/finishes/smoked-glass.webp); }
+.w-controls[data-surface="5"] { background-image: linear-gradient(100deg, #f4f6f7 0 12%, #8c9399 26%, #e9edef 41%, #5d646a 57%, #dfe4e6 74%, #8b9298 88%, #eef1f2); background-size: 100% 100%; }
+.film .w-controls { --dial: min(46vw, calc((100svh - 190px) * .989)); --side: calc((100vw - var(--dial)) / 2 - 52px); }
+.film .w-controls .w-spread { inset: 0; pointer-events: none; max-width: none; }
+.film .w-controls .w-kind { position: absolute; left: 28px; top: 28px; width: var(--side); margin: 0; font-size: min(3.4vw, 5.6svh); }
+.film .w-controls .w-q { position: absolute; left: 28px; top: calc(28px + min(3.4vw, 5.6svh) + 24px); width: var(--side); margin: 0; font-size: 26px; }
+.film .w-controls .w-what { position: absolute; right: 24px; top: 32px; width: var(--side); margin: 0; }
+.film .w-controls .w-try { position: absolute; right: 24px; top: 150px; width: var(--side); margin: 0; }
+.film .w-controls .w-part { position: absolute; right: 24px; top: 250px; margin: 0; width: var(--side); }
+.film .w-controls .w-all { position: absolute; right: 24px; top: 286px; pointer-events: auto; }
+/* the dial's window is exactly the part's own shape: no strip of its ground above or below the panel */
+.film .w-controls .w-dialbox { position: absolute; left: 50%; width: var(--dial); aspect-ratio: 459 / 464; top: calc(24px + (100svh - 190px - var(--dial) * 1.0109) / 2); transform: translateX(-50%); }
+.film .w-controls .w-dial { position: absolute; inset: 0; clip-path: inset(4.9% 6.9% 4.7% 6.9% round 1.8vw); }
+.film .w-controls .w-dial-shadow { position: absolute; inset: 4.9% 6.9% 4.7% 6.9%; border-radius: 1.8vw; box-shadow: 16px 16px 0 rgb(0 3 8 / .4); }
+/* ink follows the surface: the words are carved plates on the light ones */
+.w-controls .w-say .cut { color: inherit; }
+.w-controls:not(.dark) { color: #101112; }

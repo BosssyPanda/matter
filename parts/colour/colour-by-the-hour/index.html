@@ -1,0 +1,99 @@
+<div class="mt-colour-by-the-hour">
+  <svg class="mt-colour-by-the-hour__scene" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="{{uid}}-wall"><path d="M-3000 150H640V580H-3000Z"/></clipPath>
+      <clipPath id="{{uid}}-floor"><rect x="-3000" y="580" width="6000" height="2000"/></clipPath>
+      <clipPath id="{{uid}}-glass"><path d="M490 558V502A50 50 0 0 1 590 502V558Z"/></clipPath>
+      <clipPath id="{{uid}}-side"><path d="M900 580V534H972V488H1044V442H1116V396H1188V350H1260V304H3000V580Z"/></clipPath>
+      <clipPath id="{{uid}}-band"><rect x="640" y="300" width="2360" height="230"/></clipPath>
+      <clipPath id="{{uid}}-arch"><path d="M1124 580V506A55 55 0 0 1 1234 506V580ZM1290 580V506A55 55 0 0 1 1400 506V580ZM1456 580V506A55 55 0 0 1 1566 506V580ZM1622 580V506A55 55 0 0 1 1732 506V580ZM1788 580V506A55 55 0 0 1 1898 506V580ZM1954 580V506A55 55 0 0 1 2064 506V580Z"/></clipPath>
+      <clipPath id="{{uid}}-tower"><rect x="1336" y="70" width="1664" height="234"/></clipPath>
+      <mask id="{{uid}}-moon" maskUnits="userSpaceOnUse" x="-60" y="-60" width="120" height="120">
+        <rect x="-60" y="-60" width="120" height="120" fill="#fff"/>
+        <circle cx="15" cy="-9" r="30" fill="#000"/>
+      </mask>
+    </defs>
+    <rect class="mt-colour-by-the-hour__sky" x="-3000" y="-2400" width="6000" height="3200"/>
+    <g class="mt-colour-by-the-hour__sunrig">
+      <circle class="mt-colour-by-the-hour__halo2" r="190"/>
+      <circle class="mt-colour-by-the-hour__halo1" r="128"/>
+      <circle class="mt-colour-by-the-hour__disc" r="64"/>
+      <path class="mt-colour-by-the-hour__chev mt-colour-by-the-hour__chev--l" d="M0 0L16 -14V14Z"/>
+      <path class="mt-colour-by-the-hour__chev mt-colour-by-the-hour__chev--r" d="M0 0L-16 -14V14Z"/>
+    </g>
+    <g class="mt-colour-by-the-hour__moonrig" mask="url(#{{uid}}-moon)"><circle class="mt-colour-by-the-hour__moon" r="34"/></g>
+    <rect class="mt-colour-by-the-hour__band" x="640" y="300" width="2360" height="300"/>
+    <g clip-path="url(#{{uid}}-band)" class="mt-colour-by-the-hour__sh mt-colour-by-the-hour__sh--band"></g>
+    <rect class="mt-colour-by-the-hour__floor" x="640" y="530" width="2360" height="60"/>
+    <path class="mt-colour-by-the-hour__wallt" d="M-3000 150H640L617 136H-3000Z"/>
+    <rect class="mt-colour-by-the-hour__wall" x="-3000" y="150" width="3640" height="430"/>
+    <g clip-path="url(#{{uid}}-wall)" class="mt-colour-by-the-hour__sh mt-colour-by-the-hour__sh--wall"></g>
+    <rect class="mt-colour-by-the-hour__wallt" x="-3000" y="412" width="3640" height="12"/>
+    <rect class="mt-colour-by-the-hour__wallt" x="478" y="558" width="124" height="14"/>
+    <path class="mt-colour-by-the-hour__wallt" d="M482 562V502A58 58 0 0 1 598 502V562Z"/>
+    <path class="mt-colour-by-the-hour__glass" d="M490 558V502A50 50 0 0 1 590 502V558Z"/>
+    <g clip-path="url(#{{uid}}-glass)">
+      <path class="mt-colour-by-the-hour__streak" d="M494 558L526 558L592 452L560 452Z"/>
+      <path class="mt-colour-by-the-hour__streak" d="M534 558L546 558L592 488L592 472Z"/>
+      <g class="mt-colour-by-the-hour__sh mt-colour-by-the-hour__sh--glass"></g>
+      <rect class="mt-colour-by-the-hour__mull" x="537" y="440" width="6" height="130"/>
+      <rect class="mt-colour-by-the-hour__mull" x="480" y="515" width="120" height="6"/>
+    </g>
+    <rect class="mt-colour-by-the-hour__floor" x="-3000" y="580" width="6000" height="2000"/>
+    <g clip-path="url(#{{uid}}-floor)" class="mt-colour-by-the-hour__sh mt-colour-by-the-hour__sh--floor"></g>
+    <path class="mt-colour-by-the-hour__pool" clip-path="url(#{{uid}}-floor)" d="M492 580H588L690 720H388Z"/>
+    <g class="mt-colour-by-the-hour__stair">
+      <path class="mt-colour-by-the-hour__riser" d="M900 580L900 534L842 500L842 546Z"/>
+      <path class="mt-colour-by-the-hour__riser" d="M972 534L972 488L914 454L914 500Z"/>
+      <path class="mt-colour-by-the-hour__riser" d="M1044 488L1044 442L986 408L986 454Z"/>
+      <path class="mt-colour-by-the-hour__riser" d="M1116 442L1116 396L1058 362L1058 408Z"/>
+      <path class="mt-colour-by-the-hour__riser" d="M1188 396L1188 350L1130 316L1130 362Z"/>
+      <path class="mt-colour-by-the-hour__riser" d="M1260 350L1260 304L1202 270L1202 316Z"/>
+      <path class="mt-colour-by-the-hour__tread" d="M900 534L972 534L914 500L842 500Z"/>
+      <path class="mt-colour-by-the-hour__tread" d="M972 488L1044 488L986 454L914 454Z"/>
+      <path class="mt-colour-by-the-hour__tread" d="M1044 442L1116 442L1058 408L986 408Z"/>
+      <path class="mt-colour-by-the-hour__tread" d="M1116 396L1188 396L1130 362L1058 362Z"/>
+      <path class="mt-colour-by-the-hour__tread" d="M1188 350L1260 350L1202 316L1130 316Z"/>
+      <path class="mt-colour-by-the-hour__tread" d="M1260 304L1336 304L1278 270L1202 270Z"/>
+      <g class="mt-colour-by-the-hour__sh mt-colour-by-the-hour__sh--tread"></g>
+      <path class="mt-colour-by-the-hour__stairf" d="M900 580V534H972V488H1044V442H1116V396H1188V350H1260V304H3000V580Z"/>
+      <g clip-path="url(#{{uid}}-side)" class="mt-colour-by-the-hour__sh mt-colour-by-the-hour__sh--side"></g>
+      <g clip-path="url(#{{uid}}-arch)">
+        <path class="mt-colour-by-the-hour__jamb" d="M1124 580V506A55 55 0 0 1 1234 506V580ZM1290 580V506A55 55 0 0 1 1400 506V580ZM1456 580V506A55 55 0 0 1 1566 506V580ZM1622 580V506A55 55 0 0 1 1732 506V580ZM1788 580V506A55 55 0 0 1 1898 506V580ZM1954 580V506A55 55 0 0 1 2064 506V580Z"/>
+        <path class="mt-colour-by-the-hour__band" d="M1066 546V472A55 55 0 0 1 1176 472V546ZM1232 546V472A55 55 0 0 1 1342 472V546ZM1398 546V472A55 55 0 0 1 1508 472V546ZM1564 546V472A55 55 0 0 1 1674 472V546ZM1730 546V472A55 55 0 0 1 1840 472V546ZM1896 546V472A55 55 0 0 1 2006 472V546Z"/>
+        <path class="mt-colour-by-the-hour__floor" d="M1066 530H1176V546H1066ZM1232 530H1342V546H1232ZM1398 530H1508V546H1398ZM1564 530H1674V546H1564ZM1730 530H1840V546H1730ZM1896 530H2006V546H1896Z"/>
+        <path class="mt-colour-by-the-hour__inside" d="M1124 580L1234 580L1176 546L1066 546ZM1290 580L1400 580L1342 546L1232 546ZM1456 580L1566 580L1508 546L1398 546ZM1622 580L1732 580L1674 546L1564 546ZM1788 580L1898 580L1840 546L1730 546ZM1954 580L2064 580L2006 546L1896 546Z"/>
+      </g>
+    </g>
+    <g class="mt-colour-by-the-hour__tower">
+      <path class="mt-colour-by-the-hour__wallr" d="M1336 304L1336 70L1278 36L1278 270Z"/>
+      <path class="mt-colour-by-the-hour__wallt" d="M1336 70L3000 70L3000 36L1278 36Z"/>
+      <rect class="mt-colour-by-the-hour__wall" x="1336" y="70" width="1664" height="234"/>
+      <path class="mt-colour-by-the-hour__glass" d="M1322 296L1292 278V176L1322 194Z"/>
+      <g clip-path="url(#{{uid}}-tower)" class="mt-colour-by-the-hour__sh mt-colour-by-the-hour__sh--tower"></g>
+      <rect class="mt-colour-by-the-hour__wallt" x="1336" y="292" width="1664" height="12"/>
+      <path class="mt-colour-by-the-hour__glass" d="M1392 246V166A34 34 0 0 1 1460 166V246ZM1552 246V166A34 34 0 0 1 1620 166V246ZM1712 246V166A34 34 0 0 1 1780 166V246Z"/>
+    </g>
+    <path class="mt-colour-by-the-hour__wallr" d="M802 272V580L790 573V272Z"/>
+    <path class="mt-colour-by-the-hour__wallt" d="M640 250H818L795 236H640Z"/>
+    <rect class="mt-colour-by-the-hour__wall" x="640" y="250" width="178" height="24"/>
+    <rect class="mt-colour-by-the-hour__wall" x="802" y="272" width="16" height="308"/>
+  </svg>
+
+  <div class="mt-colour-by-the-hour__word" aria-hidden="true">
+  </div>
+  <button class="mt-colour-by-the-hour__sun" type="button" role="slider" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" aria-label="Hour of the day"></button>
+
+  <aside class="mt-colour-by-the-hour__plaque">
+    <div class="mt-colour-by-the-hour__head">
+      <h2 class="mt-colour-by-the-hour__title" data-text="title">Four feelings, one courtyard</h2>
+      <output class="mt-colour-by-the-hour__clock">12:30</output>
+    </div>
+    <ol class="mt-colour-by-the-hour__strip" aria-label="The five colours of this hour, by amount"></ol>
+    <div class="mt-colour-by-the-hour__stations" role="group" aria-label="Pick an hour"></div>
+    <p class="mt-colour-by-the-hour__hint">Drag the sun, or pick an hour.</p>
+  </aside>
+  <p class="mt-colour-by-the-hour__sr" role="status" aria-live="polite"></p>
+  <canvas class="mt-colour-by-the-hour__count" width="160" height="96" aria-hidden="true"></canvas>
+  <span class="mt-colour-by-the-hour__measure" aria-hidden="true"></span>
+</div>

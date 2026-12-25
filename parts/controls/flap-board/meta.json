@@ -1,0 +1,107 @@
+{
+  "slug": "flap-board",
+  "name": "Flap board",
+  "library": "controls",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A table on a split-flap board: sort or filter it and every letter flaps round to its new place, row after row.",
+  "why": "Sorting a table is the most common thing a page does and the least felt. Here it is heard in the eye: a hundred small flaps fall, land and settle, and the red lamps say which row is still working.",
+  "meantToBe": [
+    "Every character is two flaps with a split and a hinge; the top flap falls over the bottom, the new letter's lower flap lands on the old one and bounces once",
+    "Letters run through the drum in order until they reach theirs, at uneven moments from the top left, and the last one has landed within about 700 ms",
+    "One lamp at the top left: steel, plates and flap edges are lit on top and left, a falling flap shades the one below it, shadows lie bottom right",
+    "Columns sort by click, Enter or Space; the direction is shown on the heading and announced; a second click reverses and a third restores the order given",
+    "To a screen reader it is a real table with the final values and every column; the board itself is hidden from it. The rows say on the board that they are sample data",
+    "It fills its block from 300 by 240 px up: columns drop out before flaps get small, every word is 14 px or more and sits on a black plate that stays readable on any colours; new rows come as data, long words end in a dot-dot-dot flap and short ones sit in their column"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#1d1f22",
+    "ink": "#eee8da"
+  },
+  "settle": 1000,
+  "demoMs": 1500,
+  "fonts": [
+    "Saira"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading",
+      "type": "text",
+      "default": "Workshop board",
+      "target": "text"
+    },
+    {
+      "key": "rows",
+      "label": "Rows: columns split by |, rows by ;",
+      "type": "text",
+      "default": "06:40 | Terrazzo slab | B4 | Curing; 07:15 | Brass dial | A1 | Casting; 08:05 | Walnut shelf | C2 | Drying; 09:30 | Linen sample | A3 | Ready; 10:10 | Oak door | B1 | Cutting; 11:45 | Glass panel | C4 | Waiting",
+      "target": "js"
+    },
+    {
+      "key": "flap",
+      "label": "Flaps",
+      "type": "color",
+      "default": "#17171a"
+    },
+    {
+      "key": "letters",
+      "label": "Letters",
+      "type": "color",
+      "default": "#f3b72f"
+    },
+    {
+      "key": "frame",
+      "label": "Steel frame",
+      "type": "color",
+      "default": "#9ea6ab"
+    },
+    {
+      "key": "lamp",
+      "label": "Row lamps",
+      "type": "color",
+      "default": "#ff3b2f"
+    },
+    {
+      "key": "speed",
+      "label": "Time per flap",
+      "type": "range",
+      "min": 30,
+      "max": 100,
+      "step": 2,
+      "default": 52,
+      "unit": "ms",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-flap-board__sort[data-col=\"1\"]"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: catalogues sort tables with an arrow and a fade, never with a mechanism that shows the order changing letter by letter."
+  },
+  "views": {
+    "standout": "The two-part flap: the old top falls away, the new top is already underneath, and the new lower half lands on the old one under its own shadow.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Every letter takes a turn.",
+    "text": "Click a heading and the whole board flaps into its new order. Nothing here is ever late, only re-sorted.",
+    "action": "Book a bench"
+  }
+}

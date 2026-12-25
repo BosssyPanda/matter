@@ -1,0 +1,143 @@
+{
+  "slug": "torn-collage",
+  "name": "Torn collage",
+  "library": "imagery",
+  "role": "pictures",
+  "links": [
+    "type",
+    "motion",
+    "interaction",
+    "materials"
+  ],
+  "line": "Pictures torn by hand and pasted on grey board, with white fibrous edges. Drag a piece, or click it to have it torn again.",
+  "why": "Three pictures become one composition without a grid. The tear is real: the print splits before the paper, so a white core of uneven width stays, and every sheet is ripped to shape in front of you.",
+  "meantToBe": [
+    "Three pictures and two flat painted papers lie on raw grey board under one strip of black tape; the words are painted on one of the papers",
+    "A torn edge shows a white core of uneven width with fibres; every tear is different, and the same seed gives the same tear",
+    "Each sheet lands whole and its edges are ripped off one after the other; the strips fall out of the picture",
+    "A piece held by the pointer hangs from it, rises above the rest and lands with a slap; its shadow is only as deep as paper",
+    "Pictures can be replaced and keep the place that matters inside the tear"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#b8b4aa",
+    "ink": "#14110f"
+  },
+  "settle": 3200,
+  "demoMs": 5200,
+  "fonts": [
+    "Big Shoulders Stencil"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Large picture",
+      "type": "image",
+      "default": "/assets/pictures/staircase.webp",
+      "target": "image"
+    },
+    {
+      "key": "image2",
+      "label": "Second picture",
+      "type": "image",
+      "default": "/assets/pictures/dahlia.webp",
+      "target": "image"
+    },
+    {
+      "key": "image3",
+      "label": "Third picture",
+      "type": "image",
+      "default": "/assets/pictures/brass-gears.webp",
+      "target": "image"
+    },
+    {
+      "key": "title",
+      "label": "Words on the painted paper",
+      "type": "text",
+      "default": "Handle roughly",
+      "target": "text"
+    },
+    {
+      "key": "print",
+      "label": "How the pictures are printed",
+      "type": "select",
+      "options": [
+        "One in colour",
+        "All in colour",
+        "Black and white"
+      ],
+      "default": "One in colour",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Painted paper",
+      "type": "color",
+      "default": "#ec5a2a"
+    },
+    {
+      "key": "seed",
+      "label": "Other tears",
+      "type": "range",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "default": 7,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 2600
+    },
+    {
+      "drag": [
+        [
+          210,
+          560
+        ],
+        [
+          230,
+          -190
+        ]
+      ],
+      "ms": 650
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": [
+        640,
+        300
+      ]
+    },
+    {
+      "wait": 1700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "title": ""
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Glue is wet. Move fast.",
+    "text": "Three pictures, two painted papers, one strip of tape. Pull a piece about, or click it to have it torn again.",
+    "action": "Tear one"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Collage on the web is usually a picture of a collage. Here every sheet is torn live, and any picture you put in is torn the same way."
+  },
+  "views": {
+    "standout": "A whole sheet lands, and then its edges are ripped off one after the other and fall out of the picture.",
+    "pattern": null
+  }
+}

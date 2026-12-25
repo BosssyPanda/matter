@@ -1,0 +1,77 @@
+.mt-hammered-copper {
+  --copper: var(--mt-surface, #b4623a);
+  --verdigris: var(--mt-accent, #4fa08b);
+  /* Ink follows the metal: dark on bright copper, light on a dark ground. */
+  --ink: var(--mt-ink, oklch(from var(--copper) clamp(.13, (.45 - l) * 100000, .97) .05 h));
+  --rim-lit: color-mix(in oklab, var(--copper) 35%, white);
+  --rim-dark: color-mix(in oklab, var(--copper) 18%, black);
+  --focus: var(--mt-focus, var(--ink));
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  padding: clamp(18px, 3.4cqi, 34px);
+  overflow: hidden;
+  container-type: size;
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  /* Without WebGL this is the sheet: flat copper, one lamp top left, the corner gone dark. */
+  background:
+    radial-gradient(120% 100% at 14% 10%, rgb(255 190 130 / .34), rgb(255 190 130 / 0) 62%),
+    radial-gradient(90% 80% at 100% 100%, rgb(40 12 4 / .62), rgb(40 12 4 / 0) 70%),
+    var(--copper);
+}
+.mt-hammered-copper__sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+/* Whatever is put on the sheet sits in it: a dark lower-left wall, a lit upper-right wall, like a cut. */
+.mt-hammered-copper__slot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  filter:
+    drop-shadow(0 1.1px 0 color-mix(in oklab, var(--rim-lit) 85%, transparent))
+    drop-shadow(-.6px -.8px 0 color-mix(in oklab, var(--rim-dark) 60%, transparent));
+}
+.mt-hammered-copper__slot > * { min-width: 0; min-height: 0; }
+.mt-hammered-copper__demo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(10px, 2.6cqb, 22px);
+  align-self: end;
+  padding: 0 0 2cqb 1cqi;
+  max-width: 56%;
+}
+.mt-hammered-copper__title {
+  margin: 0;
+  font-family: var(--mt-display, "Science Gothic"), sans-serif;
+  font-weight: var(--mt-display-weight, 430);
+  font-stretch: var(--mt-display-stretch, 150%);
+  font-size: clamp(28px, 7.4cqi, 104px);
+  line-height: .94;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.mt-hammered-copper__text {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--mt-mono, "Kode Mono"), monospace;
+  font-size: clamp(11px, 1.75cqi, 15px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-hammered-copper__sheet { touch-action: auto; }
+}

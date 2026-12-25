@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.4,
+ "comparedWith": [
+  "Lando Norris",
+  "ERA Residence",
+  "PP Neue Montreal",
+  "Lama Lama",
+  "Stripe Press"
+ ],
+ "closest": "PP Neue Montreal",
+ "failed": [],
+ "why": "Two pictures printed out of register. Drag one across the title and the letters change colour exactly at its edge.",
+ "open": [
+  "The setting Text changes little"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

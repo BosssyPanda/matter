@@ -1,0 +1,56 @@
+{
+  "slug": "wood-type",
+  "name": "Wood type broadside",
+  "library": "type",
+  "links": ["materials", "interaction"],
+  "line": "A poster where every line is cut from a different wood face and fitted to the full width. Click it to pull another proof.",
+  "why": "Type that has weight. The words refit to the sheet, the ink wears in the letters and not on the paper, and the red never lands quite where the black did.",
+  "meantToBe": [
+    "Every line of the big type fills the measure exactly, edge to edge, for one to ten words of any length",
+    "Lines differ in height, width and wood face; the red lines and rules are a second ink",
+    "Wear sits only inside the letters: grain, salt-like specks and worn corners; the paper around them stays clean",
+    "The red is printed slightly out of register, so the red and black rules never meet exactly",
+    "Letters bite into the paper: a thin shade on the top left of each letter and a thin light on the bottom right",
+    "Click, or Enter on the footer, pulls a new proof in two passes, red first, black second, each a little different"
+  ],
+  "fit": "fill",
+  "size": { "w": 6, "h": 9 },
+  "stage": { "bg": "#141b1e", "ink": "#dfe6e6" },
+  "fonts": ["Big Shoulders", "Gasoek One", "Anybody", "Krona One", "Reddit Sans Condensed"],
+  "deps": {},
+  "settle": 1250,
+  "demoMs": 2200,
+  "controls": [
+    { "key": "title", "label": "Words (one to ten fit best)", "type": "text", "default": "Large letters wanted. Apply within.", "target": "text" },
+    { "key": "paper", "label": "Paper (the ink follows)", "type": "color", "default": "#c6d1d3" },
+    { "key": "second", "label": "Second ink", "type": "color", "default": "#b3261e" },
+    { "key": "wear", "label": "Ink wear", "type": "range", "min": 0, "max": 100, "step": 5, "default": 50, "target": "js" },
+    { "key": "slip", "label": "Red out of register", "type": "range", "min": 0, "max": 7, "step": 0.5, "default": 2.4, "unit": "px", "target": "js" },
+    { "key": "bite", "label": "Press depth", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60 }
+  ],
+  "demo": [{ "click": [330, 330] }, { "wait": 1300 }],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Big Shoulders\"",
+      "--mt-display-weight": "900",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "0.005em",
+      "--mt-display-case": "uppercase",
+      "--mt-text": "\"Reddit Sans Condensed\"",
+      "--mt-text-weight": "500"
+    },
+    "layer": false
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Ink that shows its work.",
+    "text": "Four wood faces, two inks, one press. Change a word and every line refits to the sheet.",
+    "action": "Pull a proof"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: type parts in the library are screen-born. This one is a printed object, where fitting a word to a width is done with a different face, not a stretched one."
+  },
+  "views": { "standout": "Every line is a different face fitted exactly to the measure; wear lives only inside the letters.", "pattern": null }
+}

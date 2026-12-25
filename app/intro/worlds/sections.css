@@ -1,0 +1,15 @@
+/* the website gets the room; the plate has its own column and covers nothing */
+.film .w-sections { --col: min(400px, 28vw); }
+.film .w-sections .w-page { position: absolute; left: 0; top: 0; right: calc(var(--col) + 48px); bottom: 150px; }
+.film .w-sections .w-rust { right: 24px; top: 24px; bottom: 170px; width: var(--col); }
+.film .w-sections .w-rust .w-in { height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.film .w-sections .w-kind { font-size: min(calc((var(--col) - 54px) / 3.94), 18svh); font-stretch: 50%; line-height: .84; letter-spacing: -.012em; margin: 0 0 18px -2px; }
+.film .w-sections .w-q { margin: 0 0 auto; font-size: clamp(30px, 4.6svh, 44px); line-height: 1.02; }
+.film .w-sections .w-what { margin: 0 0 12px; }
+.film .w-sections .w-part { margin: 2px 0 12px; }
+/* the plate is riveted at its four corners */
+.w-sections .w-rust .w-in::after { content: ""; position: absolute; inset: -14px; pointer-events: none;
+  background: radial-gradient(circle 6px at 10px 10px, #d9d0c4 0 35%, #5a3a28 40% 70%, #1c120c 75% 100%) 0 0 / 22px 22px no-repeat,
+    radial-gradient(circle 6px at 10px 10px, #d9d0c4 0 35%, #5a3a28 40% 70%, #1c120c 75% 100%) 100% 0 / 22px 22px no-repeat,
+    radial-gradient(circle 6px at 10px 10px, #d9d0c4 0 35%, #5a3a28 40% 70%, #1c120c 75% 100%) 0 100% / 22px 22px no-repeat,
+    radial-gradient(circle 6px at 10px 10px, #d9d0c4 0 35%, #5a3a28 40% 70%, #1c120c 75% 100%) 100% 100% / 22px 22px no-repeat; }

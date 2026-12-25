@@ -1,0 +1,40 @@
+{
+  "slug": "reeded-glass",
+  "name": "Reeded glass",
+  "library": "effects",
+  "links": ["interaction", "materials"],
+  "line": "A pane of ribbed glass to slide over anything. Each rib is a lens that flips its slice of what is behind, sharp.",
+  "why": "Most glass effects blur. This one bends: every rib is its own lens, so type, pictures and buttons break into crisp slices and stay live behind it.",
+  "meantToBe": [
+    "Each rib acts as a rod lens: its slice of the content behind is flipped, stretched or widened, and stays sharp to the edge, with no blur and no haze",
+    "Rib seams carry a thin light line and a thin dark line; each rib catches a glint as it passes the lamp at the top left, while the lamp itself stays put",
+    "The pane has a polished aqua edge and throws a tight shadow on the content to its right; dragging has weight, letting go glides and settles, arrow keys slide it too",
+    "Outside the pane the content is untouched; inside, live text follows edits and a button seen through the glass can be pressed where it appears",
+    "Amount 0 leaves nothing at all: no bend, no lines, no edge, no shadow"
+  ],
+  "fit": "fill",
+  "size": { "w": 8, "h": 7 },
+  "stage": { "bg": "#230819", "ink": "#ffe4d6" },
+  "settle": 2200,
+  "demoMs": 1500,
+  "fonts": ["Special Gothic Expanded One", "Schibsted Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "amount", "label": "Amount", "type": "range", "min": 0, "max": 100, "step": 1, "default": 85, "unit": "%", "target": "js" },
+    { "key": "rib", "label": "Rib width", "type": "range", "min": 14, "max": 60, "step": 2, "default": 28, "unit": "px", "target": "js" },
+    { "key": "width", "label": "Pane width", "type": "range", "min": 20, "max": 100, "step": 2, "default": 46, "unit": "%", "target": "js" },
+    { "key": "bend", "label": "Bend", "type": "select", "options": ["Flipped", "Stretched", "Wide"], "default": "Flipped", "target": "js" },
+    { "key": "tint", "label": "Glass tint", "type": "color", "default": "#8fe3c9" },
+    { "key": "pos", "label": "Pane position", "type": "range", "min": 0, "max": 100, "step": 1, "default": 78, "unit": "%", "target": "js", "acts": "motion" },
+    { "key": "title", "label": "Heading (up to 40 characters)", "type": "text", "default": "Look through it.", "target": "text" }
+  ],
+  "demo": [{ "drag": [".mt-reeded-glass__glass", [-340, 0]], "ms": 900 }],
+  "preview": { "interactive": true, "title": "Ribbed, not frosted.", "text": "Fluted glass cuts a room into upright slices and keeps every one of them sharp.", "action": "Request a pane", "inside": "/assets/parts/reeded-glass/dahlia-room.webp" },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: glass effects in this library would otherwise be frosted blur. This is clear ribbed glass built from real lenses, one copy of the content per rib, so everything behind stays live and sharp."
+  },
+  "views": { "standout": null, "pattern": null }
+}

@@ -1,0 +1,65 @@
+/* The treatment: a picture redrawn as an engraved banknote plate, seen through a brass glass. The figure below is only a sample of what can sit inside. */
+.mt-banknote-engraving {
+  --ground: var(--mt-surface, var(--paper, #e6e8d0));
+  --ink: var(--mt-ink, var(--engrave, #0a3f2e));
+  --signal: var(--mt-accent, #a8321c);
+  --focus: var(--mt-focus, #a8321c);
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mt-banknote-engraving > * { min-width: 0; min-height: 0; }
+.mt-banknote-engraving[data-lens] { cursor: none; }
+
+/* The sheet is drawn by the script and lies exactly over the picture, in the picture's own place in the stack. */
+.mt-banknote-engraving__sheet {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.mt-banknote-engraving__bench {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  outline: none;
+}
+.mt-banknote-engraving__bench:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--ground);
+}
+
+/* A caption that comes with the picture stands on a small title plate of plain paper: lines behind small words cannot be read through. */
+.mt-banknote-engraving :is([class*="__caption"], figcaption):not(:empty) {
+  flex: 0 1 auto;
+  width: fit-content;
+  padding: .14em .5em .2em;
+  background: var(--ground);
+  color: var(--ink);
+  text-shadow: none;
+  box-shadow: 0 0 0 1.5px var(--ground), 0 0 0 2.5px var(--ink);
+}
+
+/* Without WebGL the picture is left alone: a plain one-tone print, no lines. */
+.mt-banknote-engraving[data-nogl] :is(img, video) { filter: grayscale(1) contrast(1.35) sepia(.2); }
+
+/* The sample picture. */
+.mt-banknote-engraving__demo {
+  display: grid;
+  min-height: 340px;
+  margin: 0;
+}
+.mt-banknote-engraving__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}

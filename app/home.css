@@ -1,0 +1,29 @@
+/* The home page, layout A: the name is a wall. Everything stands on one screen and is measured from its edges. */
+.home { --name: calc((100vw - 48px) * .1734); position: relative; height: 100svh; min-height: 700px; overflow: hidden;
+  background: linear-gradient(rgb(38 42 45 / .62), rgb(38 42 45 / .62)) 33.8vw 0 / 2px 100% no-repeat, linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / .55)) calc(33.8vw + 2px) 0 / 1px 100% no-repeat, linear-gradient(rgb(38 42 45 / .62), rgb(38 42 45 / .62)) 0 71.5% / 100% 2px no-repeat; }
+.home canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.home .block { position: absolute; transform-origin: 0 0; overflow: hidden; cursor: pointer; }
+
+/* The engine draws edges, sides and shadows. Until it runs, and where it cannot, the drawn ones of world.css stay. */
+.home[data-world] .block::before, .home[data-world] .block::after { display: none; }
+.home:not([data-world]) .block { overflow: visible; }
+
+.name { position: absolute; left: 24px; right: 24px; top: 24px; height: var(--name); font-size: 1px; color: transparent; user-select: none; }
+.name svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #26282a; filter: drop-shadow(14px 14px 0 rgb(0 3 8 / .34)); opacity: 0; }
+.home[data-flat] .name svg { opacity: 1; }
+
+.say { position: absolute; left: 28px; top: calc(var(--name) + 57px); width: min-content; margin: 0; font-size: min(4.86vw, 7.7svh); }
+.home .go { left: 24px; bottom: 124px; width: 300px; height: 100px; }
+.go .big { position: absolute; left: 24px; bottom: 18px; font-size: 28px; line-height: .95; }
+
+/* The room for the live component. home.tsx puts its block in here, as large as it can be. */
+.room { position: absolute; left: 42.5vw; right: 24px; top: calc(var(--name) + 51px); bottom: 142px; }
+.hm-window { cursor: auto; }
+.hm-window .side { position: absolute; inset: 0; }
+.hm-window .side[data-back] { visibility: hidden; }
+.hm-under { position: absolute; right: 24px; bottom: 104px; font-size: 22px; line-height: 1; text-decoration: none; color: rgb(38 42 45 / .84); text-shadow: -1px -1px 1px rgb(0 0 0 / .45), 1px 1px 0 rgb(255 255 255 / .6); }
+.hm-under:hover { color: #101112; }
+
+.home .tray .block { bottom: 24px; left: calc(24px + var(--i) * (100vw - 40px) / 12); width: calc((100vw - 40px) / 12 - 8px); height: 70px; }
+.home .tray .cut { position: absolute; left: 8px; bottom: 9px; font-size: clamp(11px, .86vw, 15px); font-weight: 700; font-stretch: 100%; letter-spacing: -.01em; line-height: 1.1; }
+.home .tray .block:disabled { cursor: default; }

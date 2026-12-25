@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "score": 9.0,
+  "comparedWith": [
+    "ERA Residence",
+    "PP Neue Montreal",
+    "100 Years Without Monet",
+    "Lando Norris",
+    "SAKAZUKI"
+  ],
+  "closest": "100 Years Without Monet",
+  "failed": [],
+  "why": "A signwriter's fascia, drawn live. The gold is laid leaf by leaf over red bole, every leaf mirrors a street at dusk a little differently, a matt rim runs round the burnished centre, and a two-tone shade falls from every corner. The glint follows the pointer over the gold and leaves the paint alone. Long names break into lines inside the drawn border; the glass and the ribbon take the colours of the page.",
+  "open": [
+    "On a pale page the glass turns dark on purpose, because gold needs a dark pane",
+    "Needs WebGL 2; without it the sign is painted plainly",
+    "The ribbon line is left out in low blocks"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

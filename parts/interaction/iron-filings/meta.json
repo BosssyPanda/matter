@@ -1,0 +1,36 @@
+{
+  "slug": "iron-filings",
+  "name": "Iron filings",
+  "library": "interaction",
+  "links": ["type", "materials", "motion"],
+  "line": "Fifteen thousand iron filings stand on a word. Move the magnet under the card and they let go, line up and follow it.",
+  "why": "Text that scatters is an old trick. Here every splinter obeys a real field with two poles, sticks until the pull is strong enough, and then snaps onto a line of force.",
+  "meantToBe": [
+    "The word lies under the card as a magnet: the filings stand on it like fur, with tufts along every edge",
+    "A bar magnet follows the pointer; its two poles draw the curved chains everybody knows from school",
+    "Friction holds a filing back, then it gives way and snaps; far ones never move",
+    "A knock on the card makes them hop and fall into line, and a drag turns the magnet",
+    "Every splinter has its own shadow and a flank that catches the lamp"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 6 },
+  "stage": { "bg": "#e8ebea", "ink": "#131922" },
+  "fonts": ["Krona One"],
+  "deps": {},
+  "settle": 2200,
+  "demoMs": 2400,
+  "controls": [
+    { "key": "title", "label": "Word (short is best, up to 24 letters)", "type": "text", "default": "Pull", "target": "text" },
+    { "key": "amount", "label": "How many filings", "type": "range", "min": 4000, "max": 22000, "step": 1000, "default": 15000, "target": "js" },
+    { "key": "pull", "label": "Pull of the magnet", "type": "range", "min": 40, "max": 220, "step": 10, "default": 100, "unit": "%", "target": "js", "acts": "motion" },
+    { "key": "paper", "label": "Card", "type": "color", "default": "#e8ebea" },
+    { "key": "red", "label": "Red end of the magnet", "type": "color", "default": "#d2321c" }
+  ],
+  "demo": [{ "hover": [430, 300] }, { "wait": 700 }, { "hover": [700, 240] }, { "wait": 700 }, { "click": ".mt-iron-filings" }, { "wait": 700 }],
+  "slot": false,
+  "page": null,
+  "preview": { "interactive": true, "title": "Pull", "text": "", "action": "" },
+  "source": { "kind": "original", "observation": "Fills a gap: pointer effects push words away. This one pulls them apart with a real two-pole field, friction and shadows." },
+  "views": { "standout": null, "pattern": null },
+  "simplified": "Filings do not push each other; the chains come from the lines of force of the two poles."
+}

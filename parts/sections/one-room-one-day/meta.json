@@ -1,0 +1,41 @@
+{
+  "slug": "one-room-one-day",
+  "name": "One room, one day",
+  "library": "sections",
+  "role": "story",
+  "links": ["imagery", "motion", "colour", "interaction"],
+  "line": "One table by one window, lit six times from dawn to night. Pull the tape of hours and the light crosses the room while the story moves on.",
+  "why": "The room never moves, only the light does, so the change between hours reads as time passing and not as a slideshow. Each hour has its own place for its words, and the day ends on one lamp and the button beside it.",
+  "meantToBe": [
+    "The room is the same in all six pictures: table, jug, bowl, books, glass, lamp and window never move, only the light, its colour and the shadows",
+    "Moving between two hours lets the next light in as a soft front that crosses the picture from the window side, with no double shadows left standing at rest",
+    "Each hour has its own place in the picture for its words, and the words stay readable there, including long words, one short word and a changed page colour",
+    "The visitor moves through the day by dragging the tape, dragging the picture, scrolling the page, clicking an hour, pressing the arrow keys or playing the day at a length they choose",
+    "The day ends with one lamp on and the button right beside it"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#17110c", "ink": "#f3ead9" },
+  "settle": 1500,
+  "demoMs": 4700,
+  "fonts": ["Newsreader", "Reddit Sans Condensed"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Heading of the first hour", "type": "text", "default": "Nothing here has moved", "target": "text" },
+    { "key": "text", "label": "Text of the first hour", "type": "text", "default": "A jug, a bowl, three books. One table, one window, and a whole day to get through.", "target": "text" },
+    { "key": "action", "label": "Button beside the lamp", "type": "text", "default": "Come back tomorrow", "acts": "motion", "target": "text" },
+    { "key": "caption", "label": "Line in the bar (about 100 letters)", "type": "text", "default": "Same table, same window. Only the light changes.", "target": "text" },
+    { "key": "names", "label": "Names of the six hours (separated by commas, 24 letters at most each)", "type": "text", "default": "Dawn, Morning, Noon, Afternoon, Evening, Night", "target": "js" },
+    { "key": "order", "label": "Order of the four middle chapters", "type": "select", "options": ["As written", "Reversed", "Make first", "Fix first"], "default": "As written", "acts": "motion", "target": "js" },
+    { "key": "daylen", "label": "Pace of the day (seconds for a whole played day)", "type": "range", "min": 8, "max": 120, "step": 1, "default": 40, "unit": " s", "acts": "motion", "target": "js" }
+  ],
+  "demo": [{ "focus": ".mt-one-room-one-day__tape" }, { "key": "End" }, { "wait": 4300 }],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: a story told by six real lightings of one rendered room, where the time of day is the scroll and each hour gives the words their own place."
+  },
+  "views": { "standout": "The next hour is let in as a front of light that crosses the picture from the window side, so the same room visibly changes hour.", "pattern": null },
+  "preview": { "interactive": true, "title": "A table by the window", "text": "Six hours, one room, nothing moved. Pull the tape and see what the sun gets up to.", "action": "Visit the room" }
+}

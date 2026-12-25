@@ -1,0 +1,22 @@
+{
+  "slug": "leaf-shadow",
+  "file": "/assets/pictures/leaf-shadow.webp",
+  "small": "/assets/pictures/leaf-shadow-800.webp",
+  "depth": "/assets/pictures/leaf-shadow-depth.webp",
+  "width": 1200,
+  "height": 1600,
+  "alt": "Three large split tropical leaves in hard sun against a peach plaster wall, their crisp shadows falling across it, one leaf with a torn edge.",
+  "title": "Leaf Shadow",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#e7b094",
+    "#ad4e27",
+    "#56862d",
+    "#8a9136",
+    "#adb691"
+  ],
+  "focus": {
+    "x": 0.42,
+    "y": 0.5
+  }
+}

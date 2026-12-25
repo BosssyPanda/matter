@@ -1,0 +1,129 @@
+{
+  "slug": "hanging-signs",
+  "name": "Hanging signs",
+  "library": "navigation",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A site header made of enamel shop signs on chains from an iron rail. They swing when you brush past or scroll, then settle.",
+  "why": "A header that has weight. The page you are on hangs lower, a brush or a scroll sets every sign swinging, and a lamp-hot streak of light runs across the enamel as it moves.",
+  "meantToBe": [
+    "A real header: one home sign, up to six links, one action, and the current page marked with aria-current, hung lower, with dark green lettering on its cream plate at 4.5:1 or better",
+    "Each sign hangs from two chains like a rigid plate: it slides along an arc and stays level, a little loose in its holes; heavier signs swing slower; a brush of the hand swings a small sign through 10 degrees or more",
+    "Brushing the pointer across a sign pushes it the way the pointer went; scrolling down lifts the signs out from the wall, they fall back and tap it",
+    "Scrolling hauls the chains up and the bar gets shorter with every sign still in view; scrolling back lets it down again",
+    "Every link stays readable while it swings, and the swinging has stopped within a second and a half",
+    "One lamp, top left: a bright rim on every lit edge, a warm streak that runs across the enamel while the plate swings and is gone when it hangs still, and each shadow on the wall grows longer the further the plate swings from it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#1a1512",
+    "ink": "#efe4c8"
+  },
+  "settle": 1900,
+  "demoMs": 3600,
+  "fonts": [
+    "Saira"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name on the big sign",
+      "type": "text",
+      "default": "Matter",
+      "target": "text"
+    },
+    {
+      "key": "links",
+      "label": "Links, up to six, separated by commas",
+      "type": "text",
+      "default": "Materials, Process, Journal, About",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Action on the yellow sign",
+      "type": "text",
+      "default": "Get in touch",
+      "target": "text"
+    },
+    {
+      "key": "current",
+      "label": "Page you are on, counted by sign from the left",
+      "type": "range",
+      "min": 1,
+      "max": 7,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#d9a79c"
+    },
+    {
+      "key": "enamel",
+      "label": "Enamel",
+      "type": "color",
+      "default": "#0f3b2f"
+    },
+    {
+      "key": "swing",
+      "label": "Swing, 0 holds the signs still",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          250,
+          112
+        ],
+        [
+          1000,
+          0
+        ]
+      ],
+      "ms": 480
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "scroll": 420,
+      "wait": 2200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: navigation bars are flat strips that fade or slide, none hangs from something and answers to a hand or to scroll with weight."
+  },
+  "views": {
+    "standout": "The signs hang like plates, not pendulums: two chains keep each one level while it slides along an arc.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Signs of life.",
+    "text": "The shop signs hang from an iron rail. Brush past and they swing, then they settle.",
+    "action": "Visit the shop"
+  }
+}

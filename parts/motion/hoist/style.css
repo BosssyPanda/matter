@@ -1,0 +1,266 @@
+.mt-hoist {
+  --ground: var(--mt-surface, var(--paint, #f2b705));
+  --back: var(--mt-bg, var(--wall, #6b7780));
+  --signal: var(--mt-accent, var(--ground));
+  --on-signal: var(--mt-on-accent, oklch(from var(--signal) clamp(.14, (.62 - l) * 100, .97) .02 h));
+  --ink: var(--mt-ink, #17120b);
+  --ink-2: var(--mt-ink-2, color-mix(in oklab, var(--ink) 86%, var(--ground)));
+  --focus: var(--mt-focus, #17120b);
+  --focus-wall: var(--mt-focus, #fff6dc);
+  --k: .3;
+  --bw: 60cqi;
+  --bh: 24cqi;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: var(--back);
+  color: var(--ink);
+  font-family: var(--mt-text, "Mona Sans"), sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-hoist[data-ink="light"] { --ink: var(--mt-ink, #fbf4e2); }
+
+/* the wall: a render of board-marked concrete, lit from the top left, multiplied with the wall colour */
+.mt-hoist__wall {
+  position: absolute;
+  inset: 0;
+  background: var(--back) url("/assets/parts/hoist/wall.webp") 0 0 / cover no-repeat;
+  background-blend-mode: multiply;
+}
+.mt-hoist__probe { position: absolute; width: 0; height: 0; visibility: hidden; color: var(--ground); background-color: var(--back); outline-color: var(--signal); pointer-events: none; }
+
+/* shadows on the wall: two layers, one tight and one wide, cross-faded by how far the board is from the wall */
+.mt-hoist__shade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--bw);
+  height: var(--bh);
+  transform-origin: 0 0;
+  border-radius: calc(var(--k) * 70px);
+  background: oklch(from var(--back) calc(l * .2) calc(c * .9) h);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.mt-hoist__shade--far { filter: blur(calc(var(--k) * 46px)); }
+.mt-hoist__shade--near { filter: blur(calc(var(--k) * 6px)); }
+
+/* the board */
+.mt-hoist__board {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--bw);
+  height: var(--bh);
+  transform-origin: 0 0;
+  will-change: transform;
+  border-radius: calc(var(--k) * 70px);
+  background: var(--ground);
+  box-shadow: inset 0 0 0 calc(var(--k) * 16px) color-mix(in oklab, var(--ground) 76%, #000);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.mt-hoist__board.is-painted { background: none; box-shadow: none; }
+.mt-hoist__plate {
+  position: absolute;
+  left: 0;
+  top: calc(var(--k) * -170px);
+  width: var(--bw);
+  height: calc(var(--k) * 1170px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .16s linear;
+}
+.mt-hoist__board.is-painted .mt-hoist__plate { opacity: 1; }
+.mt-hoist__sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--k) * 70px);
+  pointer-events: none;
+}
+.mt-hoist__band {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  width: 34%;
+  height: 120%;
+  opacity: 0;
+  background: linear-gradient(104deg, transparent 0, rgb(255 246 220 / .12) 28%, rgb(255 248 228 / .5) 50%, rgb(255 246 220 / .12) 72%, transparent 100%);
+  will-change: transform, opacity;
+}
+.mt-hoist__rig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* what is painted on the board */
+.mt-hoist__face {
+  position: absolute;
+  left: calc(var(--k) * 226px); /* clear of the bolt in the corner */
+  top: calc(var(--k) * 140px);
+  width: calc(var(--bw) - var(--k) * 366px - 44px);
+  height: calc(var(--bh) - var(--k) * 280px);
+  container-type: size;
+  display: grid;
+  color: var(--ink);
+}
+.mt-hoist__face > * { min-width: 0; min-height: 0; }
+.mt-hoist__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "kick kick" "title action" "text action";
+  align-content: center;
+  align-items: start;
+  column-gap: 5cqi;
+  row-gap: .3em;
+  width: 100%;
+  height: 100%;
+  font-size: clamp(14px, 7cqb, 22px);
+}
+.mt-hoist__kicker {
+  grid-area: kick;
+  margin: 0;
+  font-family: var(--mt-display, "Tourney"), sans-serif;
+  font-size: clamp(14px, 5.6cqb, 18px);
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.mt-hoist__title {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--mt-display, "Tourney"), sans-serif;
+  font-weight: var(--mt-display-weight, 800);
+  font-stretch: calc(var(--tw, 100) * 1%);
+  font-size: calc(clamp(20px, min(26cqb, 12.4cqi), 92px) * var(--ts, 1));
+  line-height: .94;
+  letter-spacing: .012em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--ink);
+}
+.mt-hoist__text {
+  grid-area: text;
+  margin: 0;
+  max-width: 36em;
+  text-wrap: balance;
+  font-size: clamp(14px, 8.4cqb, 24px);
+  font-weight: 520;
+  line-height: 1.28;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.mt-hoist__action {
+  grid-area: action;
+  align-self: end;
+  justify-self: end;
+  min-height: 44px;
+  padding: 0 1.5em;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--ground);
+  font: inherit;
+  font-family: var(--mt-display, "Tourney"), sans-serif;
+  font-weight: 800;
+  font-size: clamp(15px, 7cqb, 20px);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / .35), inset 0 2px 0 rgb(255 255 255 / .14);
+  transition: transform .09s cubic-bezier(.3, .7, .2, 1);
+}
+.mt-hoist__action:active { transform: translateY(2px); }
+@container (max-width: 520px) {
+  .mt-hoist__card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "kick" "title" "text" "action"; }
+  .mt-hoist__action { justify-self: start; margin-top: .4em; }
+}
+@container (max-height: 170px) { .mt-hoist__kicker { display: none; } }
+@container (max-height: 124px) { .mt-hoist__text { display: none; } }
+@container (max-height: 92px) {
+  .mt-hoist__card { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title action"; align-items: center; }
+  .mt-hoist__action { margin-top: 0; justify-self: end; }
+}
+
+.mt-hoist__close {
+  position: absolute;
+  right: calc(var(--k) * 140px);
+  top: calc(var(--k) * 190px);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--ink) 92%, var(--ground));
+  color: var(--ground);
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / .35), inset 0 2px 0 rgb(255 255 255 / .14);
+  transition: transform .09s cubic-bezier(.3, .7, .2, 1);
+}
+.mt-hoist__close:active { transform: translateY(2px); }
+.mt-hoist__action:focus-visible, .mt-hoist__close:focus-visible, .mt-hoist__board :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* the button on the wall that lowers the board */
+.mt-hoist__open {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(22px, 8cqb);
+  width: max-content;
+  margin-inline: auto;
+  min-height: 46px;
+  padding: 0 1.7em;
+  border: 0;
+  border-radius: 3px;
+  background: var(--signal);
+  color: var(--on-signal);
+  font-family: var(--mt-display, "Tourney"), sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / .32), inset 0 2px 0 rgb(255 255 255 / .3), 0 14px 22px -10px rgb(0 0 0 / .7);
+  transition: transform .1s cubic-bezier(.3, .7, .2, 1), opacity .2s linear;
+}
+.mt-hoist__open:active { transform: translateY(2px); }
+.mt-hoist__open:focus-visible { outline: 3px solid var(--focus-wall); outline-offset: 4px; }
+.mt-hoist__say { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* states */
+.mt-hoist:not([data-state="closed"]) .mt-hoist__open { opacity: 0; visibility: hidden; transition: none; }
+.mt-hoist[data-state="closed"] .mt-hoist__board,
+.mt-hoist[data-state="closed"] .mt-hoist__shade,
+.mt-hoist[data-state="closed"] .mt-hoist__rig { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-hoist__open, .mt-hoist__action, .mt-hoist__close { transition: none; }
+  .mt-hoist[data-state="opening"] .mt-hoist__board { transition: opacity .15s linear; }
+}

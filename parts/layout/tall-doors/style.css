@@ -1,0 +1,227 @@
+.mt-tall-doors {
+  /* Five door colours. Every door picks its own ink from its colour, so any palette stays readable. */
+  --d1: #ee5230;
+  --d2: #1d3a9e;
+  --d3: #f3c94b;
+  --d4: #16503b;
+  --d5: #f2c2b8;
+  --focus: var(--mt-focus, #17110d);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  overflow: hidden;
+  background: var(--d5);
+  font-family: var(--mt-text, "Sometype Mono"), monospace;
+}
+.mt-tall-doors[data-palette="Earth"] { --d1: #7a2230; --d2: #d79a2b; --d3: #5c6b2f; --d4: #e6d3b0; --d5: #3e5c76; }
+.mt-tall-doors[data-palette="Night"] { --d1: #2a1030; --d2: #14275c; --d3: #0b3b2e; --d4: #4a1019; --d5: #2b2c30; }
+
+.mt-tall-doors__doors {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+/* One door: a colour, a picture in a recess, a name, a few words. The script places everything. */
+.mt-tall-doors__door {
+  --ground: var(--d1);
+  /* Light ink on dark colours is a pale butter, dark ink on light colours is a deep shade of the colour itself. */
+  --ink: oklch(from var(--ground) clamp(.14, (.58 - l) * 100000, .94) calc(.075 - clamp(0, (l - .58) * 100000, 1) * .03) calc(h + (1 - clamp(0, (l - .58) * 100000, 1)) * (95 - h)));
+  position: relative;
+  flex: 0 0 12%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-tall-doors__door:first-child { flex: 1 1 0; }
+.mt-tall-doors__door:nth-child(2) { --ground: var(--d2); }
+.mt-tall-doors__door:nth-child(3) { --ground: var(--d3); }
+.mt-tall-doors__door:nth-child(4) { --ground: var(--d4); }
+.mt-tall-doors__door:nth-child(5) { --ground: var(--d5); }
+.mt-tall-doors.is-live .mt-tall-doors__door {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  flex: none;
+  contain: layout paint;
+}
+
+.mt-tall-doors__window {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--ground), black 35%);
+  contain: strict;
+}
+.mt-tall-doors:not(.is-live) .mt-tall-doors__window { width: 40%; left: 30%; height: 60%; top: 8%; }
+/* The picture sits behind the door, so the door's top and left edges throw a shadow across it. */
+.mt-tall-doors__window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 7px 9px 12px -3px rgb(24 8 4 / .6), inset 2px 2px 0 0 rgb(24 8 4 / .35), inset -1px -1px 0 0 rgb(255 240 220 / .28);
+}
+.mt-tall-doors__picture {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  -webkit-user-drag: none;
+}
+.mt-tall-doors__door:nth-child(1) .mt-tall-doors__picture { object-position: 50% 45%; }
+.mt-tall-doors__door:nth-child(2) .mt-tall-doors__picture { object-position: 45% 50%; }
+.mt-tall-doors__door:nth-child(3) .mt-tall-doors__picture { object-position: 50% 45%; }
+.mt-tall-doors__door:nth-child(4) .mt-tall-doors__picture { object-position: 50% 45%; }
+.mt-tall-doors__door:nth-child(5) .mt-tall-doors__picture { object-position: 50% 58%; }
+
+/* The whole door is the button, so any part of a closed door opens it. */
+.mt-tall-doors__hit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-tall-doors__door.is-open .mt-tall-doors__hit { pointer-events: none; cursor: default; }
+.mt-tall-doors__hit:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 7px var(--ground);
+}
+
+.mt-tall-doors__pull {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 6px;
+  height: 56px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--ink), var(--ground) 12%);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / .38), inset -1px -1px 0 rgb(0 0 0 / .28), 2px 3px 3px -1px rgb(24 8 4 / .45);
+  pointer-events: none;
+}
+.mt-tall-doors__no,
+.mt-tall-doors__word,
+.mt-tall-doors__text {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.mt-tall-doors__no {
+  z-index: 3;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.mt-tall-doors__of { opacity: 0; }
+.mt-tall-doors__word {
+  z-index: 3;
+  font-family: var(--mt-display, "Big Shoulders"), sans-serif;
+  font-size: 100px;
+  font-weight: var(--mt-display-weight, 800);
+  font-stretch: var(--mt-display-stretch, 100%);
+  letter-spacing: var(--mt-display-spacing, 0);
+  text-transform: var(--mt-display-case, uppercase);
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  text-rendering: geometricPrecision;
+}
+.mt-tall-doors__word[hidden] { display: none; }
+.mt-tall-doors__text {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: 200px;
+  opacity: 0;
+}
+.mt-tall-doors__caption {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in oklab, var(--ink), transparent 55%);
+  align-self: stretch;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.mt-tall-doors__action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 13px/1 var(--mt-text, "Sometype Mono"), monospace;
+  letter-spacing: .02em;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s cubic-bezier(.2, .7, .2, 1), color .18s cubic-bezier(.2, .7, .2, 1);
+}
+.mt-tall-doors__action::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentcolor;
+  clip-path: polygon(0 6px, 9px 6px, 5px 2px, 6.4px .6px, 13px 7px, 6.4px 13.4px, 5px 12px, 9px 8px, 0 8px);
+  transition: transform .22s cubic-bezier(.2, .7, .2, 1);
+}
+.mt-tall-doors__action:hover { background: var(--ink); color: var(--ground); }
+.mt-tall-doors__action:hover::after { transform: translateX(4px); }
+.mt-tall-doors__action:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* A door throws its shadow on the door to its right: dark and tight at the edge, then soft. */
+.mt-tall-doors__casts { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+.mt-tall-doors__cast {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 90px;
+  height: 100%;
+  opacity: 0;
+  transform-origin: 0 50%;
+  mix-blend-mode: multiply;
+  background: linear-gradient(90deg, rgb(34 14 8 / .7) 0, rgb(34 14 8 / .46) 2px, rgb(34 14 8 / .28) 8px, rgb(34 14 8 / .15) 20px, rgb(34 14 8 / .06) 44px, rgb(34 14 8 / 0) 90px);
+}
+.mt-tall-doors:not(.is-live) .mt-tall-doors__cast { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-tall-doors__action, .mt-tall-doors__action::after { transition-duration: .01s; }
+}

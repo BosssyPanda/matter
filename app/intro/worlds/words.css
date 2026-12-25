@@ -1,0 +1,6 @@
+/* Shared by every world: the part's small name is never under 15 px, the key stays whole. */
+.w .w-say .w-part { font-size: 15px; line-height: 1.2; }
+.film .w .w-say { max-width: none; }
+.film .w .w-say .w-what, .film .w .w-say .w-try { max-width: none; font-size: clamp(18px, 1.1vw, 21px); line-height: 1.28; }
+.film .w .w-say .w-all { white-space: nowrap; }
+.film .w .w-say .w-kind { line-height: 1.04; }

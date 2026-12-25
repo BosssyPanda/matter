@@ -1,0 +1,138 @@
+{
+  "slug": "shutter-menu",
+  "name": "Shutter menu",
+  "library": "navigation",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A menu kept behind a steel roller shutter. Pull the handle, throw it or press the button and the slats roll up to show huge links.",
+  "why": "Opening a menu becomes a physical event: the slats are separate pieces that hang on each other, bunch up as you lift, and rattle together when they come down.",
+  "meantToBe": [
+    "From the first paint the whole closed shutter stands there, drawn in CSS: box, slats, name, hazard rail and handle; the painted one replaces it only when it is ready, and the bare wall is never seen. The name fills the shutter from side to side, pulled wide like a sign painter does it; on the box it appears only when the shutter is up",
+    "Closed, it is a bar 236 px high by default (the Closed height control sets it); opened, the wall grows downwards over the page instead of pushing it",
+    "The curtain is made of rigid galvanised slats that hang from each other with a little play, and they roll up into the box at the top, bending away where they enter it. The bottom rail with its handle can be dragged, thrown up or down, or moved by the button; it follows the pointer without a jump. Closed, it drops under its own weight and rattles to a stop",
+    "Links are real links, painted large on the wall behind; they cannot be reached or seen while the shutter is shut. Opening moves focus to the first link, closing and Escape return it to the button",
+    "One yellow button at the right end of the bar carries the visitor's own words; with no words there is no button",
+    "The lamp stays top left: lit lips on every slat, shadow under the box and beside the left guide; wall colour, hazard paint, road dust and height all change the picture"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#dcd6c6",
+    "ink": "#1a1d24"
+  },
+  "settle": 7000,
+  "demoMs": 4600,
+  "fonts": [
+    "Big Shoulders Stencil",
+    "Chivo Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "links",
+      "label": "Links, three to six, separated by commas",
+      "type": "text",
+      "default": "Type, Colour, Materials, Layout, Motion",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "title",
+      "label": "Name on the shutter",
+      "type": "text",
+      "default": "Matter",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Button on the bar, empty for none",
+      "type": "text",
+      "default": "Book a repair",
+      "target": "text"
+    },
+    {
+      "key": "height",
+      "label": "Closed height",
+      "type": "range",
+      "min": 190,
+      "max": 420,
+      "step": 2,
+      "default": 236,
+      "unit": "px"
+    },
+    {
+      "key": "wall",
+      "label": "Wall behind",
+      "type": "color",
+      "default": "#14337f"
+    },
+    {
+      "key": "hazard",
+      "label": "Hazard paint",
+      "type": "color",
+      "default": "#f2b705"
+    },
+    {
+      "key": "dust",
+      "label": "Road dust",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 45,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "rattle",
+      "label": "Rattle",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-shutter-menu__pull",
+        [
+          0,
+          -170
+        ]
+      ],
+      "ms": 620,
+      "wait": 1500
+    },
+    {
+      "click": ".mt-shutter-menu__toggle",
+      "wait": 1800
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: navigation parts are bars, drawers and overlays that fade or slide; none is an object with joints, weight and play that the visitor lifts by hand."
+  },
+  "views": {
+    "standout": "The slats are a real chain with play in every joint: lifting packs them from the bottom, dropping makes them rattle shut one after another.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Everything is behind the shutter.",
+    "text": "Pull the handle and the slats roll up into the box. The menu is hiding behind them.",
+    "action": "Open up",
+    "height": 236
+  }
+}

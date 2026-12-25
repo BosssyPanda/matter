@@ -1,0 +1,79 @@
+.mt-letter-windows {
+  --ground: var(--board, var(--mt-surface, #f2b8a6));
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.14, (.62 - l) * 100000, .97) .05 h));
+  --focus: var(--mt-focus, var(--ink));
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  background: var(--mt-surface-image, none) var(--ground);
+  color: var(--ink);
+  font-family: var(--mt-display, "Gasoek One"), sans-serif;
+  font-weight: var(--mt-display-weight, 400);
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The whole picture is one canvas: board, cut walls, shadows and the picture behind. */
+.mt-letter-windows__glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+/* The word and the picture are real and readable, but the canvas draws them. */
+.mt-letter-windows__word,
+.mt-letter-windows__source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.mt-letter-windows__pull {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: none;
+  pointer-events: none;
+}
+.mt-letter-windows__caption {
+  position: absolute;
+  left: max(54px, 4.2cqi);
+  bottom: max(17px, 1.7cqi);
+  z-index: 1;
+  max-width: calc(100% - 2 * max(54px, 4.2cqi));
+  margin: 0;
+  font-family: var(--mt-text, "Familjen Grotesk"), sans-serif;
+  font-weight: 500;
+  font-size: clamp(14px, .95cqi, 17px);
+  line-height: 1.32;
+  letter-spacing: .005em;
+  color: var(--caption, var(--ink));
+  pointer-events: none;
+}
+.mt-letter-windows::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: 2;
+  border: 3px solid var(--focus);
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+.mt-letter-windows:has(.mt-letter-windows__pull:focus-visible)::after { opacity: 1; }

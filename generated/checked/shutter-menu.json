@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 8.2,
+ "comparedWith": [
+  "Stripe Press",
+  "Teenage Engineering",
+  "Shopify Renaissance Edition",
+  "SAKAZUKI",
+  "Linear"
+ ],
+ "closest": "Teenage Engineering",
+ "failed": [],
+ "why": "The menu is a steel roller shutter with the shop's name painted across it. Pull the handle and the slats roll up, bunch and rattle; the links are painted on the wall behind.",
+ "open": [
+  "On a very slow computer the painted steel takes up to 5 seconds to replace the drawn one; until then the shutter cannot be pulled by hand, a press on Menu waits",
+  "The bottom of the opened wall can be cut in a very low preview box"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

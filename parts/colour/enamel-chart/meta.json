@@ -1,0 +1,48 @@
+{
+  "slug": "enamel-chart",
+  "name": "What goes with what",
+  "library": "colour",
+  "links": ["materials", "interaction"],
+  "line": "Twenty enamel chips on a steel board. Pick one and its best mixes swing out and repaint a shopfront, in amounts.",
+  "why": "Colour advice is usually a row of swatches. Here the amounts are the point: a mix works because one colour is big and one is tiny, and you can see it repaint a real front.",
+  "meantToBe": [
+    "Twenty glossy chips hang on a dark steel board, each with a dark rolled edge, a soft dome, one sharp window highlight, an eyelet and one small chip out of the glaze",
+    "Picking a chip swings the chips that go with it forward on their hooks, one after another outward from the pick, and sinks and dims the ones that do not",
+    "Each chip has three hand-made mixes of four colours in unequal amounts that add up to 100, and the shopfront is drawn with those proportions",
+    "Every mix says why it works, what it feels like and what it suits, in a few plain words",
+    "The sign on the shopfront stays readable in every mix, for a word of one letter or forty",
+    "One lamp, upper left: the shadows of the chips fall down and right, tighter and darker when a chip sinks back"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 7 },
+  "stage": { "bg": "#14181c", "ink": "#e8e4da" },
+  "settle": 1900,
+  "demoMs": 2600,
+  "fonts": ["Saira", "Big Shoulders Stencil"],
+  "deps": {},
+  "controls": [
+    { "key": "chip", "label": "Chip", "type": "select", "options": ["Bone", "Putty", "Ash", "Slate", "Soot", "Straw", "Marigold", "Terracotta", "Vermilion", "Oxblood", "Blush", "Fuchsia", "Lilac", "Violet", "Navy", "Sky", "Cobalt", "Teal", "Pine", "Sage"], "default": "Teal", "target": "js" },
+    { "key": "mix", "label": "Mix (1 to 3)", "type": "range", "min": 1, "max": 3, "step": 1, "default": 1, "target": "js" },
+    { "key": "title", "label": "Sign (best under 14 letters)", "type": "text", "default": "Paints", "target": "text" },
+    { "key": "swing", "label": "Swing", "type": "range", "min": 0, "max": 100, "step": 5, "default": 70, "target": "js" },
+    { "key": "steel", "label": "Board", "type": "color", "default": "#14181c" },
+    { "key": "lettering", "label": "Lettering", "type": "color", "default": "#e8e4da" },
+    { "key": "enamel", "label": "Marker", "type": "color", "default": "#e5502c" }
+  ],
+  "demo": [
+    { "click": ".mt-enamel-chart__chip[data-name='Vermilion']", "wait": 900 },
+    { "click": ".mt-enamel-chart__mix:nth-child(2)", "wait": 800 }
+  ],
+  "slot": false,
+  "page": { "tokens": { "--mt-bg": "{steel}", "--mt-surface": "{steel}", "--mt-ink": "{lettering}", "--mt-accent": "{enamel}" }, "layer": false },
+  "mix": {
+    "why": "A mix works through amounts, not through a list of colours: one quiet colour covers most of the front, one loud colour a fifth of it, and the last two are small. Every chip has three such mixes, chosen by eye.",
+    "feeling": "Close and tactile: dark steel, hard glossy colour, a little dry humour, like a paint merchant's back room.",
+    "fits": "Palette pages, brand guidelines, and any tool that lets people try colours together before they commit."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: colour tools show swatches in a grid or a wheel, but never the amounts that make a mix work, or what it looks like built into something."
+  },
+  "views": { "standout": "The chips swing out in a ripple from the one you pick, and the shopfront is painted wall by wall in the real proportions.", "pattern": null }
+}

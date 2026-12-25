@@ -1,0 +1,112 @@
+.mt-brushed-velvet {
+  --ground: var(--mt-surface, var(--velvet, #0c5b3f));
+  /* The thread follows the cloth: pale on dark velvet, deep on light velvet. */
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.14, (.62 - l) * 100000, .97) .02 h));
+  --focus: var(--mt-focus, var(--ink));
+  --pad: clamp(16px, 4.6cqmin, 56px);
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  overflow: hidden;
+  container-type: size;
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+  background: oklch(from var(--ground) calc(l * .42) c h); /* the dark of the cloth until the light is on */
+  outline: none;
+}
+/* Without WebGL this is the cloth: the baked still of the pile over the velvet colour, lit from the top left. */
+.mt-brushed-velvet[data-fallback] { background: var(--mt-surface-image, image-set(url("/assets/parts/brushed-velvet/cloth.webp") 0.5x)) var(--ground); }
+.mt-brushed-velvet__cloth {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y;
+  transition: opacity .14s linear;
+}
+.mt-brushed-velvet.is-ready .mt-brushed-velvet__cloth { opacity: 1; }
+.mt-brushed-velvet__slot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+/* The demo words: thread laid on the cloth, lit from the top left, so its shadow falls to the lower right. */
+.mt-brushed-velvet__demo {
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: clamp(8px, 2.2cqmin, 20px);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--pad);
+}
+.mt-brushed-velvet__title {
+  max-width: 100%;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--mt-display, "Bodoni Moda"), serif;
+  font-weight: var(--mt-display-weight, 600);
+  font-size: clamp(26px, min(10.5cqi, 21cqb), 148px);
+  line-height: .94;
+  letter-spacing: var(--mt-display-spacing, -.025em);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-shadow:
+    .035em .05em .02em oklch(from var(--ink) calc(1 - l) 0 0 / .62),
+    .08em .12em .12em oklch(from var(--ink) calc(1 - l) 0 0 / .4);
+}
+.mt-brushed-velvet__text {
+  max-width: 30em;
+  margin: 0;
+  color: var(--mt-ink-2, var(--ink));
+  font-family: var(--mt-text, "Hubot Sans"), sans-serif;
+  font-weight: 520;
+  font-size: clamp(14px, 1.15cqi + 8px, 21px);
+  line-height: 1.36;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  text-shadow: .05em .07em .04em oklch(from var(--ink) calc(1 - l) 0 0 / .55);
+}
+@container (max-height: 300px) { .mt-brushed-velvet__text { display: none; } }
+@container (max-width: 250px) { .mt-brushed-velvet__title { hyphens: manual; } }
+/* The hand of the keyboard: a ring, shown only to somebody who is using keys. */
+.mt-brushed-velvet__hand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .5), inset 0 0 0 1px rgb(0 0 0 / .35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s;
+}
+.mt-brushed-velvet:focus-visible .mt-brushed-velvet__hand { opacity: .9; }
+.mt-brushed-velvet:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 3;
+  border: 3px solid var(--focus);
+  box-shadow: 0 0 0 2px rgb(0 0 0 / .65), inset 0 0 0 2px rgb(0 0 0 / .65);
+  pointer-events: none;
+}
+.mt-brushed-velvet :is(a, button, input, select, textarea, [tabindex]):focus-visible { outline-color: var(--focus); }
+@media (prefers-reduced-motion: reduce) {
+  .mt-brushed-velvet__cloth { transition-duration: .12s; }
+  .mt-brushed-velvet__hand { transition: none; }
+}

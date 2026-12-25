@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "score": 8.7,
+  "comparedWith": [
+    "Teenage Engineering",
+    "Linear",
+    "Daylight",
+    "Stripe Press"
+  ],
+  "closest": "Teenage Engineering",
+  "failed": [],
+  "why": "A copper blade on a porcelain board, photographed in Blender. It is evening until you throw it: the blade falls with its weight, a spark jumps, the board shudders, and three lamps flicker up one after the other and flood the porcelain with their own warm light and shadows. Off again, and it is dark in one frame. Drag it, click it, or use the keys.",
+  "open": [
+    "The blade is seen straight from the front, it does not tilt towards you",
+    "No sound yet"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

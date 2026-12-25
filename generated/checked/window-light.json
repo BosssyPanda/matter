@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "score": 8.8,
+  "comparedWith": [
+    "Why Zero",
+    "Igloo",
+    "Daylight",
+    "Aether 1",
+    "100 Years Without Monet"
+  ],
+  "closest": "Daylight",
+  "failed": [],
+  "why": "Reads as a photograph and is worked out live: a plaster wall in shade, sun through a window, near leaves sharp, far leaves soft, and round spots of sun from the crown of the tree. A click sends a gust through the leaves. The hour runs from cold dawn to red evening, and it takes any wall colour.",
+  "open": [
+    "Twigs of the middle layer end a little abruptly",
+    "On a very dark wall the light turns grey"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

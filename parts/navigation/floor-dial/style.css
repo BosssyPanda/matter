@@ -1,0 +1,105 @@
+.mt-floor-dial {
+  --metal: var(--brass, #c4964a);
+  --slab: var(--mt-surface, var(--stone, #0b0c10));
+  --glow: var(--mt-accent, var(--lamp, #ffa238));
+  --focus: var(--mt-focus, #fff6dc);
+  --engrave: #170e04;
+  --k: .6;
+  --hw: max(44px, calc(var(--k) * 64px));
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  container-type: inline-size;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mt-floor-dial__stage {
+  position: relative;
+  width: calc(var(--k) * var(--vw, 1000) * 1px);
+  height: calc(var(--k) * var(--vh, 672) * 1px);
+  background: var(--slab);
+  border-radius: calc(var(--k) * 5px);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / .28),
+    2px 3px 3px rgb(0 0 0 / .42),
+    8px 12px 14px rgb(0 0 0 / .26),
+    22px 32px 40px -10px rgb(0 0 0 / .4);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* As wide as the page the marble is a lintel: it fills its place from edge to edge. */
+.mt-floor-dial[data-form="lintel"] .mt-floor-dial__stage { width: 100%; height: 100%; border-radius: 0; box-shadow: 0 6px 10px rgb(0 0 0 / .3), 0 18px 34px -8px rgb(0 0 0 / .42); }
+.mt-floor-dial__layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.mt-floor-dial__marble,
+.mt-floor-dial__brass,
+.mt-floor-dial__lamp,
+.mt-floor-dial__arrow { opacity: 0; transition: opacity .12s linear; }
+.mt-floor-dial[data-ready] .mt-floor-dial__marble,
+.mt-floor-dial[data-ready] .mt-floor-dial__brass,
+.mt-floor-dial[data-ready] .mt-floor-dial__lamp,
+.mt-floor-dial[data-ready] .mt-floor-dial__arrow { opacity: 1; }
+
+.mt-floor-dial__plate { overflow: visible; }
+.mt-floor-dial__ink { pointer-events: none; }
+.mt-floor-dial__lit { flood-color: var(--cut-lit, #fff1c8); flood-opacity: .8; }
+.mt-floor-dial__deep { flood-color: var(--cut-deep, #000); flood-opacity: .55; }
+.mt-floor-dial__name,
+.mt-floor-dial__maker,
+.mt-floor-dial__word {
+  font-family: "Special Gothic Expanded One", sans-serif;
+  font-weight: 400;
+  letter-spacing: .02em;
+  fill: var(--engrave);
+  text-rendering: geometricPrecision;
+}
+.mt-floor-dial__word--lit { fill: var(--glow); opacity: 0; }
+.mt-floor-dial__ink text[data-slim] { font-family: "Big Shoulders", sans-serif; font-weight: 800; }
+
+.mt-floor-dial__link { outline: none; cursor: pointer; -webkit-user-drag: none; }
+.mt-floor-dial__zone { fill: rgb(0 0 0 / .001); stroke: transparent; stroke-width: 3; stroke-linejoin: round; pointer-events: all; }
+.mt-floor-dial__link:hover .mt-floor-dial__zone { fill: rgb(255 244 214 / .06); }
+.mt-floor-dial__link:focus-visible .mt-floor-dial__zone { stroke: var(--focus); fill: rgb(255 244 214 / .08); filter: drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1px #000); }
+
+.mt-floor-dial__hand {
+  position: absolute;
+  left: calc(var(--k) * var(--hx, 500) * 1px - var(--hw) / 2);
+  top: calc(var(--k) * var(--hy, 202) * 1px);
+  width: var(--hw);
+  height: calc(var(--k) * 340px);
+  transform-origin: 50% calc(var(--k) * 250px);
+  border-radius: calc(var(--hw) / 2);
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  will-change: transform;
+}
+.mt-floor-dial__hand:active { cursor: grabbing; }
+.mt-floor-dial__hand:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 6px rgb(0 0 0 / .7); }
+
+.mt-floor-dial__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-floor-dial__brass, .mt-floor-dial__lamp, .mt-floor-dial__arrow { transition-duration: .01s; }
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "score": 8.2,
+  "comparedWith": [
+    "Lusion",
+    "Oryzo",
+    "Stripe Press",
+    "Aether 1",
+    "SAKAZUKI"
+  ],
+  "closest": "Lusion",
+  "failed": [],
+  "why": "Two toothed steel doors slam between one page and the next: they accelerate, lock with a white-hot seam and a two-picture stop, the frame shudders and the stencilled number flips, then the next room stands there. Every tooth, rivet and chip is lit from the same side, and on a website the steel and its edges take the page's own colours.",
+  "open": [
+    "At rest only the teeth show; without the slam it is a frame",
+    "In a narrow, tall block the teeth cover up to a quarter of the picture",
+    "Closed, the doors are flat in large areas away from the seam",
+    "One frame of about 67 ms while the door is painted again, hidden inside the stop at the slam"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
+}

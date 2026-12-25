@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "score": 8,
+  "comparedWith": ["Stripe Press", "Teenage Engineering", "Shopify Renaissance Edition", "SAKAZUKI", "Linear"],
+  "closest": "Stripe Press",
+  "failed": [],
+  "why": "Enamel shop signs on chains from an iron rail, with a readable current sign, a real swing with a moving glint, and now no hard-edged patch on dark walls and a keyboard ring that stays visible on them, so it is a crafted header no template could swap a subject into.",
+  "open": [
+    "The still is a short strip with a lot of rose plaster; it draws the eye less than the full-screen award sites",
+    "Six links plus a long title shrink the signs to small type (about 9 px caps at 1408 wide); readable but cramped",
+    "At 360 wide the three stacked rails repeat the same pattern",
+    "The code is 64 KB, heavy to paste",
+    "Two leftover nail holes remain on the wall where the removed ghost outline used to be; they now mean nothing",
+    "A drag across the signs gives only a small push; the strong swing needs a scroll or a quick brush"
+  ],
+  "repaired": [
+    "Removed the hard-edged lighter wall-patch rectangle and its edge lines in paintWall (script.js), which read as a glass pane on dark walls",
+    "Keyboard focus ring now follows the wall: cream (#ffe9d6) on dark walls, near-black on light ones (--focus-auto set in script.js, used in style.css)"
+  ],
+  "day": "2026-12-24"
+}

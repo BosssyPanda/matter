@@ -1,0 +1,22 @@
+{
+  "slug": "crystals",
+  "file": "/assets/pictures/crystals.webp",
+  "small": "/assets/pictures/crystals-800.webp",
+  "depth": "/assets/pictures/crystals-depth.webp",
+  "width": 1200,
+  "height": 1600,
+  "alt": "A cluster of six-sided smoky and citrine quartz crystals rising from black slate, lit from behind so their tips glow, with frosted inner flaws and bubbles caught inside.",
+  "title": "Quartz Cluster",
+  "credit": "Rendered for MATTER in Blender",
+  "palette": [
+    "#070607",
+    "#312b27",
+    "#554d4a",
+    "#fdfaf6",
+    "#6f6a72"
+  ],
+  "focus": {
+    "x": 0.5,
+    "y": 0.42
+  }
+}

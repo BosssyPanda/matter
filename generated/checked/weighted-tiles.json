@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 8.2,
+ "comparedWith": [
+  "Lando Norris",
+  "ERA Residence",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition"
+ ],
+ "closest": "PP Neue Montreal",
+ "failed": [],
+ "why": "Six flat poster tiles whose area really is their weight out of 100. Drag a number or an edge: every tile re-divides on springs and the huge numbers count live, always adding up to 100.",
+ "open": [
+  "Flat colour only: the still picture has no material in it",
+  "In a block about 230 px high the smallest tile cuts its text short",
+  "Edges can only be dragged with a pointer; the keyboard uses the numbers"
+ ],
+ "by": "lead",
+ "day": "2026-12-24"
+}

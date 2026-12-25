@@ -1,0 +1,39 @@
+{
+  "slug": "shifted-plates",
+  "name": "Shifted plates",
+  "library": "layout",
+  "links": ["type", "imagery"],
+  "line": "Two pictures and a colossal title overlap like printing plates knocked out of line, and the title changes colour on each picture.",
+  "why": "The layout is the idea: whole grid units decide every overlap, and the title answers each edge it crosses. Drag a picture and the letters change as it passes.",
+  "meantToBe": [
+    "Both pictures and every line of the title sit on whole units of a 12 by 8 grid; the overlap is always a block of whole units",
+    "The title is readable across every edge it crosses, and its colour changes exactly on the picture's edge, pixel for pixel",
+    "The reading order in the code is title, text, pictures, action",
+    "Mirror flips the whole arrangement; density sets how much the pictures overlap; neither breaks alignment",
+    "A picture can be dragged or moved with arrow keys; it snaps to whole units with weight and the two always keep at least one unit in common"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#f1e400", "ink": "#16150a" },
+  "settle": 1400,
+  "fonts": ["Anybody", "Chivo Mono"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Title", "type": "text", "default": "Out of register", "target": "text" },
+    { "key": "text", "label": "Text", "type": "text", "default": "Two pictures sit on a grid of whole units. Drag one over the title and the letters change colour at its edge.", "target": "text" },
+    { "key": "image", "label": "First picture", "type": "image", "default": "/assets/pictures/enamel-pots.webp", "target": "image" },
+    { "key": "image2", "label": "Second picture", "type": "image", "default": "/assets/pictures/staircase.webp", "target": "image" },
+    { "key": "ground", "label": "Ground", "type": "color", "default": "#f1e400" },
+    { "key": "mirror", "label": "Mirror", "type": "toggle", "default": false, "target": "js" },
+    { "key": "density", "label": "Overlap", "type": "select", "options": ["Loose", "Even", "Tight"], "default": "Even", "target": "js" }
+  ],
+  "demo": [{ "drag": [".mt-shifted-plates__plate--a", [-330, 100]], "ms": 900 }],
+  "demoMs": 1900,
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in layout: pictures usually sit beside a headline, or the headline sits on a picture in one colour. Here the headline and pictures are one printed sheet and the title answers every edge."
+  },
+  "views": { "standout": "The title's colour is cut by the picture edges, live, while a picture is dragged.", "pattern": null }
+}

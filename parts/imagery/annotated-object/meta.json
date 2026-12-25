@@ -1,0 +1,137 @@
+{
+  "slug": "annotated-object",
+  "name": "Annotated object",
+  "library": "imagery",
+  "links": [
+    "interaction",
+    "colour"
+  ],
+  "line": "A picture whose notes are pulled out of its own colours. Choose one and the picture flies to that detail.",
+  "why": "Each note is a chip of the colour that is really there, so it is true for any photograph. The small ring on the detail grows into the lens you look through, and no line ever crosses another.",
+  "meantToBe": [
+    "Every note is a solid chip of the colour measured at its detail, in linear light, with its name and hex code; no name appears twice",
+    "A ring sits on the detail and a line in the same colour runs from it to the chip; lines never cross",
+    "Choosing a note flies the picture there on a heavy spring while the ring grows into the lens; choosing it again, Escape or a click on the picture goes back",
+    "The notes stand on the side that hides the least of the thing; works on any photograph and in any crop",
+    "Your own words and your own points can replace what it finds by itself"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#1c1916",
+    "ink": "#f1eadb"
+  },
+  "settle": 1500,
+  "demoMs": 3400,
+  "fonts": [
+    "Familjen Grotesk",
+    "Martian Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture (any photograph: the notes read its own colours)",
+      "type": "image",
+      "default": "/assets/pictures/pocket-radio.webp",
+      "target": "image"
+    },
+    {
+      "key": "note1",
+      "label": "Note 1 (empty: names the colour)",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "note2",
+      "label": "Note 2 (empty: names the colour)",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "note3",
+      "label": "Note 3 (empty: names the colour)",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "note4",
+      "label": "Note 4 (empty: names the colour)",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "points",
+      "label": "Where the notes point, in percent: 44 57 | 20 58 (empty: it finds them)",
+      "type": "text",
+      "default": "",
+      "target": "js",
+      "test": [
+        "30 30 | 62 60"
+      ]
+    },
+    {
+      "key": "closeup",
+      "label": "How close the picture travels",
+      "type": "range",
+      "min": 180,
+      "max": 400,
+      "step": 10,
+      "default": 270,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "size",
+      "label": "Size of the notes",
+      "type": "range",
+      "min": 80,
+      "max": 140,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-annotated-object__notes li:nth-child(2) button"
+    },
+    {
+      "wait": 1100
+    },
+    {
+      "click": ".mt-annotated-object__notes li:nth-child(3) button"
+    },
+    {
+      "wait": 1100
+    },
+    {
+      "click": ".mt-annotated-object__notes li:nth-child(3) button"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Every colour, read off the pixels.",
+    "text": "Four details, four notes, and not one of them typed by a designer. Choose a tag and the picture goes there.",
+    "action": "Read the details"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Product notes are usually white labels in a picture. Here the label is made of the picture: its colour is the measured colour of the spot it names."
+  },
+  "views": {
+    "standout": "The small ring on the detail grows into the lens you look through, still on the same line to its chip.",
+    "pattern": null
+  }
+}
