@@ -4,7 +4,13 @@ import { tex, untex } from './lake.js';
 
 /** Every part in the order of the kinds: { slug, name, kind (number), role, own, i (its number), site (the page that runs it) } */
 export const PARTS = data.parts.map((p, i) => ({ ...p, i, site: `/parts/${p.slug}-site.html` }));
-export const KINDS = data.kinds.map((k, n) => ({ ...k, k: n, parts: PARTS.filter((p) => p.kind === n) }));
+/** The kinds: k is their number, n their place on their own side of the library. */
+export const KINDS = data.kinds.map((k, i) => ({ ...k, k: i, parts: PARTS.filter((p) => p.kind === i) }));
+/** The two sides of the library: the twelve kinds of a website, which the fitting room wears, and the kinds of an app. */
+export const WEB = KINDS.filter((k) => !k.app), APP = KINDS.filter((k) => k.app);
+for (const side of [WEB, APP]) side.forEach((k, n) => { k.n = n; });
+export const sideOf = (k) => (KINDS[k]?.app ? APP : WEB);
+export const partsOf = (side) => side.flatMap((k) => k.parts);
 export const of = new Map(PARTS.map((p) => [p.slug, p]));
 /** The number of a kind by its name in the address, -1 when there is none. */
 export const kindAt = (id) => KINDS.findIndex((k) => k.id === id);

@@ -169,8 +169,8 @@ if (only.includes('walk')) {
     await page.locator('#top a:text-is("Connect")').click();
     await still(page);
     check('walk: Connect shows the address this site runs on', (await page.locator('.addr code').innerText()) === `${url}/mcp`, await page.locator('.addr code').innerText());
-    await page.waitForFunction(() => document.querySelector('.cap small').textContent.length > 3, null, { timeout: 15000 });
-    check('walk: the connector answers with a part', !/did not/.test(await page.locator('.cap small').innerText()), await page.locator('.cap small').innerText());
+    await page.waitForFunction(() => document.querySelector('.w:not(.off) .cap small')?.textContent.length > 3, null, { timeout: 15000 });
+    check('walk: the connector answers with a part', !/did not/.test(await page.locator('.w:not(.off) .cap small').last().innerText()), await page.locator('.w:not(.off) .cap small').last().innerText());
     await page.goBack();
     await still(page);
     await stands('Back leads back', null, '/websites/winners');

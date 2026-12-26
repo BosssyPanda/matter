@@ -1,7 +1,7 @@
 // The screens. Each one is a list of pages and where they stand, a few words, and the bookmarks that can be pulled. Going from one to the next is always one move.
 import { CALM, TALL, W0, H0, sized } from './view.js';
 import { F, CX, LOW, spot, cam, pages, page, put, drop, setTabs, turnTab, tw, at, io, state } from './lake.js';
-import { KINDS, PARTS, want, sheet, small, large, partTex, smallTex } from './site.js';
+import { KINDS, WEB, APP, of, sideOf, partsOf, want, sheet, small, large, partTex, smallTex } from './site.js';
 import { $, $$, title, words, said, retitle, press, unpress, marksFor } from './words.js';
 import { go } from './address.js';
 import * as row from './row.js';
@@ -55,6 +55,8 @@ export const screen = (me, { list, tabs = [], tabWord = 'Kinds of parts', pull, 
     else if (r === run && !keep) r.hide();
   }
   document.body.classList.toggle('bare', !!me.bare);
+  me.app ??= !!KINDS[me.part?.kind]?.app;
+  $('#count').textContent = count(me.app ? APP : WEB);
   cam.hold = !!me.hold;
   for (const p of pages.values()) if (!stay.has(p) && (p.want || p.up > 0.01)) drop(p, { delay: Math.min(260, n++ * (p.id === from.front ? 0 : 26)) });
   row.rail.on = !!me.rail;
@@ -72,6 +74,8 @@ export const screen = (me, { list, tabs = [], tabWord = 'Kinds of parts', pull, 
   at(rest, () => alive() && then?.(e));
   return { e, alive };
 };
+/** How many parts one side of the library has, in words. */
+const count = (side) => `${partsOf(side).length} ${side === APP ? 'app' : 'website'} parts`;
 /** The name in the window's title, and what is said aloud. */
 export const name = (t, more = t) => {
   document.title = `${t}, MATTER`;
@@ -88,8 +92,22 @@ export const tabAt = (n, all = 12, across = 4) => {
   const lines = Math.ceil(all / across), step = (W0 - 40) / across;
   return { x: 20 + step * (n % across + 0.5), y: H0 - 14 - (lines - 1 - Math.floor(n / across)) * 62, w: step - 7 };
 };
-export const kindTabs = (open, look) => KINDS.map((k) => ({ id: `k:${k.id}`, name: k.name, ...tabAt(k.k, KINDS.length), look: look?.(k) ?? (k.k === open ? 'on' : 'shut'), tall: k.k === open }));
+/**
+ * The bookmarks of one side of the library. open: the number of the kind that is open, -1 for none.
+ * The pale one at the end leads to the other side. Screens that give every bookmark a `look` of their own stay with the kinds of a website and do without it, and so do phones, where "All parts" has a word for it.
+ */
+export const kindTabs = (open, look, side = sideOf(open)) => {
+  const pale = APP.length && !look && !TALL, all = side.length + (pale ? 1 : 0);
+  const l = side.map((k) => ({ id: `k:${k.id}`, name: k.name, ...tabAt(k.n, all), look: look?.(k) ?? (k.k === open ? 'on' : 'shut'), tall: k.k === open }));
+  if (pale) l.push({ id: side === APP ? 'to:web' : 'to:app', name: side === APP ? 'Website' : 'App', say: side === APP ? 'Website parts' : 'App parts', ...tabAt(side.length, all), look: 'away' });
+  return l;
+};
 export const kindOfTab = (id) => KINDS.find((k) => `k:${k.id}` === id);
+/** The part you saw last on each side: the pale bookmark leads back to it. */
+const seen = new Map();
+const other = (id) => (id === 'to:app' ? APP : id === 'to:web' ? WEB : null);
+/** What happens when a bookmark is pulled: `to` gives the address for a kind, `over` the one for the other side. */
+const pulled = (to, over = (side) => (side === APP ? '/parts/app' : '/parts')) => (id) => go(other(id) ? over(other(id)) : to(kindOfTab(id)));
 /** The parts of a kind for the row. */
 export const inRow = (k) => {
   sheet(k.id);
@@ -106,16 +124,14 @@ export const warm = async (S, urls) => {
 
 /** One part in front of you, its kind in the row. */
 export const part = (p, home = false) => {
-  const k = KINDS[p.kind], same = was.name === 'part' && was.k === k.k, near = ['open', 'code'].includes(was.name) && was.part === p, over = ['all', 'field'].includes(was.name), first = !was.name || was.name === 'entrance';
+  const k = KINDS[p.kind], side = sideOf(p.kind), app = side === APP, same = was.name === 'part' && was.k === k.k, near = ['open', 'code'].includes(was.name) && was.part === p, over = ['all', 'field'].includes(was.name), first = !was.name || was.name === 'entrance';
   want(large(p.slug), true);
-  const pull = (id) => {
-    const next = kindOfTab(id);
-    go(next === k ? `/parts/${k.id}` : `/parts/${next.parts[0].slug}`);
-  };
+  seen.set(side, p.slug);
+  const pull = pulled((next) => (next === k ? `/parts/${k.id}` : `/parts/${next.parts[0].slug}`), (to) => `/parts/${of.has(seen.get(to)) ? seen.get(to) : to[0].parts[0].slug}`);
   const S = screen({ name: 'part', part: p, k: k.k, front: `p:${p.slug}`, rail: true, home }, {
     list: [[pg(p), BIG, { delay: first || near || over ? 0 : 330, ms: over ? 1150 : undefined, power: 1.25 }], ...row.bring(k.id, inRow(k), p.slug, first ? 420 : over ? 760 : near ? 320 : 620)],
     tabs: kindTabs(k.k), pull, late: same ? 560 : first ? 500 : over ? 760 : near ? 380 : 580, rest: same ? 1080 : over ? 1300 : 1180, keep: near,
-    html: `<div class="tt">${title(p.name)}</div><div class="keys f kk">${k.parts.length > 9 ? `<a class="plain" href="/parts/${k.id}">All ${k.parts.length}</a>` : ''}<a class="plain" href="/parts/${p.slug}/open">Open it</a><a class="key" href="/mix#wear=${p.slug}">Wear it</a></div>`,
+    html: `<div class="tt">${title(p.name)}</div><div class="keys f kk">${k.parts.length > 9 ? `<a class="plain" href="/parts/${k.id}">All ${k.parts.length}</a>` : ''}<a class="plain" href="/parts/${p.slug}/open">Open it</a>${app ? `<a class="key" href="/parts/${p.slug}/code">Take the code</a>` : `<a class="key" href="/mix#wear=${p.slug}">Wear it</a>`}</div>`,
     ready: () => row.buttons({
       mark: (e) => (e.part === p ? 'red' : ''),
       go: (e) => {
@@ -124,7 +140,7 @@ export const part = (p, home = false) => {
         go(`/parts/${e.id}`);
       },
     }),
-    then: () => run.seat(pg(p), p.site, { slug: p.slug }).then(() => S.alive() && warm(S, KINDS.map((x) => large(x.parts[0].slug)))),
+    then: () => run.seat(pg(p), p.site, { slug: p.slug }).then(() => S.alive() && warm(S, side.map((x) => large(x.parts[0].slug)))),
   });
   row.light([p.slug]);
   name(p.name, `${p.name}. ${k.name}, ${k.parts.indexOf(p) + 1} of ${k.parts.length}.`);
@@ -157,51 +173,49 @@ export const stepBack = (me, { key, items, word, to, open, ...more }) => {
 export const kind = (k) => {
   sheet(k.id);
   const last = was.part?.kind === k.k ? was.part : null;
-  stepBack({ name: 'field', k: k.k, part: last }, {
+  stepBack({ name: 'field', k: k.k, app: !!k.app, part: last }, {
     key: `kind:${k.id}`, items: k.parts.map((p) => ({ id: `p:${p.slug}`, name: p.name, tex: partTex(p.slug), load: () => want(small(p.slug)), part: p })), word: k.name, to: last && `p:${last.slug}`,
     open: (e) => go(`/parts/${e.part.slug}`), tabs: kindTabs(k.k),
-    pull: (id) => {
-      const next = kindOfTab(id);
-      go(next === k ? `/parts/${(last ?? k.parts[0]).slug}` : `/parts/${next.id}`);
-    },
+    pull: pulled((next) => (next === k ? `/parts/${(last ?? k.parts[0]).slug}` : `/parts/${next.id}`)),
   });
   name(k.name, `${k.name}: ${k.parts.length} parts.`);
 };
-/** All parts, every kind behind its own bookmark. You stand high above the water, and the columns run on into the dark. */
-export const all = () => {
-  const word = `${PARTS.length} website parts.`;
-  for (const k of KINDS) sheet(k.id);
-  if (TALL) return allUpright(word);
-  const list = field.set('all', {
-    items: KINDS.flatMap((k) => k.parts.map((p, r) => ({ id: `p:${p.slug}`, name: `${p.name}, ${k.name}`, tex: partTex(p.slug), load: () => want(small(p.slug)), part: p, c: k.k, r }))),
-    cols: KINDS.map((k) => tabAt(k.k, KINDS.length).x), w: 104, foot: 768, next: 670, eye: HIGH, fade: [4.6, 8.6], seen: 5, go: (e) => go(`/parts/${e.part.slug}`),
+/** All parts of one side, every kind behind its own bookmark. You stand high above the water, and the columns run on into the dark. */
+export const all = (side = WEB) => {
+  const word = `${count(side)}.`, app = side === APP, tabs = kindTabs(-1, null, side), pull = pulled((k) => `/parts/${k.id}`);
+  if (!side.length) return lost();
+  for (const k of side) sheet(k.id);
+  if (TALL) return allUpright(word, side);
+  const list = field.set(app ? 'all:app' : 'all', {
+    items: side.flatMap((k) => k.parts.map((p, r) => ({ id: `p:${p.slug}`, name: `${p.name}, ${k.name}`, tex: partTex(p.slug), load: () => want(small(p.slug)), part: p, c: k.n, r }))),
+    cols: tabs.slice(0, side.length).map((t) => t.x), w: 104, foot: 768, next: 670, eye: HIGH, fade: [4.6, 8.6], seen: 5, go: (e) => go(`/parts/${e.part.slug}`),
   });
-  const lit = (n) => KINDS.forEach((k) => turnTab(`k:${k.id}`, k.k === n ? 'on' : 'shut', k.k === n));
-  screen({ name: 'all', at: 'parts', field: true }, { list, tabs: kindTabs(-1), pull: (id) => go(`/parts/${kindOfTab(id).id}`), eye: HIGH, late: 700, rest: 1500, kind: 'far', html: `<div class="tt">${title(word)}</div>` });
+  const lit = (n) => side.forEach((k) => turnTab(`k:${k.id}`, k.n === n ? 'on' : 'shut', k.n === n));
+  screen({ name: 'all', at: 'parts', app, field: true }, { list, tabs, pull, eye: HIGH, late: 700, rest: 1500, kind: 'far', html: `<div class="tt">${title(word)}</div>` });
   field.field.near = (e) => {
     retitle(e ? e.part.name : word);
     lit(e ? e.c : -1);
   };
-  name('All parts', `${word} ${KINDS.length} kinds.`);
+  name(app ? 'All app parts' : 'All parts', `${word} ${side.length} kinds.`);
 };
-/** On a phone the names of the kinds stand beside their parts. */
-const allUpright = (word) => {
-  const step = (H0 - 158) / KINDS.length, w = Math.min(56, (W0 - 150) / 4.8, (step - 8) * 1.6), line = (k) => 138 + (k + 1) * step;
-  const list = KINDS.flatMap((k) => k.parts.slice(0, 5).map((p, j) => [pg(p), spot(116 + w / 2 + j * ((W0 - 136 - w) / 4), line(k.k), w, HIGH), { delay: 200 + k.k * 30 + j * 40, ms: 600, power: 0.2 }]));
-  screen({ name: 'all', at: 'parts' }, {
+/** On a phone the names of the kinds stand beside their parts, and the way to the other side is a word beside the title. */
+const allUpright = (word, side) => {
+  const app = side === APP, step = (H0 - 158) / side.length, w = Math.min(56, (W0 - 150) / 4.8, (step - 8) * 1.6), line = (k) => 138 + (k + 1) * step;
+  const list = side.flatMap((k) => k.parts.slice(0, 5).map((p, j) => [pg(p), spot(116 + w / 2 + j * ((W0 - 136 - w) / 4), line(k.n), w, HIGH), { delay: 200 + k.n * 30 + j * 40, ms: 600, power: 0.2 }]));
+  screen({ name: 'all', at: 'parts', app }, {
     list, eye: HIGH, late: 700, rest: 1500, kind: 'far',
-    html: `<div class="tt">${title(word)}</div>${KINDS.map((k) => `<a class="plain f" style="left:20px;top:${line(k.k) - 38}px" href="/parts/${k.id}">${k.name}</a>`).join('')}`,
+    html: `<div class="tt">${title(word)}</div>${APP.length ? `<a class="plain f" style="right:20px;top:92px" href="${app ? '/parts' : '/parts/app'}">${app ? 'Website parts' : 'App parts'}</a>` : ''}${side.map((k) => `<a class="plain f" style="left:20px;top:${line(k.n) - 38}px" href="/parts/${k.id}">${k.name}</a>`).join('')}`,
     ready: () => {
       for (const [p] of list) {
-        const { name: n, slug, kind: k } = PARTS.find((x) => p.id === `p:${x.slug}`);
+        const { name: n, slug, kind: k } = of.get(p.id.slice(2));
         press(p, `${n}, ${KINDS[k].name}`, () => go(`/parts/${slug}`));
       }
     },
   });
-  name('All parts', `${word} ${KINDS.length} kinds.`);
+  name(app ? 'All app parts' : 'All parts', `${word} ${side.length} kinds.`);
 };
 /** An address that leads nowhere. */
 export const lost = () => {
-  screen({ name: 'lost' }, { list: [], tabs: kindTabs(-1), pull: (id) => go(`/parts/${kindOfTab(id).id}`), html: `<div class="left ask">${title('Nothing stands here.')}<div class="keys f"><a class="key" href="/parts">All parts</a></div></div>` });
+  screen({ name: 'lost' }, { list: [], tabs: kindTabs(-1), pull: pulled((k) => `/parts/${k.id}`), html: `<div class="left ask">${title('Nothing stands here.')}<div class="keys f"><a class="key" href="/parts">All parts</a></div></div>` });
   name('Not found', 'This page does not exist.');
 };

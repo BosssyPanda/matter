@@ -1,0 +1,121 @@
+{
+  "slug": "postcards",
+  "name": "Postcards",
+  "library": "sections",
+  "std": "Testimonials",
+  "role": "voices",
+  "links": [
+    "materials",
+    "interaction",
+    "motion",
+    "colour"
+  ],
+  "line": "Customer words as postcards on a baize table. Pick one up, it turns over in the air, lands in front, and the words are on the back.",
+  "why": "A testimonials section where reading is an event. The card has thickness and a shadow that tightens as it lands, and the others make room.",
+  "meantToBe": [
+    "Five postcards lie on green baize under one warm lamp at the top left: different angles, thin tight shadows, paper with thickness, two with a folded corner and a soft bend of light",
+    "At rest one card already lies in front with its typed side up, readable at once: words in a typewriter face at 14 px or more, a name on the address lines, a printed stamp and an inked postmark",
+    "Picking another card lifts it, turns it over in the air and lands it in front with a small settle; the card that lay there goes to its place turned picture side up, and the cards it lands on are pushed aside a little",
+    "Words, name and pictures come from the controls; the samples say plainly that they are samples; very long or very short words still fit the card",
+    "Left and right arrow keys, the two buttons and a swipe all go to the next or previous card; the cloth is cloth, never a flat green with noise"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#0e3b31",
+    "ink": "#f1e9d6"
+  },
+  "settle": 1900,
+  "demoMs": 3800,
+  "fonts": [
+    "Gloock",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline, a few words",
+      "type": "text",
+      "default": "Kind words, by post.",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Short text under the headline",
+      "type": "text",
+      "default": "Five postcards lie on the table. Pick one up to read it. Replace these samples with what your customers really wrote.",
+      "target": "text"
+    },
+    {
+      "key": "quote",
+      "label": "Words on the front card, about 250 characters at most",
+      "type": "text",
+      "default": "Your customer's own words go here. Two sentences are enough.",
+      "target": "text"
+    },
+    {
+      "key": "name",
+      "label": "Name on the front card",
+      "type": "text",
+      "default": "Name of a customer",
+      "target": "text"
+    },
+    {
+      "key": "more",
+      "label": "Four more cards: name / words | name / words | …",
+      "type": "text",
+      "default": "Name of a second customer / Another sample. Put a real sentence from a real customer here. | Name of a third customer / A third sample, a little longer than the others, so you can see how the card fits whatever words you give it. | Name of a fourth customer / Short sample. One line is fine too. | Name of a fifth customer / Last sample. Keep it to what they would say out loud.",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "Picture on the second card",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/dahlia-800.webp",
+        "alt": "A coral-to-crimson dahlia seen close up."
+      },
+      "target": "image"
+    },
+    {
+      "key": "cloth",
+      "label": "Cloth",
+      "type": "color",
+      "default": "#0e3b31"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-postcards__card[data-i=\"2\"] .mt-postcards__face--pic"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": ".mt-postcards__card[data-i=\"4\"] .mt-postcards__face--pic"
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Say it on a postcard.",
+    "text": "Reviews read better when they arrive by post. Pick one up.",
+    "action": "Read more notes"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: a testimonials block built as a physical thing. The words sit on the back of a card that has to be picked up and turned over."
+  },
+  "views": {
+    "standout": "The picked card rises toward the lamp, turns over in the air and lands with a tight shadow, and the cards it lands on are shoved aside.",
+    "pattern": null
+  }
+}

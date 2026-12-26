@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.8,
+ "comparedWith": [
+  "Shopify Renaissance Edition",
+  "Oryzo",
+  "ERA Residence",
+  "Teenage Engineering",
+  "Lusion"
+ ],
+ "closest": "Shopify Renaissance Edition",
+ "failed": [],
+ "why": "A picture slider as a toy from the sixties. You look into a moulded plastic viewer; pull the lever, the printed disc turns one place, and the next picture jumps into depth. Move your head and near things slide against far things.",
+ "open": [
+  "The picture is flat until the pointer moves",
+  "Pictures of your own have no depth, only the pictures of MATTER have it"
+ ],
+ "day": "2026-12-26"
+}

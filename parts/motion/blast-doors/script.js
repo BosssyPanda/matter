@@ -127,6 +127,22 @@ void main(){
   o = vec4(col * cov, cov);
 }`;
 
+/** Safari gives the whole step of a letter where its ink is asked for. There the empty margins of the first and the last letter are read once from a small drawing and taken off. */
+const margins = new Map(); let eye = null;
+function inkOf(pen, text) {
+  const m = pen.measureText(text), L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight, s = [...text.trim()]; if (!s.length || !(m.width > 0) || Math.abs(L + R - m.width) > 0.01) return m;
+  const size = parseFloat((/([\d.]+)px/.exec(pen.font) || [])[1]) || 100, at = Math.min(size, 200), k = size / at, pad = Math.ceil(at / 3);
+  const side = (ch) => {
+    const step = pen.measureText(ch).width / k, key = `${pen.font}|${ch}|${step.toFixed(1)}`; let r = margins.get(key); if (r) return r;
+    const w = Math.ceil(step) + 2 * pad, h = Math.ceil(at * 1.9); eye ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    eye.canvas.width = w; eye.canvas.height = h; eye.font = pen.font.replace(/[\d.]+px/, `${at}px`); eye.fillText(ch, pad, at * 1.3);
+    const d = eye.getImageData(0, 0, w, h).data, most = new Array(w).fill(0); for (let i = 3; i < d.length; i += 4) { const x = ((i - 3) / 4) % w; if (d[i] > most[x]) most[x] = d[i]; }
+    const a = most.findIndex((v) => v > 12), b = most.findLastIndex((v) => v > 12); r = a < 0 ? [0, 0] : [(a + 1 - most[a] / 255 - pad) * k, (pad + step - b - most[b] / 255) * k];
+    margins.set(key, r); return r;
+  };
+  return { width: m.width, actualBoundingBoxLeft: L - side(s[0])[0], actualBoundingBoxRight: R - side(s.at(-1))[1], actualBoundingBoxAscent: m.actualBoundingBoxAscent, actualBoundingBoxDescent: m.actualBoundingBoxDescent, fontBoundingBoxAscent: m.fontBoundingBoxAscent, fontBoundingBoxDescent: m.fontBoundingBoxDescent };
+}
+
 export function mount(root, options = {}) {
   let o = { teeth: 5, weight: 6, peek: 12, numbers: true, ...options };
   const q = (s) => root.querySelector(s);
@@ -212,7 +228,7 @@ export function mount(root, options = {}) {
     const text = String(number % 100).padStart(2, '0')[side];
     const availW = Ws / 2 - A - yb - 80 * k - BLEED; const targetH = Math.min(0.5 * H, availW / 0.5);
     g.font = '900 200px "Big Shoulders Stencil", "Big Shoulders", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    const m = g.measureText(text); const bh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent; const bw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+    const m = inkOf(g, text); const bh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent; const bw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
     const sc = Math.min(targetH / Math.max(bh, 1), availW / Math.max(bw, 1)); if (!(sc > 0.03) || availW < 30) return c;
     const cxp = BLEED + 40 * k + availW / 2; const x = (side ? texW - cxp : cxp) * S; const y = Hs / 2 * S;
     g.save(); g.translate(x, y); g.scale(sc * S, sc * S); g.fillStyle = '#fff';

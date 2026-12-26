@@ -36,7 +36,7 @@ Part (one component), Type, Colour … (the twelve kinds), Website (a complete s
 
 - `kind`: launch, shop or portfolio. These are the three starters.
 - Any of the twelve may be missing (nothing worn there; the fitting room calls it **Its own**, never "Nothing"). The page must still look whole.
-- `sections` is a list: like hats in the avatar shop, several can be worn at once, one per role, always in this order: opening, story, how, details, gallery, price, questions, ending, footer.
+- `sections` is a list: like hats in the avatar shop, several can be worn at once, one per role, always in the order of `ROLES` in `lib/outfit.mjs`: notice, opening, article, names, story, how, details, compare, gallery, numbers, voices, team, history, price, articles, events, jobs, questions, letter, contact, cookies, lost, ending, footer.
 - `values` only holds settings that differ from the part's own defaults.
 - `words` belong to the website, not to the parts. They stay when a part is swapped (`carry()` in `lib/export.mjs` and the shared names kicker, title, text, action, caption, image).
 - `more` holds words for a part that has its own text controls, by slug.

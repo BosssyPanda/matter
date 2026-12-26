@@ -10,6 +10,22 @@ const mix = (a, b, t) => a + (b - a) * t;
 const stretchOf = (el) => el.getBoundingClientRect().width / (el.offsetWidth || 1) || 1;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
+/** Safari gives the whole step of a letter where its ink is asked for. There the empty margins of the first and the last letter are read once from a small drawing and taken off. */
+const margins = new Map(); let eye = null;
+function inkOf(pen, text) {
+  const m = pen.measureText(text), L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight, s = [...text.trim()]; if (!s.length || !(m.width > 0) || Math.abs(L + R - m.width) > 0.01) return m;
+  const size = parseFloat((/([\d.]+)px/.exec(pen.font) || [])[1]) || 100, at = Math.min(size, 200), k = size / at, pad = Math.ceil(at / 3);
+  const side = (ch) => {
+    const step = pen.measureText(ch).width / k, key = `${pen.font}|${ch}|${step.toFixed(1)}`; let r = margins.get(key); if (r) return r;
+    const w = Math.ceil(step) + 2 * pad, h = Math.ceil(at * 1.9); eye ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    eye.canvas.width = w; eye.canvas.height = h; eye.font = pen.font.replace(/[\d.]+px/, `${at}px`); eye.fillText(ch, pad, at * 1.3);
+    const d = eye.getImageData(0, 0, w, h).data, most = new Array(w).fill(0); for (let i = 3; i < d.length; i += 4) { const x = ((i - 3) / 4) % w; if (d[i] > most[x]) most[x] = d[i]; }
+    const a = most.findIndex((v) => v > 12), b = most.findLastIndex((v) => v > 12); r = a < 0 ? [0, 0] : [(a + 1 - most[a] / 255 - pad) * k, (pad + step - b - most[b] / 255) * k];
+    margins.set(key, r); return r;
+  };
+  return { width: m.width, actualBoundingBoxLeft: L - side(s[0])[0], actualBoundingBoxRight: R - side(s.at(-1))[1], actualBoundingBoxAscent: m.actualBoundingBoxAscent, actualBoundingBoxDescent: m.actualBoundingBoxDescent, fontBoundingBoxAscent: m.fontBoundingBoxAscent, fontBoundingBoxDescent: m.fontBoundingBoxDescent };
+}
+
 export function mount(root, options = {}) {
   let o = { push: 70, reach: 35, gap: 12, ...options };
   const words = root.querySelector('.mt-elbow-room__words');
@@ -46,7 +62,7 @@ export function mount(root, options = {}) {
       made.forEach((m, i) => {
         const a = spans[i].getBoundingClientRect().width / 200 / st; m.a.push(a);
         if (m.space) { m.l.push(0); m.r.push(0); return; }
-        const t = pen.measureText(m.ch); const k = t.width > 0 ? (a * 200) / t.width : 1;
+        const t = inkOf(pen, m.ch); const k = t.width > 0 ? (a * 200) / t.width : 1;
         m.l.push(Math.max(0, (-t.actualBoundingBoxLeft / 200) * k)); m.r.push(Math.max(0, ((t.width - t.actualBoundingBoxRight) / 200) * k));
       });
     }

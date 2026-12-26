@@ -1,0 +1,18 @@
+{
+ "passed": true,
+ "score": 8.7,
+ "comparedWith": [
+  "Why Zero",
+  "Igloo",
+  "Daylight",
+  "Aether 1",
+  "100 Years Without Monet"
+ ],
+ "closest": "Why Zero",
+ "failed": [],
+ "why": "A night with the shutter open: about two thousand fine arcs round one point of the sky, over three lines of hills, with one lit tent and somebody looking up. It is calm enough to read on. Scroll or drag and the arcs grow.",
+ "open": [
+  "Let go and the arcs return to the chosen length, not to points"
+ ],
+ "day": "2026-12-26"
+}

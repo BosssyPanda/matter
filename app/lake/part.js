@@ -2,7 +2,7 @@
 import data from '../../generated/lines.json';
 import { TALL, W0, H0 } from './view.js';
 import { CX, LOW, spot, wide } from './lake.js';
-import { want, large } from './site.js';
+import { KINDS, want, large } from './site.js';
 import { $, $$, esc, title } from './words.js';
 import { go, settle } from './address.js';
 import { screen, was, pg, run, kindTabs, PAGE, name } from './scenes.js';
@@ -44,13 +44,13 @@ export const open = (p) => {
   const S = screen({ name: 'open', part: p, front: `p:${p.slug}`, bare: TALL }, {
     list: [[pg(p), TALL ? spot(CX, 150 + PAGE[1], PAGE[0]) : { x: CX + (540 - 720) * 0.88, z: 240, w: 880, h: 550 }, { delay: near || !was.name ? 0 : 330, ms: near ? 1000 : 800, power: 1.3 }]],
     tabs: own(p), pull: () => go(`/parts/${p.slug}`), late: near ? 520 : 760, rest: near ? 1050 : 1200, keep: near,
-    html: `${back(`/parts/${p.slug}`)}<div class="col${p.name.length > 24 ? ' long' : ''}">${title(p.name)}<p class="line f" style="--d:60ms">${esc(LINES[p.slug])}</p><div class="keys f" style="--d:120ms"><a class="key" href="/mix#wear=${p.slug}">Wear it</a><a class="plain" data-code href="/parts/${p.slug}/code${location.hash}">Take the code</a></div><form class="set f" style="--d:180ms"></form></div>`,
+    html: `${back(`/parts/${p.slug}`)}<div class="col${p.name.length > 24 ? ' long' : ''}">${title(p.name)}<p class="line f" style="--d:60ms">${esc(LINES[p.slug])}</p><div class="keys f" style="--d:120ms">${KINDS[p.kind].app ? '' : `<a class="key" href="/mix#wear=${p.slug}">Wear it</a>`}<a class="${KINDS[p.kind].app ? 'key' : 'plain'}" data-code href="/parts/${p.slug}/code${location.hash}">Take the code</a></div><form class="set f" style="--d:180ms"></form></div>`,
     then: async () => {
       const seated = await run.seat(pg(p), p.site, { slug: p.slug }), [f, v] = await read(p);
       if (seated && S.alive() && toHash(f.controls, v, PICTURES)) tell(f, v);
     },
   });
-  read(p).then(([f, v]) => S.alive() && settings($('.set', S.e), f, p.kind > 8 ? 4 : 6, v)).catch(() => { $('.set', S.e).textContent = 'The settings could not be loaded. Reload the page.'; });
+  read(p).then(([f, v]) => S.alive() && settings($('.set', S.e), f, KINDS[p.kind].n > 8 ? 4 : 6, v)).catch(() => { $('.set', S.e).textContent = 'The settings could not be loaded. Reload the page.'; });
   name(p.name, `${p.name}, close. ${LINES[p.slug]}`);
 };
 

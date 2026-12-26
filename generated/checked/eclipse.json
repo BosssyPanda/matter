@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "ERA Residence",
+  "SAKAZUKI",
+  "Bruno Simon"
+ ],
+ "closest": "PP Neue Montreal",
+ "failed": [],
+ "why": "The switch between a light and a dark page is a total eclipse. Drag the moon in front of the sun and every colour of the page sinks with it, until only the silk of the sun's crown is left. The words turn over once and are readable at every moment.",
+ "open": [
+  "The craters of the moon are only small dots by day",
+  "While the moon moves, the page repaints all its colours, so a very full page can stutter on a weak computer"
+ ],
+ "day": "2026-12-26"
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "now-showing",
+  "name": "Now showing",
+  "library": "type",
+  "std": "Changing word",
+  "links": ["motion", "interaction"],
+  "line": "A sentence on a cinema reader board: one word keeps changing, its letters unhook and drop, the next ones are hung up.",
+  "why": "A rotating word that has weight. Every letter is a loose tile on a rail, so the sentence reads at once and the change has a sound you can see.",
+  "meantToBe": [
+    "A cinema reader board seen a little from below: milky acrylic panel lit from behind by three tubes (near white on the tubes, cream between, amber at the ends, one seam) as the only lamp, dark steel rails with one bright line on top, a chipped dark oxblood frame with a thin lit top edge and warm lit inner sides",
+    "Every letter is a black shape on its own thin clear tile with lighter and darker edges; tiles sit a hair crooked, a few lower, two or three with a chipped corner; the changing word is red",
+    "The words fill the board side to side in two or three rows and read at once, also at 90 px wide; the layout never moves when the word changes",
+    "Old letters unhook one after another, tip and fall behind the lower frame; new ones are hooked in from above, swing once and hang; heavy, quick, a little clumsy",
+    "Pressing the board changes the word now; it also changes by itself every few seconds, only while in view, never with reduced motion, and a pause button stops it",
+    "Screen readers get the whole sentence once, with all its words, never every change"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 5 },
+  "stage": { "bg": "#0b0d14", "ink": "#f3e3be" },
+  "settle": 1700,
+  "demoMs": 2600,
+  "fonts": ["Big Shoulders", "Atkinson Hyperlegible Next"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Sentence start (1 to 5 words)", "type": "text", "default": "Now showing", "target": "text" },
+    { "key": "words", "label": "Changing words, separated by commas", "type": "text", "default": "Premieres, Classics, Silents, Shorts", "target": "text" },
+    { "key": "after", "label": "Sentence end (optional)", "type": "text", "default": "Every night", "target": "text" },
+    { "key": "hold", "label": "Seconds between changes (0 = only when pressed)", "type": "range", "min": 0, "max": 12, "step": 0.5, "default": 4.5, "unit": "s", "target": "js", "acts": "motion" },
+    { "key": "light", "label": "Backlight", "type": "range", "min": 40, "max": 100, "step": 1, "default": 88, "target": "js" },
+    { "key": "red", "label": "Colour of the changing word", "type": "color", "default": "#c5161b" },
+    { "key": "wall", "label": "Wall", "type": "color", "default": "#0b0d14" }
+  ],
+  "demo": [{ "click": [520, 260] }, { "wait": 1700 }],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Big Shoulders\"",
+      "--mt-display-weight": "900",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "0.01em",
+      "--mt-display-case": "uppercase",
+      "--mt-text": "\"Atkinson Hyperlegible Next\"",
+      "--mt-text-weight": "400"
+    },
+    "layer": false
+  },
+  "worn": {"words": "", "after": ""},
+  "preview": {
+    "interactive": true,
+    "title": "Doors at eight.",
+    "text": "Seats are not numbered and the popcorn is not optional. The board is changed by hand, so be kind to the letters that hang crooked.",
+    "action": "See the programme"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: rotating-word headlines are flat text that fades or flips. This one is a physical reader board whose letters are loose tiles, so the change has weight and a sentence that never jumps."
+  },
+  "views": {
+    "standout": "Letters are real loose tiles: they unhook, tip and drop behind the frame, and the new ones swing once on the rail.",
+    "pattern": null
+  }
+}

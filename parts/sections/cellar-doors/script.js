@@ -210,7 +210,6 @@ export function mount(root, options = {}) {
       h.el.style.setProperty('--r', h.r.toFixed(4));
       h.el.style.setProperty('--jolt', h.pj.toFixed(3));
       if (h.glow) h.glow.style.setProperty('--lit', clamp(h.lit + h.flare * 0.45, 0, 1.4).toFixed(4));
-      h.el.querySelector(`.${P}__cast`).style.setProperty('--a', shown.toFixed(3));
     }
     world.style.setProperty('--jump', jump.x.toFixed(3));
   }

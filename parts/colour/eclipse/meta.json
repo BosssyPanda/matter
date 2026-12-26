@@ -1,0 +1,147 @@
+{
+  "slug": "eclipse",
+  "name": "Eclipse",
+  "library": "colour",
+  "std": "Light and dark",
+  "links": [
+    "backgrounds",
+    "interaction"
+  ],
+  "line": "The switch between a light and a dark page is the moon. Slide it over the sun and every colour of the page falls into night.",
+  "why": "A light and dark switch that shows what it does: the whole page changes with the light, the ink turns over at one point and stays readable at every moment between.",
+  "meantToBe": [
+    "The still looks like a photograph of a total eclipse: a black disc, a white crown with long soft streamers at the sun's equator and fine short ones at the poles, one last bright bead at the edge, a sky falling from copper at the horizon to near black above",
+    "By day the sky is flat warm yellow, the sun nearly white and the moon a lit half disc beside it with craters",
+    "The moon is a real switch: it can be dragged, it has weight, and on release it falls to the nearer side. The ring and the arrows show where it can go without words",
+    "Every colour of the page changes with the moon and every word stays readable: the ink turns over at one point, never through grey on grey (4.5 : 1 at 21 positions)",
+    "As the light goes, shadows on the page get sharper and colours sink",
+    "Arrow keys, Home, End, Enter and Space work the switch; the dark sky is dithered, there is no banding"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#06080e",
+    "ink": "#f2e9d8"
+  },
+  "settle": 1800,
+  "demoMs": 4600,
+  "fonts": [
+    "Gloock",
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "eclipse",
+      "label": "Moon (0 = day, 100 = night)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "target": "js"
+    },
+    {
+      "key": "day",
+      "label": "Day sky",
+      "type": "color",
+      "default": "#F2B63D"
+    },
+    {
+      "key": "dusk",
+      "label": "Copper in between",
+      "type": "color",
+      "default": "#9C4A1E"
+    },
+    {
+      "key": "night",
+      "label": "Night sky",
+      "type": "color",
+      "default": "#06080E"
+    },
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Lights out at noon",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Text",
+      "type": "text",
+      "default": "Every colour on this page follows the moon. The ink changes sides once and never goes grey.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Button",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-eclipse__moon",
+        [
+          -330,
+          0
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 900
+    },
+    {
+      "drag": [
+        ".mt-eclipse__moon",
+        [
+          330,
+          0
+        ]
+      ],
+      "ms": 900
+    }
+  ],
+  "slot": false,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "color-mix(in oklab, color-mix(in oklab, {day}, {dusk} clamp(0%, calc({eclipse} * 2%), 100%)), {night} clamp(0%, calc(({eclipse} - 50) * 2%), 100%))",
+      "--mt-surface": "var(--mt-bg)",
+      "--mt-surface-shadow": "0 calc(2px + (100 - {eclipse}) * .13px) calc(2px + (100 - {eclipse}) * .28px) 0 rgb(0 0 0 / calc(.18 + {eclipse} * .0035)), 0 0 0 1px color-mix(in oklab, var(--mt-ink) 12%, transparent)",
+      "--mt-ink": "color(from var(--mt-bg) xyz-d65 calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * clamp(0, (y - .179) * .02, .012)) * .9505 * (1 + .03 * clamp(0, calc(abs(y - .179) * 6), 1) * (1 - clamp(0, calc((.179 - y) * 100000), 1)))) calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * clamp(0, (y - .179) * .02, .012)) calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * clamp(0, (y - .179) * .02, .012)) * 1.089 * (1 - (.14 * clamp(0, calc((.179 - y) * 100000), 1) + .6 * (1 - clamp(0, calc((.179 - y) * 100000), 1))) * clamp(0, calc(abs(y - .179) * 6), 1))))",
+      "--mt-ink-2": "color(from var(--mt-bg) xyz-d65 calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18) - clamp(0, (.179 - y) * .9, .16)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * (clamp(0, (y - .179) * .02, .012) + clamp(0, (y - .179) * .06, .03))) * .9505 * (1 + .03 * clamp(0, calc(abs(y - .179) * 6), 1) * (1 - clamp(0, calc((.179 - y) * 100000), 1)))) calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18) - clamp(0, (.179 - y) * .9, .16)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * (clamp(0, (y - .179) * .02, .012) + clamp(0, (y - .179) * .06, .03))) calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18) - clamp(0, (.179 - y) * .9, .16)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * (clamp(0, (y - .179) * .02, .012) + clamp(0, (y - .179) * .06, .03))) * 1.089 * (1 - (.14 * clamp(0, calc((.179 - y) * 100000), 1) + .6 * (1 - clamp(0, calc((.179 - y) * 100000), 1))) * clamp(0, calc(abs(y - .179) * 6), 1))))",
+      "--mt-accent": "color(from var(--mt-bg) xyz-d65 calc(clamp(0, calc((.179 - y) * 100000), 1) * .638 + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * .044) calc(clamp(0, calc((.179 - y) * 100000), 1) * .656 + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * .0264) calc(clamp(0, calc((.179 - y) * 100000), 1) * .2775 + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * .0041))",
+      "--mt-on-accent": "color(from var(--mt-accent) xyz-d65 calc(clamp(0, calc((.179 - y) * 100000), 1) * .9505) clamp(0, calc((.179 - y) * 100000), 1) calc(clamp(0, calc((.179 - y) * 100000), 1) * 1.089))",
+      "--mt-line": "color-mix(in oklab, var(--mt-ink) 55%, var(--mt-bg))",
+      "--mt-focus": "var(--mt-ink)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Three colours do the work and they never mix through grey: a flat yellow, a copper that only exists in between, a blue-black. Amounts at night: black sky 78 per cent, copper horizon 14, crown 7, the one bead 1. Ink is the only thing that jumps, once, and it is pure black or pure white at that point.",
+    "feeling": "Day is loud and flat like a poster, dusk is warm and low, night is small, quiet and a little holy. Colours lose strength as the light goes, the way they do in the minutes of a real eclipse.",
+    "fits": "A dark mode switch for any site, a sleep or meditation app, a film or music page, a planetarium, a restaurant that changes between lunch and dinner."
+  },
+  "preview": {
+    "interactive": true,
+    "title": "The sky goes first.",
+    "text": "Drag the moon across and every colour on this page sinks with it. The words stay readable, which is the whole trick.",
+    "action": "Stay a little longer"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: dark mode switches are a toggle and a fade. Here the switch is the cause of the dark, and the page changes through a real eclipse, with the ink turning over at one measured point."
+  },
+  "views": {
+    "standout": "Slide the moon over the sun: a white crown opens round a black disc while the whole page goes dark with it.",
+    "pattern": null
+  }
+}

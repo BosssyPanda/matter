@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": "Lusion",
+ "failed": [],
+ "why": "Things that arrive are order slips in a restaurant kitchen: they shoot in along a steel rail, bump the others along, swing and settle like paper under a heat lamp. Table numbers are as large as a kitchen needs them. Press a slip and it is torn off.",
+ "open": [
+  "Slips without a number stay half empty when they are long",
+  "In a low, wide box the numbers are small"
+ ],
+ "day": "2026-12-26"
+}

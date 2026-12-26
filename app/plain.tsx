@@ -18,6 +18,10 @@ export function Plain({ title, line, children }: { title: string; line?: string;
 }
 
 export const kinds = registry.libraries;
+/** The two sides of the library: parts of a website, and parts of an app. */
+export const isApp = (kind: string) => kinds.find((k) => k.id === kind)?.group === 'app';
+export const sideOf = (app: boolean) => registry.parts.filter((p) => isApp(p.library) === app);
+export const counted = (app = false) => `${sideOf(app).length} ${app ? 'app' : 'website'} parts`;
 export const partsOf = (id: string) => registry.parts.filter((p) => p.library === id);
 export const partBy = (slug: string) => registry.parts.find((p) => p.slug === slug);
 
@@ -25,9 +29,12 @@ export const partBy = (slug: string) => registry.parts.find((p) => p.slug === sl
 export const List = ({ parts }: { parts: Part[] }) => (
   <ul>{parts.map((p) => <li key={p.slug}><a href={`/parts/${p.slug}`}>{p.name}</a> {p.line}</li>)}</ul>
 );
-/** All parts, kind by kind. */
-export const Kinds = () => (
-  <>{kinds.map((k) => <section key={k.id}><h2><a href={`/parts/${k.id}`}>{k.name}</a></h2><List parts={partsOf(k.id)} /></section>)}</>
+/** All parts of one side, kind by kind, and the way to the other side. */
+export const Kinds = ({ app = false }: { app?: boolean }) => (
+  <>
+    {kinds.filter((k) => isApp(k.id) === app).map((k) => <section key={k.id}><h2><a href={`/parts/${k.id}`}>{k.name}</a></h2><List parts={partsOf(k.id)} /></section>)}
+    {sideOf(!app).length > 0 && <p><a href={app ? '/parts' : '/parts/app'}>{counted(!app)}</a></p>}
+  </>
 );
 /** Why somebody sees this page, on the pages that need the lake to work. */
 export const Needs = () => <p>This page works with JavaScript and WebGL 2. Every part can also be opened by itself: see <a href="/parts">all parts</a>.</p>;

@@ -1,0 +1,150 @@
+.mt-stereo-viewer {
+  --ground: var(--mt-bg, #bbd3de);
+  --body: var(--plastic, #d8a116);
+  --lever: var(--mt-accent, #c62410);
+  --ink: oklch(from var(--ground) clamp(.06, (.565 - l) * 100000, 1) 0 0);
+  --ink-soft: color-mix(in oklab, var(--ink) 74%, var(--ground));
+  --focus: var(--mt-focus, var(--ink));
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--mt-mono, "Sometype Mono"), monospace;
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-stereo-viewer__stage {
+  position: absolute;
+  inset: 0;
+}
+.mt-stereo-viewer__stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mt-stereo-viewer__pictures {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.mt-stereo-viewer__pictures img {
+  width: 1px;
+  height: 1px;
+}
+.mt-stereo-viewer__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* What can be touched sits over the drawing: the opening (drag or swipe, arrow keys) and the two levers. */
+.mt-stereo-viewer__view,
+.mt-stereo-viewer__prev,
+.mt-stereo-viewer__next {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+.mt-stereo-viewer__view {
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 30% / 44%;
+}
+.mt-stereo-viewer__view:active { cursor: grabbing; }
+.mt-stereo-viewer__prev,
+.mt-stereo-viewer__next { border-radius: 26%; }
+.mt-stereo-viewer__view:focus-visible,
+.mt-stereo-viewer__prev:focus-visible,
+.mt-stereo-viewer__next:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* Words under the viewer, on the ground it stands on. */
+.mt-stereo-viewer__strip {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.mt-stereo-viewer__caption {
+  margin: 0;
+  min-width: 0;
+  font-size: clamp(12px, 1.3cqi, 15px);
+  line-height: 1.4;
+  letter-spacing: .01em;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mt-stereo-viewer__count {
+  margin: 0;
+  flex: none;
+  font-family: var(--mt-display, "Big Shoulders"), sans-serif;
+  font-weight: 800;
+  font-size: clamp(20px, 2.7cqi, 36px);
+  line-height: 1;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.mt-stereo-viewer__now { font-weight: 800; }
+.mt-stereo-viewer__of { font-weight: 600; color: var(--ink-soft); }
+
+/* Without WebGL 2: the same viewer drawn flat, and the buttons still change the picture. */
+.mt-stereo-viewer__flat {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+}
+.mt-stereo-viewer.is-flat .mt-stereo-viewer__flat { display: grid; }
+.mt-stereo-viewer.is-flat .mt-stereo-viewer__stage { display: none; }
+.mt-stereo-viewer__lens {
+  box-sizing: border-box;
+  width: min(62cqi, 90cqb * 1.5);
+  aspect-ratio: 1.9;
+  border: clamp(10px, 4cqi, 40px) solid var(--body);
+  border-radius: 46% / 50%;
+  background: #080706;
+  overflow: hidden;
+}
+.mt-stereo-viewer__flatpic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-stereo-viewer * { transition: none; animation: none; }
+}

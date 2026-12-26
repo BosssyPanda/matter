@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.7,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "Customers' words lie on a table as postcards. Pick one and it rises, turns in the air and lands in front, typed, stamped and postmarked, while the card before it goes back picture side up. The samples say plainly that they are samples.",
+ "open": [
+  "In the middle of a turn a card is only a thin dark edge",
+  "The card behind the front one is half hidden, so its name can only partly be read"
+ ],
+ "day": "2026-12-26"
+}

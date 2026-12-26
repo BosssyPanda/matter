@@ -28,7 +28,8 @@ export const partFiles = async (slug, values, kind) => {
 /** The files of a whole website. */
 export const siteFiles = async (outfit, kind) => {
   const slugs = [...new Set(Object.values(outfit.choices).flat().filter(Boolean).map((c) => c.part))], defs = new Map(await Promise.all(slugs.map(async (s) => [s, await full(s)])));
-  const find = (s) => defs.get(s) ?? null, clean = O.unpack(O.pack(outfit), find) ?? outfit;
+  const find = (s) => defs.get(s) ?? null, // Very long words do not fit into a link: then the website itself is checked, and one that breaks the rules is not copied.
+    clean = O.unpack(O.pack(outfit), find) ?? (O.check(outfit, find).length ? O.starter(outfit.kind) : outfit);
   const r = X.exportPage(O.toPage(clean, find, plans), O.pieces(find), { origin: location.origin });
   if (kind === 'plain') return { files: [{ name: 'my-website.html', text: r.doc }], needs: [] };
   return { files: [{ name: `${r.react.name}.jsx`, text: r.react.jsx }, { name: `${r.react.name}.css`, text: r.react.css }], needs: [], name: r.react.name };

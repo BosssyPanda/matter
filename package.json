@@ -14,7 +14,8 @@
     "test:mix": "node scripts/test-outfit.mjs",
     "test:connector": "node scripts/test-connector.mjs",
     "test:copies": "node scripts/test-copies.mjs",
-    "test": "npm run typecheck && npm run test:pages && npm run test:connector && npm run test:mix && npm run test:parts"
+    "test:hostile": "node scripts/test-hostile.mjs",
+    "test": "npm run typecheck && npm run test:hostile && npm run test:pages && npm run test:connector && npm run test:mix && npm run test:parts"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",

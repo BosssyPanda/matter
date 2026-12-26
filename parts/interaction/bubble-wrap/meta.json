@@ -1,0 +1,49 @@
+{
+  "slug": "bubble-wrap",
+  "name": "Bubble wrap",
+  "library": "interaction",
+  "std": "Press answer",
+  "links": ["effects", "motion"],
+  "line": "A sheet of bubble wrap lies over the picture. Press a bubble and it bursts; drag and a whole row goes. The sheet fills up again by itself.",
+  "why": "Press effects are ripples. This one is a thing everybody already knows how to use: real domes that bend the picture, snap under the finger, leave a crumple and make their neighbours flinch.",
+  "meantToBe": [
+    "Low, slightly uneven domes in a staggered pattern; each has a small sharp window highlight at the top left and a soft second one at the opposite inside edge",
+    "The picture behind is bent and enlarged by each dome like a weak lens; where a bubble is popped the picture lies undistorted under slack film: three to five straight folds, a crescent ridge, flat facets",
+    "No ring round the domes: a soft dark arc at the top left foot, a thin light arc at the bottom right, a few short creases between neighbours, long soft waves that shift highlights and brightness, and a cut edge with half bubbles, a slightly lifted film and a thin shadow on the right",
+    "A press flattens the dome and swells its sides, then it bursts within 40 ms: the film snaps, a crumple stays, the six neighbours tremble once; dragging pops a whole row, no bubble twice",
+    "Over words the domes do not bend the picture; links and buttons underneath still work; arrow keys move a visible focus from bubble to bubble and Space pops",
+    "It stands still and costs nothing when untouched; after a while, or by the button, the sheet fills up again row by row; no sound"
+  ],
+  "fit": "fill",
+  "size": { "w": 9, "h": 6 },
+  "stage": { "bg": "#0b0f1a", "ink": "#f3ead8" },
+  "fonts": ["Big Shoulders", "Hubot Sans"],
+  "deps": {},
+  "settle": 300,
+  "demoMs": 2200,
+  "controls": [
+    { "key": "title", "label": "Words on the print (short ones read best)", "type": "text", "default": "Go on.", "target": "text" },
+    { "key": "size", "label": "Bubble size", "type": "range", "min": 70, "max": 150, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "lens", "label": "How much each bubble bends the picture", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%", "target": "js" },
+    { "key": "tint", "label": "Film tint", "type": "color", "default": "#dff1ff", "target": "js" },
+    { "key": "popped", "label": "Already popped in a new sheet", "type": "range", "min": 0, "max": 40, "step": 1, "default": 10, "unit": "%", "target": "js" },
+    { "key": "refill", "label": "New sheet after this many seconds (0 = only by the button)", "type": "range", "min": 0, "max": 60, "step": 1, "default": 14, "unit": " s", "target": "js", "acts": "motion" }
+  ],
+  "demo": [
+    { "drag": [".mt-bubble-wrap__img", [300, 60]], "ms": 650 }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Packaging for the page.",
+    "text": "Nothing under the film has changed. Press down anyway; everybody does.",
+    "action": "Pop a row",
+    "inside": "/assets/pictures/enamel-pots.webp"
+  },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: press feedback on the web is a ripple or a colour change. This answers a press with the one object everybody already knows how to press, drawn as lit film over whatever lies underneath."
+  },
+  "views": { "standout": null, "pattern": null }
+}

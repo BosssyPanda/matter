@@ -1,0 +1,48 @@
+{
+  "slug": "stereo-viewer",
+  "name": "Stereo viewer",
+  "library": "imagery",
+  "std": "Picture slider",
+  "links": ["interaction", "motion"],
+  "line": "A picture slider shaped like a toy viewer: pull the lever, the card disc turns one place and the next picture stands there with real depth.",
+  "why": "Previous, next, a count and a caption, in a mechanism people want to pull twice. Every picture is walked through its depth map, so near things slide past far ones when you move your head.",
+  "meantToBe": [
+    "A moulded mustard plastic viewer with real thickness, a black lens-shaped opening seen down a tunnel of black plastic, one lamp at the top left and a fine mould line",
+    "Inside the opening the picture has depth from its depth map: near and far shift against each other with the pointer, and a picture without a depth map leans as one flat sheet",
+    "Pulling the lever goes down with weight and stops with a click, the opening goes black, the card disc turns one place slightly blurred and stops with a tiny bounce, then the next picture jumps into depth; the lever returns with a spring",
+    "Next lever at the right, a ribbed thumb wheel at the left for back, arrow keys, swipe, a counter in plain numbers and a caption; screen readers are told which picture is shown",
+    "Pictures are cropped to fill the opening around their focal point, never stretched, also a portrait one",
+    "At 90 px wide it still reads as a coloured viewer, a dark opening and a bright picture"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 7 },
+  "stage": { "bg": "#bbd3de", "ink": "#12202a" },
+  "settle": 1500,
+  "demoMs": 3300,
+  "fonts": ["Big Shoulders", "Sometype Mono"],
+  "deps": {},
+  "controls": [
+    { "key": "image", "label": "First picture (the MATTER pictures have real depth; any other photograph leans as one flat sheet)", "type": "image", "default": "/assets/pictures/enamel-pots-800.webp", "target": "image" },
+    { "key": "image2", "label": "Second picture", "type": "image", "default": "/assets/pictures/peaks-800.webp", "target": "image", "acts": "motion" },
+    { "key": "image3", "label": "Third picture", "type": "image", "default": "/assets/pictures/citrus-800.webp", "target": "image", "acts": "motion" },
+    { "key": "image4", "label": "Fourth picture", "type": "image", "default": "/assets/pictures/staircase-800.webp", "target": "image", "acts": "motion" },
+    { "key": "count", "label": "How many pictures on the disc (2 to 8; the fifth to eighth are MATTER pictures)", "type": "range", "min": 2, "max": 8, "step": 1, "default": 4, "target": "js" },
+    { "key": "plastic", "label": "Plastic", "type": "color", "default": "#d8a116" },
+    { "key": "strength", "label": "Depth strength", "type": "range", "min": 0, "max": 100, "step": 1, "default": 70, "unit": "%", "target": "js" },
+    { "key": "lever", "label": "Lever and thumb wheel", "type": "color", "default": "#c62410" }
+  ],
+  "demo": [{ "click": ".mt-stereo-viewer__next", "wait": 800 }, { "click": ".mt-stereo-viewer__next", "wait": 800 }, { "click": ".mt-stereo-viewer__next", "wait": 800 }],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Four views, one lever.",
+    "text": "Pull it down and the reel turns one place. The pictures are flat, as pictures go, until you move your head.",
+    "action": "Pull the lever"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: picture sliders are rows of dots and arrows. This one is a mechanical toy with a card disc and a lever, and every picture is walked through its depth map behind the lens."
+  },
+  "views": { "standout": null, "pattern": null }
+}

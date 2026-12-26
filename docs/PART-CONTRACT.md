@@ -41,6 +41,7 @@ Banned because they read as machine-made or were rejected by the founder: froste
   "slug": "brass-rotary-dial",
   "name": "Brass rotary dial",
   "library": "controls",
+  "std": "Dial",
   "links": ["interaction", "materials"],
   "line": "One plain sentence a non-designer understands. 140 characters at most.",
   "why": "One or two sentences: what makes this worth reusing.",
@@ -72,7 +73,8 @@ Banned because they read as machine-made or were rejected by the founder: froste
 ```
 
 - `library` is one of the twelve foundations of a website. **Look:** type, colour, materials, backgrounds. **Build:** layout, sections, navigation, controls. **Life:** imagery, effects, motion, interaction.
-- Sections also need `"role"`: opening, story, how, details, gallery, price, questions, ending or footer. They are real page sections: a visitor changes the words and has a finished piece of website.
+- `"std"`: the plain name everybody knows it by, for example "Testimonials". People and AI tools search for that word.
+- Sections also need `"role"`: notice, opening, article, names, story, how, details, compare, gallery, numbers, voices, team, history, price, articles, events, jobs, questions, letter, contact, cookies, lost, ending or footer. They are real page sections: a visitor changes the words and has a finished piece of website.
 - Colour parts also need `"mix": { "why": "…", "feeling": "…", "fits": "…" }`: why the colours work together, what they feel like, what they suit. The library is about how colours act on each other, never a list of colours.
 - `fit`: `fill` stretches to its box (scenes, layouts, backgrounds, pictures). `hug` keeps its own size and is centred in its box (buttons, dials, inputs).
 - `size`: the box it wants on a 12-column grid. One column is about 100 px, one row 80 px, 16 px between them. `w` 3 to 12, `h` 1 to 10.

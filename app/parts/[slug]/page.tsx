@@ -1,20 +1,22 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { registry } from '../../data';
-import { List, Plain, kinds, partBy, partsOf } from '../../plain';
+import { Kinds, List, Plain, counted, isApp, kinds, partBy, partsOf, sideOf } from '../../plain';
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** Kinds and parts share one address: /parts/navigation, /parts/lever-frame. No part may carry the name of a kind. */
+/** Kinds and parts share one address: /parts/navigation, /parts/lever-frame, and /parts/app shows every app part. No part may carry the name of a kind. */
 export const dynamicParams = false;
-export const generateStaticParams = () => [...kinds.map((k) => k.id), ...registry.parts.map((p) => p.slug)].map((slug) => ({ slug }));
+export const generateStaticParams = () => [...(sideOf(true).length ? ['app'] : []), ...kinds.map((k) => k.id), ...registry.parts.map((p) => p.slug)].map((slug) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params, part = partBy(slug), kind = kinds.find((k) => k.id === slug);
-  return { title: part?.name ?? kind?.name, description: part?.line ?? `${partsOf(slug).length} website parts: ${partsOf(slug).map((p) => p.name).join(', ')}.` };
+  if (slug === 'app') return { title: 'All app parts', description: 'Every part of an app, by kind. Tap one to use it.' };
+  return { title: part?.name ?? kind?.name, description: part?.line ?? `${partsOf(slug).length} ${isApp(slug) ? 'app' : 'website'} parts: ${partsOf(slug).map((p) => p.name).join(', ')}.` };
 }
 
 export default async function PartPage({ params }: Props) {
   const { slug } = await params, part = partBy(slug), kind = kinds.find((k) => k.id === (part?.library ?? slug));
+  if (slug === 'app') return <Plain title={`${counted(true)}.`}><Kinds app /></Plain>;
   if (!kind) notFound();
   if (!part) return <Plain title={kind.name}><List parts={partsOf(kind.id)} /></Plain>;
   return (

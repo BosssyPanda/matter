@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [
+  "ERA Residence",
+  "PP Neue Montreal",
+  "100 Years Without Monet",
+  "Lando Norris",
+  "SAKAZUKI"
+ ],
+ "closest": "ERA Residence",
+ "failed": [],
+ "why": "A lit cinema sign with one word in your headline that changes. The old letters unhook one after another, tip over and tumble down behind the frame; the new ones are hooked in and swing once. The light behind the milky panel is uneven, as real tubes are.",
+ "open": [
+  "The three tubes are mostly hidden behind the letters",
+  "The letters are always hooked in, never pushed in along the rail"
+ ],
+ "day": "2026-12-26"
+}

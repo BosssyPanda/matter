@@ -891,6 +891,8 @@ export function mount(root, options = {}) {
   });
   io.observe(root);
   relayout(); waitFor(); kick();
+  // the scales of the meters are drawn: once more when their typeface arrives late
+  if (document.fonts?.load && !document.fonts.check('700 14px "Hubot Sans"')) document.fonts.load('700 14px "Hubot Sans"', 'VU 0123456789').then((f) => { if (f.length && alive && L) { relayout(); kick(); } }, () => {});
 
   return {
     update(next) {

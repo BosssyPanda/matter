@@ -1,0 +1,42 @@
+/* An effect that lies over its content: the flock is drawn on a canvas above whatever stands inside. Alone, it brings its own evening sky. */
+.mt-murmuration {
+  --focus: var(--mt-focus, #f3e6d2);
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 200px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background: var(--mt-surface-image, none) #6d5a55;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.mt-murmuration__under { position: absolute; inset: 0; display: grid; min-width: 0; min-height: 0; }
+.mt-murmuration__under > * { min-width: 0; min-height: 0; }
+.mt-murmuration__demo { position: absolute; inset: 0; }
+.mt-murmuration__word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mt-murmuration__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.mt-murmuration[data-amount-off] .mt-murmuration__sky { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .mt-murmuration { cursor: auto; }
+}

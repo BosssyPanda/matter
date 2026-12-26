@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { registry } from './data';
+import { counted } from './plain';
 import { Start } from './start';
 import './lake.css';
 
@@ -9,7 +9,7 @@ export const viewport: Viewport = { themeColor: '#000000', colorScheme: 'dark' }
 
 /** The stage that every screen of the lake is played on (app/lake/). Under it lies the plain page of the address, for browsers without scripts or WebGL 2. */
 export default function Layout({ children }: { children: ReactNode }) {
-  const count = `${registry.parts.length} website parts`;
+  const count = counted();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>

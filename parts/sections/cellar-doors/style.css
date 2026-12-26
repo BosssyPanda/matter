@@ -88,22 +88,6 @@
 .mt-cellar-doors__hinge--b { right: calc(var(--fr) + 9%); }
 .mt-cellar-doors__hatch[data-narrow] .mt-cellar-doors__hinge { width: calc(62px * var(--k)); }
 
-/* the shadow of the door: the door's own shape thrown along the lamp's rays onto the ground */
-.mt-cellar-doors__cast {
-  position: absolute; inset: calc(var(--fr) - 1px); pointer-events: none;
-  transform-origin: 50% 0;
-  transform-style: preserve-3d;
-  transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, .74, .74, 0, 0, 0, 0, -4, 1);
-}
-.mt-cellar-doors__cast i {
-  position: absolute; inset: 0; display: block;
-  transform-origin: 50% 0;
-  transform: rotateX(calc(var(--a, 0) * 1deg));
-  opacity: calc(min(1, var(--a, 0) / 7));
-  background: linear-gradient(to bottom, rgb(3 5 9 / .84), rgb(3 5 9 / .5) 60%, rgb(3 5 9 / .34));
-  filter: blur(calc(3.4px * var(--k) + 1.4px));
-}
-
 .mt-cellar-doors__heading { position: absolute; inset: 0; margin: 0; padding: 0; font-size: inherit; transform-style: preserve-3d; pointer-events: none; }
 .mt-cellar-doors__door { pointer-events: auto; }
 .mt-cellar-doors__door {
@@ -122,7 +106,8 @@
 .mt-cellar-doors__door:focus { outline: none; }
 
 .mt-cellar-doors__top, .mt-cellar-doors__under, .mt-cellar-doors__edge { position: absolute; display: block; backface-visibility: hidden; }
-.mt-cellar-doors__top { inset: 0; overflow: hidden; background: var(--steel); }
+/* Half a pixel in front of the side edges: where they meet in one plane, Safari puts the words behind the steel. */
+.mt-cellar-doors__top { inset: 0; overflow: hidden; background: var(--steel); transform: translateZ(.6px); }
 .mt-cellar-doors__tex { position: absolute; inset: 0; background: var(--plate) 0 0 / var(--plate-size) auto repeat; }
 .mt-cellar-doors__sheen {
   position: absolute; inset: 0;

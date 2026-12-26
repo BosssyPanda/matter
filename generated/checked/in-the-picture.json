@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.8,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "The headline stands inside the photograph: the lamp cuts through the letters with a soft edge and its own shade, and when the pointer moves, wall, words and lamp slide past each other. It stays readable on a busy picture.",
+ "open": [
+  "At the far corners of the camera the thin arm of the lamp has a slightly rough edge",
+  "On a phone the headline stands above the lamp instead of behind it"
+ ],
+ "day": "2026-12-26"
+}

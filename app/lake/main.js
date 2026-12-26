@@ -1,7 +1,7 @@
 // Black water, the whole site: the address decides what stands in the lake. On the home page the entrance comes first, every time.
 import { CALM, follow } from './view.js';
 import { begin, dye, page } from './lake.js';
-import { of, kindAt, KINDS, PARTS, sheet, want, large } from './site.js';
+import { of, kindAt, KINDS, PARTS, APP, sheet, want, large } from './site.js';
 import { $, said } from './words.js';
 import { read, go, onArrive, catchLinks } from './address.js';
 import * as scenes from './scenes.js';
@@ -26,7 +26,7 @@ const route = () => {
   asked++;
   if (!place) return scenes.part(HOME, true);
   if (place === 'parts') {
-    if (!a) return scenes.all();
+    if (!a || (a === 'app' && !b)) return scenes.all(a ? APP : undefined);
     if (kindAt(a) >= 0 && !b) return scenes.kind(KINDS[kindAt(a)]);
     if (p && !b) return scenes.part(p);
     if (p && (b === 'open' || b === 'code')) return later('part', (m) => m[b](p));
@@ -45,7 +45,7 @@ addEventListener('keydown', (e) => {
   }
   const w = scenes.was, p = w.part;
   if (e.key === 'Escape') {
-    const up = { open: () => `/parts/${p.slug}`, code: () => `/parts/${p.slug}`, part: () => `/parts/${KINDS[p.kind].id}`, field: () => '/parts', alone: () => '/mix', suit: () => '/mix', look: () => `/websites/${w.site.slug}`, pair: () => `/websites/${w.site.slug}`, website: () => '/websites/all', winner: () => '/websites/winners/all' }[w.name];
+    const up = { open: () => `/parts/${p.slug}`, code: () => `/parts/${p.slug}`, part: () => `/parts/${KINDS[p.kind].id}`, field: () => (w.app ? '/parts/app' : '/parts'), alone: () => '/mix', suit: () => '/mix', look: () => `/websites/${w.site.slug}`, pair: () => `/websites/${w.site.slug}`, website: () => '/websites/all', winner: () => '/websites/winners/all' }[w.name];
     if (up) go(up());
     return;
   }

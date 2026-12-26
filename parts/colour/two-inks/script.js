@@ -158,6 +158,22 @@ void main(){
   o = vec4(col, 1.0);
 }`;
 
+/** Safari gives the whole step of a letter where its ink is asked for. There the empty margins of the first and the last letter are read once from a small drawing and taken off. */
+const margins = new Map(); let eye = null;
+function inkOf(pen, text) {
+  const m = pen.measureText(text), L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight, s = [...text.trim()]; if (!s.length || !(m.width > 0) || Math.abs(L + R - m.width) > 0.01) return m;
+  const size = parseFloat((/([\d.]+)px/.exec(pen.font) || [])[1]) || 100, at = Math.min(size, 200), k = size / at, pad = Math.ceil(at / 3);
+  const side = (ch) => {
+    const step = pen.measureText(ch).width / k, key = `${pen.font}|${ch}|${step.toFixed(1)}`; let r = margins.get(key); if (r) return r;
+    const w = Math.ceil(step) + 2 * pad, h = Math.ceil(at * 1.9); eye ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    eye.canvas.width = w; eye.canvas.height = h; eye.font = pen.font.replace(/[\d.]+px/, `${at}px`); eye.fillText(ch, pad, at * 1.3);
+    const d = eye.getImageData(0, 0, w, h).data, most = new Array(w).fill(0); for (let i = 3; i < d.length; i += 4) { const x = ((i - 3) / 4) % w; if (d[i] > most[x]) most[x] = d[i]; }
+    const a = most.findIndex((v) => v > 12), b = most.findLastIndex((v) => v > 12); r = a < 0 ? [0, 0] : [(a + 1 - most[a] / 255 - pad) * k, (pad + step - b - most[b] / 255) * k];
+    margins.set(key, r); return r;
+  };
+  return { width: m.width, actualBoundingBoxLeft: L - side(s[0])[0], actualBoundingBoxRight: R - side(s.at(-1))[1], actualBoundingBoxAscent: m.actualBoundingBoxAscent, actualBoundingBoxDescent: m.actualBoundingBoxDescent, fontBoundingBoxAscent: m.fontBoundingBoxAscent, fontBoundingBoxDescent: m.fontBoundingBoxDescent };
+}
+
 export function mount(root, options = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const original = root.querySelector('.mt-two-inks__print');
@@ -213,7 +229,7 @@ export function mount(root, options = {}) {
   function makeWord(text, area) {
     const fam = '"Bagel Fat One", sans-serif';
     meas.font = `400 100px ${fam}`;
-    const m = meas.measureText(text);
+    const m = inkOf(meas, text);
     const w100 = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h100 = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
     const size = Math.max(10, Math.min(((area.x1 - area.x0) / w100) * 100, ((area.y1 - area.y0) / h100) * 100));
     const k = size / 100, pad = 3;

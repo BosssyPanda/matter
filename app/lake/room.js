@@ -2,7 +2,7 @@
 import * as O from '../../lib/outfit.mjs';
 import { TALL, W0, H0 } from './view.js';
 import { full, F, LOW, CX, spot, page, pages, tw, at, now, ring, out, glide, turnTab, state } from './lake.js';
-import { KINDS, of, kindAt, find, want, has, small, pic, smallTex } from './site.js';
+import { WEB as KINDS, of, kindAt, find, want, has, small, pic, smallTex } from './site.js';
 import { $, title, esc, said, retitle, press, hang } from './words.js';
 import { go, settle } from './address.js';
 import { Run, foot, tame } from './live.js';
@@ -40,7 +40,8 @@ const asked = () => {
   const h = location.hash.slice(1);
   if (h.startsWith('o=') && (!mine || !was.name)) keep(unpacked(h.slice(2)) ?? mine ?? base());
   try { mine ??= unpacked(localStorage.getItem(STORE) || ''); } catch { /* a private window */ }
-  return h.startsWith('wear=') ? of.get(decodeURIComponent(h.slice(5))) : null;
+  const p = h.startsWith('wear=') ? of.get(decodeURIComponent(h.slice(5))) : null;
+  return KINDS[p?.kind] ? p : null; // a website wears no app parts
 };
 
 /** The frame it runs in, its page in the lake, and the picture that page shows until the frame is ready. */
@@ -140,7 +141,7 @@ const marked = (e) => (wornOf(mine, KINDS[e.part.kind].id).includes(e.part.slug)
 const looks = (open) => kindTabs(open, (k) => (k.k === open ? 'on' : wornOf(mine, k.id).length ? 'worn' : 'shut'));
 /** id: the kind that is open. */
 export const room = (id) => {
-  if (id && kindAt(id) < 0) return lost();
+  if (id && !KINDS[kindAt(id)]) return lost();
   const part = asked(), k = part ? KINDS[part.kind] : KINDS[Math.max(0, kindAt(id))], here = was.name === 'room';
   if (!mine && !part) return start();
   if (part) {
@@ -224,7 +225,7 @@ const tap = (p) => {
 };
 
 /** Back to the kind that was open. */
-const home = () => `/mix/${KINDS[was.k ?? 0].id}`;
+const home = () => `/mix/${(KINDS[was.k] ?? KINDS[0]).id}`;
 /** Nothing but the website, as large as the window. */
 export const alone = () => {
   asked();

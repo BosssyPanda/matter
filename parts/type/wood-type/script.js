@@ -4,6 +4,16 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const NS = 'http://www.w3.org/2000/svg';
 const STRETCH = ['ultra-condensed', 'condensed', 'normal', 'expanded', 'extra-expanded'];
+const PERCENT = { 'ultra-condensed': 50, 'extra-condensed': 62.5, condensed: 75, 'semi-condensed': 87.5, normal: 100, 'semi-expanded': 112.5, expanded: 125, 'extra-expanded': 150, 'ultra-expanded': 200 };
+/** Safari cannot set the width of letters on a canvas. There the typeface itself is held at that width while `work` measures or draws; nothing is painted in between, so the page never shows it. */
+function atWidth(ctx, family, stretch, work) {
+  if ('fontStretch' in CanvasRenderingContext2D.prototype || !document.fonts) return work();
+  const bare = (s) => s.split(',')[0].replace(/["']/g, '').trim(), held = [...document.fonts].filter((f) => bare(f.family) === bare(family) && f.stretch.includes(' ')).map((f) => [f, f.stretch]);
+  try {
+    for (const [f, range] of held) { const [lo, hi] = range.split(' ').map(parseFloat); f.stretch = `${Math.min(hi, Math.max(lo, PERCENT[stretch] || 100))}%`; }
+    return work();
+  } finally { for (const [f, range] of held) f.stretch = range; }
+}
 const FACES = {
   s: { id: 's', family: '"Big Shoulders"', weight: 900 },
   g: { id: 'g', family: '"Gasoek One"', weight: 400 },
@@ -25,8 +35,8 @@ let memo = new Map(); const capMemo = new Map();
 // Measured at 100px: advance, where the ink starts, how wide the ink is, how far it hangs below the baseline (all in em).
 function raw(f, si, text) {
   const key = `${f.id}${si}|${text}`; let r = memo.get(key); if (r) return r;
-  pen.font = `${f.weight} 100px ${f.family}, sans-serif`; pen.fontStretch = f.tune ? STRETCH[si] : 'normal';
-  const m = pen.measureText(text);
+  const wide = f.tune ? STRETCH[si] : 'normal';
+  const m = atWidth(pen, f.family, wide, () => { pen.font = `${f.weight} 100px ${f.family}, sans-serif`; pen.fontStretch = wide; return inkOf(pen, text); });
   r = { a: m.width / 100, l: -m.actualBoundingBoxLeft / 100, w: (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / 100, d: Math.max(0, m.actualBoundingBoxDescent) / 100 };
   memo.set(key, r); return r;
 }
@@ -50,6 +60,8 @@ const gapOf = (M) => clamp(M * 0.016, 8, 26);
 function plan(words, W, Hav, variant) {
   const n = words.length; const noise = rng(hash(words.join(' '))); const cands = [];
   const part = (a, b) => words.slice(a, b + 1).join(' ').toUpperCase();
+  // every run of words is measured in one go per width: in Safari each change of width costs a moment
+  STRETCH.slice(0, 4).forEach((wide, si) => atWidth(pen, FACES.a.family, wide, () => { for (let a = 0; a < n; a++) for (let b = a; b < n; b++) raw(FACES.a, si, part(a, b)); }));
   const pats = []; for (const step of [1, 3]) for (let off = 0; off < 4; off++) pats.push({ step, off });
   const hOf = (M, f, t, wd) => (M * caps(f).cap) / ink(f, wd, t).w;
   // A comma, a Q or a J hangs below its line; the line under it must start below that, so each line is counted taller by what hangs, so the last one clears the rule under it too.
@@ -93,6 +105,22 @@ function plan(words, W, Hav, variant) {
 const lum = ([r, g, b]) => { const c = [r, g, b].map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
+/** Safari gives the whole step of a letter where its ink is asked for. There the empty margins of the first and the last letter are read once from a small drawing and taken off. */
+const margins = new Map(); let eye = null;
+function inkOf(pen, text) {
+  const m = pen.measureText(text), L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight, s = [...text.trim()]; if (!s.length || !(m.width > 0) || Math.abs(L + R - m.width) > 0.01) return m;
+  const size = parseFloat((/([\d.]+)px/.exec(pen.font) || [])[1]) || 100, at = Math.min(size, 200), k = size / at, pad = Math.ceil(at / 3);
+  const side = (ch) => {
+    const step = pen.measureText(ch).width / k, key = `${pen.font}|${ch}|${step.toFixed(1)}`; let r = margins.get(key); if (r) return r;
+    const w = Math.ceil(step) + 2 * pad, h = Math.ceil(at * 1.9); eye ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    eye.canvas.width = w; eye.canvas.height = h; eye.font = pen.font.replace(/[\d.]+px/, `${at}px`); eye.fillText(ch, pad, at * 1.3);
+    const d = eye.getImageData(0, 0, w, h).data, most = new Array(w).fill(0); for (let i = 3; i < d.length; i += 4) { const x = ((i - 3) / 4) % w; if (d[i] > most[x]) most[x] = d[i]; }
+    const a = most.findIndex((v) => v > 12), b = most.findLastIndex((v) => v > 12); r = a < 0 ? [0, 0] : [(a + 1 - most[a] / 255 - pad) * k, (pad + step - b - most[b] / 255) * k];
+    margins.set(key, r); return r;
+  };
+  return { width: m.width, actualBoundingBoxLeft: L - side(s[0])[0], actualBoundingBoxRight: R - side(s.at(-1))[1], actualBoundingBoxAscent: m.actualBoundingBoxAscent, actualBoundingBoxDescent: m.actualBoundingBoxDescent, fontBoundingBoxAscent: m.fontBoundingBoxAscent, fontBoundingBoxDescent: m.fontBoundingBoxDescent };
+}
+
 export function mount(root, options = {}) {
   let o = { wear: 50, slip: 2.4, ...options };
   const q = (s) => root.querySelector(s);
@@ -106,10 +134,16 @@ export function mount(root, options = {}) {
   probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;text-transform:uppercase;line-height:1;pointer-events:none;font-kerning:normal;font-variant-ligatures:none;padding:0;';
   root.append(probe);
 
+  // Safari works these filters out without the graphics chip: there the ink gets one layer of noise less, thin rules stay plain, and the inks keep their own layers.
+  const slow = 'GestureEvent' in window;
+  const lighten = (f) => {
+    f.querySelectorAll('feTurbulence').forEach((t) => t.setAttribute('numOctaves', '1')); const cloud = f.querySelector('.mt-wood-type__cloud'); if (!cloud) return;
+    cloud.remove(); f.querySelector('.mt-wood-type__starve').remove(); f.querySelector('[result="mask"]').remove(); f.querySelector('[result="m1"]').setAttribute('result', 'mask');
+  };
   // Filters: the one ink filter is copied a few times with other seeds, so no two lines share the same wear.
   const base = { ink: q('filter[id$="-ink"]'), fine: q('filter[id$="-fine"]') }; const made = []; const ids = { ink: [], fine: [] };
   [['ink', 3], ['fine', 2]].forEach(([kind, count]) => {
-    for (let i = 0; i < count; i++) { const c = base[kind].cloneNode(true); c.id = `${base[kind].id}-${i + 1}`; c.querySelectorAll('feTurbulence').forEach((t) => { t.dataset.seed = t.getAttribute('seed'); t.dataset.skew = String(i * 17); }); defs.append(c); made.push({ node: c, kind }); ids[kind].push(c.id); }
+    for (let i = 0; i < count; i++) { const c = base[kind].cloneNode(true); c.id = `${base[kind].id}-${i + 1}`; c.querySelectorAll('feTurbulence').forEach((t) => { t.dataset.seed = t.getAttribute('seed'); t.dataset.skew = String(i * 17); }); if (slow) lighten(c); defs.append(c); made.push({ node: c, kind }); ids[kind].push(c.id); }
   });
   base.ink.id += '-base'; base.fine.id += '-base';
   function wear() {
@@ -146,8 +180,8 @@ export function mount(root, options = {}) {
   // Building the sheet.
   let seq = 0;
   const pickInk = () => ids.ink[seq++ % ids.ink.length]; const pickFine = () => ids.fine[seq++ % ids.fine.length];
-  const mk = (parent, tone) => { const m = document.createElement('span'); m.className = 'mt-wood-type__mark'; m.dataset.ink = tone; parent.append(m); return m; };
-  const bar = (m, x, y, w, h) => { const e = document.createElement('span'); e.className = 'mt-wood-type__bit mt-wood-type__bit--bar'; e.style.cssText = `left:${x.toFixed(2)}px;top:${y.toFixed(2)}px;width:${w.toFixed(2)}px;height:${h.toFixed(2)}px;filter:url(#${pickFine()})`; m.append(e); return e; };
+  const mk = (parent, tone) => { const m = document.createElement('span'); m.className = 'mt-wood-type__mark'; m.dataset.ink = tone; if (slow) m.style.willChange = 'opacity'; parent.append(m); return m; };
+  const bar = (m, x, y, w, h) => { const e = document.createElement('span'); e.className = 'mt-wood-type__bit mt-wood-type__bit--bar'; e.style.cssText = `left:${x.toFixed(2)}px;top:${y.toFixed(2)}px;width:${w.toFixed(2)}px;height:${h.toFixed(2)}px;${slow ? '' : `filter:url(#${pickFine()})`}`; m.append(e); return e; };
   const shape = (m, build, x, y, w, h, flip) => {
     const e = document.createElement('span'); e.className = 'mt-wood-type__bit'; e.style.cssText = `left:${x.toFixed(2)}px;top:${y.toFixed(2)}px;width:${w.toFixed(2)}px;height:${h.toFixed(2)}px;filter:url(#${pickFine()});${flip ? 'transform:scaleX(-1);' : ''}`;
     const s = document.createElementNS(NS, 'svg'); build(s); e.append(s); m.append(e); return e;

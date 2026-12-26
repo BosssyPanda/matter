@@ -1,0 +1,66 @@
+{
+  "slug": "car-badge",
+  "name": "Car badge",
+  "library": "type",
+  "std": "Gleam",
+  "links": ["materials", "interaction"],
+  "line": "Your headline in thick chrome on the bonnet of a dark green car. Long lamps slide over the letters as your pointer moves.",
+  "why": "Chrome type is usually a blue-to-orange gradient. Here the letters are real rounded metal that mirrors drawn softboxes and the paint around them, so the same lamp runs through letters and bonnet as one light.",
+  "meantToBe": [
+    "The word stands on the paint in thick chrome with a rounded top, polished sides and a tight dark shadow where it touches",
+    "Chrome is mostly near black and near white with hard borders, never a rainbow or a glow",
+    "Two or three long rectangular lamps are mirrored in the bevels and in the paint: bent hard by the letters, almost straight on the bonnet",
+    "A dark rim line separates chrome from paint in every position of the light, and no letter is ever as dark as the paint",
+    "The pointer slides the lamps over the word with weight; when it leaves they come to rest where the word reads best",
+    "Any word from 2 to 14 letters, one or two lines, whole inside the box with air on every side"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 5 },
+  "stage": { "bg": "#0b3a2c", "ink": "#f1f4f2" },
+  "settle": 1800,
+  "demoMs": 2800,
+  "fonts": ["Anybody"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Words (2 to 14 letters, two lines at most)", "type": "text", "default": "Gleam", "target": "text" },
+    { "key": "paint", "label": "Paint", "type": "color", "default": "#0b3a2c" },
+    { "key": "lamps", "label": "Lamps", "type": "select", "options": ["Two", "Three"], "default": "Two", "target": "js" },
+    { "key": "thick", "label": "Thickness of the letters", "type": "range", "min": 60, "max": 140, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "flakes", "label": "Metal flakes in the paint", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "%", "target": "js" }
+  ],
+  "demo": [
+    { "hover": [120, 250] },
+    { "wait": 350 },
+    { "hover": [700, 230] },
+    { "wait": 1100 },
+    { "hover": [340, 300] },
+    { "wait": 900 }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Anybody\"",
+      "--mt-display-weight": "850",
+      "--mt-display-stretch": "150%",
+      "--mt-display-spacing": "0.05em",
+      "--mt-display-case": "uppercase"
+    },
+    "layer": false
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Built to catch the light.",
+    "text": "Thick chrome on deep green paint, lit by two long lamps that follow your pointer. Please do not breathe on it.",
+    "action": "Slide the lamps"
+  },
+  "mix": {
+    "why": "Bottle green carries about 80 per cent of the picture and stays dark; chrome is the near white (about 12 per cent) and near black of the letters; a last 8 per cent is the pale green lift where a lamp lies on the paint.",
+    "feeling": "A garage at night, one switch pulled: heavy, quiet and expensive until the light moves.",
+    "fits": "Garages, watchmakers, whisky, studios, record labels and anything that wants to look like it was built rather than designed."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: chrome type on the web is a gradient stuck on a font. This one is rounded metal with a reflection computed from drawn softboxes, so the lamp that crosses the paint is the lamp that crosses the letters."
+  },
+  "views": { "standout": "The lamps are mirrored in the letters and the paint as one light, bent hard by the bevels and nearly straight on the bonnet.", "pattern": null }
+}

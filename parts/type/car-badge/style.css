@@ -1,0 +1,86 @@
+.mt-car-badge {
+  --ground: var(--mt-surface, var(--paint, #0b3a2c));
+  --focus: var(--mt-focus, #f1f4f2);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in oklab, var(--ground) 62%, black);
+  color: #e9eeec;
+  font-family: var(--mt-display, "Anybody"), sans-serif;
+  font-weight: var(--mt-display-weight, 850);
+  font-stretch: var(--mt-display-stretch, 150%);
+  container-type: size;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-car-badge__scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* The words stay real text for readers, search and the clipboard; the metal is what people see. */
+.mt-car-badge__words {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 100px;
+  font-weight: inherit;
+  line-height: 1;
+  letter-spacing: var(--mt-display-spacing, .05em);
+  text-transform: var(--mt-display-case, uppercase);
+}
+.mt-car-badge__key {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: none;
+  pointer-events: none;
+}
+.mt-car-badge:has(.mt-car-badge__key:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 2;
+  border: 2px solid var(--focus);
+  outline: 2px solid #0b0f0e;
+  outline-offset: 2px;
+  pointer-events: none;
+}
+/* Without WebGL the word stays readable: pale metal on the paint, a dark edge under it. */
+.mt-car-badge[data-flat] .mt-car-badge__scene { display: none; }
+.mt-car-badge[data-flat] .mt-car-badge__words {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  display: grid;
+  place-items: center;
+  clip-path: none;
+  white-space: normal;
+  text-align: center;
+  padding: 10cqmin;
+  font-size: clamp(24px, 22cqmin, 240px);
+  color: #dfe6e4;
+  text-shadow: 0 1px 0 #fff, 0 3px 0 #1b2a26, 0 8px 10px rgb(0 0 0 / .6);
+}

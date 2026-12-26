@@ -27,6 +27,12 @@ const file = (name) => join(OUT, `${name}.webp`);
 const find = (slug) => { const p = parts.find((x) => x.slug === slug); return p ? { library: p.library, role: p.role, own: (p.library === 'interaction' || p.library === 'motion') && !p.slot } : null; };
 const dressed = (kind, ...slugs) => slugs.reduce((o, slug) => wear(o, find(slug).library, { part: slug }, find), starter(kind));
 const say = (s) => process.stdout.write(`${s}\n`);
+/** How much of the picture is different, in per cent. */
+const changed = async (a, b) => {
+  const [x, y] = await Promise.all([a, b].map((p) => sharp(p).resize(480).removeAlpha().raw().toBuffer())); let n = 0;
+  for (let i = 0; i < x.length; i += 3) if (Math.abs(x[i] - y[i]) + Math.abs(x[i + 1] - y[i + 1]) + Math.abs(x[i + 2] - y[i + 2]) > 40) n++;
+  return (n / (x.length / 3)) * 100;
+};
 
 /** Everything that needs a camera: its name, its address, and how it is saved. */
 const jobs = [
@@ -53,7 +59,15 @@ if (todo.length) {
         await page.goto(url + j.src, { waitUntil: 'load', timeout: 30000 });
         await page.mouse.move(700, 420);
         await page.waitForTimeout(j.src.startsWith('/wear') ? 4200 : 2200);
-        const png = await page.screenshot();
+        // a part that stands further down is brought into the window, as the live page does when somebody wears it
+        const moved = j.name.endsWith('-worn') && await page.evaluate((slug) => {
+          const e = document.querySelector(`.mt-${slug}`), r = e?.getBoundingClientRect(); if (!r || r.top + Math.min(r.height, 200) <= innerHeight - 40) return false;
+          scrollTo({ top: scrollY + r.top - 96, behavior: 'instant' }); return true;
+        }, j.slug);
+        if (moved) await page.waitForTimeout(3200);
+        // the camera waits until the page stands still, also on a busy computer; a part that never rests is taken after eight looks
+        let png = await page.screenshot();
+        for (let i = 0; i < 8; i++) { await page.waitForTimeout(500); const next = await page.screenshot(), moved = await changed(png, next); png = next; if (moved < 0.05) break; }
         if (j.small) {
           await sharp(png).resize(800, 500, { kernel: 'lanczos3' }).webp({ quality: 82 }).toFile(file(j.name));
           await sharp(png).webp({ quality: 88 }).toFile(file(`${j.name}-big`));

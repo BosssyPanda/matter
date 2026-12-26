@@ -258,8 +258,8 @@ try {
   head('preview_part');
   m = await ask(s, 'preview_part', { slug });
   const image = m.result.content.find((c) => c.type === 'image');
-  if (existsSync(join(ROOT, 'generated', 'stills', `${slug}.jpg`))) ok(image && image.mimeType === 'image/jpeg' && Buffer.from(image.data, 'base64').length < 120 * 1024 && /parts\/hanging-signs/.test(textOf(m.result)), 'the picture comes as image content with the live link');
-  else ok(!image && /live link above/.test(textOf(m.result)) && !m.result.isError, 'no picture taken yet: says so and still gives the live link (run --stills)');
+  ok(image && image.mimeType === 'image/webp' && Buffer.from(image.data, 'base64').length < 120 * 1024 && /parts\/hanging-signs/.test(textOf(m.result)), 'the picture comes as image content with the live link');
+  ok(registry.parts.every((p) => existsSync(join(ROOT, 'public', 'lake', `${p.slug}.webp`))), 'every part has a picture to show');
 
   head('compare_parts');
   m = await ask(s, 'compare_parts', { slugs: ['hanging-signs', 'shutter-menu'] });

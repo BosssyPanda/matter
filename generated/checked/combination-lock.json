@@ -1,0 +1,18 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [
+  "ERA Residence",
+  "PP Neue Montreal",
+  "100 Years Without Monet",
+  "Lando Norris",
+  "SAKAZUKI"
+ ],
+ "closest": "Lusion",
+ "failed": [],
+ "why": "The headline stands on a row of turned steel drums behind a red hairline. Every drum spins on its own and stops with a notch on its letter, from left to right. Drag a drum and you turn it by hand; let go and the letter comes back.",
+ "open": [
+  "At 90 pixels wide the letters can only just be read"
+ ],
+ "day": "2026-12-26"
+}

@@ -1,0 +1,192 @@
+.mt-now-showing {
+  --ground: var(--mt-bg, var(--wall, #0b0d14)); /* on a dressed page the wall is the page itself */
+  --red-ink: oklch(from var(--red, #c5161b) min(l, .5) c h);
+  --tile-ink: #110c0b;
+  --focus: var(--mt-focus, #ffe9a8);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ground);
+  font-family: var(--mt-display, "Big Shoulders"), sans-serif;
+  font-weight: var(--mt-display-weight, 900);
+  font-stretch: var(--mt-display-stretch, 100%);
+  text-transform: var(--mt-display-case, uppercase);
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The sentence stays real text for readers, search and the clipboard; the board is what people see. */
+.mt-now-showing__sentence {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font: inherit;
+  text-transform: none;
+}
+.mt-now-showing__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  text-transform: none;
+}
+
+/* The first coat, and the version without WebGL: a flat panel in a flat frame. */
+.mt-now-showing__board {
+  position: absolute;
+  inset: 7.5%;
+  box-sizing: border-box;
+  border: clamp(4px, 3.2cqmin, 22px) solid #5a1214;
+  border-radius: 6px;
+  background: #ecd9ad;
+}
+.mt-now-showing[data-lit] .mt-now-showing__board { display: none; }
+
+.mt-now-showing__wall,
+.mt-now-showing__front {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mt-now-showing__wall { z-index: 0; }
+.mt-now-showing__front { z-index: 3; }
+
+.mt-now-showing__fall,
+.mt-now-showing__tiles {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mt-now-showing__fall { z-index: 1; }
+.mt-now-showing__tiles { z-index: 2; }
+.mt-now-showing__row {
+  position: absolute;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mt-now-showing__tile {
+  position: absolute;
+  transform-origin: 50% 4%;
+  translate: 0 var(--dy, 0px);
+  rotate: var(--rot, 0deg);
+  pointer-events: none;
+}
+/* A clear pane: slightly brighter than the panel behind it, a thin light edge above and left, a thin grey one below and right. */
+.mt-now-showing__body {
+  position: absolute;
+  inset: 0;
+  border: var(--edge, 1px) solid;
+  border-color: rgba(255, 255, 255, .95) rgba(120, 112, 98, .55) rgba(120, 112, 98, .6) rgba(255, 255, 255, .9);
+  background: rgba(255, 255, 255, .22);
+  clip-path: var(--chip, none);
+}
+.mt-now-showing__chip {
+  position: absolute;
+  height: 0;
+  border-top: var(--edge, 1px) solid rgba(255, 255, 255, .9);
+  transform-origin: 0 0;
+}
+.mt-now-showing__glyph {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  text-align: center;
+  white-space: pre;
+  color: var(--tile-ink);
+  text-shadow: 0 .035em .028em rgba(104, 74, 24, .30);
+}
+.mt-now-showing__tile[data-red] .mt-now-showing__glyph { color: var(--red-ink); }
+
+.mt-now-showing__press {
+  position: absolute;
+  z-index: 4;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+.mt-now-showing__press:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: calc(var(--ft, 20px) * -.42);
+}
+
+.mt-now-showing__pause {
+  --pz: 16px;
+  position: absolute;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+.mt-now-showing__pause::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--pz);
+  height: var(--pz);
+  translate: -50% -50%;
+  border-radius: 2px;
+  background: #8e8a84;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .6), inset -1px -1px 0 rgba(0, 0, 0, .5), 0 1px 1.5px rgba(0, 0, 0, .55);
+}
+.mt-now-showing__pause::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--pz) * .3);
+  height: calc(var(--pz) * .46);
+  translate: -50% -50%;
+  border-left: calc(var(--pz) * .12) solid #17110f;
+  border-right: calc(var(--pz) * .12) solid #17110f;
+}
+.mt-now-showing__pause[aria-pressed="true"]::after {
+  width: 0;
+  height: 0;
+  translate: -36% -50%;
+  border-left: calc(var(--pz) * .34) solid #17110f;
+  border-right: 0;
+  border-top: calc(var(--pz) * .24) solid transparent;
+  border-bottom: calc(var(--pz) * .24) solid transparent;
+}
+.mt-now-showing__pause:focus-visible::before {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.mt-now-showing[data-auto="off"] .mt-now-showing__pause { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-now-showing__tile { transition: none; }
+}
+/* one word only: nothing runs by itself, so there is nothing to pause */
+.mt-now-showing[data-single] .mt-now-showing__pause { display: none; }

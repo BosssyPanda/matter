@@ -237,6 +237,22 @@ function deeper(rgb) {
   return fromLab([L2, C2 * Math.cos(h), C2 * Math.sin(h)]);
 }
 
+/** Safari gives the whole step of a letter where its ink is asked for. There the empty margins of the first and the last letter are read once from a small drawing and taken off. */
+const margins = new Map(); let eye = null;
+function inkOf(pen, text) {
+  const m = pen.measureText(text), L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight, s = [...text.trim()]; if (!s.length || !(m.width > 0) || Math.abs(L + R - m.width) > 0.01) return m;
+  const size = parseFloat((/([\d.]+)px/.exec(pen.font) || [])[1]) || 100, at = Math.min(size, 200), k = size / at, pad = Math.ceil(at / 3);
+  const side = (ch) => {
+    const step = pen.measureText(ch).width / k, key = `${pen.font}|${ch}|${step.toFixed(1)}`; let r = margins.get(key); if (r) return r;
+    const w = Math.ceil(step) + 2 * pad, h = Math.ceil(at * 1.9); eye ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    eye.canvas.width = w; eye.canvas.height = h; eye.font = pen.font.replace(/[\d.]+px/, `${at}px`); eye.fillText(ch, pad, at * 1.3);
+    const d = eye.getImageData(0, 0, w, h).data, most = new Array(w).fill(0); for (let i = 3; i < d.length; i += 4) { const x = ((i - 3) / 4) % w; if (d[i] > most[x]) most[x] = d[i]; }
+    const a = most.findIndex((v) => v > 12), b = most.findLastIndex((v) => v > 12); r = a < 0 ? [0, 0] : [(a + 1 - most[a] / 255 - pad) * k, (pad + step - b - most[b] / 255) * k];
+    margins.set(key, r); return r;
+  };
+  return { width: m.width, actualBoundingBoxLeft: L - side(s[0])[0], actualBoundingBoxRight: R - side(s.at(-1))[1], actualBoundingBoxAscent: m.actualBoundingBoxAscent, actualBoundingBoxDescent: m.actualBoundingBoxDescent, fontBoundingBoxAscent: m.fontBoundingBoxAscent, fontBoundingBoxDescent: m.fontBoundingBoxDescent };
+}
+
 export function mount(root, options = {}) {
   let o = { focusx: 80, focusy: 70, thick: 72, flip: false, ...options };
   const word = root.querySelector('[data-text="title"]');
@@ -298,7 +314,7 @@ export function mount(root, options = {}) {
     const padX = Math.max(50, W * 0.04), padT = Math.max(44, H * 0.075), padB = Math.max(70, H * 0.155);
     const bw = Math.max(40, W - 2 * padX), bh = Math.max(40, H - padT - padB);
     const set = (size) => { cx.font = `${font.weight} ${size}px ${font.family}`; if ('letterSpacing' in cx) cx.letterSpacing = `${(track * size).toFixed(2)}px`; };
-    const ink = (line, size) => { set(size); const m = cx.measureText(line); return { w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, left: m.actualBoundingBoxLeft, right: m.actualBoundingBoxRight, asc: m.actualBoundingBoxAscent, desc: m.actualBoundingBoxDescent }; };
+    const ink = (line, size) => { set(size); const m = inkOf(cx, line); return { w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, left: m.actualBoundingBoxLeft, right: m.actualBoundingBoxRight, asc: m.actualBoundingBoxAscent, desc: m.actualBoundingBoxDescent }; };
     const words = text.split(' ');
     const wrap = (size) => {
       const lines = []; let line = '';
@@ -510,7 +526,11 @@ export function mount(root, options = {}) {
   async function rebuild(first) {
     const id = ++building; const font = read();
     const probeText = (word?.textContent || '').trim() || 'A';
-    try { await Promise.race([document.fonts.load(`${font.weight} 100px ${font.family}`, probeText), new Promise((r) => setTimeout(r, 1500))]); } catch { /* a missing face falls back */ }
+    const loads = document.fonts.load(`${font.weight} 100px ${font.family}`, probeText);
+    try {
+      // on a slow line the windows start in the fallback face, and are cut again once when their own face is there
+      if (await Promise.race([loads, new Promise((r) => setTimeout(() => r('late'), 1500))]) === 'late') loads.then((f) => { if (f.length && !disposed && id === building) { sdfKey = ''; rebuild(false); } }, () => {});
+    } catch { /* a missing face falls back */ }
     if (id !== building || disposed) return;
     size(); read();
     const changed = buildField(font);

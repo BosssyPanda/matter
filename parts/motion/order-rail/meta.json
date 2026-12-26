@@ -1,0 +1,114 @@
+{
+  "slug": "order-rail",
+  "name": "Order rail",
+  "library": "motion",
+  "std": "List that moves in",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A new slip shoots along a steel rail, shoves the others along and swings. Press a slip and it is torn off downwards.",
+  "why": "Lists usually fade or slide in. This one is a kitchen order rail: paper that swings by how hard it was hit, a foot that lags and flutters like paper, and a push that runs down the line and dies.",
+  "meantToBe": [
+    "A brushed steel rail runs the full width with a folded upper lip, a dark slot with small steel balls, scratches and one highlight that is bright at its start and runs out into the dark along its length",
+    "Slips are one sheet of thin order paper (white, canary or pink) with a number, large first words, a few lines of sharp monospaced print, a dashed line and the word SAMPLE; every word can be read and long orders wrap, none is cut",
+    "A new slip shoots in from the right, brakes hard and pushes the others along; they bump one after another and the push dies out",
+    "The foot of every slip lags behind its head and curls towards the viewer; light runs smoothly down the sheet without a seam, and its shadow on the wall lies close at the rail and drifts away towards the foot",
+    "Pressing a slip tears it off downwards with a short jerk, the two nearest steel balls roll a little and settle, and the others close up; ten new slips in quick succession never break it",
+    "Everything stands still 1.8 seconds after loading; nothing loops"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 5
+  },
+  "settle": 1800,
+  "demoMs": 2000,
+  "fonts": [
+    "Chivo Mono",
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "slips",
+      "label": "Words on the slips: one to eight orders, a comma between them, a colon after the big first words",
+      "type": "text",
+      "default": "Table 4: two bowls of soup and a basket of bread with butter on the side, Table 9: one grilled cheese without pickle and a small green salad, Takeaway: one large flat white with oat milk, Table 2: a long order that wraps over several lines to show that no word is ever cut, Counter: three coffees to go and one slice of cake, Table 7: salad with the dressing on the side and extra bread",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper, first colour",
+      "type": "color",
+      "default": "#f2cf3b"
+    },
+    {
+      "key": "paper2",
+      "label": "Paper, second colour",
+      "type": "color",
+      "default": "#ee8c86"
+    },
+    {
+      "key": "wall",
+      "label": "Painted wall, where the lamp lights it",
+      "type": "color",
+      "default": "#17604f"
+    },
+    {
+      "key": "speed",
+      "label": "How hard a new slip is thrown",
+      "type": "range",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 6,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "button",
+      "label": "Show the New slip button",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-order-rail__new"
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": true,
+  "page": null,
+  "opening": 0.93,
+  "worn": {
+    "button": false
+  },
+  "mix": {
+    "why": "Deep green painted wall about 70 percent, canary and pink order paper about 10 each, white paper 6, steel in grey 4. Green and pink sit opposite each other, the canary is the warm neighbour, and the one lamp is the only warm light on a cold wall.",
+    "feeling": "A kitchen pass at the end of service: green paint, steel, paper, one heat lamp.",
+    "fits": "Order lists, notifications, a feed of anything that arrives one piece at a time and may be dismissed."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: animated lists slide or fade rows in. This one is a physical ticket rail where a new row is thrown in, pushes the others along, swings on its pin and can be torn off."
+  },
+  "views": {
+    "standout": "The foot of each slip lags behind its head, so the paper swings like paper and not like a board.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Orders go on the rail.",
+    "text": "Every new order is thrown in from the side and shoves the old ones along. Tear one off when the plate is done.",
+    "action": "Send an order"
+  },
+  "stage": {
+    "bg": "#0e3b33",
+    "ink": "#f3f0e6"
+  }
+}

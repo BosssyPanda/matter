@@ -9,6 +9,16 @@ const INF = 1e9;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const seeded = (n) => { let a = (Math.imul(n | 0, 2654435761) ^ 0x9e3779b9) >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const STRETCH = [[56, 'ultra-condensed'], [69, 'extra-condensed'], [81, 'condensed'], [94, 'semi-condensed'], [106, 'normal'], [119, 'semi-expanded'], [137, 'expanded'], [175, 'extra-expanded'], [999, 'ultra-expanded']];
+const PERCENT = { 'ultra-condensed': 50, 'extra-condensed': 62.5, condensed: 75, 'semi-condensed': 87.5, normal: 100, 'semi-expanded': 112.5, expanded: 125, 'extra-expanded': 150, 'ultra-expanded': 200 };
+/** Safari cannot set the width of letters on a canvas. There the typeface itself is held at that width while `work` measures or draws; nothing is painted in between, so the page never shows it. */
+function atWidth(ctx, family, stretch, work) {
+  if ('fontStretch' in CanvasRenderingContext2D.prototype || !document.fonts) return work();
+  const bare = (s) => s.split(',')[0].replace(/["']/g, '').trim(), held = [...document.fonts].filter((f) => bare(f.family) === bare(family) && f.stretch.includes(' ')).map((f) => [f, f.stretch]);
+  try {
+    for (const [f, range] of held) { const [lo, hi] = range.split(' ').map(parseFloat); f.stretch = `${Math.min(hi, Math.max(lo, PERCENT[stretch] || 100))}%`; }
+    return work();
+  } finally { for (const [f, range] of held) f.stretch = range; }
+}
 
 /** The size in the layout, also while the block around it flies in or turns. */
 const boxOf = (el) => ({ w: el.offsetWidth || parseFloat(getComputedStyle(el).width) || 0, h: el.offsetHeight || parseFloat(getComputedStyle(el).height) || 0 });
@@ -223,6 +233,22 @@ const parseTint = (() => {
 })();
 const lin = (c) => c.map((v) => Math.pow(v / 255, 2.2));
 
+/** Safari gives the whole step of a letter where its ink is asked for. There the empty margins of the first and the last letter are read once from a small drawing and taken off. */
+const margins = new Map(); let eye = null;
+function inkOf(pen, text) {
+  const m = pen.measureText(text), L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight, s = [...text.trim()]; if (!s.length || !(m.width > 0) || Math.abs(L + R - m.width) > 0.01) return m;
+  const size = parseFloat((/([\d.]+)px/.exec(pen.font) || [])[1]) || 100, at = Math.min(size, 200), k = size / at, pad = Math.ceil(at / 3);
+  const side = (ch) => {
+    const step = pen.measureText(ch).width / k, key = `${pen.font}|${ch}|${step.toFixed(1)}`; let r = margins.get(key); if (r) return r;
+    const w = Math.ceil(step) + 2 * pad, h = Math.ceil(at * 1.9); eye ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    eye.canvas.width = w; eye.canvas.height = h; eye.font = pen.font.replace(/[\d.]+px/, `${at}px`); eye.fillText(ch, pad, at * 1.3);
+    const d = eye.getImageData(0, 0, w, h).data, most = new Array(w).fill(0); for (let i = 3; i < d.length; i += 4) { const x = ((i - 3) / 4) % w; if (d[i] > most[x]) most[x] = d[i]; }
+    const a = most.findIndex((v) => v > 12), b = most.findLastIndex((v) => v > 12); r = a < 0 ? [0, 0] : [(a + 1 - most[a] / 255 - pad) * k, (pad + step - b - most[b] / 255) * k];
+    margins.set(key, r); return r;
+  };
+  return { width: m.width, actualBoundingBoxLeft: L - side(s[0])[0], actualBoundingBoxRight: R - side(s.at(-1))[1], actualBoundingBoxAscent: m.actualBoundingBoxAscent, actualBoundingBoxDescent: m.actualBoundingBoxDescent, fontBoundingBoxAscent: m.fontBoundingBoxAscent, fontBoundingBoxDescent: m.fontBoundingBoxDescent };
+}
+
 export function mount(root, options = {}) {
   let o = { kind: 'Rosso Verona', depth: 100, light: 22, paint: 'Bare', ...options };
   const stoneCv = document.createElement('canvas'); stoneCv.className = 'mt-chiselled__stone'; stoneCv.setAttribute('aria-hidden', 'true'); root.prepend(stoneCv);
@@ -253,10 +279,15 @@ export function mount(root, options = {}) {
   }
   const cased = (s, ty) => (ty.upper === 'lowercase' ? s.toLowerCase() : ty.upper === 'none' ? s : s.toUpperCase());
   const squash = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  let lateFace = '';
   async function fontReady(ty) {
     if (!document.fonts || !document.fonts.load) return;
-    let t = 0; const timeout = new Promise((res) => { t = setTimeout(res, 1600); });
-    try { await Promise.race([document.fonts.load(`${ty.weight} 100px ${ty.family}`, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'), timeout]); } catch { /* the stack's fallback face is used */ }
+    const face = `${ty.weight} 100px ${ty.family}`, loads = document.fonts.load(face, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+    let t = 0; const timeout = new Promise((res) => { t = setTimeout(() => res('late'), 1600); });
+    try {
+      // on a slow line the letters start in the stack's fallback face, and are made again once when their own face is there
+      if (await Promise.race([loads, timeout]) === 'late' && lateFace !== face) { lateFace = face; loads.then((f) => { if (f.length && !dead) rebuild(false); }, () => {}); }
+    } catch { /* the stack's fallback face is used */ }
     clearTimeout(t);
   }
 
@@ -264,7 +295,7 @@ export function mount(root, options = {}) {
   function layoutText(title, caption, ty) {
     const fontAt = (S) => `${ty.weight} ${S}px ${ty.family}`;
     const apply = (S) => { pen.font = fontAt(S); pen.letterSpacing = '0px'; try { pen.fontStretch = ty.stretch; } catch { /* old browser */ } };
-    const meas = (str) => { apply(100); const m = pen.measureText(str); return { ink: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, L: m.actualBoundingBoxLeft, asc: m.actualBoundingBoxAscent, desc: Math.max(0, m.actualBoundingBoxDescent) }; };
+    const meas = (str) => { apply(100); const m = inkOf(pen, str); return { ink: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, L: m.actualBoundingBoxLeft, asc: m.actualBoundingBoxAscent, desc: Math.max(0, m.actualBoundingBoxDescent) }; };
     const capR = Math.max(.3, meas('H').asc / 100);
     const mg = clamp(Math.min(W, H) * .085, 14, 64), aw = W - mg * 2, ah = H - mg * 2;
     // a small line under the words, only when its letters can stay 14 px tall and the words keep at least 72% of the height
@@ -319,17 +350,17 @@ export function mount(root, options = {}) {
 
   // ---------------------------------------------------------------- the job: raster, distance field (in slices so the page never waits)
   function* build(id, ty, title, caption) {
-    layout = layoutText(title, caption, ty);
+    layout = atWidth(pen, ty.family, ty.stretch, () => layoutText(title, caption, ty));
     k = Math.min(dpr, 2, Math.sqrt(3.2e6 / Math.max(1, W * H))); k = Math.max(.6, k);
     const nw = Math.max(2, Math.round(W * k)), nh = Math.max(2, Math.round(H * k));
     mask.width = nw; mask.height = nh;
     mctx.fillStyle = '#000'; mctx.fillRect(0, 0, nw, nh); mctx.fillStyle = '#fff'; mctx.textBaseline = 'alphabetic'; mctx.textAlign = 'left';
     const hasLS = 'letterSpacing' in mctx;
-    for (const ln of layout.lines) {
+    atWidth(mctx, ty.family, ty.stretch, () => layout.lines.forEach((ln) => {
       mctx.setTransform(k, 0, 0, k, 0, 0); mctx.font = layout.font(ln.S); try { mctx.fontStretch = ty.stretch; } catch { /* old browser */ }
       if (hasLS) { mctx.letterSpacing = `${ln.ts}px`; mctx.fillText(ln.str, ln.x, ln.y); if (ln.bold) { mctx.lineWidth = ln.S * .06; mctx.lineJoin = 'round'; mctx.strokeStyle = '#fff'; mctx.strokeText(ln.str, ln.x, ln.y); } mctx.letterSpacing = '0px'; }
       else { let x = ln.x; for (const ch of ln.str) { mctx.fillText(ch, x, ln.y); x += mctx.measureText(ch).width + ln.ts; } }
-    }
+    }));
     mctx.setTransform(1, 0, 0, 1, 0, 0);
     yield;
     const img = mctx.getImageData(0, 0, nw, nh).data; const n = nw * nh;

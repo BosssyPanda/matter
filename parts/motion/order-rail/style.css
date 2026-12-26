@@ -1,0 +1,305 @@
+.mt-order-rail {
+  --back: var(--mt-bg, var(--wall, #17604f));
+  --paper-a: var(--paper, #f2cf3b);
+  --paper-b: var(--paper2, #ee8c86);
+  --paper-c: #f3f0e6;
+  --hit: var(--mt-accent, #f3f0e6);
+  --on-hit: var(--mt-on-accent, oklch(from var(--hit) clamp(.06, (.565 - l) * 100000, 1) 0 0));
+  --ink-wall: var(--mt-ink, oklch(from var(--back) clamp(.06, (.565 - l) * 100000, 1) 0 0));
+  --focus: var(--mt-focus, #ffffff);
+  --u: 1px;
+  --y0: 30;
+  --rh: 58;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  overflow: clip;
+  isolation: isolate;
+  container-type: size;
+  background: var(--mt-surface-image, none) var(--back);
+  color: var(--ink-wall);
+  font-family: var(--mt-mono, "Chivo Mono"), monospace;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-order-rail__wall,
+.mt-order-rail__shades,
+.mt-order-rail__hang,
+.mt-order-rail__railshade {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.mt-order-rail__wall { top: 0; height: 100%; display: block; z-index: 1; }
+.mt-order-rail__shades { top: 0; height: 100%; z-index: 2; }
+.mt-order-rail__hang { top: 0; height: 100%; z-index: 3; display: grid; transform-origin: 50% 0; }
+.mt-order-rail__hang > * { min-width: 0; min-height: 0; }
+.mt-order-rail:has(.mt-order-rail__list) .mt-order-rail__hang { display: block; }
+/* Worn by a page: no wall, no slips; whatever the page gives hangs from the rail and is thrown in along it. */
+.mt-order-rail:not(:has(.mt-order-rail__list)) .mt-order-rail__hang {
+  top: calc((var(--y0) + var(--rh) - 3) * var(--u));
+  height: calc(100% - (var(--y0) + var(--rh) - 3) * var(--u));
+  pointer-events: auto;
+}
+.mt-order-rail:not(:has(.mt-order-rail__list)) .mt-order-rail__wall,
+.mt-order-rail:not(:has(.mt-order-rail__list)) .mt-order-rail__shades,
+.mt-order-rail:not(:has(.mt-order-rail__list)) .mt-order-rail__hint,
+.mt-order-rail:not(:has(.mt-order-rail__list)) .mt-order-rail__new { display: none; }
+.mt-order-rail:not(:has(.mt-order-rail__list)) { --y0: 0; }
+.mt-order-rail__list {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ------------------------------------------------------------ the steel */
+.mt-order-rail__rail,
+.mt-order-rail__balls {
+  position: absolute;
+  left: 0;
+  top: calc(var(--y0) * var(--u));
+  width: 100%;
+  height: calc(var(--rh) * var(--u));
+  display: block;
+  pointer-events: none;
+}
+.mt-order-rail__rail { z-index: 5; background: linear-gradient(#8d949a, #5c6268 40%, #20252a 62%, #6d747a 80%, #2b3035); }
+.mt-order-rail__balls { z-index: 7; }
+.mt-order-rail__railshade {
+  top: calc((var(--y0) + var(--rh) - 4) * var(--u));
+  height: calc(20 * var(--u));
+  z-index: 4;
+  background: linear-gradient(rgb(0 0 0 / .62), rgb(0 0 0 / .28) 30%, rgb(0 0 0 / .08) 65%, transparent);
+}
+.mt-order-rail__reflect {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: calc((var(--y0) + var(--rh) * .715) * var(--u));
+  height: calc(var(--rh) * .215 * var(--u));
+  overflow: hidden;
+  z-index: 6;
+  pointer-events: none;
+}
+.mt-order-rail__rf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background:
+    linear-gradient(to right, transparent, var(--p) 22%, var(--p) 78%, transparent),
+    linear-gradient(to bottom, transparent, var(--p));
+  background-blend-mode: normal;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 20%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 20%, transparent 100%);
+  mix-blend-mode: screen;
+  filter: blur(calc(4 * var(--u)));
+  opacity: .5;
+  will-change: transform;
+}
+
+/* ------------------------------------------------------------ the paper: one sheet, bent in sixteen thin strips that share one continuous tone */
+.mt-order-rail__s {
+  --p: var(--paper-a);
+  --ink: oklch(from var(--p) clamp(.06, (.565 - l) * 100000, 1) 0 0);
+  --f: 1;
+  --sth: calc(var(--tl, 60) * var(--u) / 16);
+  position: absolute;
+  left: 0;
+  top: calc((var(--y0) + var(--rh) - 4) * var(--u));
+  width: calc(var(--w) * var(--u));
+  margin: 0;
+  padding: 0;
+  transform-origin: 50% 0;
+  will-change: transform;
+  pointer-events: auto;
+}
+.mt-order-rail__s[data-c="1"] { --p: var(--paper-b); }
+.mt-order-rail__s[data-c="2"] { --p: var(--paper-c); }
+.mt-order-rail__tear {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  perspective: calc(var(--w) * var(--u) * 7);
+  transform-style: preserve-3d;
+  touch-action: manipulation;
+}
+.mt-order-rail__tear:focus { outline: none; }
+.mt-order-rail__tear:focus-visible .mt-order-rail__b { outline: calc(3 * var(--u)) solid var(--focus); outline-offset: calc(3 * var(--u)); }
+.mt-order-rail__b {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  padding: calc(var(--w) * var(--u) * .1) calc(var(--w) * var(--u) * .085) calc(var(--w) * var(--u) * .07);
+  background: var(--p);
+  overflow-wrap: anywhere;
+}
+.mt-order-rail__no {
+  display: block;
+  margin-bottom: calc(var(--w) * var(--u) * .035);
+  font-family: "Chivo Mono", monospace;
+  font-weight: 500;
+  font-size: calc(var(--w) * var(--u) * .062 * var(--f));
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.mt-order-rail__head {
+  display: block;
+  font-family: "Big Shoulders", sans-serif;
+  font-weight: 800;
+  font-size: calc(var(--w) * var(--u) * .245 * var(--f) * var(--fh, 1));
+  line-height: .9;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  word-break: normal;
+  margin-bottom: calc(var(--w) * var(--u) * .05);
+}
+/* where there is room, the word fills the width and its number is as large as in a real kitchen */
+.mt-order-rail[data-tall] .mt-order-rail__head { font-size: calc(var(--w) * var(--u) * .36 * var(--f) * var(--fh, 1)); }
+.mt-order-rail[data-tall] .mt-order-rail__num { display: block; margin: calc(var(--w) * var(--u) * .085) 0 calc(var(--w) * var(--u) * .045) calc(var(--w) * var(--u) * -.02); font-size: calc(var(--w) * var(--u) * 1.24 * var(--f) * var(--fn, 1) * var(--nk, 1)); font-weight: 900; line-height: .8; letter-spacing: -.02em; }
+.mt-order-rail__head.is-broken { overflow-wrap: anywhere; }
+.mt-order-rail__rest {
+  display: block;
+  font-family: "Chivo Mono", monospace;
+  font-weight: 500;
+  font-size: calc(var(--w) * var(--u) * .096 * var(--f));
+  line-height: 1.32;
+  letter-spacing: -.01em;
+}
+.mt-order-rail__rule {
+  display: block;
+  margin: calc(var(--w) * var(--u) * .07) 0 calc(var(--w) * var(--u) * .04);
+  border-top: calc(1.6 * var(--u)) dashed var(--ink);
+}
+.mt-order-rail__foot {
+  display: block;
+  font-family: "Chivo Mono", monospace;
+  font-weight: 700;
+  font-size: calc(var(--w) * var(--u) * .062 * var(--f));
+  letter-spacing: .2em;
+  line-height: 1;
+}
+.mt-order-rail__dim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(4 12 10 / 0), rgb(4 12 10 / 1)); opacity: 0; pointer-events: none; }
+.mt-order-rail__tail { position: relative; display: block; height: var(--sth); margin-top: -2px; transform-origin: 50% 0; transform-style: preserve-3d; }
+.mt-order-rail__st {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--sth) + 3 * var(--u));
+  /* one tone runs through all strips: it sinks where the paper hangs in its own shade and lights up where the foot turns to the lamp */
+  --rest: linear-gradient(rgb(6 16 13 / 0), rgb(6 16 13 / .09) 26%, rgb(6 16 13 / .2) 56%, rgb(6 16 13 / .1) 74%, rgb(6 16 13 / 0) 84%, rgb(255 252 240 / .42) 95%, rgb(255 252 240 / .2));
+  background: var(--rest) 0 calc(var(--i) * -1 * var(--sth)) / 100% calc(var(--tl) * var(--u)) no-repeat, var(--p);
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.mt-order-rail__st > .mt-order-rail__st { top: var(--sth); }
+.mt-order-rail__st--tip { clip-path: var(--teeth, none); height: calc(var(--sth) + 9 * var(--u)); }
+.mt-order-rail__sh { position: absolute; inset: 0; background: rgb(4 12 10); opacity: 0; pointer-events: none; }
+.mt-order-rail__hl { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(255 244 220 / 0), rgb(255 244 220 / .9)); opacity: 0; pointer-events: none; }
+
+/* shadows on the wall: a tight one and a wide one, the wide one grows with the distance of the foot */
+.mt-order-rail__sd {
+  position: absolute;
+  left: 0;
+  top: calc((var(--y0) + var(--rh) - 4) * var(--u));
+  width: calc(var(--w) * var(--u));
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.mt-order-rail__sd i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+.mt-order-rail__sd i b {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  clip-path: var(--silhouette, none);
+}
+.mt-order-rail__sd i.a { filter: blur(calc(7 * var(--u))); }
+.mt-order-rail__sd i.b { filter: blur(calc(17 * var(--u))); }
+
+/* ------------------------------------------------------------ the call button */
+.mt-order-rail__new {
+  position: absolute;
+  z-index: 8;
+  left: max(16px, calc(34 * var(--u)));
+  bottom: max(14px, calc(26 * var(--u)));
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--hit);
+  color: var(--on-hit);
+  font-family: "Chivo Mono", monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 -3px 0 rgb(0 0 0 / .22) inset, 0 6px 14px -4px rgb(0 0 0 / .7);
+  transition: transform 90ms cubic-bezier(.3, .7, .3, 1);
+}
+.mt-order-rail__new:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(255 255 255 / .4) inset, 0 -1px 0 rgb(0 0 0 / .22) inset, 0 2px 6px -3px rgb(0 0 0 / .7); }
+.mt-order-rail__new:focus { outline: none; }
+.mt-order-rail__new:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.mt-order-rail__hint {
+  position: absolute;
+  z-index: 8;
+  right: max(16px, calc(34 * var(--u)));
+  bottom: max(14px, calc(26 * var(--u)));
+  min-height: 44px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: oklch(from var(--back) .87 calc(c * .3) h); /* the foot of the wall is dark whatever colour it has */
+  pointer-events: none;
+}
+.mt-order-rail[data-button="false"] .mt-order-rail__new,
+.mt-order-rail[data-button="false"] .mt-order-rail__hint { display: none; }
+.mt-order-rail__say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container (max-width: 380px) {
+  .mt-order-rail__hint { display: none; }
+}
+@container (max-width: 190px) {
+  .mt-order-rail__new { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-order-rail__new { transition: none; }
+}

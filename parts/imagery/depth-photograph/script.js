@@ -177,6 +177,16 @@ void main() {
   outColour = vec4(col, 1.);
 }`;
 
+/** A canvas in Safari cannot blur. There the picture is averaged with itself in passes, each twice as wide as the one before. */
+const BLURS = typeof CanvasRenderingContext2D !== 'undefined' && 'filter' in CanvasRenderingContext2D.prototype;
+function soften(canvas, sigma) {
+  const w = canvas.width, h = canvas.height, n = Math.max(2, Math.ceil(Math.log2(Math.max(1, sigma))) + 1), a = sigma * Math.sqrt(3 / (4 ** n - 1)); const spare = document.createElement('canvas'); spare.width = w; spare.height = h; const g = spare.getContext('2d'), c = canvas.getContext('2d');
+  for (let i = 0; i < n; i++) {
+    const s = a * 2 ** i; g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.25; for (const [x, y] of [[-s, -s], [s, -s], [-s, s], [s, s]]) g.drawImage(canvas, x, y); g.globalAlpha = 1;
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'copy'; c.drawImage(spare, 0, 0); c.restore();
+  }
+}
+
 export function mount(root, options = {}) {
   let o = { strength: 68, focusx: 46, focusy: 50, ...options };
   const img = root.querySelector('img[data-image="image"]');
@@ -300,7 +310,7 @@ export function mount(root, options = {}) {
         depth.calm = clamp(1.12 - (0.07 * steps) / h, 0.4, 1);
         // The depth map is softened by a pixel, so a stair-stepped edge does not become a ragged one when it moves.
         const sm = document.createElement('canvas'); sm.width = d.naturalWidth; sm.height = d.naturalHeight;
-        const sx = sm.getContext('2d'); sx.filter = 'blur(1.8px)'; sx.drawImage(d, 0, 0);
+        const sx = sm.getContext('2d'); if (BLURS) sx.filter = 'blur(1.8px)'; sx.drawImage(d, 0, 0); if (!BLURS) soften(sm, 1.8);
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, depthTex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sm);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
