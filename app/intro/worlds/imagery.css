@@ -1,9 +1,0 @@
-.film .w-imagery .w-wall { left: 24px; right: 24px; top: 24px; bottom: 286px; }
-.film .w-imagery .w-band { max-width: none; left: 28px; right: 28px; bottom: 166px; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "k q t a" "k w t a" "k p t a"; column-gap: 28px; align-items: end; }
-.film .w-imagery .w-kind { grid-area: k; font-size: min(4.4vw, 7svh); margin: 0; }
-.film .w-imagery .w-q { grid-area: q; font-size: 24px; margin: 0 0 6px; }
-.film .w-imagery .w-what { grid-area: w; margin: 0; max-width: none; }
-.film .w-imagery .w-try { grid-area: t; margin: 0; align-self: start; max-width: none; }
-.film .w-imagery .w-part { grid-area: p; margin: 6px 0 0; }
-.film .w-imagery .w-all { grid-area: a; align-self: end; }
-@media (max-height: 800px) and (min-width: 900px) { .film .w-imagery .w-wall { bottom: 312px; } }

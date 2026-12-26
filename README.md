@@ -12,11 +12,13 @@ Then go to http://localhost:4401. While you change things, use `npm run dev` (ht
 
 | Page | What you do there |
 | --- | --- |
-| `/` | Scroll. The intro shows all twelve kinds, each with its parts working, and ends with a website that builds itself. |
-| `/parts` | The map. Twelve kinds in fixed places; press one and use its parts right there. `/parts/<name>` is the page of one part: settings on the right, the code on the back. |
+| `/` | The entrance (a tap skips it), then the first part, running. The row in front holds its kind, the red bookmarks are the twelve kinds. |
+| `/parts` | All parts at once. `/parts/<kind>` is one kind, `/parts/<part>` one part, `/parts/<part>/open` its settings, `/parts/<part>/code` its code. |
 | `/mix` | The fitting room. A website in the middle; tap a part and the website wears it. "Take the code" gives you the finished page. |
-| `/websites` | Finished websites made of these parts. Pair two of them with twelve levers. Also 21 award winners we studied (links only). |
+| `/websites` | Finished websites made of these parts. "Pair it" makes one out of two. Also 21 award winners we studied (links only). |
 | `/connect` | The address an AI tool plugs into, and what to say to it. |
+
+How the site is built and what every screen has to keep: `docs/SITE.md`.
 
 ## Use it for a new website
 
@@ -32,7 +34,7 @@ Read `docs/PART-CONTRACT.md` and `docs/QUALITY-BAR.md`. Then:
 node scripts/check.mjs <kind>/<name>
 ```
 
-It opens the part at every size and with every setting at its end, and writes pictures to `.cache/look/`. A part counts as passed when somebody has looked at those pictures next to the award winners of its kind and written `generated/checked/<name>.json`. Also add one line to `content/hints.json` (what a visitor does with it) and, for a layout, its page plan to `content/plans.json`.
+It opens the part at every size and with every setting at its end, and writes pictures to `.cache/look/`. A part counts as passed when somebody has looked at those pictures next to the award winners of its kind and written `generated/checked/<name>.json`. Also add one line to `content/hints.json` (what a visitor does with it) and, for a layout, its page plan to `content/plans.json`. Then make its pictures while the site is running: `node scripts/pictures.mjs <name>`.
 
 ## Where things are
 
@@ -41,7 +43,7 @@ It opens the part at every size and with every setting at its end, and writes pi
 | `parts/` | The parts. |
 | `lib/` | How parts become a website: `outfit.mjs` (twelve choices make a page, see `docs/MASHUP.md`), `wear.js` (the live website), `export.mjs` (the code you take away), `connector.mjs` (the AI connector). |
 | `content/` | Finished websites, winners, page plans, hints, the twelve kinds. |
-| `app/` | The site itself (Next.js). |
+| `app/` | The site itself (Next.js); the lake is in `app/lake/`. |
 | `public/parts/`, `public/wear.js`, `generated/` | Written by `npm run registry`; never edit by hand. |
 | `studio/` | The Blender scenes behind the pictures and materials. |
 
@@ -51,7 +53,7 @@ It opens the part at every size and with every setting at its end, and writes pi
 npm test
 ```
 
-runs the type check, opens every page at three sizes (errors, keyboard, contrast), talks to the connector like an AI tool, dresses websites at random, and checks that no part jumps while its page moves. The site has to be running (`npm start`), and it should be the finished build: that one shrinks and renames things, so it can break where the development version works.
+runs the type check, opens every page at three sizes (errors, keyboard, contrast), walks through the site like a visitor, talks to the connector like an AI tool, dresses websites at random, and checks that no part jumps while its page moves. The site has to be running (`npm start`), and it should be the finished build: that one shrinks and renames things, so it can break where the development version works.
 
 ```bash
 npm run test:copies

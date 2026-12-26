@@ -1,9 +1,0 @@
-/* one block of words, left aligned beside the spine; the doors take everything under it */
-.film .w-layout .w-spread { inset: 0; pointer-events: none; max-width: none; }
-.film .w-layout .w-kind { position: absolute; left: 24px; top: 24px; bottom: 160px; width: 128px; margin: 0; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: min(7.4vw, 12.4svh, 118px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; color: #101112; background: #26282a1f; border-radius: 4px; box-shadow: inset 6px 6px 0 rgb(0 0 0 / .3), inset -3px -3px 0 rgb(255 255 255 / .35); pointer-events: auto; }
-.film .w-layout .w-q { position: absolute; left: 190px; top: 20px; margin: 0; font-size: 26px; line-height: 1.04; white-space: nowrap; }
-.film .w-layout .w-what { position: absolute; left: 190px; top: 56px; margin: 0; width: calc(100vw - 190px - 240px); }
-.film .w-layout .w-try { position: absolute; left: 190px; top: 84px; margin: 0; width: calc(100vw - 190px - 240px); }
-.film .w-layout .w-part { position: absolute; left: 190px; top: 114px; margin: 0; }
-.film .w-layout .w-all { position: absolute; right: 24px; top: 24px; pointer-events: auto; }
-.film .w-layout .w-doors { left: 190px; right: 24px; top: 148px; bottom: 160px; }

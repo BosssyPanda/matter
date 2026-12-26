@@ -1,9 +1,0 @@
-.w-colour .w-paint { position: absolute; inset: 0; background: url(/assets/finishes/signal-red-enamel-rough.webp) 0 0 / 760px, var(--paint, transparent); background-blend-mode: soft-light, normal; clip-path: circle(0 at 0 0); pointer-events: none; }
-.w-colour { background-color: var(--ground, #de2a17); background-blend-mode: soft-light, normal; background-image: url(/assets/finishes/signal-red-enamel-rough.webp); background-size: 760px; }
-.w-colour .w-say, .w-colour .w-frame { z-index: 1; }
-.film .w-colour .w-left { left: 28px; top: 24px; bottom: 160px; width: min(30vw, 450px); display: flex; flex-direction: column; align-items: flex-start; }
-.film .w-colour .w-kind { font-size: min(calc(min(30vw, 450px) / 3.14), 26svh); font-stretch: 54%; line-height: .84; letter-spacing: -.012em; margin: 0 0 20px -3px; }
-.film .w-colour .w-q { font-size: clamp(30px, 5svh, 52px); line-height: 1.02; margin: 0 0 auto; }
-.film .w-colour .w-what { margin: 0 0 14px; }
-.film .w-colour .w-part { margin: 4px 0 14px; }
-.film .w-colour .w-board { left: calc(56px + min(30vw, 450px)); right: 24px; top: 24px; bottom: 160px; }

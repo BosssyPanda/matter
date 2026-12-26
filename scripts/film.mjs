@@ -17,7 +17,7 @@ await (await import('./browser.mjs')).turn('site');
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--hide-scrollbars', '--disable-extensions'] });
 try {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
-  if (local) { const file = resolve(String(arg.page)), dir = dirname(file); const docs = { '/': readFileSync(file, 'utf8'), '/world.css': readFileSync(join(dirname(new URL(import.meta.url).pathname), '../app/world.css'), 'utf8') }; for (const f of readdirSync(dir)) if (/\.(css|js|mjs|json|html)$/.test(f)) docs[`/${f}`] = readFileSync(join(dir, f), 'utf8'); await serve(ctx, docs); }
+  if (local) { const file = resolve(String(arg.page)), dir = dirname(file); const docs = { '/': readFileSync(file, 'utf8') }; for (const f of readdirSync(dir)) if (/\.(css|js|mjs|json|html)$/.test(f)) docs[`/${f}`] = readFileSync(join(dir, f), 'utf8'); await serve(ctx, docs); }
   const page = await ctx.newPage(); const problems = new Set(); page.on('pageerror', (e) => problems.add(String(e.message).slice(0, 200)));
   await page.goto(local ? `${HOME}/` : String(arg.page), { waitUntil: 'commit', timeout: 60000 }); await page.waitForLoadState('load', { timeout: 60000 }).catch(() => {});
   if (!arg.opening) await page.waitForTimeout(Number(arg.wait ?? 1500));

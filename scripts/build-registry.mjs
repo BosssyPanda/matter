@@ -4,6 +4,8 @@
 //   public/parts/<slug>.html       the live preview of a part that is used by hand: the part itself
 //   public/parts/<slug>-site.html  the live preview of any part at work in a sample website section
 //                                  "preview" in meta.json (or content/previews.json) says whether a part is used by hand and holds the words of its sample website; a part shows on the site once it has one
+//   generated/lake.json         the short list the site itself runs on: kinds, parts, and who stands where on the picture sheets
+//   generated/lines.json        what only the close-up needs: the sentence about each part, and the pictures to choose from
 //   public/vendor/…             local copies of three and gsap for previews
 //   public/wear.js              lib/wear.js bundled for the browser: the live website that public/wear.html runs
 // node scripts/build-registry.mjs [--strict]   --strict stops on any broken part; without it broken parts are left out and listed.
@@ -65,6 +67,15 @@ const place = (s) => { const i = order.indexOf(s); return i < 0 ? 999 : i; };
 const rank = (p) => (p.checked?.passed ? p.checked.score : 0);
 parts.sort((a, b) => LIBRARIES.indexOf(a.library) - LIBRARIES.indexOf(b.library) || rank(b) - rank(a) || place(a.slug) - place(b.slug) || a.name.localeCompare(b.name));
 put(join(ROOT, 'generated', 'registry.json'), JSON.stringify({ parts, libraries, pictures, finishes, mashups: usable }));
+
+// What the site itself needs to know, and nothing more: every visitor loads this list. The rest of a part comes from public/parts/<slug>.json when it is opened.
+const tiles = readJson(join(ROOT, 'public', 'lake', 'tiles.json'), {}); const index = new Map(parts.map((p, i) => [p.slug, i])); const kinds = LIBRARIES.map((id) => ({ id, name: libraries.find((l) => l.id === id)?.name ?? id }));
+for (const p of parts) for (const f of [`${p.slug}.webp`, `${p.slug}-big.webp`]) if (!existsSync(join(ROOT, 'public', 'lake', f))) { broken.push({ id: p.slug, errors: [`no picture public/lake/${f}: run node scripts/pictures.mjs`] }); break; }
+put(join(ROOT, 'generated', 'lake.json'), JSON.stringify({
+  kinds, parts: parts.map((p) => ({ slug: p.slug, name: p.name, kind: LIBRARIES.indexOf(p.library), ...(p.role ? { role: p.role } : {}), ...((p.library === 'interaction' || p.library === 'motion') && !p.slot ? { own: true } : {}) })),
+  tiles: Object.fromEntries(Object.entries(tiles).map(([k, l]) => [k, l.map((s) => index.get(s) ?? -1)])),
+}));
+put(join(ROOT, 'generated', 'lines.json'), JSON.stringify({ lines: Object.fromEntries(parts.map((p) => [p.slug, p.line])), pictures: pictures.map(({ slug, file, small, title }) => ({ slug, file, small, title })) }));
 
 // The scripts of the page's own pieces as text, before anything that imports lib/outfit.mjs is bundled.
 const pieces = await import('../lib/page-pieces.mjs');

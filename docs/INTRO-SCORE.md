@@ -1,3 +1,5 @@
+> The old look. Black water replaced it on 26 December 2026 (see `docs/SITE.md`). The files named here are saved in git, in version `3feb389`.
+
 # Intro score: twelve worlds, then one website
 
 Picked by the founder on 23 December at 23:20 from films of three versions: **version 2 "Twelve worlds"** with **the ending of version 3 "Out of the rack"**. Working sketches: `.cache/world/intro-2/` (worlds, passages) and `.cache/world/intro-3/` (blocks lay themselves into a website). Films: `/Users/ps/Desktop/Desktop - David T (2)/MATTER/choices/Intro 2 Twelve worlds.mp4` and `Intro 3 Out of the rack.mp4`. What they saw there is what they get, only better: keep every idea named here.

@@ -1,82 +1,231 @@
-// Opens every page of the site at three sizes and looks for what breaks a visit.
-// node scripts/smoke.mjs [--url http://localhost:4401] [--pages /,/parts] [--sizes 320x720,768x1024,1440x900]
-// For each page and size: it answers, no errors in the console, one h1, nothing wider than the window, Tab shows where you are, axe finds nothing against WCAG A and AA.
-// Prints one line per check, then the sum. Exit code 1 when anything failed.
+// Opens the site like a visitor and looks for what breaks a visit. The site has to run, best as the finished build (it shrinks and renames things, so it can break where the development version works).
+// node scripts/smoke.mjs [--url http://localhost:4401] [--only pages,plain,walk,links,copies] [--sizes 320x720,768x1024,1440x900] [--pages /,/parts]
+//   pages   every kind of screen at three sizes: it answers, one title, nothing wider than the window, Tab shows where you are, axe finds nothing against WCAG A and AA, no errors
+//   plain   the same addresses without scripts: real words and links, no errors
+//   walk    a visit with real clicks, from the entrance to the copied code, and all the way back with the Back button
+//   links   addresses that were given out before, and addresses that lead nowhere
+//   copies  the code of a finished website, taken with real clicks, runs outside MATTER
+// Prints one line per check, then the sum. Exit code 1 when anything failed. The five groups can run side by side.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright-core';
 
 const arg = Object.fromEntries(process.argv.slice(2).join('\u0001').split(/(?:^|\u0001)--/).filter(Boolean).map((s) => { const [k, ...v] = s.split('\u0001'); return [k, v.join(' ') || true]; }));
-const url = String(arg.url || 'http://localhost:4401').replace(/\/$/, '');
-const pages = String(arg.pages || '/,/parts,/parts/pool-floor,/parts/rotary-selector,/mix,/websites,/connect').split(',');
+const url = String(arg.url || 'http://localhost:4401').replace(/\/$/, ''), only = String(arg.only || 'pages,plain,walk,links,copies').split(',');
 const sizes = String(arg.sizes || '320x720,768x1024,1440x900').split(',').map((s) => s.split('x').map(Number));
-const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-const say = (s) => process.stdout.write(`${s}\n`);
-let good = 0; const bad = [];
-const check = (name, ok, more = '') => { if (ok) good += 1; else bad.push(`${name}${more ? `: ${more}` : ''}`); say(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok || !more ? '' : `: ${more}`}`); };
+const PAGES = String(arg.pages || '/,/parts,/parts/sections,/parts/pool-floor,/parts/rotary-selector/open,/parts/lever-frame/code,/mix/start,/mix#wear=lever-frame,/websites,/websites/all,/websites/pair/radio-launch+fruit-shop,/websites/winners,/websites/winners/all,/connect').split(',');
+const site = JSON.parse(readFileSync(new URL('../content/websites.json', import.meta.url), 'utf8'))[0];
+const say = (s) => process.stdout.write(`${s}\n`), bad = [];
+let good = 0;
+const check = (name, ok, more = '') => {
+  if (ok) good += 1; else bad.push(`${name}${more ? `: ${more}` : ''}`);
+  say(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok || !more ? '' : `: ${more}`}`);
+};
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--disable-extensions'] });
+/** A new window that collects its errors. */
+const open = async (more = {}) => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'], ...more }), page = await ctx.newPage(), errors = [];
+  page.setDefaultTimeout(12000);
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 160)));
+  page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 160)));
+  return { page, errors, close: () => ctx.close() };
+};
+/** Waits until the screen stands: its words are there and nothing moves any more. */
+const still = async (page) => {
+  await page.waitForFunction(() => {
+    const w = document.querySelector('#words .w:not(.off)'), quiet = w?.classList.contains('on') && !(globalThis.matter?.state.moving > 0);
+    globalThis.quietSince = quiet ? globalThis.quietSince ?? performance.now() : null;
+    return quiet && performance.now() - globalThis.quietSince > 350;
+  }, null, { timeout: 20000, polling: 50 });
+};
+const title = (page) => page.evaluate(() => document.querySelector('#words .w:not(.off) h1')?.innerText.trim() ?? '');
+const path = (page) => page.evaluate(() => location.pathname + location.hash);
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--mute-audio', '--disable-extensions'] });
-const walkOnly = process.argv.includes('--walk'); // only the walk through the links
-for (const [w, h] of walkOnly ? [] : sizes) for (const path of pages) {
-  const page = await browser.newPage({ viewport: { width: w, height: h } }); const errors = [];
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 160)); }); page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 160)));
-  const at = `${path} at ${w}`;
-  try {
-    const answer = await page.goto(url + path, { waitUntil: 'load', timeout: 60000 }); check(`${at}: answers`, answer?.status() === 200, String(answer?.status()));
-    if (answer?.status() !== 200) { await page.close(); continue; }
-    await page.waitForTimeout(2500);
-    const seen = await page.evaluate(() => ({ h1: document.querySelectorAll('h1').length, wide: document.documentElement.scrollWidth - innerWidth, title: document.title, lang: document.documentElement.lang }));
-    check(`${at}: one h1, a title, a language`, seen.h1 === 1 && seen.title.length > 3 && !!seen.lang, JSON.stringify(seen));
-    check(`${at}: nothing wider than the window`, seen.wide <= 1, `${seen.wide} px too wide`);
-    await page.keyboard.press('Tab');
-    const focus = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const s = getComputedStyle(e); return { who: e.tagName + (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 30), ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 }; });
-    check(`${at}: Tab shows where you are`, !!focus && (focus.ring || focus.who.startsWith('IFRAME')), JSON.stringify(focus));
-    await page.evaluate(axe);
-    const found = await page.evaluate(() => window.axe.run({ exclude: [['iframe']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], iframes: false }).then((r) => r.violations.map((v) => `${v.id} (${v.impact}) x${v.nodes.length} ${v.nodes[0].target.join(' ')}`)));
-    check(`${at}: axe, WCAG A and AA`, found.length === 0, found.join(' | '));
-    check(`${at}: no errors in the console`, errors.length === 0, [...new Set(errors)].slice(0, 3).join(' | '));
-  } catch (e) { check(`${at}: visit`, false, String(e.message).split('\n')[0]); }
-  await page.close();
-}
-// A page keeps the style sheets of the pages visited before it. So every page is also reached by pressing links, after all the others, and has to stand
-// exactly as when it is opened directly (this once pushed the code panel of a part page under the list beside it).
-{
-  const boxes = (page) => page.evaluate(() => { const o = {}, seen = {}; document.querySelectorAll('body *').forEach((e) => { if (e.closest('svg, [aria-live], canvas')) return; const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; const k = `${e.tagName}.${String(e.className).trim().replace(/\s+/g, '.')}`; seen[k] = (seen[k] || 0) + 1; const s = getComputedStyle(e); o[`${k} ${seen[k]}`] = [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height), parseFloat(s.fontSize), s.color, s.backgroundColor, s.position]; }); return o; });
-  const bar = (name) => async (page) => { await page.locator(`header a:has-text("${name}"), nav a:has-text("${name}")`).first().click(); };
-  const code = async (page) => { await page.locator('button:visible').filter({ hasText: /Take the/ }).first().click(); await page.waitForTimeout(2200); };
-  const own = async (page) => { await bar('Parts')(page); await page.waitForTimeout(3500); await page.locator('button:has-text("Controls")').first().click(); await page.waitForTimeout(2500); await page.locator('a:has-text("Its page")').first().click(); };
-  const open = async () => (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
-  const walker = await open(); walker.setDefaultTimeout(8000); await walker.goto(`${url}/`, { waitUntil: 'load' }); await walker.waitForTimeout(3000);
-  for (const go of [(page) => page.locator('a#go').first().click(), bar('Websites'), bar('Connect'), own]) { await go(walker).catch((e) => check('walk through the site', false, String(e.message).split('\n')[0])); await walker.waitForTimeout(3000); }
-  for (const [name, path, go, after] of [['a part page, turned over', '/parts/scale-basket', null, code], ['the map', '/parts', bar('Parts')], ['websites', '/websites', bar('Websites')], ['connect', '/connect', bar('Connect')], ['the fitting room', '/mix', bar('Mix')], ['home', '/', bar('MATTER')]]) {
+if (only.includes('pages')) {
+  const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+  for (const [w, h] of sizes) for (const at of PAGES) {
+    const { page, errors, close } = await open({ viewport: { width: w, height: h }, hasTouch: w < 700, isMobile: w < 700 }), name = `${at} at ${w}`;
     try {
-      if (go) await go(walker); await walker.waitForTimeout(5000); await walker.mouse.move(3, 450); if (after) await after(walker);
-      const direct = await open(); direct.setDefaultTimeout(8000); await direct.goto(url + path, { waitUntil: 'load' }); await direct.waitForTimeout(5000); await direct.mouse.move(3, 450); if (after) await after(direct);
-      const [A, Z] = [await boxes(direct), await boxes(walker)]; const off = Object.entries(A).filter(([k, v]) => !Z[k] || v.some((x, i) => (typeof x === 'number' ? Math.abs(x - Z[k][i]) > 3 : x !== Z[k][i])));
-      check(`${name}: looks the same reached by links and opened directly`, off.length <= Object.keys(A).length * 0.01, `${off.length} of ${Object.keys(A).length} differ: ${off.slice(0, 4).map(([k, v]) => `${k.slice(0, 40)} ${v.join(',')} / ${(Z[k] || ['missing']).join(',')}`).join(' | ')}`);
-      await direct.close();
-    } catch (e) { check(`${name}: reached by links`, false, String(e.message).split('\n')[0]); }
+      const answer = await page.goto(url + at, { waitUntil: 'load', timeout: 60000 });
+      check(`${name}: answers`, answer.status() === 200, String(answer.status()));
+      await still(page);
+      const seen = await page.evaluate(() => ({ h1: [...document.querySelectorAll('h1')].filter((e) => e.checkVisibility()).length, wide: document.documentElement.scrollWidth - innerWidth, title: document.title, lang: document.documentElement.lang, awake: document.documentElement.classList.contains('awake'), said: document.querySelector('#said').textContent.length > 3 }));
+      check(`${name}: one title, a name, a language, and it says where you are`, seen.h1 === 1 && seen.title.length > 3 && !!seen.lang && seen.awake && seen.said, JSON.stringify(seen));
+      check(`${name}: nothing wider than the window`, seen.wide <= 1, `${seen.wide} px too wide`);
+      const words = await page.evaluate(() => [...document.querySelectorAll('#words .w:not(.off) :is(h1, p, a, button, code, label, output, small, span)')].filter((e) => e.checkVisibility() && e.textContent.trim() && !e.closest('.set, .sheet')).map((e) => [e.textContent.trim().slice(0, 30), e.getBoundingClientRect()]).filter(([, r]) => r.width && (r.right > innerWidth + 2 || r.left < -2)).map(([t]) => t));
+      check(`${name}: every word is inside the window`, !words.length, words.join(' | '));
+      await page.keyboard.press('Tab');
+      const focus = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const s = getComputedStyle(e); return { who: e.tagName + (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 30), ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 }; });
+      check(`${name}: Tab shows where you are`, !!focus?.ring, JSON.stringify(focus));
+      await page.evaluate(axe);
+      const found = await page.evaluate(() => globalThis.axe.run({ exclude: [['iframe']] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'], iframes: false }).then((r) => r.violations.map((v) => `${v.id} (${v.impact}) x${v.nodes.length} ${v.nodes[0].target.join(' ')}`)));
+      check(`${name}: axe, WCAG A and AA`, !found.length, found.join(' | '));
+      check(`${name}: no errors in the console`, !errors.length, [...new Set(errors)].slice(0, 3).join(' | '));
+    } catch (e) { check(`${name}: visit`, false, String(e.message).split('\n')[0]); }
+    await close();
   }
-  await walker.close();
 }
-// The code people take away has to run outside MATTER. It is taken with real clicks from the site under test, because a finished build is not the
-// same program as the development one: it shrinks and renames things, and once that ended up in the copied code.
-if (!walkOnly) {
-  const { default: esbuild } = await import('esbuild'); const { pack } = await import('../lib/outfit.mjs'); const { readFileSync } = await import('node:fs');
-  const site = JSON.parse(readFileSync(new URL('../content/websites.json', import.meta.url), 'utf8'))[0]; const errors = [];
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] }); const page = await ctx.newPage();
+
+if (only.includes('plain')) for (const at of [...PAGES.filter((p) => !p.includes('#')), '/mix']) {
+  const { page, errors, close } = await open({ viewport: { width: 320, height: 720 }, javaScriptEnabled: false });
+  await page.goto(url + at, { waitUntil: 'load', timeout: 60000 });
+  const box = page.locator('#plain'), text = await box.innerText().catch(() => ''), links = await box.locator('main a, nav a').count(), wide = await page.locator('#plain h1').evaluate((e) => e.getBoundingClientRect().right).catch(() => 999);
+  check(`${at} without scripts: words and links`, text.length > 60 && links >= 5 && wide <= 320 && !errors.length, JSON.stringify({ letters: text.length, links, wide, errors }));
+  await close();
+}
+
+if (only.includes('walk')) {
+  const { page, errors, close } = await open();
+  const tap = async (label) => { await page.locator(`#hits .hit[aria-label="${label}"]`).click(); await still(page); };
+  const pull = async (name) => { await page.locator(`#marks .mk[aria-label="${name}"]`).click(); await still(page); };
+  const press = async (text) => { await page.locator(`#words .w:not(.off) :is(a, button):text-is("${text}")`).first().click(); await still(page); };
+  const stands = async (what, t, p) => { const [a, b] = [await title(page), await path(page)]; check(`walk: ${what}`, (t === null || a === t) && (p instanceof RegExp ? p.test(b) : b === p), `${a} at ${b}`); };
+  const frame = () => page.evaluate(() => { const f = [...document.querySelectorAll('#live iframe')].filter((x) => x.style.visibility === 'visible'); return f.map((x) => x.contentWindow.location.pathname).join(); });
+  const step = async (what, f) => { try { await f(); } catch (e) { check(`walk: ${what}`, false, String(e.message).split('\n')[0]); } };
+  await page.goto(`${url}/`, { waitUntil: 'load', timeout: 60000 });
+  await step('the entrance', async () => {
+    await page.waitForFunction(() => document.body.classList.contains('shout'), null, { timeout: 20000 });
+    check('walk: the entrance says how many parts there are', /^\d+ website parts\.$/.test(await page.locator('#shout').innerText()));
+    await still(page);
+    await stands('after it the first part stands there', 'Pool floor', '/');
+    await page.waitForTimeout(900);
+    check('walk: the first part runs', (await frame()) === '/parts/pool-floor-site.html', await frame());
+  });
+  await step('the row', async () => { await tap('Raked sand'); await stands('a tap in the row brings that part', 'Raked sand', '/parts/raked-sand'); });
+  await step('a bookmark', async () => { await pull('Navigation'); await stands('a bookmark brings the first part of its kind', 'Lever frame', '/parts/lever-frame'); });
+  await step('stepping back', async () => { await pull('Navigation'); await stands('the open bookmark shows the whole kind', 'Navigation', '/parts/navigation'); await tap('Floor dial'); await stands('a tap there brings the part', 'Floor dial', '/parts/floor-dial'); });
+  await step('all parts', async () => { await page.locator('#top a:text-is("Parts")').click(); await still(page); await stands('Parts shows everything', /\d/.test(await title(page)) ? await title(page) : '', '/parts'); await tap('Tall doors, Layout'); await stands('a tap there brings the part', 'Tall doors', '/parts/tall-doors'); });
+  await step('settings', async () => {
+    await page.goto(`${url}/parts/pool-floor`, { waitUntil: 'load' });
+    await still(page);
+    await press('Open it');
+    await stands('Open it brings the settings', 'Pool floor', '/parts/pool-floor/open');
+    await page.locator('.set input[type="range"], .set input[type="color"]').first().waitFor();
+    const key = await page.evaluate(() => { const i = document.querySelector('.set input[type="color"]'); i.value = '#d94f2b'; i.dispatchEvent(new Event('input', { bubbles: true })); return i.dataset.k; });
+    await page.waitForTimeout(700);
+    check('walk: a setting stands in the address', (await path(page)) === `/parts/pool-floor/open#${key}=d94f2b`, await path(page));
+    const worn = () => page.evaluate((k) => document.querySelector('#live iframe').contentWindow.__matter?.length + JSON.stringify(document.querySelector(`.set [data-k="${k}"]`).value), key);
+    check('walk: the reset key is there', await page.locator('.reset').isVisible());
+    await page.reload({ waitUntil: 'load' });
+    await still(page);
+    await page.locator('.set input[type="color"]').first().waitFor();
+    check('walk: after a reload the setting is still there', (await worn()).includes('#d94f2b'), await worn());
+    await press('Take the code');
+    await stands('Take the code brings the sheet', 'Pool floor', `/parts/pool-floor/code#${key}=d94f2b`);
+    await page.locator('.sheet pre').waitFor();
+    await page.locator('.sheet .copy').click();
+    const plain = await page.evaluate(() => navigator.clipboard.readText());
+    check('walk: the copied code carries the setting', plain.startsWith('<!doctype html>') && plain.toLowerCase().includes('d94f2b'), plain.slice(0, 80));
+    await page.locator('.sheet [data-s="react"]').click();
+    await page.locator('.files button').first().waitFor();
+    check('walk: React gives two files', (await page.locator('.files button').count()) === 2);
+    await page.goBack();
+    await still(page);
+    await page.locator('.reset').click();
+    await page.waitForTimeout(500);
+    check('walk: "As it came" takes the setting back', (await path(page)) === '/parts/pool-floor/open' && !(await page.locator('.reset').isVisible()), await path(page));
+  });
+  await step('the fitting room', async () => {
+    await press('Wear it');
+    await stands('Wear it puts the part on a website', null, /^\/mix\/backgrounds#o=.*ba:pool-floor/);
+    await page.waitForFunction(() => [...document.querySelectorAll('#live iframe')].some((f) => f.style.visibility === 'visible' && f.contentWindow.location.pathname === '/wear.html'), null, { timeout: 15000 });
+    const on = (name) => page.locator(`#hits .hit[aria-label="${name}"]`).getAttribute('aria-pressed'), worn = () => page.evaluate(() => [...document.querySelectorAll('#live iframe')].find((f) => f.style.visibility === 'visible').contentDocument.querySelector('.mt-block-field, [class*="mt-block-field"]') !== null);
+    check('walk: it is marked as worn', (await on('Pool floor')) === 'true');
+    await page.locator('#hits .hit[aria-label="Block field"]').click();
+    await page.waitForTimeout(1900);
+    check('walk: tap it, and the website wears it', (await on('Block field')) === 'true' && (await on('Pool floor')) === 'false' && (await path(page)).includes('ba:block-field') && (await worn()), await path(page));
+    await page.locator('#hits .hit[aria-label="Block field"]').click();
+    await page.waitForTimeout(1900);
+    check('walk: tap it again, and it comes off', (await on('Block field')) === 'false' && !(await path(page)).includes('ba:'), await path(page));
+    await pull('Type');
+    await tap('Wood type').catch(() => {});
+    const kept = await path(page);
+    await page.goto(`${url}/mix`, { waitUntil: 'load' });
+    await still(page);
+    check('walk: the website is remembered', (await path(page)).split('#')[1] === kept.split('#')[1], `${await path(page)} / ${kept}`);
+    await press('See it alone');
+    await stands('See it alone fills the window', null, /^\/mix\/alone#o=/);
+    await page.locator('.hang').click();
+    await still(page);
+    await stands('and Back leads back', null, /^\/mix\/type#o=/);
+  });
+  await step('websites', async () => {
+    await page.locator('#top a:text-is("Websites")').click();
+    await still(page);
+    await stands('Websites brings a finished website', site.name, '/websites');
+    await tap('By the crate');
+    await stands('a tap in the row brings the next one', 'By the crate', '/websites/fruit-shop');
+    await press('Pair it');
+    await stands('Pair it makes two into one', null, /^\/websites\/pair\/fruit-shop\+/);
+    await pull('Type');
+    check('walk: a pulled bookmark turns pale', await page.evaluate(() => globalThis.matter ? matter.tabs.get('k:type').look === 'away' : true));
+    await page.goto(`${url}/websites`, { waitUntil: 'load' });
+    await still(page);
+    await pull('Award winners');
+    await stands('the award winners stand behind their own bookmark', null, '/websites/winners');
+    check('walk: every winner is linked, in a new window', (await page.locator('.half .key').getAttribute('target')) === '_blank');
+  });
+  await step('connect', async () => {
+    await page.locator('#top a:text-is("Connect")').click();
+    await still(page);
+    check('walk: Connect shows the address this site runs on', (await page.locator('.addr code').innerText()) === `${url}/mcp`, await page.locator('.addr code').innerText());
+    await page.waitForFunction(() => document.querySelector('.cap small').textContent.length > 3, null, { timeout: 15000 });
+    check('walk: the connector answers with a part', !/did not/.test(await page.locator('.cap small').innerText()), await page.locator('.cap small').innerText());
+    await page.goBack();
+    await still(page);
+    await stands('Back leads back', null, '/websites/winners');
+    await page.goBack();
+    await still(page);
+    await stands('and back again', site.name, '/websites');
+  });
+  check('walk: no errors in the console', !errors.length, [...new Set(errors)].slice(0, 3).join(' | '));
+  await close();
+}
+
+if (only.includes('links')) {
+  const { page, errors, close } = await open();
+  for (const [from, to, name] of [
+    ['/parts#navigation', '/parts/navigation', 'Navigation'], ['/parts#type/elbow-room', '/parts/elbow-room', 'Elbow room'], ['/parts/pool-floor#size=64&nonsense=1', /^\/parts\/pool-floor\/open#size=64/, 'Pool floor'],
+    ['/websites#pair=radio-launch+fruit-shop', '/websites/pair/radio-launch+fruit-shop', null], ['/websites#winners/igloo', '/websites/winners/igloo', 'Igloo'], ['/mix#wear=scale-basket', /^\/mix\/controls#o=.*scale-basket/, null], ['/#colour', '/parts/colour', 'Colour'],
+    ['/nothing', '/nothing', 'Nothing stands here.'], ['/parts/nothing', '/parts/nothing', 'Nothing stands here.'], ['/websites/nothing', '/websites/nothing', 'Nothing stands here.'],
+  ]) {
+    await page.goto('about:blank');
+    await page.goto(url + from, { waitUntil: 'load', timeout: 60000 });
+    await still(page).catch(() => {});
+    const [t, p] = [await title(page), await path(page)];
+    check(`${from} leads to ${name ?? to}`, (name === null || t === name) && (to instanceof RegExp ? to.test(p) : p === to), `${t} at ${p}`);
+  }
+  check('links: no errors in the console', !errors.filter((e) => !/404/.test(e)).length, [...new Set(errors)].slice(0, 3).join(' | '));
+  await close();
+}
+
+// The code people take away has to run outside MATTER. It is taken with real clicks from the site under test.
+if (only.includes('copies')) {
+  const { default: esbuild } = await import('esbuild'), { pack } = await import('../lib/outfit.mjs'), { page, close } = await open(), errors = [];
   try {
-    await page.goto(`${url}/mix#o=${pack(site)}`, { waitUntil: 'load', timeout: 60000 }); await page.waitForTimeout(2500);
-    await page.locator('button:has-text("Take the code")').first().click(); await page.waitForTimeout(1200);
-    const take = async () => { await page.locator('button.copy:visible').first().click(); await page.waitForTimeout(250); return page.evaluate(() => navigator.clipboard.readText()); };
-    await page.locator('button:visible:text-is("Plain")').first().click(); await page.waitForTimeout(700); const plain = await take();
-    await page.locator('button:visible:text-is("React")').first().click(); await page.waitForTimeout(900); const jsx = await take();
-    const other = await ctx.newPage(); other.on('pageerror', (e) => errors.push(String(e.message).slice(0, 160)));
-    await other.route('**/copied.html', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: plain })); await other.goto(`${url}/copied.html`, { waitUntil: 'load', timeout: 60000 }); await other.waitForTimeout(3500);
-    const blocks = await other.locator('.matter-cell').count(); check('copied website, plain: opens and runs by itself', blocks >= 6 && errors.length === 0, `${blocks} blocks ${errors.join(' | ')}`);
-    const wrong = await esbuild.transform(jsx, { loader: 'jsx', logLevel: 'silent' }).then(() => '', (e) => e.errors?.[0]?.text || String(e)); check('copied website, React: is correct code', jsx.includes('export default function') && !wrong, wrong);
+    await page.goto(`${url}/mix#o=${pack(site)}`, { waitUntil: 'load', timeout: 60000 });
+    await still(page);
+    await page.locator('#words .w:not(.off) a:text-is("Take the code")').click();
+    await still(page);
+    const take = async () => { await page.locator('.sheet pre').waitFor(); await page.locator('.sheet .copy').click(); await page.waitForTimeout(250); return page.evaluate(() => navigator.clipboard.readText()); };
+    const plain = await take();
+    await page.locator('.sheet [data-s="react"]').click();
+    await page.locator('.files button').first().waitFor();
+    const jsx = await take(), other = await page.context().newPage();
+    other.on('pageerror', (e) => errors.push(String(e.message).slice(0, 160)));
+    await other.route('**/copied.html', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: plain }));
+    await other.goto(`${url}/copied.html`, { waitUntil: 'load', timeout: 60000 });
+    await other.waitForTimeout(3500);
+    const blocks = await other.locator('.matter-cell').count();
+    check('copied website, plain: opens and runs by itself', blocks >= 6 && !errors.length, `${blocks} blocks ${errors.join(' | ')}`);
+    const wrong = await esbuild.transform(jsx, { loader: 'jsx', logLevel: 'silent' }).then(() => '', (e) => e.errors?.[0]?.text || String(e));
+    check('copied website, React: is correct code', jsx.includes('export default function') && !wrong, wrong || jsx.slice(0, 80));
   } catch (e) { check('copied website', false, String(e.message).split('\n')[0]); }
-  await ctx.close();
+  await close();
 }
 await browser.close();
-say(`\n${good} passed, ${bad.length} failed`); if (bad.length) { say(bad.map((b) => `- ${b}`).join('\n')); process.exitCode = 1; }
+say(`\n${good} passed, ${bad.length} failed`);
+if (bad.length) {
+  say(bad.map((b) => `- ${b}`).join('\n'));
+  process.exitCode = 1;
+}

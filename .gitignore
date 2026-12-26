@@ -1,7 +1,10 @@
 node_modules
 .next
+.next-*
 # made by the build; the scores (generated/checked) and the pictures for the connector (generated/stills) are not, so they stay
 generated/registry.json
+generated/lake.json
+generated/lines.json
 public/parts
 .cache
 next-env.d.ts

@@ -1,0 +1,130 @@
+{
+ "first": [
+  "torn-collage",
+  "last-domino",
+  "window-light",
+  "raked-sand",
+  "liquid-metal",
+  "cast-weights",
+  "two-inks",
+  "block-field",
+  "letter-windows",
+  "reeded-glass",
+  "gilded-shopfront",
+  "depth-photograph",
+  "poured-terrazzo",
+  "one-room-one-day",
+  "dead-drop",
+  "diagonal-axis",
+  "shatter",
+  "neighbours",
+  "reel-deck",
+  "wood-type",
+  "lever-frame",
+  "heavy-tilt",
+  "grand-launch",
+  "prism-billboard",
+  "hammered-copper",
+  "rotary-selector",
+  "colour-by-the-hour",
+  "hanging-signs",
+  "tucked-captions",
+  "iron-filings",
+  "tall-doors",
+  "banknote-engraving",
+  "brushed-velvet",
+  "knife-switch",
+  "elbow-room",
+  "floor-dial",
+  "torch",
+  "cellar-doors",
+  "blast-doors",
+  "shifted-plates",
+  "halftone-press",
+  "annotated-object",
+  "enamel-chart",
+  "scale-basket",
+  "chiselled",
+  "cut-line",
+  "weighted-tiles",
+  "hoist",
+  "flap-board",
+  "shutter-menu",
+  "pool-floor"
+ ],
+ "type": [
+  "gilded-shopfront",
+  "tucked-captions",
+  "chiselled",
+  "wood-type",
+  "elbow-room"
+ ],
+ "colour": [
+  "two-inks",
+  "colour-by-the-hour",
+  "enamel-chart",
+  "neighbours"
+ ],
+ "materials": [
+  "brushed-velvet",
+  "liquid-metal",
+  "hammered-copper",
+  "poured-terrazzo"
+ ],
+ "backgrounds": [
+  "raked-sand",
+  "window-light",
+  "pool-floor",
+  "block-field"
+ ],
+ "layout": [
+  "shifted-plates",
+  "diagonal-axis",
+  "tall-doors",
+  "weighted-tiles"
+ ],
+ "sections": [
+  "grand-launch",
+  "cellar-doors",
+  "one-room-one-day",
+  "cast-weights",
+  "last-domino"
+ ],
+ "navigation": [
+  "lever-frame",
+  "floor-dial",
+  "shutter-menu",
+  "hanging-signs"
+ ],
+ "controls": [
+  "scale-basket",
+  "reel-deck",
+  "knife-switch",
+  "flap-board",
+  "rotary-selector"
+ ],
+ "imagery": [
+  "annotated-object",
+  "torn-collage",
+  "letter-windows",
+  "depth-photograph"
+ ],
+ "effects": [
+  "reeded-glass",
+  "halftone-press",
+  "shatter",
+  "banknote-engraving"
+ ],
+ "motion": [
+  "hoist",
+  "prism-billboard",
+  "blast-doors",
+  "dead-drop"
+ ],
+ "interaction": [
+  "iron-filings",
+  "cut-line",
+  "heavy-tilt",
+  "torch"
+ ]
+}

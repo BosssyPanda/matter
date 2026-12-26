@@ -1,6 +1,6 @@
 // Photographs any page of the site while it is being designed, in a small browser of its own.
 // node scripts/shoot.mjs --page <file.html | http://localhost:4401/…> --out <name.jpg> [--size 1440x900] [--at 0,900,1800] [--steps '[…]'] [--wait 1200] [--strip 12x80]
-//   A file is served as if it stood at the site's root: /fonts, /assets, /parts (live previews) and the files beside it work. app/world.css is /world.css.
+//   A file is served as if it stood at the site's root: /fonts, /assets, /parts (live previews) and the files beside it work.
 //   --at     takes one picture per scroll position. --steps does things first: {"hover":"css"|[x,y]} {"click":…} {"press":"Enter"} {"type":"text"} {"drag":[[x,y],[x,y]],"ms":400} {"scroll":600} {"wait":300} {"eval":"js"}
 //   --strip  films after the last step: 12x80 is twelve pictures, 80 ms apart, on one sheet.
 import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
@@ -17,7 +17,7 @@ await (await import('./browser.mjs')).turn('site');
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--hide-scrollbars', '--disable-extensions'] });
 try {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1.5 }); const problems = new Set();
-  if (local) { const file = resolve(String(arg.page)); const dir = dirname(file); const docs = { '/': readFileSync(file, 'utf8'), '/world.css': readFileSync(join(dirname(new URL(import.meta.url).pathname), '../app/world.css'), 'utf8') }; for (const f of readdirSync(dir)) if (/\.(js|css|html|json|svg)$/.test(f) && existsSync(join(dir, f))) docs[`/${f}`] ??= readFileSync(join(dir, f), 'utf8'); await serve(ctx, docs); }
+  if (local) { const file = resolve(String(arg.page)); const dir = dirname(file); const docs = { '/': readFileSync(file, 'utf8') }; for (const f of readdirSync(dir)) if (/\.(js|css|html|json|svg)$/.test(f) && existsSync(join(dir, f))) docs[`/${f}`] ??= readFileSync(join(dir, f), 'utf8'); await serve(ctx, docs); }
   const page = await ctx.newPage(); page.on('pageerror', (e) => problems.add(`error: ${String(e.message).slice(0, 200)}`)); page.on('console', (m) => { if (m.type() === 'error') problems.add(m.text().slice(0, 200)); });
   await page.goto(local ? `${HOME}/` : String(arg.page), { waitUntil: 'commit', timeout: 60000 }); await page.waitForLoadState('load', { timeout: 60000 }).catch(() => problems.add('still loading after a minute')); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(Number(arg.wait || 1200));
   const point = async (t) => (Array.isArray(t) ? t : await page.locator(t).first().boundingBox().then((b) => [b.x + b.width / 2, b.y + b.height / 2]));
