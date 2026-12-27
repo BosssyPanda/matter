@@ -1,0 +1,9 @@
+@sheet chart;
+.mt-flow { @keys part, panel; --tall: 400; width: min(calc(860 * var(--u)), 100%); }
+.mt-flow__svg [data-k="stay"] { fill: var(--c2); }
+.mt-flow__svg [data-k="gleam"] { fill: none; stroke: #fff; stroke-opacity: .5; stroke-width: calc(1.6 * var(--u)); }
+.mt-flow__svg [data-k="post"] { fill: var(--well); }
+.mt-flow__svg [data-k="hold"] { fill: transparent; stroke: transparent; }
+.mt-flow__svg [data-k="hold"][data-on] { fill: rgb(255 255 255 / .05); }
+.mt-flow__svg [data-k="many"] { fill: var(--ink); font-size: calc(25 * var(--u)); font-weight: 700; letter-spacing: -.02em; }
+.mt-flow__svg [data-k="lost"] { fill: var(--ink); font-weight: 700; }

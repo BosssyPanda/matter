@@ -1,0 +1,89 @@
+{
+  "slug": "segmented-control",
+  "name": "Segmented control",
+  "library": "choices",
+  "std": "Segmented control",
+  "links": [],
+  "line": "Two to five choices in one groove. The key slides to the one you press, or goes along when you drag it.",
+  "why": "All choices stay in sight, and the way from one to the other is one press. Real radio buttons sit underneath.",
+  "meantToBe": [
+    "One ivory key lies in a sunken groove",
+    "It slides under the word that is pressed",
+    "It can be dragged along the groove and drops into the nearest place"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Choices, separated by commas",
+      "type": "text",
+      "default": "Day, Week, Month",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Picked one",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2,
+      "target": "js"
+    },
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Show the kiln plan by",
+      "target": "text"
+    },
+    {
+      "key": "wide",
+      "label": "As wide as its place",
+      "type": "toggle",
+      "default": false,
+      "target": "attr"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-segmented-control__one:last-child"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 36
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The radio buttons of the browser. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

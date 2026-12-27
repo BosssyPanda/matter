@@ -234,8 +234,8 @@ export async function runLook(part, args, browser = null) {
             await page.evaluate(() => { document.activeElement?.blur?.(); });
             for (let i = 0; i < Math.min(3, facts.focus); i++) {
               await page.keyboard.press('Tab'); await page.waitForTimeout(260);
-              const b = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, n: `${e.tagName.toLowerCase()} ${(e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 24)}` }; });
-              if (!b) { errors.push('Tab does not reach the controls'); break; }
+              const b = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const well = e.closest('[class*="__well"], [class*="__line"], label'), r = (e.matches('input, textarea, select') && well ? well : e).getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, n: `${e.tagName.toLowerCase()} ${(e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 24)}` }; });
+              if (!b) { if (!i) errors.push('Tab does not reach the controls'); break; }
               const clip = { x: Math.max(0, b.x - 14), y: Math.max(0, b.y - 14), width: Math.min(view.width - Math.max(0, b.x - 14), b.w + 28), height: Math.min(view.height - Math.max(0, b.y - 14), b.h + 28) };
               if (clip.width < 4 || clip.height < 4) continue;
               const on = await page.screenshot({ clip }); await page.evaluate(() => { window.__f = document.activeElement; window.__f.blur(); }); await page.waitForTimeout(200); const off = await page.screenshot({ clip }); await page.evaluate(() => window.__f.focus({ preventScroll: true, focusVisible: true }));

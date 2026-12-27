@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 import { pack, pair, starter, wear } from '../lib/outfit.mjs';
+import { APP } from '../lib/keys/kinds.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url)), OUT = join(ROOT, 'public', 'lake');
 const read = (f) => JSON.parse(readFileSync(join(ROOT, f), 'utf8'));
@@ -38,7 +39,8 @@ const changed = async (a, b) => {
 const jobs = [
   ...parts.flatMap((p) => [
     { name: p.slug, src: p.view.site.src, small: true, slug: p.slug },
-    { name: `${p.slug}-worn`, src: `/wear.html#${pack(wear(dressed('launch', 'elbow-room', 'enamel-chart'), p.library, { part: p.slug }, find))}`, slug: p.slug },
+    // a website wears no app part
+    ...(APP.includes(p.library) ? [] : [{ name: `${p.slug}-worn`, src: `/wear.html#${pack(wear(dressed('launch', 'elbow-room', 'enamel-chart'), p.library, { part: p.slug }, find))}`, slug: p.slug }]),
   ]),
   ...websites.map((w) => ({ name: `site-${w.slug}`, src: `/wear.html#${pack(w)}`, small: true, slug: w.slug })),
   ...[['launch', 'elbow-room', 'enamel-chart', 'annotated-object'], ['shop', 'wood-type', 'neighbours', 'scale-basket'], ['portfolio', 'chiselled', 'raked-sand', 'depth-photograph']]
@@ -86,9 +88,10 @@ const W = 256, H = 160, COLS = 8;
 /** The pages that rise in the entrance, nearest first. The page that stays in the end is the last one. */
 const NEAR = ['torn-collage', 'last-domino', 'window-light', 'raked-sand', 'liquid-metal', 'cast-weights', 'two-inks', 'block-field', 'letter-windows', 'reeded-glass', 'gilded-shopfront', 'depth-photograph', 'poured-terrazzo'], HOME = 'pool-floor', RISING = 51;
 const has = (slug) => parts.some((p) => p.slug === slug) && existsSync(file(slug));
-const first = NEAR.filter(has);
-for (let i = 0; i < parts.length && first.length < RISING - 1; i++) {
-  const { slug } = parts[(i * 23) % parts.length];
+const first = NEAR.filter(has), web = parts.filter((p) => !APP.includes(p.library)); // app parts are dark and would hardly be seen on the black water
+let leap = 23; while (web.length % leap === 0) leap += 6; // a prime that does not divide their number: every part has its turn
+for (let i = 0; i < web.length && first.length < RISING - 1; i++) {
+  const { slug } = web[(i * leap) % web.length];
   if (!first.includes(slug) && slug !== HOME && has(slug)) first.push(slug);
 }
 if (has(HOME)) first.push(HOME);

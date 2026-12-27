@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.7,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "The list stays open while people pick, and the field always shows what is in, never just a number.",
+ "open": [],
+ "day": "2026-12-27"
+}

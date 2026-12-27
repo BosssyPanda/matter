@@ -1,0 +1,90 @@
+{
+  "slug": "page-header",
+  "name": "Page header",
+  "library": "frames",
+  "std": "Page header",
+  "links": [],
+  "line": "The top of a page in an app: the way here, the name, how it stands, and the keys for what people do next.",
+  "why": "Three questions are answered before anybody scrolls: where am I, how does it stand, what can I do.",
+  "meantToBe": [
+    "One yellow key, the others are grey, the rare ones are in the last key",
+    "A long name wraps, the keys go below it",
+    "How it stands has a lamp and a word"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "path",
+      "label": "Way here, separated by \" / \"",
+      "type": "text",
+      "default": "Workshop / Orders",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Name",
+      "type": "text",
+      "default": "Order 1036",
+      "target": "text"
+    },
+    {
+      "key": "state",
+      "label": "How it stands (good, wait or wrong)",
+      "type": "text",
+      "default": "In kiln two (wait)",
+      "target": "js"
+    },
+    {
+      "key": "note",
+      "label": "Line below",
+      "type": "text",
+      "default": "Vase with two handles for Edda. Ready on 12 January.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Yellow key",
+      "type": "text",
+      "default": "Mark as ready",
+      "target": "text"
+    },
+    {
+      "key": "second",
+      "label": "Second key",
+      "type": "text",
+      "default": "Print label",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-page-header__more"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The front plate of a machine. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

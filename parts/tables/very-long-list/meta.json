@@ -1,0 +1,96 @@
+{
+  "slug": "very-long-list",
+  "name": "Very long list",
+  "library": "tables",
+  "std": "Very long list",
+  "links": [],
+  "line": "Ten thousand rows that scroll like twenty. The key at the side takes people anywhere in one pull.",
+  "why": "Only the rows in the window exist, so the page stays quick however long the list is.",
+  "meantToBe": [
+    "Only the rows that can be seen are drawn",
+    "The key in the groove shows the row while it is pulled",
+    "Arrow keys, page keys, Home and End work"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Test tiles",
+      "target": "text"
+    },
+    {
+      "key": "count",
+      "label": "How many rows",
+      "type": "range",
+      "min": 50,
+      "max": 20000,
+      "step": 50,
+      "default": 10000,
+      "target": "js"
+    },
+    {
+      "key": "word",
+      "label": "Word in front of the number",
+      "type": "text",
+      "default": "Tile",
+      "target": "js"
+    },
+    {
+      "key": "glazes",
+      "label": "Kinds and their colours, separated by commas",
+      "type": "text",
+      "default": "Celadon #93b39d, Cobalt #2f4d99, Iron red #97402a, Oat #cdb78e, Tenmoku #49301f, Ash #8d9188, Copper #3f8a78, Shino #c98a5b",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Picked row",
+      "type": "range",
+      "min": 1,
+      "max": 20000,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-very-long-list__thumb",
+        [
+          0,
+          160
+        ]
+      ],
+      "ms": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 25,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Test tiles of glaze libraries. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

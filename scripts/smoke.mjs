@@ -76,6 +76,7 @@ if (only.includes('plain')) for (const at of [...PAGES.filter((p) => !p.includes
 
 if (only.includes('walk')) {
   const { page, errors, close } = await open();
+  const lake = JSON.parse(readFileSync(new URL('../generated/lake.json', import.meta.url), 'utf8')), kindOf = (p) => lake.kinds[p.kind], menu = lake.parts.find((p) => kindOf(p).id === 'navigation'), website = (slug) => lake.parts.some((p) => p.slug === slug && !kindOf(p).app);
   const tap = async (label) => { await page.locator(`#hits .hit[aria-label="${label}"]`).click(); await still(page); };
   const pull = async (name) => { await page.locator(`#marks .mk[aria-label="${name}"]`).click(); await still(page); };
   const press = async (text) => { await page.locator(`#words .w:not(.off) :is(a, button):text-is("${text}")`).first().click(); await still(page); };
@@ -92,7 +93,7 @@ if (only.includes('walk')) {
     check('walk: the first part runs', (await frame()) === '/parts/pool-floor-site.html', await frame());
   });
   await step('the row', async () => { await tap('Raked sand'); await stands('a tap in the row brings that part', 'Raked sand', '/parts/raked-sand'); });
-  await step('a bookmark', async () => { await pull('Navigation'); await stands('a bookmark brings the first part of its kind', 'Lever frame', '/parts/lever-frame'); });
+  await step('a bookmark', async () => { await pull('Navigation'); await stands('a bookmark brings the first part of its kind', menu.name, `/parts/${menu.slug}`); });
   await step('stepping back', async () => { await pull('Navigation'); await stands('the open bookmark shows the whole kind', 'Navigation', '/parts/navigation'); await tap('Floor dial'); await stands('a tap there brings the part', 'Floor dial', '/parts/floor-dial'); });
   await step('all parts', async () => { await page.locator('#top a:text-is("Parts")').click(); await still(page); await stands('Parts shows everything', /\d/.test(await title(page)) ? await title(page) : '', '/parts'); await tap('Tall doors, Layout'); await stands('a tap there brings the part', 'Tall doors', '/parts/tall-doors'); });
   await step('settings', async () => {
@@ -177,6 +178,53 @@ if (only.includes('walk')) {
     await page.goBack();
     await still(page);
     await stands('and back again', site.name, '/websites');
+  });
+  await step('the app side', async () => {
+    await page.goto(`${url}/parts`, { waitUntil: 'load' });
+    await still(page);
+    if (!(await page.locator('#marks .mk[aria-label="App parts"]').count())) return;
+    await pull('App parts');
+    await stands('the pale bookmark leads to the app parts', null, '/parts/app');
+    check('walk: and says how many there are', /^\d+ app parts\.$/.test(await title(page)), await title(page));
+    await pull('Dates');
+    await stands('a bookmark there shows a kind', 'Dates', '/parts/dates');
+    await tap('Time picker');
+    await stands('a tap brings the part', 'Time picker', '/parts/time-picker');
+    await page.waitForFunction(() => [...document.querySelectorAll('#live iframe')].some((f) => f.style.visibility === 'visible' && f.contentWindow.location.pathname === '/parts/time-picker-site.html'), null, { timeout: 15000 });
+    check('walk: an app part is not offered to a website', (await page.locator('#words .w:not(.off) :is(a, button):text-is("Wear it")').count()) === 0);
+    await press('Open it');
+    await stands('Open it brings its settings', 'Time picker', '/parts/time-picker/open');
+    const box = page.locator('.set input[type="text"], .set textarea').first();
+    await box.fill('Opens at');
+    await page.waitForTimeout(700);
+    check('walk: a setting reaches the running part', await page.evaluate(() => [...document.querySelectorAll('#live iframe')].find((f) => f.style.visibility === 'visible').contentDocument.body.innerText.includes('Opens at')));
+    await press('Take the code');
+    await page.locator('.sheet pre').waitFor();
+    await page.locator('.sheet .copy').click();
+    const code = await page.evaluate(() => navigator.clipboard.readText());
+    check('walk: its code carries the setting and nothing of ours', code.startsWith('<!doctype html>') && code.includes('Opens at') && !/@keys|from 'keys'|\{\{icon/.test(code), code.slice(0, 80));
+    await page.goto(`${url}/parts/event-calendar/open`, { waitUntil: 'load' });
+    await still(page);
+    await page.locator('.set button:text-is("Words")').click();
+    const long = page.locator('.set textarea').first(), all = await long.inputValue();
+    await long.click();
+    await page.keyboard.press('ControlOrMeta+ArrowDown');
+    await page.keyboard.type('x');
+    await page.waitForTimeout(700);
+    await page.reload({ waitUntil: 'load' });
+    await still(page);
+    await page.locator('.set button:text-is("Words")').click();
+    const again = await page.locator('.set textarea').first().inputValue();
+    check('walk: a long text can be written in and survives a reload whole', all.length > 160 && again === `${all}x`, `${all.length} letters became ${again.length}`);
+    await page.goto(`${url}/parts/time-picker`, { waitUntil: 'load' });
+    await still(page);
+    await pull('Website parts');
+    const back = (await path(page)).split('/').pop();
+    check('walk: the pale bookmark leads back to the website part you saw last', website(back), await path(page));
+    await page.goto(`${url}/parts/app`, { waitUntil: 'load' });
+    await still(page);
+    await pull('Website parts');
+    await stands('and from all app parts to all website parts', null, '/parts');
   });
   check('walk: no errors in the console', !errors.length, [...new Set(errors)].slice(0, 3).join(' | '));
   await close();

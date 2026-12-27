@@ -1,0 +1,15 @@
+.mt-bottom-bar { @keys part, panel; width: min(calc(470 * var(--u)), 100%); padding: calc(8 * var(--u)); padding-bottom: calc(8 * var(--u) + env(safe-area-inset-bottom, 0px)); border-radius: calc(24 * var(--u)); }
+.mt-bottom-bar__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; gap: calc(4 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.mt-bottom-bar__list li { display: grid; min-width: 0; }
+.mt-bottom-bar__place { position: relative; display: grid; justify-items: center; align-content: center; gap: calc(5 * var(--u)); min-width: 0; min-height: calc(66 * var(--u)); padding: calc(6 * var(--u)) calc(2 * var(--u)); border-radius: calc(16 * var(--u)); color: var(--soft); font-size: calc(14 * var(--u)); font-weight: 600; line-height: 1.15; text-align: center; text-decoration: none; outline: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.mt-bottom-bar__place:hover { color: var(--ink); }
+.mt-bottom-bar__place[aria-current] { @keys picked; font-weight: 700; }
+.mt-bottom-bar__place:focus-visible { outline: calc(3 * var(--u)) solid var(--focus); outline-offset: calc(2 * var(--u)); }
+.mt-bottom-bar__place > svg { @keys icon; width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+.mt-bottom-bar__place > span { max-width: 100%; overflow-wrap: anywhere; }
+.mt-bottom-bar__place > em { position: absolute; top: calc(5 * var(--u)); left: calc(50% + 9 * var(--u)); min-width: calc(21 * var(--u)); padding: calc(2.5 * var(--u)) calc(5 * var(--u)); border-radius: calc(11 * var(--u)); background: var(--danger); color: var(--danger-ink); font-size: calc(13 * var(--u)); font-style: normal; font-weight: 700; line-height: 1.2; box-shadow: 0 0 0 calc(2 * var(--u)) var(--panel); }
+.mt-bottom-bar__place[aria-current] > em { box-shadow: 0 0 0 calc(2 * var(--u)) var(--key); }
+.mt-bottom-bar__new { @keys key, strong; justify-self: center; width: calc(68 * var(--u)); min-height: calc(68 * var(--u)); margin-top: calc(-26 * var(--u)); padding: 0; border-radius: calc(22 * var(--u)); }
+.mt-bottom-bar__new > svg { @keys icon; width: calc(32 * var(--u)); height: calc(32 * var(--u)); stroke-width: 2.8; }
+.mt-bottom-bar__new > span, .mt-bottom-bar:not([data-words]) .mt-bottom-bar__place > span { @keys hidden; }
+.mt-bottom-bar:not([data-words]) .mt-bottom-bar__place { min-height: calc(56 * var(--u)); }

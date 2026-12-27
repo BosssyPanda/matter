@@ -1,0 +1,25 @@
+.mt-step-by-step-form { @keys part, panel; display: grid; gap: calc(24 * var(--u)); width: min(calc(560 * var(--u)), 100%); margin: 0; padding: calc(28 * var(--u)) calc(30 * var(--u)) calc(30 * var(--u)); }
+.mt-step-by-step-form__top { display: flex; align-items: center; gap: calc(16 * var(--u)); }
+.mt-step-by-step-form__bar { @keys slot; flex: 1; height: calc(14 * var(--u)); padding: calc(4 * var(--u)); overflow: hidden; }
+.mt-step-by-step-form__bar i { display: block; height: 100%; border-radius: calc(4 * var(--u)); background: var(--mark); transform-origin: 0 50%; transition: transform var(--calm) var(--go); }
+.mt-step-by-step-form__count { @keys number; color: var(--soft); font-size: calc(16 * var(--u)); }
+.mt-step-by-step-form__stage { min-height: calc(210 * var(--u)); min-width: 0; }
+.mt-step-by-step-form__step { display: grid; min-width: 0; margin: 0; padding: 0; border: 0; }
+.mt-step-by-step-form__question { @keys title; padding: 0; margin: 0 0 calc(20 * var(--u)); line-height: 1.15; overflow-wrap: anywhere; }
+.mt-step-by-step-form__answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(calc(190 * var(--u)), 100%), 1fr)); gap: calc(12 * var(--u)); }
+.mt-step-by-step-form__answer { @keys key, quiet; justify-content: flex-start; min-height: calc(62 * var(--u)); padding: calc(10 * var(--u)) calc(20 * var(--u)); font-size: calc(19 * var(--u)); text-align: left; }
+.mt-step-by-step-form__answer:has(:checked) { --face: var(--key); --on: var(--key-ink); translate: 0 calc(1.5 * var(--u)); box-shadow: var(--down); }
+.mt-step-by-step-form__answer:has(:focus-visible) { outline: calc(4 * var(--u)) solid var(--focus); outline-offset: calc(3 * var(--u)); }
+.mt-step-by-step-form__radio { @keys hidden; }
+.mt-step-by-step-form__well { @keys well; min-height: calc(64 * var(--u)); }
+.mt-step-by-step-form__in { @keys input; font-size: calc(24 * var(--u)); }
+.mt-step-by-step-form__bad { @keys wrong; min-height: 1.4em; margin-top: calc(12 * var(--u)); }
+.mt-step-by-step-form__facts { display: grid; margin: 0; }
+.mt-step-by-step-form__fact { display: flex; align-items: center; justify-content: space-between; gap: calc(14 * var(--u)); min-height: calc(54 * var(--u)); box-shadow: 0 1px rgb(255 255 255 / .1); }
+.mt-step-by-step-form__fact span { color: var(--soft); }
+.mt-step-by-step-form__fact button { @keys word; font-size: calc(18 * var(--u)); text-align: right; }
+.mt-step-by-step-form__line { display: flex; justify-content: space-between; gap: calc(12 * var(--u)); }
+.mt-step-by-step-form__key { @keys key, quiet; }
+.mt-step-by-step-form__key[data-next] { @keys strong; margin-left: auto; min-width: calc(130 * var(--u)); }
+.mt-step-by-step-form__key[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .mt-step-by-step-form__bar i { transition: none; } }

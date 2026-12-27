@@ -1,0 +1,69 @@
+{
+  "slug": "bottom-bar",
+  "name": "Bottom bar",
+  "library": "frames",
+  "std": "Bottom bar",
+  "links": [],
+  "line": "Three to five places at the lower edge of a phone, where the thumb is. The most important one may stand out as a yellow key.",
+  "why": "On a phone the thumb reaches the lower edge first. What people do most belongs there.",
+  "meantToBe": [
+    "Every place is at least 48 px high and wide",
+    "The place you are in is the ivory key",
+    "It keeps clear of the line at the lower edge of newer phones"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 5,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "places",
+      "label": "Places: Name =number (sign); plus makes the yellow key",
+      "type": "text",
+      "default": "Orders =12 (cart), Kilns (fire), New (plus), Glazes (drop), You (user)",
+      "target": "js"
+    },
+    {
+      "key": "now",
+      "label": "Where you are",
+      "type": "text",
+      "default": "Orders",
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Names below the signs",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-bottom-bar__place:not([aria-current])"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 32,
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The keys of a tape recorder. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

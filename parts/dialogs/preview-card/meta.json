@@ -1,0 +1,104 @@
+{
+  "slug": "preview-card",
+  "name": "Preview card",
+  "library": "dialogs",
+  "std": "Preview card",
+  "links": [],
+  "line": "Point at a link and see what is behind it: a picture, a name and two lines, before anybody goes there.",
+  "why": "People look first and leave the page only when it is worth it.",
+  "meantToBe": [
+    "It comes after a short pause, so it never flashes while reading",
+    "It stays while the pointer moves onto it",
+    "With the keyboard it comes when the link has the focus"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "before",
+      "label": "Words before the link",
+      "type": "text",
+      "default": "The lids stay open for an hour, as with the",
+      "target": "text"
+    },
+    {
+      "key": "link",
+      "label": "Link",
+      "type": "text",
+      "default": "enamel pots",
+      "target": "text"
+    },
+    {
+      "key": "after",
+      "label": "Words after the link",
+      "type": "text",
+      "default": "of last spring.",
+      "target": "text"
+    },
+    {
+      "key": "image",
+      "label": "Picture",
+      "type": "image",
+      "default": "/assets/pictures/enamel-pots.webp",
+      "target": "image"
+    },
+    {
+      "key": "title",
+      "label": "Title on the card",
+      "type": "text",
+      "default": "Three enamel pots",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Text on the card",
+      "type": "text",
+      "default": "Order 988, sent in April. Tomato, leaf green and butter.",
+      "target": "text"
+    },
+    {
+      "key": "open",
+      "label": "Shown open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-preview-card__link"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 30,
+    "at": "start center",
+    "room": "70px 60px 30px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The page previews of encyclopedias. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

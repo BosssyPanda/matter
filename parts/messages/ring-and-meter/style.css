@@ -1,0 +1,22 @@
+.mt-ring-and-meter { --lit: var(--mark); @keys part; display: flex; flex-wrap: wrap; align-items: center; gap: calc(34 * var(--u)); width: min(calc(600 * var(--u)), 100%); }
+.mt-ring-and-meter[data-low] { --lit: #e2573c; }
+.mt-ring-and-meter__ring { @keys slot; position: relative; flex: none; display: grid; width: calc(210 * var(--u)); aspect-ratio: 1; border-radius: 50%; }
+.mt-ring-and-meter__arc { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.mt-ring-and-meter__arc circle { fill: none; stroke: var(--lit); stroke-width: 9; stroke-linecap: round; stroke-dasharray: var(--far, 63) 200; transition: stroke-dasharray .5s var(--go), stroke .2s linear; }
+.mt-ring-and-meter__arc[data-none] circle { stroke: transparent; }
+.mt-ring-and-meter__middle { @keys panel; position: absolute; inset: calc(35 * var(--u)); display: grid; place-content: center; gap: calc(3 * var(--u)); border-radius: 50%; text-align: center; }
+.mt-ring-and-meter__value { @keys big, number; font-size: calc(52 * var(--u)); font-variant-numeric: normal; }
+.mt-ring-and-meter__of { max-width: calc(122 * var(--u)); color: var(--soft); font-size: calc(16 * var(--u)); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt-ring-and-meter__side { flex: 1 1 calc(210 * var(--u)); display: grid; gap: calc(12 * var(--u)); min-width: 0; }
+.mt-ring-and-meter__label { @keys title; font-size: calc(27 * var(--u)); overflow-wrap: anywhere; }
+.mt-ring-and-meter__figure { @keys name; display: none; font-size: calc(24 * var(--u)); }
+.mt-ring-and-meter__lamps { @keys slot; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: calc(5 * var(--u)); padding: calc(7 * var(--u)); border-radius: calc(12 * var(--u)); }
+.mt-ring-and-meter__lamps i { height: calc(28 * var(--u)); border-radius: calc(4 * var(--u)); background: rgb(255 255 255 / .09); transition: background .16s linear calc(var(--at) * 16ms); }
+.mt-ring-and-meter__lamps i[data-on] { background: linear-gradient(180deg, color-mix(in oklab, var(--lit) 72%, #fff) 0, var(--lit) 34%, color-mix(in oklab, var(--lit) 88%, #000) 100%); }
+.mt-ring-and-meter__note { color: var(--soft); font-size: calc(17 * var(--u)); line-height: 1.35; overflow-wrap: anywhere; }
+.mt-ring-and-meter[data-low] .mt-ring-and-meter__note { color: var(--bad); font-weight: 600; }
+.mt-ring-and-meter[data-shape="Ring"] .mt-ring-and-meter__lamps, .mt-ring-and-meter[data-shape="Lamps"] .mt-ring-and-meter__ring, .mt-ring-and-meter :is(.mt-ring-and-meter__label, .mt-ring-and-meter__note):empty { display: none; }
+.mt-ring-and-meter[data-shape="Lamps"] .mt-ring-and-meter__side { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+.mt-ring-and-meter[data-shape="Lamps"] .mt-ring-and-meter__figure { display: block; }
+.mt-ring-and-meter[data-shape="Lamps"] :is(.mt-ring-and-meter__lamps, .mt-ring-and-meter__note) { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) { .mt-ring-and-meter :is(circle, i) { transition: none; } }

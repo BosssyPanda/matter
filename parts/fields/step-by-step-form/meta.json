@@ -1,0 +1,77 @@
+{
+  "slug": "step-by-step-form",
+  "name": "Step-by-step form",
+  "library": "fields",
+  "std": "Step-by-step form",
+  "links": [],
+  "line": "One question at a time, with big answers to press. Going back keeps every answer.",
+  "why": "Long forms feel short: one thing to think about, a bar that fills, and at the end everything to check.",
+  "meantToBe": [
+    "One question fills the panel",
+    "A press on an answer goes on by itself",
+    "At the end every answer stands there and can be changed"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "steps",
+      "label": "Questions: \"Question?: answer / answer\", \"#\" for a number, \"...\" for free text",
+      "type": "text",
+      "default": "What should it be?: Vase / Bowl / Plate, How many pieces?: #, Which glaze?: Celadon / Cobalt / Oxblood / No glaze, Anything else?: ...",
+      "target": "js"
+    },
+    {
+      "key": "at",
+      "label": "Start at question",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "next",
+      "label": "Key",
+      "type": "text",
+      "default": "Next",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-step-by-step-form__answer"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27,
+    "values": {
+      "at": 3
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Multi-page forms after the forms tutorial of the W3C. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

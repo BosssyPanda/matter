@@ -1,0 +1,118 @@
+{
+  "slug": "lift-shaft",
+  "name": "Lift shaft",
+  "library": "layout",
+  "std": "Half stays, half moves",
+  "links": [
+    "imagery",
+    "type"
+  ],
+  "line": "You stand in an open lift. Your words stay on the cabin wall while the floors of a house, each with one picture, go past on the other side.",
+  "why": "One half of a page holds still and says things, the other half travels. Concrete slabs with real thickness pass in perspective, the words change exactly as a slab crosses your eye line, and it always stops on a floor.",
+  "meantToBe": [
+    "It reads at once as a floor of a house seen from an open lift: a petrol steel cabin wall on one side, a picture between two concrete slabs on the other",
+    "Each slab shows its underside while it is above the eye line, only its cut face at eye level, and its top while it is below",
+    "The picture lies deeper than the slabs, so it moves a little slower than they do",
+    "The words on the cabin wall change exactly while a slab passes the eye line",
+    "It always stops exactly on a floor, with one small settling, never in between",
+    "The lit button follows the floor; wheel (alone), drag, arrow keys, buttons and the page's own scroll all reach every floor"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0a1416",
+    "ink": "#f3eee2"
+  },
+  "settle": 1700,
+  "demoMs": 3600,
+  "fonts": [
+    "Science Gothic"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "floors",
+      "label": "Floors, separated by | : Number: heading / text. Use the word page to take the page's own headings",
+      "type": "text",
+      "default": "1: Sand room / Fine ripples and one low sun. Nothing here was drawn by hand. | 2: Enamel room / Three pots glazed in one afternoon. The blue stays. | 3: Arch room / Light from the left, shadow to the right, seen from the stairs. | 4: Wool room / Folds that remember how they were put away. | 5: Brass room / Small teeth, slow turning, a little oil. | 6: Sky room / Six layers of mist. The top floor has the best light.",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "First floor picture",
+      "type": "image",
+      "default": "/assets/pictures/dunes.webp",
+      "target": "image"
+    },
+    {
+      "key": "image2",
+      "label": "Second floor picture",
+      "type": "image",
+      "default": "/assets/pictures/enamel-pots.webp",
+      "target": "image"
+    },
+    {
+      "key": "cabin",
+      "label": "Cabin colour",
+      "type": "color",
+      "default": "#0D3C44"
+    },
+    {
+      "key": "paint",
+      "label": "Numbers and light",
+      "type": "color",
+      "default": "#F3C623"
+    },
+    {
+      "key": "slab",
+      "label": "Slab thickness",
+      "type": "range",
+      "min": 3,
+      "max": 11,
+      "step": 0.5,
+      "default": 6.5,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "side",
+      "label": "Side of the cabin",
+      "type": "select",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "default": "Left",
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-lift-shaft__keys li:nth-child(3) button",
+      "wait": 1900
+    }
+  ],
+  "worn": {
+    "floors": "page"
+  },
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Every floor, one view",
+    "text": "Words stay put on the wall while the house goes by. Take the lift up and see what each floor is for.",
+    "action": "Go up"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in layout: a split screen where one half holds the words and the other half travels, as an open lift passing the floors of a house, with slabs that have real thickness and perspective."
+  },
+  "views": {
+    "standout": "The slab: from below you see its underside, at eye level only its cut face, from above its top.",
+    "pattern": null
+  },
+  "simplified": "The cabin carries heading and sentence per floor but no action button, and on a stranger's page the floors take its headings, nearest sentences and pictures (not its links)."
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "button-that-reports",
+  "name": "Button that reports",
+  "library": "buttons",
+  "std": "Button that reports",
+  "links": [],
+  "line": "One key that tells the whole story: ready, working, done or failed. It never changes its width.",
+  "why": "No separate message and no jumping page: people look at the key they pressed, so that is where the answer is.",
+  "meantToBe": [
+    "A lamp on the key shows how it stands: dark, running, green, red",
+    "The words change in place and the key keeps its width",
+    "While it works a second press does nothing"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Before",
+      "type": "text",
+      "default": "Save order",
+      "target": "js"
+    },
+    {
+      "key": "busy",
+      "label": "While it works",
+      "type": "text",
+      "default": "Saving",
+      "target": "js"
+    },
+    {
+      "key": "done",
+      "label": "When it worked",
+      "type": "text",
+      "default": "Saved",
+      "target": "js"
+    },
+    {
+      "key": "bad",
+      "label": "When it failed",
+      "type": "text",
+      "default": "Not saved, try again",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "main",
+        "plain",
+        "quiet"
+      ],
+      "default": "plain",
+      "target": "attr"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "busy",
+        "done",
+        "bad"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-button-that-reports"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 58,
+    "values": {
+      "state": "done"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Saving, sending and paying need an answer where the finger is. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

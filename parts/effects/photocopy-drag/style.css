@@ -1,0 +1,26 @@
+/* The treatment: the picture becomes a photocopy, and it was moved while the light passed. The figure below is only a sample of what can sit inside. */
+.mt-photocopy-drag {
+  --focus: var(--mt-focus, #1d4fd8);
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-photocopy-drag[data-scan] { cursor: grabbing; }
+.mt-photocopy-drag > * { min-width: 0; min-height: 0; }
+
+/* The copy is drawn by the script and lies exactly over the picture. */
+.mt-photocopy-drag__copy { position: absolute; display: block; pointer-events: none; }
+.mt-photocopy-drag__hand { position: absolute; inset: 0; z-index: 6; pointer-events: none; outline: none; }
+.mt-photocopy-drag__hand:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
+
+.mt-photocopy-drag__demo { position: relative; min-height: 340px; margin: 0; background: #f3f2ee; }
+.mt-photocopy-drag__photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }

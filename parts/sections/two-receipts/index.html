@@ -1,0 +1,22 @@
+<section class="mt-two-receipts" aria-labelledby="{{uid}}-t" data-sample="true">
+  <h2 class="mt-two-receipts__title" id="{{uid}}-t" data-text="title">Same order, two prices</h2>
+  <button class="mt-two-receipts__more" type="button" aria-describedby="{{uid}}-s"><span data-text="more">What else?</span></button>
+  <p class="mt-two-receipts__live" id="{{uid}}-s" role="status"></p>
+  <div class="mt-two-receipts__tw">
+  <table class="mt-two-receipts__table">
+    <caption>Sample prices for the same order. Tick a line to cross it out on both receipts.</caption>
+    <thead><tr><th scope="col">Line</th><th scope="col">Yours</th><th scope="col">The others</th><th scope="col">Cross out</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Base price</th><td>$40.00</td><td>$40.00</td><td><input type="checkbox" aria-label="Cross out Base price"></td></tr>
+      <tr><th scope="row">Setup</th><td>$0.00</td><td>$9.00</td><td><input type="checkbox" aria-label="Cross out Setup"></td></tr>
+      <tr><th scope="row">Support</th><td>$0.00</td><td>$6.00</td><td><input type="checkbox" aria-label="Cross out Support"></td></tr>
+      <tr><th scope="row">Updates</th><td>$0.00</td><td>$4.00</td><td><input type="checkbox" aria-label="Cross out Updates"></td></tr>
+      <tr><th scope="row">Storage</th><td>$2.00</td><td>$2.00</td><td><input type="checkbox" aria-label="Cross out Storage"></td></tr>
+      <tr><th scope="row">Service fee</th><td>none</td><td>$4.50</td><td><input type="checkbox" aria-label="Cross out Service fee"></td></tr>
+      <tr><th scope="row">Booking fee</th><td>none</td><td>$3.20</td><td><input type="checkbox" aria-label="Cross out Booking fee"></td></tr>
+      <tr><th scope="row">Card fee</th><td>none</td><td>$2.10</td><td><input type="checkbox" aria-label="Cross out Card fee"></td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Total</th><td>$42.00</td><td>$70.80</td><td></td></tr></tfoot>
+  </table>
+  </div>
+</section>

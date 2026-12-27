@@ -1,0 +1,10 @@
+.mt-number-field { @keys part; display: inline-grid; grid-template-columns: minmax(0, 1fr); gap: calc(11 * var(--u)); max-width: 100%; }
+@sheet field;
+.mt-number-field__line { display: flex; align-items: center; gap: calc(14 * var(--u)); min-width: 0; }
+.mt-number-field__key { @keys key, round; flex: none; width: calc(56 * var(--u)); height: calc(56 * var(--u)); touch-action: none; }
+.mt-number-field__key:disabled { border-radius: 50%; }
+.mt-number-field__key svg { @keys icon; }
+.mt-number-field .mt-number-field__well { min-width: 0; min-height: calc(60 * var(--u)); gap: calc(8 * var(--u)); padding-inline: calc(19 * var(--u)); cursor: text; }
+.mt-number-field .mt-number-field__in { @keys number; flex: none; width: calc(var(--long, 2) * 1ch + 4px); font-size: calc(30 * var(--u)); letter-spacing: -.01em; text-align: center; }
+.mt-number-field__unit { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--soft); white-space: nowrap; }
+.mt-number-field__unit:empty { display: none; }

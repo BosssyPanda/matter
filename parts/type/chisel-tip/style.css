@@ -1,0 +1,48 @@
+.mt-chisel-tip {
+  --ground: var(--mt-bg, var(--paper, #cadde6));
+  --text: var(--safe, var(--mt-ink, var(--ink, #0f1a3c))); /* --safe is set when the letters could not be read on the paper */
+  --one: var(--highlight, #ffe000);
+  --two: var(--pen, #ff4a2e);
+  position: relative;
+  display: grid;
+  place-items: center start;
+  box-sizing: border-box;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  padding: clamp(14px, 4.5cqmin, 60px) clamp(16px, 3.4cqw, 60px);
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--text);
+  isolation: isolate;
+  cursor: crosshair;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-chisel-tip__text {
+  position: relative;
+  margin: 0;
+  max-width: 100%;
+  font: 700 clamp(30px, 8.6cqw, 150px)/1.32 "Schibsted Grotesk", sans-serif;
+  letter-spacing: -.035em;
+  word-spacing: .05em;
+  color: color-mix(in srgb, var(--text) 93%, transparent); /* ink under a letter shows through a little */
+  text-wrap: balance;
+}
+.mt-chisel-tip__text :is(mark, del, ins, em, u, i) { font-style: normal; color: inherit; background: none; text-decoration: none; }
+.mt-chisel-tip__ink { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
+
+/* A painted word that could not be read on the ink changes its colour as the pen passes. */
+.mt-chisel-tip mark i { transition: color .12s linear var(--late, 0s); }
+.mt-chisel-tip mark.is-on i { color: var(--on, inherit); }
+/* The new word is written by the pen, so here it is only for reading aloud. */
+.mt-chisel-tip.is-inked ins { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Without the drawing: the same marks, plain. */
+.mt-chisel-tip:not(.is-inked) mark { background: var(--one); color: var(--on, inherit); }
+.mt-chisel-tip:not(.is-inked) em { outline: .05em solid var(--two); outline-offset: .02em; }
+.mt-chisel-tip:not(.is-inked) u { text-decoration: underline double var(--two) .05em; }
+.mt-chisel-tip:not(.is-inked) del { text-decoration: line-through var(--two) .07em; }
+.mt-chisel-tip:not(.is-inked) ins { color: color-mix(in oklab, var(--two) 72%, var(--text)); }
+.mt-chisel-tip:not(.is-inked) .mt-chisel-tip__ink { display: none; }

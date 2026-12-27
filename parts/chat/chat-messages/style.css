@@ -1,0 +1,22 @@
+@sheet rich;
+.mt-chat-messages { @keys part; position: relative; width: min(calc(760 * var(--u)), 100%); }
+.mt-chat-messages__list { display: grid; gap: calc(26 * var(--u)); max-height: calc(620 * var(--u)); padding: calc(5 * var(--u)) calc(7 * var(--u)); overflow-y: auto; outline: 0; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; overscroll-behavior: contain; }
+.mt-chat-messages__list:focus-visible { box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus); border-radius: calc(16 * var(--u)); }
+.mt-chat-messages__one { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 calc(16 * var(--u)); }
+.mt-chat-messages .mt-chat-messages__rich { font-size: calc(var(--size, 18) * var(--u)); }
+.mt-chat-messages__one[data-who="you"] { grid-template-columns: minmax(0, 1fr); justify-self: end; max-width: 78%; }
+.mt-chat-messages[data-yours="Left"] .mt-chat-messages__one[data-who="you"] { justify-self: start; }
+.mt-chat-messages__one[data-who="you"] .mt-chat-messages__rich { @keys picked; padding: calc(12 * var(--u)) calc(20 * var(--u)) calc(13 * var(--u)); border-radius: calc(20 * var(--u)) calc(20 * var(--u)) calc(6 * var(--u)); color: var(--key-ink); font-weight: 600; line-height: 1.42; }
+.mt-chat-messages[data-yours="Left"] .mt-chat-messages__one[data-who="you"] .mt-chat-messages__rich { border-radius: calc(20 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) calc(6 * var(--u)); }
+.mt-chat-messages__one[data-who="you"] .mt-chat-messages__rich code { background: rgb(0 0 0 / .1); box-shadow: none; }
+.mt-chat-messages__face { @keys disc; --lamp: var(--mark); width: calc(38 * var(--u)); height: calc(38 * var(--u)); margin-top: calc(-5 * var(--u)); font-size: calc(17 * var(--u)); font-weight: 700; }
+.mt-chat-messages:not([data-face]) .mt-chat-messages__one[data-who="they"] { grid-template-columns: minmax(0, 1fr); }
+.mt-chat-messages:not([data-face]) .mt-chat-messages__face { display: none; }
+.mt-chat-messages__acts { display: flex; gap: calc(7 * var(--u)); margin-top: calc(13 * var(--u)); }
+.mt-chat-messages__act { @keys key, quiet, small; width: calc(40 * var(--u)); min-height: calc(36 * var(--u)); padding: 0; }
+.mt-chat-messages__act svg { @keys icon; width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+.mt-chat-messages__act[aria-pressed="true"] { --face: var(--key); --on: var(--key-ink); }
+.mt-chat-messages__who { @keys hidden; }
+.mt-chat-messages__down { @keys key; position: absolute; left: 50%; bottom: calc(10 * var(--u)); width: calc(46 * var(--u)); min-height: calc(42 * var(--u)); margin-left: calc(-23 * var(--u)); padding: 0; }
+.mt-chat-messages__down[hidden] { display: none; }
+.mt-chat-messages__down svg { @keys icon; }

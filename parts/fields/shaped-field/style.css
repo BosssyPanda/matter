@@ -1,0 +1,9 @@
+.mt-shaped-field { @keys part; display: grid; gap: calc(9 * var(--u)); width: min(calc(420 * var(--u)), 100%); }
+@sheet field;
+.mt-shaped-field .mt-shaped-field__well { min-height: calc(62 * var(--u)); border-radius: calc(15 * var(--u)); }
+.mt-shaped-field__sign svg { @keys icon; display: block; color: var(--soft); }
+.mt-shaped-field__text { position: relative; flex: 1; min-width: 0; display: block; overflow: hidden; }
+.mt-shaped-field .mt-shaped-field__in, .mt-shaped-field__ghost { font-size: calc(23 * var(--u)); font-weight: 600; line-height: 1.5; letter-spacing: .01em; font-variant-numeric: tabular-nums lining-nums; white-space: pre; }
+.mt-shaped-field .mt-shaped-field__in { position: relative; display: block; }
+.mt-shaped-field__ghost { position: absolute; inset: 0 auto 0 0; color: var(--faint); pointer-events: none; }
+.mt-shaped-field__ghost b { font-weight: inherit; visibility: hidden; }

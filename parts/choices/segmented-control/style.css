@@ -1,0 +1,16 @@
+.mt-segmented-control { @keys part; min-width: 0; max-width: 100%; margin: 0; padding: 0; border: 0; }
+.mt-segmented-control[data-wide="true"] { width: 100%; }
+.mt-segmented-control__legend { @keys label; padding: 0; margin-bottom: calc(10 * var(--u)); }
+.mt-segmented-control__legend:empty { display: none; }
+.mt-segmented-control__slot { @keys slot; position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; max-width: 100%; padding: calc(6 * var(--u)); border-radius: calc(18 * var(--u)); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.mt-segmented-control[data-wide="true"] .mt-segmented-control__slot { display: grid; }
+.mt-segmented-control__key { @keys key; position: absolute; left: calc(6 * var(--u)); top: calc(6 * var(--u)); bottom: calc(6 * var(--u)); width: calc((100% - 12 * var(--u)) / var(--n, 1)); min-height: 0; padding: 0; translate: none; transform: translateX(calc(var(--at, 0) * 100%)); transition: transform var(--calm) var(--go); }
+.mt-segmented-control__slot[data-held] .mt-segmented-control__key { transition: none; }
+.mt-segmented-control__one { position: relative; display: grid; place-items: center; min-width: 0; min-height: calc(50 * var(--u)); padding: calc(8 * var(--u)) calc(26 * var(--u)); color: var(--soft); font-size: calc(18 * var(--u)); font-weight: 700; line-height: 1.15; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+.mt-segmented-control__one:hover { color: var(--ink); }
+.mt-segmented-control__one:has(:checked) { color: var(--key-ink); cursor: grab; }
+.mt-segmented-control__radio { @keys hidden; }
+.mt-segmented-control__one:has(:focus-visible) { border-radius: var(--r); outline: calc(3 * var(--u)) solid var(--focus); outline-offset: calc(2 * var(--u)); }
+.mt-segmented-control[data-state="off"] .mt-segmented-control__key { background: color-mix(in oklab, var(--house) 86%, #fff); box-shadow: 0 0 0 1px rgb(255 255 255 / .12); }
+.mt-segmented-control[data-state="off"] .mt-segmented-control__one { color: var(--faint); cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .mt-segmented-control__key { transition: none; } }

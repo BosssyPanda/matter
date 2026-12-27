@@ -1,0 +1,93 @@
+{
+  "slug": "dots",
+  "name": "Dots",
+  "library": "charts",
+  "std": "Dots",
+  "links": [],
+  "line": "Two values against each other: every try is a lamp on the board. Groups, a line of best fit and names, if you want them.",
+  "why": "Whether two things belong together shows as a slope, long before anybody calculates.",
+  "meantToBe": [
+    "The nearest lamp answers, nobody has to hit it",
+    "The arrow keys walk from lamp to lamp",
+    "The third value can be the size"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Heat and gloss",
+      "target": "text"
+    },
+    {
+      "key": "points",
+      "label": "Group: across up (size), …; …",
+      "type": "text",
+      "default": "Celadon: 1180 22, 1190 31, 1200 38, 1205 45, 1215 52, 1220 61, 1230 66, 1240 78, 1245 74; Tenmoku: 1175 48, 1185 55, 1195 57, 1200 66, 1210 70, 1220 79, 1230 84, 1240 91",
+      "target": "js"
+    },
+    {
+      "key": "across",
+      "label": "Along the bottom",
+      "type": "text",
+      "default": "Highest heat, °C",
+      "target": "js"
+    },
+    {
+      "key": "up",
+      "label": "Up the side",
+      "type": "text",
+      "default": "Gloss",
+      "target": "js"
+    },
+    {
+      "key": "fit",
+      "label": "Line of best fit",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the lamps",
+      "type": "range",
+      "min": 5,
+      "max": 16,
+      "step": 1,
+      "default": 9,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-dots__view"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 22,
+    "room": "26px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A board of signal lamps. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

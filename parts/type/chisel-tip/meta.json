@@ -1,0 +1,141 @@
+{
+  "slug": "chisel-tip",
+  "name": "Chisel tip",
+  "library": "type",
+  "std": "Marker",
+  "links": [
+    "interaction",
+    "colour"
+  ],
+  "line": "A sentence somebody has worked on with a fat marker: painted over, ringed, underlined, struck out and corrected by hand.",
+  "why": "Highlight effects are usually a flat yellow box behind a word. Here a chisel tip held at an angle writes with ink: wide one way, thin the other, darker where strokes cross, dry where the hand is quick.",
+  "meantToBe": [
+    "The yellow is ink on paper, not a box: two strokes with ragged ends, a darker band where they overlap, the paper showing through where the hand was quick",
+    "Coral strokes ring, underline and strike in one go, thick one way and thin the other, like a real chisel tip",
+    "The new word is written by hand above the struck one, in capitals, slightly uneven",
+    "The strokes come in reading order at the speed of a hand and are done after about two seconds",
+    "A visitor can take the pen: drag anywhere and the same marker writes"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#cadde6",
+    "ink": "#0f1a3c"
+  },
+  "settle": 2600,
+  "demoMs": 3200,
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Sentence: [painted] (ringed) _underlined_ ~struck>new~",
+      "type": "text",
+      "default": "Put the [loud part] first. ~Explain>Show~ it once. Leave out (everything) _nobody asked for_.",
+      "target": "js"
+    },
+    {
+      "key": "highlight",
+      "label": "Highlighter",
+      "type": "color",
+      "default": "#ffe000"
+    },
+    {
+      "key": "pen",
+      "label": "Pen",
+      "type": "color",
+      "default": "#ff4a2e"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#cadde6"
+    },
+    {
+      "key": "ink",
+      "label": "Letters",
+      "type": "color",
+      "default": "#0f1a3c"
+    },
+    {
+      "key": "nib",
+      "label": "Width of the tip",
+      "type": "range",
+      "min": 60,
+      "max": 150,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "shake",
+      "label": "Shake of the hand",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 300
+    },
+    {
+      "drag": [
+        [
+          0.6,
+          0.9
+        ],
+        [
+          0.92,
+          0.84
+        ]
+      ],
+      "ms": 420
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "worn": {
+    "title": "{title}"
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Mark what matters.",
+    "text": "The rest was only said to be polite.",
+    "action": "Read it"
+  },
+  "slot": false,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Schibsted Grotesk\"",
+      "--mt-display-weight": "700"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Two inks and a good hand. The sentence is edited in front of you, so everybody reads the words that count.",
+    "feeling": "The last proof before printing, with an editor who has opinions.",
+    "fits": "Openings, manifestos, a price that changed, any sentence with one word that matters."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Highlight effects elsewhere are flat boxes that slide in."
+  },
+  "views": {
+    "standout": "Take the pen: drag across the sentence and cross your own stroke. It gets darker where they meet.",
+    "pattern": null
+  }
+}

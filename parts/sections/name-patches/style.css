@@ -1,0 +1,70 @@
+.mt-name-patches {
+  --src: var(--mt-surface, var(--mt-bg, var(--cloth, #1B2747)));
+  --paged: var(--mt-surface, var(--mt-bg, none));
+  --edge: #F1E6C8;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background: var(--src);
+  color: transparent;
+  font-family: "Familjen Grotesk", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-name-patches__cloth,
+.mt-name-patches__thread {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mt-name-patches__cloth { opacity: 0; transition: opacity .25s linear; }
+.mt-name-patches[data-ready] .mt-name-patches__cloth { opacity: 1; }
+.mt-name-patches__list { position: absolute; inset: 0; z-index: 2; margin: 0; padding: 0; list-style: none; }
+.mt-name-patches__who {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  transform-origin: 50% 50%;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.mt-name-patches__who > button {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.mt-name-patches__who > button:focus-visible { outline: 2px dashed var(--edge); outline-offset: 5px; overflow: visible; }
+.mt-name-patches__nm,
+.mt-name-patches__jb { display: block; overflow-wrap: anywhere; line-height: 1.05; }
+.mt-name-patches__nm { font-family: "Tilt Warp", sans-serif; }
+.mt-name-patches__jb { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+/* No WebGL: the patches are plain felt, with the same words on them. */
+.mt-name-patches:not([data-ready]) .mt-name-patches__who > button {
+  color: #17203b;
+  background: #F1E6C8;
+  border-radius: 38% / 50%;
+  box-shadow: 0 0 0 5px #D9361F, 2px 5px 6px rgba(0, 0, 0, .35);
+}
+.mt-name-patches[data-gl="1"]:not([data-ready]) .mt-name-patches__who > button { background: none; box-shadow: none; color: transparent; }
+@media (prefers-reduced-motion: reduce) { .mt-name-patches__cloth { transition: none; } }

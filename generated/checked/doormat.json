@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 9.3,
+ "comparedWith": [
+  "Stripe Press",
+  "Teenage Engineering",
+  "Shopify Renaissance Edition",
+  "SAKAZUKI",
+  "Linear"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A thick coir mat on honed tiles with the greeting dyed into single fibres; choose a language and the mat is flipped over, shows its rubber back and lands with dust and hopping fibres",
+ "open": [
+  "On the slate floor the stone reads light and cloudy",
+  "The rubber back shimmers a little in the middle of the flip",
+  "At 90 px the greeting is barely readable"
+ ],
+ "day": "2026-12-26"
+}

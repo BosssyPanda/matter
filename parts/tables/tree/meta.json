@@ -1,0 +1,80 @@
+{
+  "slug": "tree",
+  "name": "Tree",
+  "library": "tables",
+  "std": "Tree",
+  "links": [],
+  "line": "Folders inside folders. They open with a press, the arrow keys walk through them, and thin lines show what belongs where.",
+  "why": "For files, places and groups with many levels. Typing the first letters jumps straight to a name.",
+  "meantToBe": [
+    "Folders open and shut with the arrow in front",
+    "Thin lines lead down from every open folder",
+    "The picked line is an ivory key"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Lines as ways: \"Folder > Folder > Name\", separated by commas",
+      "type": "text",
+      "default": "Glazes > Celadon.txt, Glazes > Cobalt.txt, Glazes > Tests > January.jpg, Glazes > Tests > December.jpg, Orders > 1030 Six bowls.pdf, Orders > 1036 Tall vase.pdf, Orders > Old > 2025.zip, Kiln log.txt",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Picked line",
+      "type": "text",
+      "default": "Cobalt.txt",
+      "target": "js"
+    },
+    {
+      "key": "wide",
+      "label": "Folders open at the start",
+      "type": "select",
+      "options": [
+        "all",
+        "first",
+        "none"
+      ],
+      "default": "first",
+      "target": "js"
+    },
+    {
+      "key": "signs",
+      "label": "With signs",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-tree__item:last-child > .mt-tree__row"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The tree view pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

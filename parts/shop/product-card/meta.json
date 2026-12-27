@@ -1,0 +1,104 @@
+{
+  "slug": "product-card",
+  "name": "Product card",
+  "library": "shop",
+  "std": "Product card",
+  "links": [],
+  "line": "One thing to buy. Press a colour and the picture moves close to it; press Add and the yellow key turns into a counter.",
+  "why": "People decide on the picture. Everything else has to be out of the way and still there.",
+  "meantToBe": [
+    "A colour shows itself in the picture, not only in its dot",
+    "Adding does not take you anywhere: the key becomes the counter",
+    "Sold out is said before somebody presses"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 5,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture",
+      "type": "image",
+      "default": "/assets/pictures/bottles.webp",
+      "target": "image"
+    },
+    {
+      "key": "name",
+      "label": "Name",
+      "type": "text",
+      "default": "Tall bottle",
+      "target": "js"
+    },
+    {
+      "key": "note",
+      "label": "Small line",
+      "type": "text",
+      "default": "Blown clear, 0.7 l",
+      "target": "js"
+    },
+    {
+      "key": "price",
+      "label": "Price (before)",
+      "type": "text",
+      "default": "$38 (46)",
+      "target": "js"
+    },
+    {
+      "key": "glazes",
+      "label": "Colours: name #colour place in the picture, …",
+      "type": "text",
+      "default": "Tomato #c8452f 26, Leaf #3f6b4d 50, Cobalt #2b48b8 78",
+      "target": "js"
+    },
+    {
+      "key": "state",
+      "label": "In the shop",
+      "type": "select",
+      "options": [
+        "Here",
+        "Three left",
+        "Sold out"
+      ],
+      "default": "Here",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-product-card__add"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-product-card__more"
+    },
+    {
+      "wait": 400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "room": "22px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A drawer front in a hardware shop. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "placeholder",
+  "name": "Placeholder",
+  "library": "messages",
+  "std": "Placeholder",
+  "links": [],
+  "line": "Holds the place while something loads: sunken shapes as large as what will stand there, so nothing jumps when it comes.",
+  "why": "People see at once what kind of thing is coming, and the page stays still when it arrives.",
+  "meantToBe": [
+    "The shapes are exactly as large as the content that replaces them",
+    "One light passes over the whole plate, not over every shape",
+    "Screen readers hear \"Loading\" once and then the content"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "shape",
+      "label": "Shape",
+      "type": "select",
+      "options": [
+        "Card",
+        "Rows",
+        "Text"
+      ],
+      "default": "Rows",
+      "target": "js"
+    },
+    {
+      "key": "loading",
+      "label": "Still loading",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "count",
+      "label": "Rows or lines",
+      "type": "range",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 25,
+    "room": "26px",
+    "values": {
+      "shape": "Card"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The empty places in a printer’s tray. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

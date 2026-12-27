@@ -1,0 +1,41 @@
+.mt-checkout-fields { @keys part, panel; container-type: inline-size; width: min(calc(860 * var(--u)), 100%); margin: 0; padding: calc(28 * var(--u)) calc(30 * var(--u)) calc(30 * var(--u)); border-radius: calc(30 * var(--u)); }
+.mt-checkout-fields__part { min-width: 0; margin: 0; padding: 0; border: 0; }
+.mt-checkout-fields__part + .mt-checkout-fields__part { margin-top: calc(28 * var(--u)); }
+.mt-checkout-fields__part[hidden] { display: none; }
+.mt-checkout-fields__title { @keys name; padding: 0; margin-bottom: calc(14 * var(--u)); font-size: calc(22 * var(--u)); }
+.mt-checkout-fields__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(15 * var(--u)) calc(14 * var(--u)); }
+.mt-checkout-fields__field { grid-column: span var(--w, 6); min-width: 0; }
+.mt-checkout-fields__field label { @keys label; margin-bottom: calc(6 * var(--u)); }
+.mt-checkout-fields__well { @keys well; position: relative; }
+.mt-checkout-fields__field[data-bad] .mt-checkout-fields__well { box-shadow: var(--sunk), 0 0 0 calc(2 * var(--u)) var(--bad); }
+.mt-checkout-fields__field[data-bad] .mt-checkout-fields__well:has(:focus-visible) { box-shadow: var(--sunk), 0 0 0 calc(2 * var(--u)) var(--bad), 0 0 0 calc(5 * var(--u)) var(--focus); }
+.mt-checkout-fields__in { @keys input; font-size: calc(18 * var(--u)); min-height: calc(44 * var(--u)); }
+.mt-checkout-fields__in::placeholder { color: var(--k-soft, #a3a4a9); }
+.mt-checkout-fields__land { cursor: pointer; padding-right: calc(28 * var(--u)); text-overflow: ellipsis; }
+.mt-checkout-fields__land option { color: #1b1c1e; background: #fff; }
+.mt-checkout-fields__well > svg { @keys icon; position: absolute; right: calc(15 * var(--u)); width: calc(18 * var(--u)); height: calc(18 * var(--u)); pointer-events: none; }
+.mt-checkout-fields__ok { @keys lamp; --lamp: var(--good); display: none; }
+.mt-checkout-fields__field[data-good] .mt-checkout-fields__ok { display: inline-block; }
+.mt-checkout-fields__say { @keys wrong; margin: calc(6 * var(--u)) 0 0; }
+.mt-checkout-fields__say:empty { display: none; }
+.mt-checkout-fields__ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(200 * var(--u)), 1fr)); gap: calc(12 * var(--u)); }
+.mt-checkout-fields__way { @keys key, quiet; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: calc(12 * var(--u)); min-height: calc(74 * var(--u)); padding: calc(10 * var(--u)) calc(17 * var(--u)) calc(10 * var(--u)) calc(15 * var(--u)); border-radius: calc(16 * var(--u)); text-align: start; }
+.mt-checkout-fields__way input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.mt-checkout-fields__way > i { @keys lamp; --lamp: #2f3033; width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
+.mt-checkout-fields__way:has(:checked) { --face: var(--key); --on: var(--key-ink); translate: 0 calc(1.5 * var(--u)); box-shadow: var(--down); }
+.mt-checkout-fields__way:has(:checked) > i { --lamp: var(--mark); }
+.mt-checkout-fields__way:has(:focus-visible) { outline: calc(3 * var(--u)) solid var(--focus); outline-offset: calc(4 * var(--u)); }
+.mt-checkout-fields__way > span { min-width: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.mt-checkout-fields__way small { display: block; margin-top: calc(2 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 500; opacity: .8; }
+.mt-checkout-fields__money { display: grid; grid-template-columns: calc(310 * var(--u)) minmax(0, 1fr); align-items: start; gap: calc(26 * var(--u)); }
+.mt-checkout-fields:not([data-card]) .mt-checkout-fields__money { grid-template-columns: minmax(0, 1fr); }
+.mt-checkout-fields:not([data-card]) .mt-checkout-fields__card { display: none; }
+.mt-checkout-fields__card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: end; gap: calc(12 * var(--u)) calc(14 * var(--u)); aspect-ratio: 1.586; padding: calc(20 * var(--u)) calc(22 * var(--u)); border-radius: calc(17 * var(--u)); background: linear-gradient(135deg, #f0ede4, #d9d5ca 55%, #cbc7bb); box-shadow: var(--up); color: #1b1c1e; font-weight: 700; overflow: hidden; }
+.mt-checkout-fields__card > i { position: absolute; left: calc(22 * var(--u)); top: calc(24 * var(--u)); width: calc(48 * var(--u)); height: calc(36 * var(--u)); border-radius: calc(7 * var(--u)); background: linear-gradient(90deg, transparent 32%, rgb(0 0 0 / .42) 32% 34.5%, transparent 34.5% 65.5%, rgb(0 0 0 / .42) 65.5% 68%, transparent 68%), linear-gradient(0deg, transparent 48%, rgb(0 0 0 / .42) 48% 52%, transparent 52%), linear-gradient(135deg, #f3cf55, #c99a1e); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .4); }
+.mt-checkout-fields__card b { @keys code; grid-column: 1 / -1; font-size: calc(21.5 * var(--u)); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.mt-checkout-fields__card span { font-size: calc(15 * var(--u)); line-height: 1.2; overflow-wrap: anywhere; }
+.mt-checkout-fields__sum { @keys wrong; margin: calc(20 * var(--u)) 0 0; }
+.mt-checkout-fields__sum:empty { display: none; }
+.mt-checkout-fields__go { @keys key, strong; width: 100%; min-height: calc(62 * var(--u)); margin-top: calc(26 * var(--u)); font-size: calc(20 * var(--u)); }
+@container (max-width: 620px) { .mt-checkout-fields__money { grid-template-columns: minmax(0, 1fr); } .mt-checkout-fields__card { width: min(calc(310 * var(--u)), 100%); } }
+@container (max-width: 400px) { .mt-checkout-fields__field { grid-column: span var(--n, 6); } .mt-checkout-fields__card b { font-size: calc(17 * var(--u)); } }

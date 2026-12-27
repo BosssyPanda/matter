@@ -1,0 +1,86 @@
+{
+  "slug": "memory-meter",
+  "name": "Memory meter",
+  "library": "chat",
+  "std": "Memory meter",
+  "links": [],
+  "line": "How full the chat is, as a row of lamps. Press it and see what fills it, with one key that makes room again.",
+  "why": "An assistant forgets when it is full. People should see that coming.",
+  "meantToBe": [
+    "One look is enough while there is room",
+    "It turns red before something gets lost, not after",
+    "What fills it is said in plain words"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "parts",
+      "label": "What fills it: name %, …",
+      "type": "text",
+      "default": "This talk 38, Files 14, Your rules 6, Tools 4",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "As",
+      "type": "select",
+      "options": [
+        "Lies open",
+        "One key"
+      ],
+      "default": "Lies open",
+      "target": "js"
+    },
+    {
+      "key": "warn",
+      "label": "Red from, %",
+      "type": "range",
+      "min": 40,
+      "max": 95,
+      "step": 5,
+      "default": 80,
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "On the key",
+      "type": "text",
+      "default": "Make it shorter",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-memory-meter__part"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 28,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The level lamps of a tape machine. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

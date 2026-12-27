@@ -1,0 +1,186 @@
+/* Whole groups of rules that several app parts share. A part writes `@sheet menu;` at the top level of its style.css.
+   `&` becomes the part's own class, NAME the same without the dot. */
+
+/* a list of actions: helper `menu` */
+@sheet menu {
+  &__menu { @keys pop; min-width: calc(236 * var(--u)); max-width: min(calc(440 * var(--u)), 94%); padding: calc(8 * var(--u)); border: 0; overflow: auto; overscroll-behavior: contain; color: var(--ink); outline: 0; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+  &__menu:not(:popover-open) { display: none; }
+  &__menu[data-in] { animation: NAME-menu-in .16s var(--go); transform-origin: var(--from-x) var(--from-y); }
+  @keyframes NAME-menu-in { from { opacity: 0; transform: translateY(calc(-6 * var(--u))) scale(.98); } }
+  &__item { @keys row; min-height: calc(44 * var(--u)); font-size: calc(17 * var(--u)); font-weight: 600; line-height: 1.2; white-space: nowrap; user-select: none; -webkit-user-select: none; }
+  &__item:focus, &__item[aria-expanded="true"] { background: rgb(255 255 255 / .13); }
+  &__item:focus-visible { background: rgb(255 255 255 / .13); }
+  &__item > svg, &__item > b > svg { @keys icon; display: block; width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  &__item > b { flex: none; min-width: calc(20 * var(--u)); }
+  &__item > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-block: calc(3 * var(--u)); }
+  &__item > kbd { margin-left: calc(26 * var(--u)); font: inherit; font-size: calc(15 * var(--u)); font-weight: 500; color: var(--soft); }
+  &__item[data-danger] { color: var(--bad); }
+  &__item[data-danger]:hover, &__item[data-danger]:focus { background: var(--danger); color: var(--danger-ink); }
+  &__item[data-danger]:hover > kbd, &__item[data-danger]:focus > kbd { color: inherit; }
+  &__item[aria-disabled="true"], &__item[aria-disabled="true"] > kbd { color: var(--faint); }
+  &__cut { height: 1px; margin: calc(8 * var(--u)) calc(8 * var(--u)); background: rgb(0 0 0 / .62); box-shadow: 0 1px rgb(255 255 255 / .11); }
+  @media (prefers-reduced-motion: reduce) { &__menu[data-in] { animation: none; } }
+}
+
+/* three lamps that light one after the other: something is on its way. <span class="mt-x__wait" aria-hidden="true"><i></i><i></i><i></i></span> */
+@sheet wait {
+  &__wait { display: inline-flex; align-items: center; gap: calc(6 * var(--u)); }
+  &__wait i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: currentColor; opacity: .24; animation: NAME-wait 1.08s linear infinite; }
+  &__wait i:nth-child(2) { animation-delay: .18s; }
+  &__wait i:nth-child(3) { animation-delay: .36s; }
+  @keyframes NAME-wait { 0%, 55%, 100% { opacity: .24; } 14%, 30% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { &__wait i { animation: none; opacity: .9; } &__wait i:nth-child(2) { opacity: .55; } &__wait i:nth-child(3) { opacity: .28; } }
+}
+
+/* a field: label above, the well, help or what is wrong below. The root carries data-state: ready, good, wrong, off (helper `stand`) */
+@sheet field {
+  &__top { display: flex; align-items: baseline; justify-content: space-between; gap: calc(12 * var(--u)); }
+  &__label { @keys label; }
+  &__label:empty, &__help:empty { display: none; }
+  &__well { @keys well; min-height: calc(56 * var(--u)); }
+  &__in { @keys input; }
+  &__help { @keys help; margin: 0; }
+  &__lamp { @keys lamp; display: none; }
+  &[data-state="good"] &__lamp { display: inline-block; --lamp: var(--good); }
+  &[data-state="wrong"] &__lamp { display: inline-block; --lamp: #d8412a; }
+  &[data-state="wrong"] &__help { @keys wrong; }
+  &[data-state="wrong"] &__well { box-shadow: var(--sunk), 0 0 0 calc(2 * var(--u)) var(--bad); }
+  &[data-state="wrong"] &__well:has(:focus-visible) { box-shadow: var(--sunk), 0 0 0 calc(2 * var(--u)) var(--bad), 0 0 0 calc(5 * var(--u)) var(--focus); }
+  &[data-state="off"] &__well { background: color-mix(in oklab, var(--house) 90%, #000); box-shadow: 0 0 0 1px rgb(255 255 255 / .1); }
+  &[data-state="off"] &__label, &[data-state="off"] &__help { color: var(--faint); }
+}
+
+/* a list to pick from that belongs to a field or a key: helper `pickList` */
+@sheet options {
+  &__list { @keys pop; max-width: min(calc(560 * var(--u)), 94%); padding: calc(8 * var(--u)); border: 0; overflow: auto; overscroll-behavior: contain; color: var(--ink); scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+  &__list:not(:popover-open) { display: none; }
+  &__list[data-in] { animation: NAME-list-in .16s var(--go); transform-origin: var(--from-x) var(--from-y); }
+  @keyframes NAME-list-in { from { opacity: 0; transform: translateY(calc(-6 * var(--u))) scale(.98); } }
+  &__option { @keys row; justify-content: space-between; font-size: calc(18 * var(--u)); font-weight: 600; line-height: 1.25; user-select: none; -webkit-user-select: none; }
+  &__option[aria-selected="true"] { @keys picked; }
+  &__option[data-active]:not([aria-selected="true"]) { background: rgb(255 255 255 / .13); }
+  &__list[data-keys] &__option[data-active] { outline: calc(2 * var(--u)) solid var(--mark); outline-offset: calc(2 * var(--u)); }
+  &__option mark { background: none; color: var(--mark); }
+  &__option[aria-selected="true"] mark { color: inherit; text-decoration: underline; text-decoration-thickness: calc(2 * var(--u)); text-underline-offset: calc(3 * var(--u)); }
+  &__none { padding: calc(12 * var(--u)) calc(14 * var(--u)); color: var(--soft); font-size: calc(17 * var(--u)); }
+  @media (prefers-reduced-motion: reduce) { &__list[data-in] { animation: none; } }
+}
+
+/* one month to look at and pick from: helper `month`. Attributes on a day: data-out (other month), data-now, aria-selected, data-in / data-from / data-to (a span), aria-disabled */
+@sheet month {
+  &__head { display: flex; align-items: center; gap: calc(8 * var(--u)); min-height: calc(44 * var(--u)); margin-bottom: calc(8 * var(--u)); }
+  &__month { @keys name; flex: 1; min-width: 0; padding-inline: calc(12 * var(--u)); }
+  &__go { @keys key, quiet, small; width: calc(42 * var(--u)); min-height: calc(42 * var(--u)); padding: 0; }
+  &__go svg { @keys icon; }
+  &__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: calc(4 * var(--u)); }
+  &__row { display: contents; }
+  &__week { padding-block: calc(5 * var(--u)); color: var(--soft); font-size: calc(15 * var(--u)); font-weight: 500; text-align: center; }
+  &__day { appearance: none; position: relative; z-index: 0; display: grid; place-items: center; min-width: 0; height: calc(var(--cell, 46) * var(--u)); margin: 0; padding: 0; border: 0; border-radius: calc(12 * var(--u)); background: none; color: var(--ink); font-size: calc(18 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; outline: 0; }
+  &__day:hover { background: rgb(255 255 255 / .1); }
+  &__day:focus-visible { z-index: 3; box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus); }
+  &__day[data-out] { color: var(--soft); font-weight: 400; }
+  &__day[data-now]::after { content: ""; position: absolute; left: 50%; bottom: calc(5 * var(--u)); width: calc(14 * var(--u)); height: calc(3 * var(--u)); margin-left: calc(-7 * var(--u)); border-radius: calc(2 * var(--u)); background: var(--mark); }
+  &__day[aria-disabled="true"] { background: none; color: var(--faint); font-weight: 400; cursor: not-allowed; opacity: .7; }
+  &__day[aria-selected="true"] { @keys key, strong; z-index: 1; display: grid; min-height: 0; padding: 0; border-radius: calc(12 * var(--u)); }
+  &__day[aria-selected="true"]:focus-visible { outline-offset: calc(2 * var(--u)); }
+  &__day[aria-selected="true"][data-now]::after { background: currentColor; }
+  &__day[data-in], &__day:is([data-from], [data-to]):not([data-from][data-to]) { --band: color-mix(in oklab, var(--mark) 30%, transparent); }
+  &__day[data-in] { border-radius: 0; background: var(--band); }
+  &__day[data-from]:not([data-to])::before, &__day[data-to]:not([data-from])::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--band); }
+  &__day[data-from]:not([data-to])::before { left: 100%; right: calc(-14 * var(--u)); display: none; }
+}
+
+/* a table in a sunken window: th and td, numbers to the right (data-side="end"), a lamp and a word */
+@sheet table {
+  &__window { @keys window; --soft: var(--k-soft, #a3a4a9); --faint: var(--k-faint, #7e7f85); position: relative; overflow: auto; border-radius: calc(17 * var(--u)); scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+  &__table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: calc(17 * var(--u)); }
+  &__table :is(th, td) { position: relative; height: calc(52 * var(--u)); padding: 0 calc(16 * var(--u)); text-align: start; white-space: nowrap; font-weight: 500; }
+  &__table td { border-top: 1px solid rgb(255 255 255 / .075); }
+  &__table th { position: sticky; top: 0; z-index: 2; height: calc(46 * var(--u)); background: var(--well); color: var(--soft); font-size: calc(15 * var(--u)); font-weight: 600; }
+  &__table [data-side="end"] { text-align: end; }
+  &__table [data-main] { font-weight: 700; }
+  &__state { display: inline-flex; align-items: center; gap: calc(10 * var(--u)); }
+  &__state i { @keys lamp; }
+}
+
+/* a window in front of the page, a <dialog>: helper `modal`. Its place and its size are the part's own */
+@sheet modal {
+  &__box { @keys pop; position: fixed; inset: 0; margin: auto; width: min(calc(470 * var(--u)), calc(100% - 36px)); height: fit-content; max-height: calc(100% - 36px); padding: calc(25 * var(--u)) calc(26 * var(--u)) calc(26 * var(--u)); border: 0; border-radius: calc(24 * var(--u)); overflow: auto; overscroll-behavior: contain; color: var(--ink); outline: 0; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+  &__box:not([open]) { display: none; }
+  &__box::backdrop { background: rgb(8 8 10 / .7); animation: NAME-dim .2s linear; }
+  &__box[data-out]::backdrop { opacity: 0; transition: opacity .15s linear; }
+  &__box[data-quiet] { z-index: 60; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 0 0 calc(1.5 * var(--u)) #060607, calc(8 * var(--u)) calc(14 * var(--u)) calc(26 * var(--u)) rgb(0 0 0 / .55), 0 0 0 4000px rgb(8 8 10 / .7); }
+  @keyframes NAME-dim { from { opacity: 0; } }
+  &__top { display: flex; align-items: flex-start; justify-content: space-between; gap: calc(16 * var(--u)); }
+  &__title { @keys title; margin: 0; font-size: calc(27 * var(--u)); line-height: 1.12; overflow-wrap: anywhere; }
+  &__text { margin: calc(12 * var(--u)) 0 0; color: var(--soft); font-size: calc(18 * var(--u)); line-height: 1.42; overflow-wrap: anywhere; text-wrap: pretty; }
+  &__close { @keys key, quiet; width: calc(42 * var(--u)); height: calc(42 * var(--u)); min-height: 0; padding: 0; border-radius: calc(11 * var(--u)); }
+  &__close svg { @keys icon; }
+  &__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: calc(12 * var(--u)); margin-top: calc(26 * var(--u)); }
+  @media (prefers-reduced-motion: reduce) { &__box::backdrop { animation: none; } }
+}
+
+/* a chart: helper `chart`. A display let into a panel, a lamp key for each line above it, a small window with the numbers of one place.
+   The colours are measured (on the display, next to each other, also for colour-blind eyes): 1 the yellow, 2 the ivory of the keys, 3 to 6 enamel, 7 grey for "the rest". They belong to a line, never to its rank. */
+@sheet chart {
+  & { --tall: 330; --c1: var(--k-c1, var(--mark)); --c2: var(--k-c2, #e3e0d8); --c3: var(--k-c3, #5590ec); --c4: var(--k-c4, #e8603a); --c5: var(--k-c5, #2fa37a); --c6: var(--k-c6, #b98ae6); --c7: var(--k-c7, #8a8b90); display: block; width: min(calc(760 * var(--u)), 100%); margin: 0; padding: calc(14 * var(--u)); border-radius: calc(26 * var(--u)); }
+  &__top { display: flex; flex-wrap: wrap; align-items: center; gap: calc(9 * var(--u)) calc(10 * var(--u)); min-height: calc(40 * var(--u)); padding: 0 0 calc(13 * var(--u)) calc(12 * var(--u)); }
+  &__title { @keys name; flex: 1 1 calc(150 * var(--u)); min-width: 0; overflow-wrap: anywhere; }
+  &__lines { display: flex; flex-wrap: wrap; gap: calc(9 * var(--u)); }
+  &__lines[hidden] { display: none; }
+  &__line { @keys key, quiet, small; gap: calc(9 * var(--u)); min-height: calc(38 * var(--u)); padding: 0 calc(14 * var(--u)) 0 calc(12 * var(--u)); overflow-wrap: anywhere; }
+  &__line i { @keys lamp; }
+  &__line[aria-pressed="false"] { color: var(--soft); }
+  &__line[aria-pressed="false"] i { --lamp: #37383b !important; }
+  &__flip { @keys key, quiet, small; width: calc(38 * var(--u)); min-height: calc(38 * var(--u)); padding: 0; }
+  &__flip svg { @keys icon; width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+  &__flip[aria-pressed="true"] { --face: var(--key); --on: var(--key-ink); }
+  &__view { @keys window; --soft: var(--k-soft, #a3a4a9); position: relative; height: calc(var(--tall) * var(--u)); border-radius: calc(16 * var(--u)); outline: 0; cursor: crosshair; touch-action: pan-y; }
+  &__view:focus-visible { box-shadow: var(--sunk), 0 0 0 calc(3 * var(--u)) var(--focus); }
+  &__view[hidden], &__table[hidden], &__tip[hidden] { display: none; }
+  &__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  &__svg text { fill: var(--soft); font-size: calc(15 * var(--u)); font-weight: 500; }
+  &__svg [data-k="name"] { fill: var(--ink); font-weight: 700; }
+  &__svg [data-k="grid"] { stroke: rgb(255 255 255 / .085); stroke-width: 1; }
+  &__svg [data-k="base"] { stroke: rgb(255 255 255 / .24); stroke-width: 1; }
+  &__svg [data-k="goal"] { stroke: var(--soft); stroke-width: calc(1.6 * var(--u)); stroke-dasharray: calc(7 * var(--u)) calc(5 * var(--u)); }
+  &__svg [data-k="line"] { fill: none; stroke: var(--c); stroke-width: calc(3.6 * var(--u)); stroke-linecap: round; stroke-linejoin: round; }
+  &__svg [data-k="shade"] { fill: none; stroke: rgb(0 0 0 / .38); stroke-width: calc(4.4 * var(--u)); stroke-linecap: round; stroke-linejoin: round; }
+  &__svg [data-k="area"] { fill: var(--c); stroke: none; }
+  &__svg [data-k="end"] { fill: var(--c); stroke: var(--well); stroke-width: calc(3 * var(--u)); }
+  &__svg [data-k="hair"] { stroke: var(--ink); stroke-width: calc(1.5 * var(--u)); opacity: 0; }
+  &__svg [data-k="hair"][data-on] { opacity: .7; }
+  &__svg [data-k="dot"] { fill: var(--c); stroke: var(--well); stroke-width: calc(3 * var(--u)); opacity: 0; }
+  &__svg [data-k="dot"][data-on] { opacity: 1; }
+  &__tip { @keys pop; position: absolute; left: 0; top: 0; z-index: 2; display: grid; gap: calc(3 * var(--u)); width: max-content; max-width: min(calc(290 * var(--u)), 92%); padding: calc(11 * var(--u)) calc(17 * var(--u)) calc(13 * var(--u)) calc(15 * var(--u)); border-radius: calc(14 * var(--u)); pointer-events: none; }
+  &__tip strong { color: var(--soft); font-size: calc(15 * var(--u)); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  &__tip strong:empty { display: none; }
+  &__tip span { display: grid; grid-template-columns: calc(14 * var(--u)) auto minmax(0, 1fr); align-items: baseline; gap: calc(8 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.3; }
+  &__tip i { align-self: center; height: calc(4.5 * var(--u)); border-radius: calc(2 * var(--u)); background: var(--c); }
+  &__tip b { font-weight: 700; }
+  &__tip em { color: var(--soft); font-size: calc(15 * var(--u)); font-style: normal; overflow-wrap: anywhere; }
+  &__table { @keys window; --soft: var(--k-soft, #a3a4a9); height: calc(var(--tall) * var(--u)); border-radius: calc(16 * var(--u)); overflow: auto; outline: 0; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+  &__table:focus-visible { box-shadow: var(--sunk), 0 0 0 calc(3 * var(--u)) var(--focus); }
+  &__table table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: calc(16 * var(--u)); }
+  &__table :is(th, td) { height: calc(42 * var(--u)); padding: 0 calc(16 * var(--u)); border-top: 1px solid rgb(255 255 255 / .075); font-weight: 500; text-align: end; white-space: nowrap; }
+  &__table :is(th, td):first-child { text-align: start; font-weight: 700; }
+  &__table thead th { position: sticky; top: 0; background: var(--well); border-top: 0; color: var(--soft); font-size: calc(15 * var(--u)); font-weight: 600; }
+}
+
+/* a little writing with marks: helper `rich` makes the elements, they stand in &__rich */
+@sheet rich {
+  &__rich { font-size: calc(18 * var(--u)); line-height: 1.55; overflow-wrap: anywhere; }
+  &__rich > * { margin: 0; }
+  &__rich > * + * { margin-top: .8em; }
+  &__rich :is(ul, ol) { padding: 0 0 0 1.35em; }
+  &__rich li + li { margin-top: .32em; }
+  &__rich li::marker { color: var(--mark); font-weight: 700; }
+  &__rich [data-head] { font-size: 1.16em; font-weight: 700; line-height: 1.3; letter-spacing: -.012em; }
+  &__rich strong { font-weight: 700; }
+  &__rich em { font-style: italic; }
+  &__rich code { padding: .12em .38em; border-radius: calc(6 * var(--u)); background: rgb(0 0 0 / .3); box-shadow: inset 0 1px 1px rgb(0 0 0 / .3), 0 1px 0 rgb(255 255 255 / .07); font-family: var(--k-code, "Sometype Mono"), monospace; font-size: .9em; }
+  &__rich pre { @keys window; padding: calc(15 * var(--u)) calc(19 * var(--u)); border-radius: calc(13 * var(--u)); overflow-x: auto; line-height: 1.6; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+  &__rich pre code { padding: 0; background: none; box-shadow: none; white-space: pre; overflow-wrap: normal; }
+  &__rich a { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: calc(2.4 * var(--u)); text-underline-offset: .2em; border-radius: calc(4 * var(--u)); outline: 0; }
+  &__rich a:focus-visible { box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus); }
+}

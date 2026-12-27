@@ -1,0 +1,82 @@
+{
+  "slug": "guided-tour",
+  "name": "Guided tour",
+  "library": "dialogs",
+  "std": "Guided tour",
+  "links": [],
+  "line": "A light that goes from one thing to the next and says in a line what it is for.",
+  "why": "People learn a new screen by doing. Each step shows the real thing in its real place, and the tour can be left at any time.",
+  "meantToBe": [
+    "Everything goes dark but the thing that is meant",
+    "The light glides from one thing to the next",
+    "It finds its things by a name in the page, so it works with any screen"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "steps",
+      "label": "Steps: \"Name: what it is for\", separated by semicolons",
+      "type": "text",
+      "default": "New order: One press starts a new order with a number of its own.; Search: Finds orders by number, piece or person.; Late: Shows what should have left already.; Settings: Kilns, glazes and prices live here.",
+      "target": "js"
+    },
+    {
+      "key": "key",
+      "label": "Key that starts it",
+      "type": "text",
+      "default": "Show me around",
+      "target": "text"
+    },
+    {
+      "key": "step",
+      "label": "Shown step, 0 for none",
+      "type": "range",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 0,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-guided-tour__start"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-guided-tour__next"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26,
+    "at": "start center",
+    "room": "80px 60px",
+    "values": {
+      "step": 2
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The headlight of a museum guide. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

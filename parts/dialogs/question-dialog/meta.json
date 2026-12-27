@@ -1,0 +1,111 @@
+{
+  "slug": "question-dialog",
+  "name": "Question dialog",
+  "library": "dialogs",
+  "std": "Question dialog",
+  "links": [],
+  "line": "One clear question with two answers, in front of everything else. For dangerous things a word has to be typed first.",
+  "why": "It says what will happen in plain words, and the safe answer is the one that is ready.",
+  "meantToBe": [
+    "The answers say what they do, not yes and no",
+    "The safe answer has the focus",
+    "A dangerous one can ask for a word to be typed"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "key",
+      "label": "Key that opens it",
+      "type": "text",
+      "default": "Delete order",
+      "target": "text"
+    },
+    {
+      "key": "title",
+      "label": "Question",
+      "type": "text",
+      "default": "Delete order 1036?",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "What happens then",
+      "type": "text",
+      "default": "The order and its three pictures are gone for good.",
+      "target": "text"
+    },
+    {
+      "key": "yes",
+      "label": "Answer that does it",
+      "type": "text",
+      "default": "Delete",
+      "target": "text"
+    },
+    {
+      "key": "no",
+      "label": "Safe answer",
+      "type": "text",
+      "default": "Keep it",
+      "target": "text"
+    },
+    {
+      "key": "danger",
+      "label": "It is dangerous",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "word",
+      "label": "Word to type first, empty for none",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Shown open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-question-dialog__key"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 31,
+    "at": "start center",
+    "room": "56px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The alert dialog of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

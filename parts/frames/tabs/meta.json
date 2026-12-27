@@ -1,0 +1,93 @@
+{
+  "slug": "tabs",
+  "name": "Tabs",
+  "library": "frames",
+  "std": "Tabs",
+  "links": [],
+  "line": "Several sheets in one place, one in front. As the tabs of a folder or as a row of keys, along the top or down the side.",
+  "why": "What belongs together stays together, and nobody has to scroll past what they do not need.",
+  "meantToBe": [
+    "Arrow keys move from tab to tab, the sheet follows at once",
+    "The tab in front is one piece with its sheet",
+    "Many tabs scroll sideways, the one in front is always in view"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "tabs",
+      "label": "Tabs: Name =number: text; next tab",
+      "type": "text",
+      "default": "Order: Vase with two handles, celadon, 34 cm high. Edda picks it up on 12 January.; Glaze: Two thin coats, sprayed. The second one only when the first is dry to the touch.; Firing: Kiln two, up to 1,240 °C, then eleven hours to cool down.; Notes =3: Wrap the handles twice. Edda pays by card. Send a picture before it leaves.",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Tab in front",
+      "type": "range",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "shape",
+      "label": "Shape",
+      "type": "select",
+      "options": [
+        "Folder",
+        "Keys"
+      ],
+      "default": "Folder",
+      "target": "js"
+    },
+    {
+      "key": "way",
+      "label": "Tabs stand",
+      "type": "select",
+      "options": [
+        "On top",
+        "At the side"
+      ],
+      "default": "On top",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-tabs__tab:nth-child(2)"
+    },
+    {
+      "wait": 600
+    },
+    {
+      "click": ".mt-tabs__tab:nth-child(4)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 28,
+    "room": "48px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The register tabs of a paper folder. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

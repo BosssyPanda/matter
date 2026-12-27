@@ -1,0 +1,107 @@
+{
+  "slug": "avatar",
+  "name": "Avatar",
+  "library": "pieces",
+  "std": "Avatar",
+  "links": [],
+  "line": "A person as a round enamel badge: picture or first letter, a lamp for who is there. Many of them stand in a row, the rest behind one key.",
+  "why": "People find a face or a colour faster than a name in a list.",
+  "meantToBe": [
+    "Everybody keeps their colour, it comes from the name",
+    "A picture that is missing leaves the letter",
+    "The last key opens the whole list with names"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "people",
+      "label": "People: Name =here, busy or away (picture), …",
+      "type": "text",
+      "default": "Ada =here (/assets/pictures/dahlia-800.webp), Bo =busy, Cleo =here (/assets/pictures/citrus-800.webp), Dan, Edda =away, Finn, Gus, Hana =here",
+      "target": "js"
+    },
+    {
+      "key": "most",
+      "label": "Shown at most",
+      "type": "range",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "range",
+      "min": 32,
+      "max": 96,
+      "step": 2,
+      "default": 60
+    },
+    {
+      "key": "shape",
+      "label": "Shape",
+      "type": "select",
+      "options": [
+        "Round",
+        "Square"
+      ],
+      "default": "Round",
+      "target": "js"
+    },
+    {
+      "key": "apart",
+      "label": "They stand",
+      "type": "select",
+      "options": [
+        "Overlapping",
+        "Apart"
+      ],
+      "default": "Overlapping",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "List shown",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-avatar__more"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 30,
+    "at": "start center",
+    "room": "40px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The enamel badges on a workshop coat. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

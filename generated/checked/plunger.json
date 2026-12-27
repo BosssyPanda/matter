@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.6,
+ "comparedWith": [
+  "Stripe Press",
+  "Teenage Engineering",
+  "Shopify Renaissance Edition",
+  "SAKAZUKI",
+  "Linear"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "The end of a page as the first ball of a game: green lacquer, a lane of clear maple, a true steel spring and a ball that mirrors the lit machine. Pull the knob and let go, the ball flies round the bend and the page flies up with it, the harder the faster.",
+ "open": [
+  "On a page that is not longer than the window only the ball flies",
+  "With reduced motion the page jumps to its top at once"
+ ],
+ "day": "2026-12-27"
+}

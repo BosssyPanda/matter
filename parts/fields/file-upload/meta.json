@@ -1,0 +1,85 @@
+{
+  "slug": "file-upload",
+  "name": "File upload",
+  "library": "fields",
+  "std": "File upload",
+  "links": [],
+  "line": "Drop files into the well or pick them with the key. Every file shows how far it is, and what went wrong.",
+  "why": "Each file has its own line: a bar that fills, a green lamp when it is there, and words when it is not.",
+  "meantToBe": [
+    "The whole well takes files, and lights its edge while something is held over it",
+    "A bar fills for every file, then a lamp turns green",
+    "A file that is too big or of the wrong kind says so and stays, until somebody takes it away"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Words beside the key",
+      "type": "text",
+      "default": "or drop pictures in here",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Key",
+      "type": "text",
+      "default": "Pick files",
+      "target": "text"
+    },
+    {
+      "key": "files",
+      "label": "Files there: \"name, size in MB, how far in %\" separated by \";\"",
+      "type": "text",
+      "default": "vase-front.jpg, 2.4, 100; vase-foot.jpg, 3.1, 64; workshop-film.mov, 900, 0",
+      "target": "js"
+    },
+    {
+      "key": "most",
+      "label": "Biggest file in MB",
+      "type": "range",
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "default": 20,
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "What is allowed",
+      "type": "text",
+      "default": "Pictures and PDF, up to 20 MB each.",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-file-upload__key"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The file input of the browser, with dropping added. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

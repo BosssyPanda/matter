@@ -1,0 +1,80 @@
+{
+  "slug": "tooltip",
+  "name": "Tooltip",
+  "library": "dialogs",
+  "std": "Tooltip",
+  "links": [],
+  "line": "A word of help that comes when something is pointed at or reached with the Tab key.",
+  "why": "Signs alone are guessed wrong. The name comes after a short pause, and for the next sign at once.",
+  "meantToBe": [
+    "The first one waits half a second, its neighbours come at once",
+    "It can carry a shortcut",
+    "Escape hides it, and it stays while the pointer is on it"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Keys: \"Name = shortcut / sign\", separated by commas",
+      "type": "text",
+      "default": "Undo = Z / undo, Cut out = X / crop, Turn = R / refresh, Remove = Del / trash",
+      "target": "js"
+    },
+    {
+      "key": "side",
+      "label": "Side",
+      "type": "select",
+      "options": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "top",
+      "target": "js"
+    },
+    {
+      "key": "shown",
+      "label": "Shown at",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-tooltip__key:nth-child(2)"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 40,
+    "values": {
+      "shown": "Cut out"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "WCAG 2.2, content on hover or focus. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

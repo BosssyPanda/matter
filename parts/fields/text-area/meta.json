@@ -1,0 +1,103 @@
+{
+  "slug": "text-area",
+  "name": "Text area",
+  "library": "fields",
+  "std": "Text area",
+  "links": [],
+  "line": "A field for several lines. It grows with the text and counts the letters that are left.",
+  "why": "Nobody has to scroll in a small box: the well grows line by line, up to a height you set.",
+  "meantToBe": [
+    "The well is always as high as its text",
+    "The number of letters stands inside, turns yellow near the end and red after it",
+    "The text is never cut off while typing, only marked"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Note for the workshop",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "What it says",
+      "type": "text",
+      "default": "Please leave the foot of the vase without glaze. It is a present for my mother, so pack it well.",
+      "target": "js"
+    },
+    {
+      "key": "limit",
+      "label": "Letters allowed, 0 for no limit",
+      "type": "range",
+      "min": 0,
+      "max": 600,
+      "step": 10,
+      "default": 120,
+      "target": "js"
+    },
+    {
+      "key": "rows",
+      "label": "Lines at the start",
+      "type": "range",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "Help under it",
+      "type": "text",
+      "default": "Everybody at the wheel can read this.",
+      "target": "text"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "good",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-text-area__in"
+    },
+    {
+      "type": " Thank you!"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 36
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A labelled textarea after the forms tutorial of the W3C. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

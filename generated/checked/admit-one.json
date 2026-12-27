@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "Your dates as a fat roll of coloured tickets on a painted wall: pull one and it tears hole by hole, first one side, then the other, swings free, falls and lands beside its link while the roll moves up",
+ "open": [
+  "On a slow computer the strip appears after about two seconds",
+  "The word on the torn ticket shows only in the link"
+ ],
+ "day": "2026-12-26"
+}

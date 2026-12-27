@@ -1,0 +1,86 @@
+{
+  "slug": "colour-picker",
+  "name": "Colour picker",
+  "library": "choices",
+  "std": "Colour picker",
+  "links": [],
+  "line": "A field for light and strength, a strip for the hue, the code to type in, and saved colours as small keys.",
+  "why": "Everything reacts at once, everything works with the keyboard, and a pipette takes any colour from the screen where the browser has one.",
+  "meantToBe": [
+    "The field shows the chosen hue from pale to deep",
+    "The code can be typed or pasted",
+    "Saved colours are one press away"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "value",
+      "label": "Colour",
+      "type": "color",
+      "default": "#2f7f73",
+      "target": "js"
+    },
+    {
+      "key": "saved",
+      "label": "Saved colours, separated by commas",
+      "type": "text",
+      "default": "#9cc5b0, #2f7f73, #28468c, #7a2430, #d9a441, #ece4d0, #35302b",
+      "target": "js"
+    },
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Glaze",
+      "target": "text"
+    },
+    {
+      "key": "tall",
+      "label": "Height of the field",
+      "type": "range",
+      "min": 90,
+      "max": 260,
+      "step": 5,
+      "default": 190,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-colour-picker__field",
+        [
+          60,
+          20
+        ]
+      ],
+      "ms": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 21,
+    "room": "20px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The slider pattern of the ARIA Authoring Practices, in two directions. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

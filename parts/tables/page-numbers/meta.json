@@ -1,0 +1,84 @@
+{
+  "slug": "page-numbers",
+  "name": "Page numbers",
+  "library": "tables",
+  "std": "Page numbers",
+  "links": [],
+  "line": "Keys for the pages, with the first and the last always in reach. The current one stays down.",
+  "why": "The row never changes its width while people go through the pages, so the key they press stays under the pointer.",
+  "meantToBe": [
+    "First, last and the neighbours of the current page are always there",
+    "The row keeps its width from the first page to the last",
+    "With little room it shrinks to back, \"7 of 24\" and on"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pages",
+      "label": "Pages",
+      "type": "range",
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "default": 24,
+      "target": "js"
+    },
+    {
+      "key": "page",
+      "label": "Current page",
+      "type": "range",
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "default": 7,
+      "target": "js"
+    },
+    {
+      "key": "ends",
+      "label": "Words on the outer keys",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "near",
+      "label": "Neighbours on each side",
+      "type": "range",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-page-numbers__key[data-to=\"8\"]"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The navigation of long lists since the first search pages. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

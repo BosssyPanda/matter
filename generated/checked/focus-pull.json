@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.7,
+ "comparedWith": [
+  "Shopify Renaissance Edition",
+  "Oryzo",
+  "ERA Residence",
+  "Teenage Engineering",
+  "Lusion"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A picture behind a real cinema lens. Whatever you point at comes into focus, the lights behind it open into big soft-edged discs, and the black ring below turns with its engraved distances. Turn the ring yourself and the sharpness walks through the picture.",
+ "open": [
+  "A picture without a depth map is treated as a floor: near below, far above",
+  "On phones a tap sets the focus, it does not follow a finger"
+ ],
+ "day": "2026-12-27"
+}

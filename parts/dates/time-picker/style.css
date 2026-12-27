@@ -1,0 +1,17 @@
+.mt-time-picker { @keys part; display: inline-grid; gap: calc(12 * var(--u)); max-width: 100%; }
+.mt-time-picker__label { @keys label; font-size: calc(17 * var(--u)); }
+.mt-time-picker__label:empty { display: none; }
+.mt-time-picker__line { display: flex; align-items: center; gap: calc(12 * var(--u)); }
+.mt-time-picker__drum { @keys window; position: relative; width: calc(136 * var(--u)); height: calc(186 * var(--u)); overflow: hidden; outline: 0; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mt-time-picker__drum::before { content: ""; position: absolute; inset: calc(56 * var(--u)) calc(9 * var(--u)); border-radius: calc(13 * var(--u)); background: rgb(255 255 255 / .055); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09); }
+.mt-time-picker__drum::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(var(--well), transparent 26%, transparent 74%, var(--well)); box-shadow: var(--sunk); pointer-events: none; }
+.mt-time-picker__drum:focus-visible::after { box-shadow: var(--sunk), 0 0 0 calc(3 * var(--u)) var(--focus); }
+.mt-time-picker__drum:focus-visible { overflow: visible; clip-path: inset(calc(-4 * var(--u)) round calc(24 * var(--u))); }
+.mt-time-picker__strip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.mt-time-picker__number { @keys number; position: absolute; left: 0; right: 0; top: 50%; height: calc(74 * var(--u)); margin-top: calc(-37 * var(--u)); display: grid; place-items: center; font-size: calc(62 * var(--u)); line-height: 1; letter-spacing: -.03em; will-change: transform; }
+.mt-time-picker__dots { display: grid; gap: calc(18 * var(--u)); }
+.mt-time-picker__dots::before, .mt-time-picker__dots::after { content: ""; width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: var(--soft); }
+.mt-time-picker__half { display: grid; gap: calc(10 * var(--u)); margin-left: calc(6 * var(--u)); }
+.mt-time-picker__half[hidden] { display: none; }
+.mt-time-picker__key { @keys key, quiet; min-width: calc(72 * var(--u)); padding: 0 calc(16 * var(--u)); }
+.mt-time-picker__key[aria-pressed="true"] { --face: var(--key); --on: var(--key-ink); }

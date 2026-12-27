@@ -1,0 +1,127 @@
+{
+  "slug": "barrier-tape",
+  "name": "Barrier tape",
+  "library": "sections",
+  "std": "Announcement bar",
+  "role": "notice",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "One important line on barrier tape across the page. Close it: it stretches, tears and whips away, and the page moves up.",
+  "why": "A notice is a strip everybody closes. This one is worth closing: the print goes wide and pale, the plastic tears with real teeth, and nothing of it stays in the way.",
+  "meantToBe": [
+    "A strip of thin, shiny plastic that hangs a little, with a twist near one end and a few real folds",
+    "The message is one readable line with a link; it is real text for readers and for the keyboard",
+    "A pointer that passes sends a wave along it",
+    "Closing: it stretches and turns pale, tears, both ends roll up and whip away, and the page closes the gap",
+    "It remembers the choice only if the site says so"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 1
+  },
+  "stage": {
+    "bg": "#26282b",
+    "ink": "#f1f0ea"
+  },
+  "settle": 1500,
+  "demoMs": 2400,
+  "fonts": [
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "Message",
+      "type": "text",
+      "default": "We are rebuilding until Monday.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Words of the link",
+      "type": "text",
+      "default": "See what stays open",
+      "target": "text"
+    },
+    {
+      "key": "film",
+      "label": "Colour of the tape",
+      "type": "color",
+      "default": "#ffd21a",
+      "target": "js"
+    },
+    {
+      "key": "stripes",
+      "label": "Striped part at each end, 0 is none",
+      "type": "range",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 12,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "sag",
+      "label": "How much it hangs",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "remember",
+      "label": "Stay closed on the next visit",
+      "type": "toggle",
+      "default": false,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        420,
+        30
+      ]
+    },
+    {
+      "hover": [
+        760,
+        44
+      ]
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-barrier-tape__close"
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Mind the notice.",
+    "text": "It is up there for a reason. Close it and it goes the way tape goes, and the page moves up as if nothing had happened.",
+    "action": "Carry on"
+  },
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: announcement bars are coloured boxes with a cross. This one is a thing with a front, a back and an end."
+  },
+  "views": {
+    "standout": "Close it: the print stretches and turns pale, the plastic tears, and both ends whip out of the picture.",
+    "pattern": null
+  }
+}

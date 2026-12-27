@@ -1,0 +1,100 @@
+{
+  "slug": "shaped-field",
+  "name": "Shaped field",
+  "library": "fields",
+  "std": "Shaped field",
+  "links": [],
+  "line": "Card numbers, phone numbers, dates and money put themselves in order while they are typed.",
+  "why": "What is missing stands there in grey, so nobody has to ask how to write it. Pasting works in any form.",
+  "meantToBe": [
+    "The digits fall into groups by themselves",
+    "The part that is still missing is grey and stays in line with the typed one",
+    "The caret stays where it was when a digit in the middle is changed"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Card number",
+      "target": "text"
+    },
+    {
+      "key": "shape",
+      "label": "What it is",
+      "type": "select",
+      "options": [
+        "card",
+        "phone",
+        "date",
+        "money"
+      ],
+      "default": "card",
+      "target": "js"
+    },
+    {
+      "key": "value",
+      "label": "Digits",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "Help under it",
+      "type": "text",
+      "default": "Sixteen digits, on the front.",
+      "target": "text"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "good",
+        "wrong",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-shaped-field__in"
+    },
+    {
+      "type": "42"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 42,
+    "values": {
+      "value": "4242424242"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The browsers have no such field of their own. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

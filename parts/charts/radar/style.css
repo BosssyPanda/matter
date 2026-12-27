@@ -1,0 +1,8 @@
+@sheet chart;
+.mt-radar { @keys part, panel; --tall: 410; width: min(calc(560 * var(--u)), 100%); }
+.mt-radar__svg [data-k="net"] { fill: none; stroke: rgb(255 255 255 / .11); stroke-width: 1; }
+.mt-radar__svg [data-k="net"][data-last] { stroke: rgb(255 255 255 / .28); fill: rgb(0 0 0 / .16); }
+.mt-radar__svg [data-k="form"] { fill: var(--c); fill-opacity: .16; stroke: var(--c); stroke-width: calc(3.4 * var(--u)); stroke-linejoin: round; }
+.mt-radar__svg [data-k="form"][data-empty] { fill: none; }
+.mt-radar__svg [data-k="corner"] { fill: var(--c); stroke: var(--well); stroke-width: calc(2.6 * var(--u)); }
+.mt-radar__svg [data-k="scale"] { fill: var(--ink); font-weight: 600; }

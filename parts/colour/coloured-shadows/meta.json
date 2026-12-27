@@ -1,0 +1,220 @@
+{
+  "slug": "coloured-shadows",
+  "name": "Coloured shadows",
+  "library": "colour",
+  "std": "Light mixer",
+  "links": [
+    "interaction",
+    "imagery"
+  ],
+  "line": "Three lamps make white on a wall. Whatever stands in the way throws blue, pink and yellow, and that is your palette.",
+  "why": "Light mixes the other way round from paint. Take one lamp away and the wall changes sides at once: the palette is not chosen, it is what is left over, so it always belongs together.",
+  "meantToBe": [
+    "All three lamps together give clean white; each shadow is the colour of the lamps that still reach it, black only where none does",
+    "Dragging a lamp or a solid moves every shadow in the right direction and size, softer the further it falls",
+    "Pressing a lamp puts it out: the wall and the eight colours below follow",
+    "White plaster solids and black stage lamps on a floor of black lacquer that mirrors the wall",
+    "Lamps and solids move with the arrow keys too"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#060607",
+    "ink": "#f4f3ef"
+  },
+  "settle": 1800,
+  "demoMs": 3000,
+  "fonts": [
+    "BBH Hegarty",
+    "Michroma"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "red",
+      "label": "Red lamp",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "target": "js"
+    },
+    {
+      "key": "green",
+      "label": "Green lamp",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "target": "js"
+    },
+    {
+      "key": "blue",
+      "label": "Blue lamp",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "target": "js"
+    },
+    {
+      "key": "spread",
+      "label": "How far the lamps stand apart",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js"
+    },
+    {
+      "key": "softness",
+      "label": "Soft edges",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 10,
+      "target": "js"
+    },
+    {
+      "key": "mark",
+      "label": "Letter that stands in the light (0 to 2)",
+      "type": "text",
+      "default": "&",
+      "target": "js"
+    },
+    {
+      "key": "page",
+      "label": "Colour of the page",
+      "type": "select",
+      "options": [
+        "Black core",
+        "White wall",
+        "Yellow shadow",
+        "Pink shadow",
+        "Light blue shadow"
+      ],
+      "default": "Black core",
+      "target": "js",
+      "sets": {
+        "White wall": {
+          "_gr": 1,
+          "_gg": 1,
+          "_gb": 1,
+          "_fr": 1,
+          "_fg": 1,
+          "_fb": 0,
+          "_ar": 1,
+          "_ag": 0,
+          "_ab": 0
+        },
+        "Yellow shadow": {
+          "_gr": 1,
+          "_gg": 1,
+          "_gb": 0,
+          "_fr": 1,
+          "_fg": 1,
+          "_fb": 1,
+          "_ar": 0,
+          "_ag": 0,
+          "_ab": 1
+        },
+        "Pink shadow": {
+          "_gr": 1,
+          "_gg": 0,
+          "_gb": 1,
+          "_fr": 1,
+          "_fg": 1,
+          "_fb": 1,
+          "_ar": 0,
+          "_ag": 0,
+          "_ab": 1
+        },
+        "Light blue shadow": {
+          "_gr": 0,
+          "_gg": 1,
+          "_gb": 1,
+          "_fr": 1,
+          "_fg": 1,
+          "_fb": 1,
+          "_ar": 1,
+          "_ag": 0,
+          "_ab": 0
+        },
+        "Black core": {
+          "_gr": 0,
+          "_gg": 0,
+          "_gb": 0,
+          "_fr": 0,
+          "_fg": 0,
+          "_fb": 1,
+          "_ar": 1,
+          "_ag": 1,
+          "_ab": 0
+        }
+      }
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-coloured-shadows__lamp:nth-of-type(5)"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "drag": [
+        ".mt-coloured-shadows__solid:nth-of-type(1)",
+        [
+          260,
+          30
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "White is a crowd.",
+    "text": "Red, green and blue make white together. Whatever stands in the way sends one of them home.",
+    "action": "Put one out"
+  },
+  "slot": false,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "color(srgb-linear calc(0.008370 * {red} * {_gr} + 0.000465 * {green} * {_gg} + 0.000465 * {blue} * {_gb} + .006) calc(0.000651 * {red} * {_gr} + 0.007347 * {green} * {_gg} + 0.001302 * {blue} * {_gb} + .006) calc(0.000233 * {red} * {_gr} + 0.001256 * {green} * {_gg} + 0.007812 * {blue} * {_gb} + .006))",
+      "--mt-surface": "color(srgb-linear calc(0.008370 * {red} * {_fr} + 0.000465 * {green} * {_fg} + 0.000465 * {blue} * {_fb} + .006) calc(0.000651 * {red} * {_fr} + 0.007347 * {green} * {_fg} + 0.001302 * {blue} * {_fb} + .006) calc(0.000233 * {red} * {_fr} + 0.001256 * {green} * {_fg} + 0.007812 * {blue} * {_fb} + .006))",
+      "--mt-accent": "color(srgb-linear calc(0.008370 * {red} * {_ar} + 0.000465 * {green} * {_ag} + 0.000465 * {blue} * {_ab} + .006) calc(0.000651 * {red} * {_ar} + 0.007347 * {green} * {_ag} + 0.001302 * {blue} * {_ab} + .006) calc(0.000233 * {red} * {_ar} + 0.001256 * {green} * {_ag} + 0.007812 * {blue} * {_ab} + .006))",
+      "--mt-ink": "oklch(from var(--mt-bg) clamp(.08, (.565 - l) * 100000, .98) 0 0)",
+      "--mt-ink-2": "oklch(from var(--mt-bg) clamp(.08, (.565 - l) * 100000, .98) 0 0)",
+      "--mt-on-accent": "oklch(from var(--mt-accent) clamp(.08, (.565 - l) * 100000, .98) 0 0)",
+      "--mt-line": "oklch(from var(--mt-bg) clamp(.08, (.565 - l) * 100000, .98) 0 0)",
+      "--mt-focus": "oklch(from var(--mt-bg) clamp(.08, (.565 - l) * 100000, .98) 0 0)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Three lights that add up to white leave exactly three light shadows and three dark ones, each the opposite of a lamp. White, yellow, pink and light blue are what two or three lamps give; red, green and blue are what one gives; black is what none gives.",
+    "feeling": "Clear, loud and playful, like a theatre before anybody comes in. Never muddy, because no paint is involved.",
+    "fits": "Festivals, theatres, schools, toys, science, anything that explains how something works."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: colour tools show wheels and sliders. This one shows why colours belong together: they are what is left of white light."
+  },
+  "views": {
+    "standout": "Press the red lamp: the white wall turns light blue at once, and every shadow with it.",
+    "pattern": null
+  }
+}

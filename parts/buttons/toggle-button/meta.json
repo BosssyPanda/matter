@@ -1,0 +1,114 @@
+{
+  "slug": "toggle-button",
+  "name": "Toggle button",
+  "library": "buttons",
+  "std": "Toggle button",
+  "links": [],
+  "line": "A key that stays down. Its lamp says whether it is on.",
+  "why": "For things that are on or off while the rest goes on: the light in the kiln, the sound, the favourites.",
+  "meantToBe": [
+    "On: the key lies lower and its lamp is lit",
+    "Off: the key stands up and its lamp is dark",
+    "The difference is seen without the colour too"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 4,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Words",
+      "type": "text",
+      "default": "Kiln light",
+      "target": "text"
+    },
+    {
+      "key": "on",
+      "label": "On",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "sign",
+      "label": "Sign",
+      "type": "select",
+      "options": [
+        "none",
+        "sun",
+        "sound",
+        "heart",
+        "star",
+        "lock",
+        "bell"
+      ],
+      "default": "none",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "plain",
+        "quiet"
+      ],
+      "default": "plain",
+      "target": "attr"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "select",
+      "options": [
+        "small",
+        "middle",
+        "large"
+      ],
+      "default": "middle",
+      "target": "attr"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-toggle-button"
+    },
+    {
+      "wait": 400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 66
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The button pattern of the ARIA Authoring Practices, with aria-pressed. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

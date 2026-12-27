@@ -7,7 +7,8 @@ import { $, $$, esc, title } from './words.js';
 import { go, settle } from './address.js';
 import { screen, was, pg, run, kindTabs, PAGE, name } from './scenes.js';
 import { full, partFiles, sheet, SHEET } from './sheet.js';
-import { MAX_TEXT, defaultsOf, srcOf, fromHash, toHash } from './values.js';
+import { defaultsOf, srcOf, fromHash, toHash } from './values.js';
+import { roomOf } from '../../lib/text-room.mjs';
 
 /** The sentence about each part, and the photographs that a part can hold: { slug, file, small, title } */
 const LINES = data.lines, PICTURES = data.pictures;
@@ -70,10 +71,21 @@ const shortNames = (controls) => {
   const l = controls.map((c) => c.label.replace(/\s*[(:,].*$/, ''));
   return new Map(controls.map((c, i) => [c.key, l.indexOf(l[i]) === l.lastIndexOf(l[i]) ? l[i] : c.label.replace(/\s*\(([^)]*)\)/, ', $1')]));
 };
+/** What a label says about the way a list is written; it shows while somebody writes. */
+const howTo = (l) => l.replace(/^[^(:,]*[(:,]?\s*/, '').replace(/^([^(]*)\)$/, '$1');
+/** A long text rests on two lines and opens over the rows below while somebody writes in it. */
+const grow = (t) => {
+  t.style.height = '0';
+  t.style.height = `${Math.min(222, t.scrollHeight + 2)}px`;
+  t.parentNode.style.setProperty('--h', t.style.height);
+};
 const rowOf = (c, x, n) => {
   const label = esc(n), k = `data-k="${c.key}"`, unit = c.unit ? ` ${esc(c.unit)}` : '';
   if (c.type === 'range') return `<label class="rng"><span>${label}</span><output>${x}${unit}</output><input type="range" ${k} min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${x}" style="--t:${(x - c.min) / (c.max - c.min)}"></label>`;
-  if (c.type === 'text') return `<label class="txt">${label}<input type="text" ${k} maxlength="${MAX_TEXT}" autocomplete="off" spellcheck="false" value="${esc(x)}"></label>`;
+  if (c.type === 'text') {
+    const long = String(c.default).length > 38, how = howTo(c.label), has = `${k} maxlength="${roomOf(c)}" autocomplete="off" spellcheck="false"${how ? ` aria-describedby="h-${c.key}"` : ''}`, more = how ? `<small id="h-${c.key}">${esc(how)}</small>` : '';
+    return `<label class="txt${long ? ' long' : ''}">${label}${long ? `<textarea ${has}>${esc(x)}</textarea>` : `<input type="text" ${has} value="${esc(x)}">`}${more}</label>`;
+  }
   if (c.type === 'toggle') return `<div class="tog"><span id="t-${c.key}">${label}</span><button type="button" role="switch" aria-labelledby="t-${c.key}" aria-checked="${!!x}" ${k}><b>Off</b><b>On</b></button></div>`;
   if (c.type !== 'select') return '';
   if (c.options.length > 5 || c.options.join('').length + c.options.length * 3 > 40) return `<label class="sel">${label}<select ${k}>${c.options.map((o) => `<option${String(o) === String(x) ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
@@ -112,6 +124,9 @@ const settings = (form, f, most, v) => {
   show(open);
   changed();
   form.onsubmit = (e) => e.preventDefault();
+  form.addEventListener('focusin', ({ target: t }) => { if (t.matches('textarea')) grow(t); });
+  form.addEventListener('focusout', ({ target: t }) => { if (t.matches('textarea')) { t.style.height = ''; t.scrollTop = 0; } });
+  form.onkeydown = (e) => { if (e.key === 'Enter' && e.target.matches('textarea')) e.preventDefault(); };
   form.oninput = ({ target: t }) => {
     const c = by.get(t.dataset.k);
     if (!c) return;
@@ -119,6 +134,7 @@ const settings = (form, f, most, v) => {
       t.style.setProperty('--t', (t.value - c.min) / (c.max - c.min));
       t.previousElementSibling.textContent = `${t.value}${c.unit ? ` ${c.unit}` : ''}`;
     } else if (c.type === 'color') t.nextElementSibling.style.setProperty('--c', t.value);
+    if (t.matches('textarea')) grow(t);
     set(c.key, c.type === 'range' ? Number(t.value) : t.value);
   };
   form.onclick = (e) => {

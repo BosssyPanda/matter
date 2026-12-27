@@ -1,0 +1,90 @@
+{
+  "slug": "flow",
+  "name": "Flow",
+  "library": "charts",
+  "std": "Flow",
+  "links": [],
+  "line": "How many come in, how many stay, and where the others drop out: a broad ribbon that gets narrower and loses strands on its way.",
+  "why": "The step where most people leave is the one worth repairing.",
+  "meantToBe": [
+    "Those who leave turn away downward, with a number",
+    "The share always says of what: of all, or of the step before",
+    "The largest loss is the yellow one"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "From the door to the parcel",
+      "target": "text"
+    },
+    {
+      "key": "steps",
+      "label": "Steps: name and number; …",
+      "type": "text",
+      "default": "Came in 1200; Looked at a piece 846; Put it in the basket 312; Paid 214",
+      "target": "js"
+    },
+    {
+      "key": "of",
+      "label": "Share of",
+      "type": "select",
+      "options": [
+        "Everybody",
+        "The step before"
+      ],
+      "default": "Everybody",
+      "target": "js"
+    },
+    {
+      "key": "left",
+      "label": "Word for those who left",
+      "type": "text",
+      "default": "left",
+      "target": "js"
+    },
+    {
+      "key": "bend",
+      "label": "How soft the ribbon bends",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-flow__view"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "room": "24px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A river that loses its arms before the sea. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

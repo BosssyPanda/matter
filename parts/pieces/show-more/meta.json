@@ -1,0 +1,82 @@
+{
+  "slug": "show-more",
+  "name": "Show more",
+  "library": "pieces",
+  "std": "Show more",
+  "links": [],
+  "line": "A long text shows its first lines and gets dark where it goes on. One key opens the rest, right where it is.",
+  "why": "The page stays short, and whoever wants to read on stays in place.",
+  "meantToBe": [
+    "No key when the whole text fits",
+    "The reader keeps their place when it closes",
+    "Screen readers get the whole text from the start"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "Text",
+      "type": "text",
+      "default": "The two handles are pulled from one piece of clay and set on while the body is leather hard. They carry the weight, so they start low and end just under the rim. After the first firing the vase gets two thin coats of celadon. The second one only goes on when the first is dry to the touch, otherwise the glaze creeps back at the corners. It stands in the upper half of kiln two, where the heat is even.",
+      "target": "text"
+    },
+    {
+      "key": "lines",
+      "label": "Lines at first",
+      "type": "range",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "more",
+      "label": "Key to open",
+      "type": "text",
+      "default": "Read on",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-show-more__key"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27,
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A folded letter. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

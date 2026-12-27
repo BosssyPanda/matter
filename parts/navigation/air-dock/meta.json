@@ -1,0 +1,171 @@
+{
+  "slug": "air-dock",
+  "name": "Pumped up",
+  "library": "navigation",
+  "std": "Dock",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A row of flat vinyl cushions that fill with air as the pointer comes near, push their neighbours aside and sigh out again when you leave.",
+  "why": "A menu that is an object, not a strip: the seams pull in, the wrinkles run out, the windows in the vinyl bend and the signs printed on it stretch as the air comes in.",
+  "meantToBe": [
+    "Real glossy vinyl: welded seams as fine double lines all round, a valve on every cushion, two soft windows reflected and bent by the shape, a coloured shadow where a full one stands",
+    "Flat cushions lie with soft wrinkles that run from the corners and the seams; the full one bulges, the seams pull in, the wrinkles are gone and the highlight is sharp and bent",
+    "Near the pointer the cushions fill, the nearest most; neighbours are pushed aside and pressed, and nothing ever passes through anything else",
+    "Letting go: the air leaves slowly, the valve flutters once and the wrinkles come back; a press dents the cushion for a moment and opens the link",
+    "Names and signs are printed on the vinyl at 14 px or more and stretch with it; every cushion is a link, the one with focus is full and carries a visible ring",
+    "Worn on a stranger's page it fits in a row 64 to 132 px high, wears the page's colours and names and stays readable"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#0B3137",
+    "ink": "#f4f1e8"
+  },
+  "settle": 1800,
+  "demoMs": 3600,
+  "fonts": [
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name of the site, on the first cushion (empty: none)",
+      "type": "text",
+      "default": "Matter",
+      "target": "js"
+    },
+    {
+      "key": "links",
+      "label": "Links, up to six, separated by commas; Name or Name:sign (house, bag, envelope, star, camera, sun, arrow, heart, pin, user, search, chat, book, plus)",
+      "type": "text",
+      "default": "Shop:bag, Letters:envelope, Stars:star, Photos:camera",
+      "target": "js"
+    },
+    {
+      "key": "current",
+      "label": "Page you are on, counted from the left, full of air (0: none)",
+      "type": "range",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 2,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "vinyl",
+      "label": "Vinyl",
+      "type": "select",
+      "options": [
+        "Coral and lemon",
+        "Sorbet",
+        "Harbour",
+        "Dusk"
+      ],
+      "default": "Coral and lemon",
+      "target": "js"
+    },
+    {
+      "key": "floor",
+      "label": "Ground",
+      "type": "color",
+      "default": "#0B3137"
+    },
+    {
+      "key": "firm",
+      "label": "Firmness, soft and wrinkled to taut",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "full",
+      "label": "Size of the full cushion",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "height",
+      "label": "Height of the row",
+      "type": "range",
+      "min": 56,
+      "max": 400,
+      "step": 2,
+      "default": 400,
+      "unit": "px"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        330,
+        190
+      ]
+    },
+    {
+      "wait": 420
+    },
+    {
+      "hover": [
+        560,
+        190
+      ]
+    },
+    {
+      "wait": 420
+    },
+    {
+      "hover": [
+        790,
+        200
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "hover": [
+        520,
+        20
+      ]
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "height": 120,
+    "current": 1
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: dock menus magnify flat icons. None is made of something that holds air, so nothing bulges, presses its neighbours or sighs out again."
+  },
+  "views": {
+    "standout": "The cushions are lit as vinyl, not painted: two windows bend across every bulge, the seams pull in as the air comes, and a full one throws coloured light through its skin.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Press the menu, it gives.",
+    "text": "Five cushions, one full of air. Come near and the rest fill up; leave and they sigh. Nothing here is under warranty.",
+    "action": "Take a seat"
+  }
+}

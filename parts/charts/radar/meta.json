@@ -1,0 +1,90 @@
+{
+  "slug": "radar",
+  "name": "Radar",
+  "library": "charts",
+  "std": "Radar",
+  "links": [],
+  "line": "Several scales at once: each thing draws its own shape on a round display, and you see at a glance where it is strong.",
+  "why": "Two things that are good at different things cannot be compared with one bar.",
+  "meantToBe": [
+    "Three to eight scales, all with the same end",
+    "Each shape has a lamp key to switch it off",
+    "Point at a corner and it says what each one has"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Two clays",
+      "target": "text"
+    },
+    {
+      "key": "values",
+      "label": "Scales; thing: values; …",
+      "type": "text",
+      "default": "Strength, Weight, Whiteness, Price, Ease, Heat; Stoneware: 9, 7, 3, 8, 8, 6; Porcelain: 6, 4, 10, 4, 3, 9",
+      "target": "js"
+    },
+    {
+      "key": "most",
+      "label": "The end of each scale",
+      "type": "range",
+      "min": 5,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "target": "js"
+    },
+    {
+      "key": "net",
+      "label": "Net",
+      "type": "select",
+      "options": [
+        "Straight",
+        "Round"
+      ],
+      "default": "Straight",
+      "target": "js"
+    },
+    {
+      "key": "filled",
+      "label": "Filled",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-radar__view"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 23,
+    "room": "26px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The round screen in a tower at an airfield. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

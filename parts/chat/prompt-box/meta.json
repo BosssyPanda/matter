@@ -1,0 +1,95 @@
+{
+  "slug": "prompt-box",
+  "name": "Prompt box",
+  "library": "chat",
+  "std": "Prompt box",
+  "links": [],
+  "line": "The place where people write to an assistant: it grows with the text, takes files, and the yellow key sends or stops.",
+  "why": "Everything in a chat begins here, so nothing in it may be in the way.",
+  "meantToBe": [
+    "Enter sends, Shift and Enter makes a new line, also while writing Japanese",
+    "Files can be dropped, pasted or picked",
+    "While it answers, the same key stops it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "hint",
+      "label": "Words while it is empty",
+      "type": "text",
+      "default": "Ask about a glaze, a kiln or an order",
+      "target": "js"
+    },
+    {
+      "key": "text",
+      "label": "Text already inside",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "tools",
+      "label": "Switches: name (on), …",
+      "type": "text",
+      "default": "Glaze book (on), Search the web",
+      "target": "js"
+    },
+    {
+      "key": "files",
+      "label": "Takes files",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "busy",
+      "label": "It is answering",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-prompt-box__in"
+    },
+    {
+      "type": " It was fired on Friday, in kiln two."
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-prompt-box__send"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27,
+    "room": "30px",
+    "values": {
+      "text": "Why does my celadon run at the foot?"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The message tray of a telegraph office. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

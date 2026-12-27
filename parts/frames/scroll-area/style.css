@@ -1,0 +1,18 @@
+.mt-scroll-area { @keys part, window; position: relative; width: min(calc(470 * var(--u)), 100%); overflow: hidden; }
+.mt-scroll-area__view { height: calc(var(--rows, 7) * 58 * var(--u) + 18 * var(--u)); overflow: hidden auto; overscroll-behavior: contain; padding: 0 calc(46 * var(--u)) 0 calc(22 * var(--u)); border-radius: inherit; outline: 0; scrollbar-width: none; }
+.mt-scroll-area__view::-webkit-scrollbar { display: none; }
+.mt-scroll-area__view:focus-visible { box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--focus); }
+.mt-scroll-area__list { margin: 0; padding: calc(4 * var(--u)) 0; list-style: none; }
+.mt-scroll-area__list li { display: flex; align-items: center; justify-content: space-between; gap: calc(16 * var(--u)); min-height: calc(58 * var(--u)); padding: calc(8 * var(--u)) 0; }
+.mt-scroll-area__list li + li { border-top: 1px solid rgb(255 255 255 / .08); }
+.mt-scroll-area__list b { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.mt-scroll-area__list span { flex: none; max-width: 45%; color: var(--soft); overflow-wrap: anywhere; }
+.mt-scroll-area__edge { position: absolute; left: 0; right: 0; height: calc(64 * var(--u)); pointer-events: none; opacity: calc(var(--more, 0) * var(--shade, .7)); }
+.mt-scroll-area__edge[data-edge="top"] { top: 0; background: linear-gradient(180deg, #000, transparent); }
+.mt-scroll-area__edge[data-edge="bottom"] { bottom: 0; background: linear-gradient(0deg, #000, transparent); }
+.mt-scroll-area__rail { @keys slot; position: absolute; top: calc(12 * var(--u)); right: calc(10 * var(--u)); bottom: calc(12 * var(--u)); width: calc(18 * var(--u)); border-radius: calc(9 * var(--u)); cursor: pointer; touch-action: none; }
+.mt-scroll-area__rail[hidden] { display: none; }
+.mt-scroll-area__runner { position: absolute; left: calc(3 * var(--u)); right: calc(3 * var(--u)); top: 0; height: calc(60 * var(--u)); border-radius: calc(6 * var(--u)); --tone: var(--key); background: repeating-linear-gradient(180deg, transparent 0 calc(3 * var(--u)), rgb(0 0 0 / .34) calc(3 * var(--u)) calc(4.4 * var(--u)), rgb(255 255 255 / .4) calc(4.4 * var(--u)) calc(5.6 * var(--u))) 50% 50% / calc(7 * var(--u)) calc(17 * var(--u)) no-repeat, linear-gradient(90deg, color-mix(in oklab, var(--tone) 88%, #fff), color-mix(in oklab, var(--tone) 84%, #000)); box-shadow: 0 0 0 calc(1.5 * var(--u)) #0c0c0d, inset 0 1px rgb(255 255 255 / .5), calc(1 * var(--u)) calc(3 * var(--u)) calc(5 * var(--u)) rgb(0 0 0 / .5); cursor: grab; will-change: transform; }
+.mt-scroll-area__runner[data-tone="Yellow"] { --tone: var(--strong); }
+.mt-scroll-area__runner[data-tone="Grey"] { --tone: #77787d; }
+.mt-scroll-area__runner[data-held] { cursor: grabbing; filter: brightness(1.06); }

@@ -1,0 +1,86 @@
+{
+  "slug": "thinking-steps",
+  "name": "Thinking steps",
+  "library": "chat",
+  "std": "Thinking steps",
+  "links": [],
+  "line": "What the assistant is doing right now, in one line with a lamp. Press it and every step stands there with its time.",
+  "why": "Waiting is easier when you see that something happens, and what.",
+  "meantToBe": [
+    "One line as long as it works, closed again when it is done",
+    "Done, now and later: three lamps, and words for those who cannot see them",
+    "It never opens or closes against your will"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "steps",
+      "label": "Steps: name and seconds, …",
+      "type": "text",
+      "default": "Read the question 2, Looked into the glaze book 5, Compared three firings 4, Wrote the answer 3",
+      "target": "js"
+    },
+    {
+      "key": "now",
+      "label": "It is at step",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "All steps to be seen",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "time",
+      "label": "Times",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-thinking-steps__head"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-thinking-steps__head"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 28,
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The step lamps of a washing machine. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  },
+  "continuous": true
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "code-block",
+  "name": "Code block",
+  "library": "pieces",
+  "std": "Code block",
+  "links": [],
+  "line": "Code in a dark window: coloured, with line numbers, marked lines and a key that copies it. Several files stand behind each other.",
+  "why": "Whoever wants to use code has to read it quickly and take it with one press.",
+  "meantToBe": [
+    "What is copied is the code alone, without numbers",
+    "Marked lines carry a bar, not only a colour",
+    "Long lines scroll inside, the page does not"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "files",
+      "label": "Files: name: code (new line: \\n) ;; next file",
+      "type": "text",
+      "default": "ready.js: import { kiln } from './kiln.js';\\n\\n// A kiln may be opened below 80 °C.\\nexport function ready(order) {\\n  const heat = kiln.now(order.kiln);\\n  return heat < 80 && order.glazed;\\n} ;; shelf.css: .shelf {\\n  display: grid;\\n  gap: 12px;\\n  background: #262626;\\n} ;; order.html: <a class=\"order\" href=\"/orders/1036\">\\n  Vase with two handles\\n</a>",
+      "target": "js"
+    },
+    {
+      "key": "marked",
+      "label": "Marked lines",
+      "type": "text",
+      "default": "5-6",
+      "target": "js"
+    },
+    {
+      "key": "numbers",
+      "label": "Line numbers",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "tall",
+      "label": "Lines shown at most",
+      "type": "range",
+      "min": 4,
+      "max": 30,
+      "step": 1,
+      "default": 14,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-code-block__copy"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26,
+    "room": "36px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The screen of a typesetting machine. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

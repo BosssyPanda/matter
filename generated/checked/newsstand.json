@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "Every article hangs as its own magazine cover on a kiosk wall; point at one and it comes forward, swings on its clip and shows its whole picture.",
+ "open": [],
+ "day": "2026-12-26"
+}

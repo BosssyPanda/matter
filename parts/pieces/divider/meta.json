@@ -1,0 +1,93 @@
+{
+  "slug": "divider",
+  "name": "Divider",
+  "library": "pieces",
+  "std": "Divider",
+  "links": [],
+  "line": "A milled groove between two things. It may carry a word, stand upright or be held by two screws.",
+  "why": "What does not belong together gets a clear border, without another box.",
+  "meantToBe": [
+    "A line without a word is silent for screen readers",
+    "With a word it is a real border with a name",
+    "It takes the room it is given, across or upright"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "word",
+      "label": "Word on it",
+      "type": "text",
+      "default": "Finished yesterday",
+      "target": "text"
+    },
+    {
+      "key": "place",
+      "label": "The word stands",
+      "type": "select",
+      "options": [
+        "In the middle",
+        "At the start"
+      ],
+      "default": "In the middle",
+      "target": "js"
+    },
+    {
+      "key": "way",
+      "label": "The line runs",
+      "type": "select",
+      "options": [
+        "Across",
+        "Upright"
+      ],
+      "default": "Across",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "Groove",
+        "Ridge",
+        "Screws",
+        "Holes"
+      ],
+      "default": "Groove",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-divider"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 42,
+    "room": "40px",
+    "values": {
+      "kind": "Screws"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The joint between two sheets of metal. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

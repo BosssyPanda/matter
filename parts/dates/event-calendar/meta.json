@@ -1,0 +1,115 @@
+{
+  "slug": "event-calendar",
+  "name": "Event calendar",
+  "library": "dates",
+  "std": "Event calendar",
+  "links": [],
+  "line": "Day, week and month with entries as keys. Take one and move it, pull its lower edge to make it longer.",
+  "why": "The plan is changed where it is read. Every move snaps to a quarter of an hour, and entries at the same time share the width.",
+  "meantToBe": [
+    "Entries are keys that can be moved to another hour or another day",
+    "A yellow line shows the time it is now",
+    "The same entries stand in the day, the week and the month"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "view",
+      "label": "View",
+      "type": "select",
+      "options": [
+        "day",
+        "week",
+        "month"
+      ],
+      "default": "week",
+      "target": "js"
+    },
+    {
+      "key": "day",
+      "label": "Shown day",
+      "type": "text",
+      "default": "2027-01-12",
+      "target": "js"
+    },
+    {
+      "key": "entries",
+      "label": "Entries: \"day from-to words / who / colour\", separated by commas",
+      "type": "text",
+      "default": "2027-01-11 08:00-10:00 Clay arrives / Dan / grey, 2027-01-11 13:00-16:00 Bowls 1030 / Ada, 2027-01-12 09:00-12:00 Glaze day / Bo / yellow, 2027-01-12 13:00-15:00 Vase 1036 / Edda, 2027-01-13 08:00-13:00 First firing / Cleo / yellow, 2027-01-13 10:00-12:00 Pack 1041 / Dan / grey, 2027-01-14 09:00-11:30 Mugs 1044 / Ada, 2027-01-14 14:00-16:30 Open wheel / Hana / grey, 2027-01-15 08:00-14:00 Second firing / Cleo / yellow, 2027-01-15 14:30-16:00 Orders leave / Gus, 2027-01-19 09:00-11:00 Glaze day / Bo / yellow, 2027-01-21 10:00-12:00 Teapot 1045 / Edda, 2027-01-26 17:00-18:00 Open evening / Hana",
+      "target": "js"
+    },
+    {
+      "key": "from",
+      "label": "First hour",
+      "type": "range",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8,
+      "target": "js"
+    },
+    {
+      "key": "to",
+      "label": "Last hour",
+      "type": "range",
+      "min": 13,
+      "max": 24,
+      "step": 1,
+      "default": 17,
+      "target": "js"
+    },
+    {
+      "key": "now",
+      "label": "Time it is now, empty for the real one",
+      "type": "text",
+      "default": "2027-01-12 11:20",
+      "target": "js"
+    },
+    {
+      "key": "sunday",
+      "label": "Week starts on Sunday",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-event-calendar__entry",
+        [
+          0,
+          60
+        ]
+      ],
+      "ms": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 18,
+    "room": "22px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The calendars of every office, without their clutter. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

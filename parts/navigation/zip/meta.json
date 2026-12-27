@@ -1,0 +1,53 @@
+{
+  "slug": "zip",
+  "name": "Zip",
+  "library": "navigation",
+  "std": "Reading progress",
+  "links": ["interaction", "materials"],
+  "line": "The bar on top of the page is a zip. As you read, the slider runs along and the teeth lock one by one behind it.",
+  "why": "Reading progress you can take hold of. Teeth lock exactly at the slider, the cloth edges are drawn together, the leather pull swings, and dragging the slider scrolls the page.",
+  "meantToBe": [
+    "Two lengths of twill cotton, one above and one below, each with a stitched seam in the thread of the other colour, and woven tape between cloth and teeth",
+    "Brass teeth are castings (foot, neck, head with a bump and a hollow): locked into one chain left of the slider, open to the right, the two rows bending away from each other so that the striped lining shows behind them",
+    "The steel slider sits exactly where the chain starts and the leather pull (one rivet, stitched edge) hangs from it by its own weight",
+    "Reading on, or dragging the slider, closes the teeth one by one at the slider with a tiny jump each; the slider starts slowly and stops without overshoot; the pull swings back when it stops; backwards it opens the same way",
+    "It is a real slider: arrow keys, Page up and down, Home and End work, and a screen reader says Reading progress, 40 percent",
+    "On a page that scrolls it follows the page and dragging it scrolls the page; alone it runs by drag, wheel and keys and rests at 46 percent closed"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 3 },
+  "stage": { "bg": "#1a1c1b", "ink": "#efe9dc" },
+  "settle": 1200,
+  "demoMs": 1400,
+  "fonts": ["Reddit Sans Condensed"],
+  "deps": {},
+  "controls": [
+    { "key": "upper", "label": "Upper cloth", "type": "color", "default": "#EE6A1F" },
+    { "key": "lower", "label": "Lower cloth", "type": "color", "default": "#131C33" },
+    { "key": "metal", "label": "Metal of teeth, slider and rivet", "type": "select", "options": ["Brass", "Steel", "Black"], "default": "Brass", "target": "attr" },
+    { "key": "leather", "label": "Leather of the pull", "type": "color", "default": "#A4551F" },
+    { "key": "closed", "label": "Closed at the start, in percent (on a page that scrolls the page decides)", "type": "range", "min": 0, "max": 100, "step": 1, "default": 46, "unit": "%", "target": "js", "acts": "motion" },
+    { "key": "height", "label": "Height of the strip", "type": "range", "min": 56, "max": 236, "step": 2, "default": 232, "unit": "px" },
+    { "key": "title", "label": "Name sewn on at the left (from 96 px tall, empty: none)", "type": "text", "default": "", "target": "js" },
+    { "key": "links", "label": "Chapters sewn on the upper cloth, separated by commas (from 96 px tall; each sits at its share of the page)", "type": "text", "default": "", "target": "js" }
+  ],
+  "demo": [{ "drag": [".mt-zip__slider", [340, 0]], "ms": 900 }],
+  "slot": false,
+  "page": null,
+  "worn": { "height": 132 },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: reading progress is always a thin coloured bar. This one is an object you can take hold of, with teeth that close behind the slider."
+  },
+  "views": {
+    "standout": "A real zip as the progress bar: brass castings lock one by one at a steel slider while the cloth edges are drawn together.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Read on. It closes up.",
+    "text": "The slider runs along as you read, and the teeth lock behind it. Take hold of the pull to open the whole thing again.",
+    "action": "Keep reading",
+    "height": 132
+  }
+}

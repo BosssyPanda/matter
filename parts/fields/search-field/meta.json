@@ -1,0 +1,86 @@
+{
+  "slug": "search-field",
+  "name": "Search field",
+  "library": "fields",
+  "std": "Search field",
+  "links": [],
+  "line": "Type a few letters and the answers stand under the field, with the letters that match in yellow.",
+  "why": "Quick to reach with one key, easy to clear, and the arrow keys walk through the answers without leaving the field.",
+  "meantToBe": [
+    "A well with a sign at the start and a key to clear it at the end",
+    "The letters that match are yellow",
+    "When nothing fits, the list says so"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "hint",
+      "label": "In the field while it is empty",
+      "type": "text",
+      "default": "Find an order",
+      "target": "js"
+    },
+    {
+      "key": "things",
+      "label": "What can be found: \"Name / more\", separated by commas",
+      "type": "text",
+      "default": "Tall vase, blue / 1042, Vase with two handles / 1036, Small vase, white / 1031, Six bowls / 1041, Teapot / 1040, Forty wall tiles / 1039, Two mugs / 1038",
+      "target": "js"
+    },
+    {
+      "key": "value",
+      "label": "What it says",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "quick",
+      "label": "Quick key, empty for none",
+      "type": "text",
+      "default": "/",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-search-field__in"
+    },
+    {
+      "type": "bow"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 31,
+    "at": "start center",
+    "room": "72px 56px 40px",
+    "values": {
+      "value": "vase"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The combobox pattern of the ARIA Authoring Practices, with a list. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.2,
+ "comparedWith": [
+  "Igloo",
+  "Oryzo",
+  "Shopify Renaissance Edition",
+  "Why Zero",
+  "Lusion"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A hit sends a ring of glass with a steep bright front and a dark trough through the real page: letters, pictures and buttons bend, several rings cross, and the page lies untouched again",
+ "open": [
+  "Turned or filtered things and video canvases are not bent, only lit",
+  "Letter widths between the normal steps are bent as the nearest one"
+ ],
+ "day": "2026-12-26"
+}

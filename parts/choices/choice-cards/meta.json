@@ -1,0 +1,85 @@
+{
+  "slug": "choice-cards",
+  "name": "Choice cards",
+  "library": "choices",
+  "std": "Choice cards",
+  "links": [],
+  "line": "Big keys to pick from, each with a drawn sign, a name, a line of text and a price.",
+  "why": "For the choices that matter: size, plan, way of delivery. The whole card is the key, so nobody has to aim.",
+  "meantToBe": [
+    "The whole card can be pressed and stays down",
+    "The picked card turns ivory and its lamp lights up",
+    "They stand side by side, and one under the other when it gets narrow"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "What shall we make?",
+      "target": "text"
+    },
+    {
+      "key": "items",
+      "label": "Cards: \"Name / text / price / sign\", separated by commas",
+      "type": "text",
+      "default": "Tall vase / holds three long stems / $64 / vase, Fruit bowl / for six apples / $48 / bowl, Two mugs / with a rest for the thumb / $36 / cup",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Picked one, or the first of several",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "many",
+      "label": "Several at once",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "signs",
+      "label": "With signs",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-choice-cards__card:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The radio buttons of the browser. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

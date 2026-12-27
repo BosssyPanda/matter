@@ -1,0 +1,92 @@
+.mt-paper-plane {
+  --ground: var(--mt-surface, var(--sky, #173FB5));
+  --hit: var(--mt-accent, var(--edge, #E5311D));
+  --on-hit: var(--mt-on-accent, var(--on-hit-auto, #FFFFFF));
+  --paper: #FFFFFF;
+  --pen: #15171C;
+  --pen-soft: #4B4F59;
+  --holder: #6B6F79;
+  --error: #B3140F;
+  --focus: var(--mt-focus, #15171C);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: clip;
+  isolation: isolate;
+  container-type: inline-size;
+  background: var(--ground);
+  color: var(--thanks-ink, #fff);
+  font-family: var(--mt-text, "Familjen Grotesk"), sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-paper-plane__sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.mt-paper-plane__sky.is-in { animation: mt-paper-plane-fade 150ms linear both; }
+
+/* ---------------------------------------------------------------- the sheet: real text on a sheet that WebGL draws underneath */
+.mt-paper-plane__sheet { position: absolute; z-index: 2; margin: 0; padding: 0; transform-origin: 50% 50%; box-sizing: border-box; }
+.mt-paper-plane__sheet > * { position: absolute; margin: 0; padding: 0; box-sizing: border-box; }
+.mt-paper-plane__sheet.is-in { animation: mt-paper-plane-fade 150ms linear both; }
+.mt-paper-plane__title {
+  font-family: var(--mt-display, "Familjen Grotesk"), sans-serif; font-weight: var(--mt-display-weight, 700);
+  letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--pen); font-kerning: normal;
+}
+.mt-paper-plane__lede { font-family: var(--mt-text, "Familjen Grotesk"), sans-serif; font-weight: 500; letter-spacing: 0; white-space: nowrap; color: var(--pen-soft); }
+.mt-paper-plane__label { font-family: var(--mt-text, "Familjen Grotesk"), sans-serif; font-weight: 600; letter-spacing: 0; white-space: nowrap; color: var(--pen); }
+.mt-paper-plane__field {
+  appearance: none; -webkit-appearance: none; border: 0; border-bottom: 2px solid var(--pen); border-radius: 0; background: transparent;
+  color: var(--pen); caret-color: var(--hit); font-family: inherit; font-weight: 500; letter-spacing: 0; line-height: normal; outline: none; box-shadow: none;
+}
+.mt-paper-plane__field::placeholder { color: var(--holder); opacity: 1; }
+.mt-paper-plane__field:focus { border-bottom-color: var(--hit); }
+.mt-paper-plane__field[aria-invalid="true"] { border-bottom-color: var(--error); }
+.mt-paper-plane__field:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+.mt-paper-plane__err { font-family: var(--mt-text, "Familjen Grotesk"), sans-serif; font-weight: 600; letter-spacing: 0; color: var(--error); }
+.mt-paper-plane__send {
+  display: flex; align-items: center; justify-content: center; border: 0; border-radius: 3px; background: var(--hit); color: var(--on-hit);
+  font-family: var(--mt-text, "Familjen Grotesk"), sans-serif; font-weight: 700; letter-spacing: 0; line-height: normal; cursor: pointer; -webkit-appearance: none; appearance: none;
+  transition: background-color 120ms var(--ease);
+}
+.mt-paper-plane__send:hover { background: color-mix(in srgb, var(--hit) 86%, #000); }
+.mt-paper-plane__send:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.mt-paper-plane__sendtext { white-space: nowrap; }
+/* the words, the line and the button are printed on the sheet by WebGL (so that they follow its facets); the real ones lie on top, transparent, and are the ones that are used */
+.mt-paper-plane[data-gl="on"] .mt-paper-plane__title, .mt-paper-plane[data-gl="on"] .mt-paper-plane__lede, .mt-paper-plane[data-gl="on"] .mt-paper-plane__label { color: transparent; }
+.mt-paper-plane[data-gl="on"] .mt-paper-plane__field { color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--pen); border-bottom-color: transparent; }
+.mt-paper-plane[data-gl="on"] .mt-paper-plane__field::placeholder { color: transparent; opacity: 0; }
+.mt-paper-plane[data-gl="on"] .mt-paper-plane__field:-webkit-autofill { -webkit-text-fill-color: transparent; transition: background-color 99999s; }
+.mt-paper-plane[data-gl="on"] .mt-paper-plane__send { background: transparent; color: transparent; }
+.mt-paper-plane[data-gl="on"] .mt-paper-plane__send:hover { background: rgba(0, 0, 0, .12); }
+.mt-paper-plane[data-gl="on"] .mt-paper-plane__send:active { background: rgba(0, 0, 0, .22); }
+.mt-paper-plane[data-gl="on"] ::selection { color: transparent; background: rgba(23, 63, 181, .28); }
+/* without WebGL the sheet is drawn by CSS */
+.mt-paper-plane[data-gl="off"] .mt-paper-plane__sheet { background: var(--paper); box-shadow: 10px 10px 0 rgba(8, 20, 70, .5); }
+
+/* ---------------------------------------------------------------- afterwards: the thank-you stands where the sheet lay */
+.mt-paper-plane__thanks {
+  position: absolute; z-index: 2; margin: 0; padding: 0; display: grid; justify-items: center; gap: 14px; text-align: center;
+  color: var(--thanks-ink, #fff); transform: translateY(-50%); animation: mt-paper-plane-rise 520ms var(--ease) both;
+}
+.mt-paper-plane__thanks[hidden] { display: none; }
+.mt-paper-plane__thanks.is-quiet { animation: none; }
+.mt-paper-plane__thankstitle {
+  margin: 0; font-family: var(--mt-display, "Familjen Grotesk"), sans-serif; font-weight: var(--mt-display-weight, 700); letter-spacing: 0; text-transform: none; line-height: .98;
+  text-wrap: balance; overflow-wrap: anywhere; max-width: 100%; outline: none;
+}
+.mt-paper-plane__honest { margin: 10px 0 0; font-size: 16px; line-height: 1.35; font-weight: 600; max-width: 30em; }
+.mt-paper-plane__again {
+  min-height: 46px; padding: 0 24px; border: 2px solid currentColor; border-radius: 3px; background: transparent; color: inherit; cursor: pointer;
+  font-family: var(--mt-text, "Familjen Grotesk"), sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0; margin-top: 6px;
+  transition: background-color 120ms var(--ease), color 120ms var(--ease);
+}
+.mt-paper-plane__again:hover { background: var(--thanks-ink, #fff); color: var(--ground); }
+.mt-paper-plane__again:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.mt-paper-plane__live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes mt-paper-plane-rise { from { opacity: 0; transform: translateY(calc(-50% + 18px)); } to { opacity: 1; transform: translateY(-50%); } }
+@keyframes mt-paper-plane-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .mt-paper-plane__thanks { animation: mt-paper-plane-fade 150ms linear both; }
+  .mt-paper-plane__send, .mt-paper-plane__again { transition: none; }
+}

@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.2,
+ "comparedWith": [
+  "Shopify Renaissance Edition",
+  "Oryzo",
+  "ERA Residence",
+  "Teenage Engineering",
+  "Lusion"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "An endless wall of domed, glazed tiles with pictures fired into them; every tile mirrors the window its own way, a throw glides to rest on a picture, a press turns the tiles over until it fills the wall",
+ "open": [
+  "In a very low, wide box the tiles are small",
+  "The gloss setting changes little"
+ ],
+ "day": "2026-12-26"
+}

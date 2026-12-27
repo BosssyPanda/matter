@@ -1,0 +1,58 @@
+{
+  "slug": "heat-touch",
+  "name": "Heat touch",
+  "library": "effects",
+  "std": "Warm touch",
+  "links": ["interaction", "materials"],
+  "line": "A picture under heat-sensitive paint. Where a hand lingers it warms up, turns clear and shows the picture, then cools and closes.",
+  "why": "The colour depends on the temperature alone. So the bands come in the right order while the wall warms up, and go back in the same order while it cools from the edges inwards.",
+  "meantToBe": [
+    "Warmth builds up with time under the pointer and spreads softly into the wall; a quick pass leaves only a trace",
+    "The paint goes from black through petrol and amber until it is clear, with sharp borders, and the same way back",
+    "It cools from the edges inwards",
+    "A press leaves a thumb: only the ridges of the skin touched the wall, so the ridges are clear and the grooves are not",
+    "At rest there is the print of a hand that was here a moment ago; it fades while you warm another place and comes back when you leave",
+    "With the keyboard: hold Enter and the middle warms up, the arrow keys move the warm spot"
+  ],
+  "fit": "fill",
+  "size": { "w": 8, "h": 7 },
+  "stage": { "bg": "#0a1517", "ink": "#f5dfbd" },
+  "settle": 1800,
+  "demoMs": 3000,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    { "key": "image", "label": "Picture", "type": "image", "default": { "src": "/assets/pictures/dahlia.webp", "alt": "A single huge coral and crimson dahlia seen close up." }, "target": "image" },
+    { "key": "paint", "label": "Cold paint", "type": "color", "default": "#101316", "target": "js" },
+    { "key": "cool", "label": "First band, lukewarm", "type": "color", "default": "#12746b", "target": "js" },
+    { "key": "warm", "label": "Last band before it clears", "type": "color", "default": "#e8961f", "target": "js" },
+    { "key": "size", "label": "Size of the hand, 0 is none", "type": "range", "min": 0, "max": 150, "step": 1, "default": 100, "unit": "%", "target": "js" },
+    { "key": "stay", "label": "How long it stays warm", "type": "range", "min": 1, "max": 14, "step": 0.5, "default": 4, "unit": "s", "target": "js", "acts": "motion" },
+    { "key": "amount", "label": "Amount", "type": "range", "min": 0, "max": 100, "step": 1, "default": 100, "unit": "%", "target": "js" }
+  ],
+  "demo": [
+    { "hover": [180, 470] },
+    { "hover": [330, 540] },
+    { "hover": [520, 560] },
+    { "wait": 500 },
+    { "click": [690, 300] },
+    { "wait": 700 }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Warm hands welcome.",
+    "text": "The wall is painted with something that turns clear at body temperature. Somebody was here a moment ago.",
+    "action": "Touch the wall",
+    "inside": "/assets/pictures/dahlia.webp"
+  },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: reveal effects follow the pointer like a torch. Here the reveal is warmth, with a memory, an order of colours and an end."
+  },
+  "views": {
+    "standout": "Rest the pointer on the wall: petrol, amber, then the picture. Move on and it closes behind you.",
+    "pattern": null
+  }
+}

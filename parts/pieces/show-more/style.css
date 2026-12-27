@@ -1,0 +1,11 @@
+.mt-show-more { @keys part, window; width: min(calc(600 * var(--u)), 100%); padding: calc(24 * var(--u)) calc(28 * var(--u)) calc(26 * var(--u)); }
+.mt-show-more__box { position: relative; overflow: hidden; }
+.mt-show-more__text { margin: 0; font-size: calc(20 * var(--u)); line-height: calc(31 * var(--u)); overflow-wrap: anywhere; }
+.mt-show-more[data-cut] .mt-show-more__box { max-height: calc(var(--lines, 3) * 31 * var(--u)); }
+.mt-show-more__dark { position: absolute; left: 0; right: 0; bottom: 0; height: calc(min(52, var(--lines, 3) * 17) * var(--u)); background: linear-gradient(0deg, var(--well) 4%, transparent); opacity: 0; pointer-events: none; }
+.mt-show-more[data-cut] .mt-show-more__dark { opacity: 1; }
+.mt-show-more__key { @keys key, quiet, small; margin-top: calc(18 * var(--u)); }
+.mt-show-more__key[hidden] { display: none; }
+.mt-show-more__key svg { @keys icon; width: calc(17 * var(--u)); height: calc(17 * var(--u)); stroke-width: 2.8; transition: rotate .2s var(--go); }
+.mt-show-more__key[aria-expanded="true"] svg { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { .mt-show-more .mt-show-more__key svg { transition: none; } }

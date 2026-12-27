@@ -1,0 +1,91 @@
+{
+  "slug": "rating",
+  "name": "Rating",
+  "library": "choices",
+  "std": "Rating",
+  "links": [],
+  "line": "Five keys with stars. Press the fourth and the first four stay down, lit yellow.",
+  "why": "Large enough to hit, readable without colour, and the word beside it says what the number means.",
+  "meantToBe": [
+    "Each star is a key of its own",
+    "All keys up to the pressed one stay down and turn yellow",
+    "As a shown value it turns into flat stars with parts of a star"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "How did the glaze turn out?",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "Value",
+      "type": "range",
+      "min": 0,
+      "max": 5,
+      "step": 0.1,
+      "default": 4,
+      "target": "js"
+    },
+    {
+      "key": "sign",
+      "label": "Sign",
+      "type": "select",
+      "options": [
+        "star",
+        "heart",
+        "drop",
+        "number"
+      ],
+      "default": "star",
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Words for each step, separated by commas",
+      "type": "text",
+      "default": "Poor, Fair, Good, Very good, Perfect",
+      "target": "js"
+    },
+    {
+      "key": "shown",
+      "label": "Only shown",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-rating__key:nth-child(5)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 34
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The rating of the ARIA Authoring Practices, built on radio buttons. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

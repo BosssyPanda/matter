@@ -1,0 +1,23 @@
+.mt-guided-tour { @keys part; display: grid; justify-items: center; gap: calc(30 * var(--u)); width: min(calc(760 * var(--u)), 100%); }
+.mt-guided-tour__bar { @keys panel; display: flex; flex-wrap: wrap; gap: calc(12 * var(--u)); padding: calc(16 * var(--u)); border-radius: calc(22 * var(--u)); }
+.mt-guided-tour__key { @keys key, quiet; }
+.mt-guided-tour__key[data-first] { @keys strong; }
+.mt-guided-tour__key svg { @keys icon; }
+.mt-guided-tour__key[aria-label] { width: calc(54 * var(--u)); padding: 0; }
+.mt-guided-tour__start { @keys word; font-size: calc(18 * var(--u)); }
+.mt-guided-tour__dark { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; }
+.mt-guided-tour__dark:not(:popover-open) { display: none; }
+.mt-guided-tour__dark[data-bare] { background: rgb(8 8 10 / .74); }
+.mt-guided-tour__light { position: absolute; left: 0; top: 0; border-radius: calc(18 * var(--u)); box-shadow: 0 0 0 calc(3 * var(--u)) var(--mark), 0 0 0 4000px rgb(8 8 10 / .74); }
+.mt-guided-tour__dark[data-bare] .mt-guided-tour__light { visibility: hidden; }
+.mt-guided-tour__box { @keys pop; width: min(calc(390 * var(--u)), calc(100% - 20px)); padding: calc(20 * var(--u)) calc(22 * var(--u)); border: 0; overflow: auto; color: var(--ink); outline: 0; }
+.mt-guided-tour__box:not(:popover-open) { display: none; }
+.mt-guided-tour__top { display: flex; align-items: baseline; justify-content: space-between; gap: calc(14 * var(--u)); }
+.mt-guided-tour__title { @keys name; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.mt-guided-tour__count { flex: none; color: var(--soft); font-size: calc(16 * var(--u)); }
+.mt-guided-tour__text { margin: calc(9 * var(--u)) 0 calc(20 * var(--u)); color: var(--soft); font-size: calc(18 * var(--u)); line-height: 1.42; overflow-wrap: anywhere; text-wrap: pretty; }
+.mt-guided-tour__foot { display: flex; align-items: center; gap: calc(11 * var(--u)); }
+.mt-guided-tour__leave { @keys word; margin-right: auto; margin-left: calc(-4 * var(--u)); color: var(--soft); font-size: calc(17 * var(--u)); }
+.mt-guided-tour__back { @keys key, quiet, small; min-height: calc(46 * var(--u)); font-size: calc(17 * var(--u)); }
+.mt-guided-tour__back[hidden] { display: none; }
+.mt-guided-tour__next { @keys key, strong, small; min-height: calc(46 * var(--u)); min-width: calc(86 * var(--u)); font-size: calc(17 * var(--u)); }

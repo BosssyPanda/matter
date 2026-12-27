@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.6,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "The row never changes its width while people go through the pages, so the key they press stays under the pointer.",
+ "open": [],
+ "day": "2026-12-27"
+}

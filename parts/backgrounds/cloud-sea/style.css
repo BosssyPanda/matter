@@ -1,0 +1,27 @@
+.mt-cloud-sea {
+  --page-bg: var(--mt-bg,);
+  --still-top: var(--mt-bg, var(--sky, #0f2f63));
+  --still-low: var(--light, #f0b98a);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  container-type: size;
+  background-color: var(--still-top);
+  /* The still that shows until the canvas has drawn, or when there is no WebGL: the same calm sky down to a warm horizon, a lit sea below it. */
+  background-image: linear-gradient(to bottom, transparent 0, color-mix(in oklab, var(--still-top) 66%, #4b86b8) 21%, color-mix(in oklab, var(--still-top) 20%, #7fabc6) 38%, #bdbbb6 45%, var(--still-low) 51%, color-mix(in oklab, var(--still-low) 60%, #fff) 54%, #d6bfbd 57%, #9b9dbf 76%, #d9c8c6 100%);
+}
+.mt-cloud-sea__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity .7s cubic-bezier(.2, .7, .2, 1);
+}
+.mt-cloud-sea[data-ready] .mt-cloud-sea__sky { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .mt-cloud-sea__sky { transition-duration: .15s; }
+}

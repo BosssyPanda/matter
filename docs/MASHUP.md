@@ -77,7 +77,7 @@ A Materials part that can lie behind the page (`page.layer`) is worn like this, 
 - the page keeps its own ground (a Backgrounds part, else the Colour part's ground, else plain) and its own face colours; the material keeps its own colour (copper stays bright on a dark page);
 - every block stands in a hole of the page layers: the material layer is cut to the blocks (`page-holes` in `lib/outfit.mjs`, a clip-path made of one rectangle per block, redrawn while blocks move). The material is **one canvas** behind the page, however many blocks there are;
 - around the content of every block (`_inlay`) the material shows as a rim: 18 px (menu, button), 22 px (headline, words, control), 28 px (picture, second screen, sections), 12 to 14 px under 1200 px wide. One lit edge, one hard shadow, a sunk panel in the page's face colour (`--mt-surface`) carries the words. Without a material the rim is 0 and the frame is invisible.
-Layer order, bottom to top: ground, Backgrounds layer, cut, material. Tokens `--mt-rim-k`, `--mt-inlay`, `--mt-clip` switch the rim on.
+Layer order, bottom to top: ground, Backgrounds layer, cut, material. Tokens `--mt-rim-k`, `--mt-inlay`, `--mt-clip` switch the rim on. A material that is a sheet and not a plate (paper, cloth) sets `"edge": 0` in its page block: the rim stays, its lit edge and hard shadow go.
 
 ## The first screen (1440 by 900)
 - Row 1 of the grid is the menu: its height is the token `--mt-menu-h`, never more than 236 px (28 percent of 900 less the 16 px above it; with a material the rim is inside that). A worn menu with a `height` setting in px is scaled to fit (the shutter menu: 236 px closed, 200 inside a rim); it opens over the page (its cell is not clipped and stands above the others).

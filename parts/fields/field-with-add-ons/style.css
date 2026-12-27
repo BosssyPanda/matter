@@ -1,0 +1,9 @@
+.mt-field-with-add-ons { @keys part; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(9 * var(--u)); width: min(calc(520 * var(--u)), 100%); }
+@sheet field;
+.mt-field-with-add-ons .mt-field-with-add-ons__well { min-height: calc(62 * var(--u)); padding-right: calc(7 * var(--u)); border-radius: calc(16 * var(--u)); gap: calc(8 * var(--u)); cursor: text; }
+.mt-field-with-add-ons__sign svg { @keys icon; display: block; margin-right: calc(5 * var(--u)); color: var(--soft); }
+.mt-field-with-add-ons__fixed { flex: 0 100 auto; min-width: 0; max-width: 28%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); font-size: calc(19 * var(--u)); }
+.mt-field-with-add-ons__fixed[data-side="after"] { padding-right: calc(10 * var(--u)); font-size: calc(17 * var(--u)); }
+.mt-field-with-add-ons :is(.mt-field-with-add-ons__sign, .mt-field-with-add-ons__fixed, .mt-field-with-add-ons__key):empty { display: none; }
+.mt-field-with-add-ons .mt-field-with-add-ons__in { min-width: calc(54 * var(--u)); }
+.mt-field-with-add-ons__key { @keys key, strong; flex: none; min-height: calc(48 * var(--u)); padding: 0 calc(19 * var(--u)); border-radius: calc(11 * var(--u)); }

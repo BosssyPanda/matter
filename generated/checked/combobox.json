@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.8,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "For long lists: quicker than scrolling, and it still takes the arrow keys, Enter and Escape.",
+ "open": [],
+ "day": "2026-12-27"
+}

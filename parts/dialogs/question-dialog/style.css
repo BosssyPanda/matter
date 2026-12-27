@@ -1,0 +1,10 @@
+.mt-question-dialog { @keys part; display: inline-flex; }
+.mt-question-dialog__key { @keys key, quiet; }
+@sheet modal;
+.mt-question-dialog__no { @keys key, quiet; }
+.mt-question-dialog__yes { @keys key, strong; }
+.mt-question-dialog[data-danger="true"] .mt-question-dialog__yes { @keys danger; }
+.mt-question-dialog__word { display: grid; gap: calc(9 * var(--u)); margin-top: calc(18 * var(--u)); color: var(--soft); font-size: calc(17 * var(--u)); }
+.mt-question-dialog__word[hidden] { display: none; }
+.mt-question-dialog__in { @keys input; height: calc(54 * var(--u)); padding: 0 calc(16 * var(--u)); border-radius: calc(11 * var(--u)); background: var(--well); box-shadow: var(--sunk); }
+.mt-question-dialog__in:focus-visible { box-shadow: var(--sunk), 0 0 0 calc(3 * var(--u)) var(--focus); }

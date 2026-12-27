@@ -1,0 +1,147 @@
+{
+  "slug": "real-paint",
+  "name": "Paint that mixes like paint",
+  "library": "colour",
+  "std": "Paint mixer",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "Pull a palette knife through thick wet oil paint. Blue and yellow make green, as they do on a real slab.",
+  "why": "Colours on a screen mix to grey because they are averaged. These are counted as pigments, by how much each one swallows and scatters, so the mixture keeps its life and always belongs to the colours it came from.",
+  "meantToBe": [
+    "Blue and yellow give a real green; red and white give a pink with body",
+    "The knife takes paint along in lanes: streaks of both colours first, one colour later",
+    "Paint stands up from the slab, with ridges, a raised edge along each stroke and a wet window on every fold",
+    "What the knife carries is left behind as a ridge where it is lifted",
+    "The recipe is written down in small whole parts beside the colour it made, and that colour dresses the page"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#17191b",
+    "ink": "#f3f1ea"
+  },
+  "settle": 2000,
+  "demoMs": 2600,
+  "fonts": [
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "blue",
+      "label": "First paint",
+      "type": "color",
+      "default": "#0b4fb3",
+      "target": "js"
+    },
+    {
+      "key": "yellow",
+      "label": "Second paint",
+      "type": "color",
+      "default": "#ffc21a",
+      "target": "js"
+    },
+    {
+      "key": "red",
+      "label": "Third paint",
+      "type": "color",
+      "default": "#c8102e",
+      "target": "js"
+    },
+    {
+      "key": "stone",
+      "label": "Slab",
+      "type": "color",
+      "default": "#33383d",
+      "target": "js"
+    },
+    {
+      "key": "knife",
+      "label": "Width of the knife",
+      "type": "range",
+      "min": 40,
+      "max": 180,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "gloss",
+      "label": "How wet the paint is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "target": "js"
+    },
+    {
+      "key": "mixed",
+      "label": "Colour you want (the recipe tells you what to mix)",
+      "type": "color",
+      "default": "#569c1c",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 300
+    },
+    {
+      "drag": [
+        [
+          888,
+          196
+        ],
+        [
+          -430,
+          170
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Not averaged. Mixed.",
+    "text": "Two thick colours, one steel knife. The green was never in a tube.",
+    "action": "Take the knife"
+  },
+  "slot": false,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {mixed} .17 calc(c * .16) h)",
+      "--mt-surface": "oklch(from {mixed} .25 calc(c * .24) h)",
+      "--mt-accent": "{mixed}",
+      "--mt-on-accent": "oklch(from {mixed} clamp(.08, (.6 - l) * 100000, .99) 0 0)",
+      "--mt-ink": "#f3f1ea",
+      "--mt-ink-2": "#cfccc2",
+      "--mt-line": "oklch(from {mixed} .55 calc(c * .5) h)",
+      "--mt-focus": "#f3f1ea"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Every mixture shares its pigments with the colours it came from, so a yellow, a blue and the green between them can stand side by side without a rule. White gives body, never light.",
+    "feeling": "Wet, thick and generous. Bright where one paint is left alone, deep where the knife has been twice.",
+    "fits": "Makers, food, ceramics, print, children, any page that should feel touched by a hand."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: colour mixers on the web average numbers and end in grey. This one counts pigments, and you do the mixing."
+  },
+  "views": {
+    "standout": "Drag through yellow into blue and watch the green appear in streaks behind the knife.",
+    "pattern": null
+  }
+}

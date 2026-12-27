@@ -1,0 +1,158 @@
+{
+  "slug": "tile-wall",
+  "name": "Endless tiles",
+  "library": "imagery",
+  "std": "Endless gallery",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A wall of glazed tiles without end. Throw it any way, it glides to rest on a picture; press a picture and every tile turns it over.",
+  "why": "A gallery that is a thing and not a grid of thumbnails: hand-made glazed tiles that each mirror one window at their own angle, so the light breaks into fifty pieces and runs over the glaze while you pull.",
+  "meantToBe": [
+    "At first sight a wall of hand-made glazed tiles seen from the front: slightly domed cushions, edges not quite straight, dark sandy grout, pictures fired into the glaze over 3 x 3, 4 x 3 or 3 x 4 tiles between plain cobalt, ochre and white-green ones",
+    "One big window from the upper left: every tile mirrors it at its own small angle, so some catch a sharp piece of the frame and its cross, some a soft edge, some nothing, and the glaze pools darker at the edges",
+    "Pull the wall any way: it follows the hand one to one, glides on with weight and comes to rest with a full picture in the middle, while the light stays where it is and the highlights run over the tiles",
+    "The plan never repeats and no picture shows twice on one screen",
+    "Press a picture and its tiles turn over one after the other, from the pressed one outwards, each in perspective with a thick edge, and the picture grows on their backs until the whole wall is that picture; press again or Escape turns it back the same way",
+    "Arrow keys go from picture to picture, Enter opens, Escape closes; every picture is a button with its name, and keyboard focus is a raised frame of glaze round the picture"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "settle": 1800,
+  "demoMs": 5200,
+  "stage": {
+    "bg": "#15130f",
+    "ink": "#e4eadf"
+  },
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture one (the one in the middle)",
+      "type": "image",
+      "default": "/assets/pictures/dahlia.webp",
+      "target": "image"
+    },
+    {
+      "key": "image2",
+      "label": "Picture two",
+      "type": "image",
+      "default": "/assets/pictures/enamel-pots.webp",
+      "target": "image"
+    },
+    {
+      "key": "image3",
+      "label": "Picture three",
+      "type": "image",
+      "default": "/assets/pictures/staircase.webp",
+      "target": "image"
+    },
+    {
+      "key": "image4",
+      "label": "Picture four (the rest come from the library)",
+      "type": "image",
+      "default": "/assets/pictures/pocket-radio.webp",
+      "target": "image"
+    },
+    {
+      "key": "tiles",
+      "label": "Colour of the plain tiles",
+      "type": "select",
+      "options": [
+        "Cobalt, ochre, white",
+        "Rust, sage, bone",
+        "Cobalt",
+        "Ochre",
+        "White",
+        "From the page"
+      ],
+      "default": "Cobalt, ochre, white",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of a tile",
+      "type": "range",
+      "min": 72,
+      "max": 150,
+      "step": 2,
+      "default": 108,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "gloss",
+      "label": "Gloss",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 72,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 1500
+    },
+    {
+      "drag": [
+        [
+          720,
+          400
+        ],
+        [
+          -420,
+          -120
+        ]
+      ],
+      "ms": 380
+    },
+    {
+      "wait": 1700
+    },
+    {
+      "click": ".mt-tile-wall__hand[tabindex=\"0\"]"
+    },
+    {
+      "wait": 1700
+    },
+    {
+      "click": [
+        720,
+        400
+      ]
+    },
+    {
+      "wait": 1300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "tiles": "From the page",
+    "image2": "{image}",
+    "image3": "{image}",
+    "image4": "{image}"
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Fired, glazed, hung.",
+    "text": "Every tile catches the window its own way.",
+    "action": "Throw the wall"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: galleries are grids of thumbnails. This one is a wall of hand-glazed tiles with pictures fired into them, lit by one window that every tile mirrors a little differently."
+  },
+  "views": {
+    "standout": "Throw the wall and the window slides over the tiles, a different bright piece on each; press a picture and the tiles turn over one by one until the whole wall is that picture.",
+    "pattern": null
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "slug": "doormat",
+  "name": "Welcome mat",
+  "library": "navigation",
+  "std": "Language choice",
+  "links": [
+    "materials",
+    "interaction"
+  ],
+  "line": "A coir doormat on stone tiles. Pick another language and the mat is flipped over: the next greeting lies in front of the door.",
+  "why": "A language switch that is a thing, not a dropdown: thousands of single fibres with the greeting dyed into them, a slap, a puff of dust and a mat that stays where it landed.",
+  "meantToBe": [
+    "Seen from above: black and white honed stone tiles with thin dark grout, and a thick coir mat with a bound edge, 55 to 60 percent of the width, golden brown, lit from the left so every fibre stands: bright tips, dark roots",
+    "The greeting is dyed black into the fibres, as large as the mat allows, with edges made of single fibres, not of a smooth outline",
+    "Another language: the mat is thrown up, turned over once in true perspective (black waffle rubber on its back), lands with a slap, dust puffs from its edges, the tiles tremble by one pixel, and the next greeting lies there; 620 ms",
+    "Brush over the pile with the pointer and the fibres bend along the movement and stand up again in 0.9 s, light running through them",
+    "The names stand in their own languages, 17 to 20 px, on a slab of the floor; the chosen one is heavier and has a small tuft of coir; real links with lang and hreflang, arrow keys move between them",
+    "Worn on a stranger's page the floor takes the page's ground and the letters its accent or ink; in a menu row the mat is small and the names run in one line beside it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "settle": 1200,
+  "demoMs": 4400,
+  "stage": {
+    "bg": "#121214",
+    "ink": "#F1ECE2"
+  },
+  "fonts": [
+    "Boldonse",
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "languages",
+      "label": "Languages: Name | code | Greeting, separated by semicolons (up to 8)",
+      "type": "text",
+      "default": "English | en | Hello ; Français | fr | Bonjour ; Deutsch | de | Hallo ; Español | es | Hola ; Italiano | it | Ciao",
+      "target": "js"
+    },
+    {
+      "key": "mat",
+      "label": "Coir",
+      "type": "color",
+      "default": "#B07A3C",
+      "target": "js"
+    },
+    {
+      "key": "ink",
+      "label": "Dyed letters",
+      "type": "color",
+      "default": "#0F0B08",
+      "target": "js"
+    },
+    {
+      "key": "fibre",
+      "label": "Length of the fibres",
+      "type": "range",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "default": 18,
+      "unit": "mm",
+      "target": "js"
+    },
+    {
+      "key": "floor",
+      "label": "Floor",
+      "type": "select",
+      "options": [
+        "Black and white tiles",
+        "Terracotta",
+        "Slate",
+        "From the page"
+      ],
+      "default": "Black and white tiles",
+      "target": "js"
+    },
+    {
+      "key": "light",
+      "label": "Height of the light",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 38,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 1300
+    },
+    {
+      "click": ".mt-doormat__link[hreflang=\"fr\"]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": ".mt-doormat__link[hreflang=\"es\"]"
+    },
+    {
+      "wait": 1400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "floor": "From the page"
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Wipe your feet, pick one.",
+    "text": "Each language gets its own greeting, dyed into the fibres. Choosing one turns the mat over, which is rougher on the mat than it looks.",
+    "action": "Come on in"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: language switches are dropdowns with flags. This one is a doormat that is turned over, with the next greeting dyed into thousands of single coir fibres."
+  },
+  "views": {
+    "standout": "The mat is thrown up, turned in true perspective to show its black waffle rubber back, and lands with a slap and a puff of dust; the greeting is dyed into single fibres.",
+    "pattern": null
+  }
+}

@@ -1,0 +1,22 @@
+.mt-tree-select { @keys part; display: grid; gap: calc(9 * var(--u)); width: min(calc(400 * var(--u)), 100%); }
+.mt-tree-select__label { @keys label; }
+.mt-tree-select__label:empty { display: none; }
+.mt-tree-select__key { @keys key; justify-content: space-between; min-height: calc(58 * var(--u)); padding: 0 calc(15 * var(--u)) 0 calc(19 * var(--u)); font-size: calc(19 * var(--u)); }
+.mt-tree-select__key svg { @keys icon; }
+.mt-tree-select__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-block: calc(4 * var(--u)); }
+@sheet options;
+.mt-tree-select__tree, .mt-tree-select__tree ul { margin: 0; padding: 0; list-style: none; }
+.mt-tree-select__tree ul { padding-left: calc(34 * var(--u)); }
+.mt-tree-select__item[aria-expanded="false"] > ul { display: none; }
+.mt-tree-select__item { outline: 0; }
+.mt-tree-select__row { @keys row; gap: calc(11 * var(--u)); min-height: calc(46 * var(--u)); padding-left: calc(6 * var(--u)); font-size: calc(18 * var(--u)); font-weight: 600; user-select: none; -webkit-user-select: none; }
+.mt-tree-select__item:focus-visible > .mt-tree-select__row { box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus); }
+.mt-tree-select__fold { display: grid; place-items: center; flex: none; width: calc(30 * var(--u)); height: calc(36 * var(--u)); }
+.mt-tree-select__fold svg { @keys icon; width: calc(18 * var(--u)); height: calc(18 * var(--u)); stroke-width: 3; transition: rotate .18s var(--go); }
+.mt-tree-select__item[aria-expanded="true"] > .mt-tree-select__row svg:first-child { rotate: 90deg; }
+.mt-tree-select__item[aria-expanded="true"] > .mt-tree-select__row .mt-tree-select__box svg { rotate: none; }
+.mt-tree-select__box { @keys key, quiet; flex: none; width: calc(28 * var(--u)); height: calc(28 * var(--u)); min-height: 0; padding: 0; border-radius: calc(8 * var(--u)); }
+.mt-tree-select__box svg { @keys icon; width: calc(18 * var(--u)); height: calc(18 * var(--u)); stroke-width: 3.4; }
+.mt-tree-select__item:is([aria-checked="true"], [aria-checked="mixed"]) > .mt-tree-select__row .mt-tree-select__box { --face: var(--key); --on: var(--key-ink); translate: 0 calc(1 * var(--u)); box-shadow: var(--down); }
+.mt-tree-select__item[aria-selected="true"] > .mt-tree-select__row { @keys picked; }
+@media (prefers-reduced-motion: reduce) { .mt-tree-select__fold svg { transition: none; } }

@@ -1,0 +1,81 @@
+{
+  "slug": "text-editor",
+  "name": "Text editor",
+  "library": "fields",
+  "std": "Text editor",
+  "links": [],
+  "line": "Bold, headings, lists and links for people who write more than a line. What is pasted comes in clean.",
+  "why": "The common tools and nothing else, on one bar that the arrow keys walk through. The result is plain, tidy HTML.",
+  "meantToBe": [
+    "The bar shows with small lamps what is on where the caret stands",
+    "Pasted text loses its foreign look",
+    "Links are set in the same place, without a window"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "How to care for it",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Text: \"/\" a new line, \"#\" a heading, \"-\" a list, \"*word*\" bold",
+      "type": "text",
+      "default": "# Care for your bowls / Wash them *by hand*, warm, not hot. / - No microwave / - No sudden cold / They get better with the years.",
+      "target": "js"
+    },
+    {
+      "key": "tools",
+      "label": "Tools",
+      "type": "text",
+      "default": "bold, italic, -, heading, list, numbers, quote, -, link",
+      "target": "js"
+    },
+    {
+      "key": "rows",
+      "label": "Height in lines",
+      "type": "range",
+      "min": 3,
+      "max": 14,
+      "step": 1,
+      "default": 7,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-text-editor__page"
+    },
+    {
+      "type": "Hello "
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27
+  },
+  "source": {
+    "kind": "original",
+    "observation": "An editable text with the toolbar pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

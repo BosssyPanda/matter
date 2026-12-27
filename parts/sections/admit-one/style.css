@@ -1,0 +1,55 @@
+.mt-admit-one {
+  --ground: var(--mt-surface, var(--wall, #101b3b));
+  --acc: var(--mt-accent, );
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.06, (.565 - l) * 100000, .96) .012 85));
+  --focus: var(--mt-focus, var(--ink));
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  container-type: size;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--mt-mono, "Chivo Mono"), monospace;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-admit-one *, .mt-admit-one *::before, .mt-admit-one *::after { box-sizing: border-box; }
+.mt-admit-one__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mt-admit-one__list { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.mt-admit-one__item { display: contents; }
+.mt-admit-one__hit {
+  position: absolute; left: 0; top: 0; margin: 0; padding: 0; border: 0; border-radius: 3px;
+  background: transparent; color: inherit; cursor: grab; pointer-events: auto; appearance: none; -webkit-appearance: none;
+  transform-origin: 0 0; touch-action: pan-y;
+}
+.mt-admit-one__hit[data-state="landed"] { cursor: pointer; }
+.mt-admit-one__hit:active { cursor: grabbing; }
+.mt-admit-one__hit:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.mt-admit-one__hit:focus:not(:focus-visible) { outline: none; }
+.mt-admit-one__sr, .mt-admit-one__link, .mt-admit-one__status {
+  position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.mt-admit-one__link.is-yours, .mt-admit-one__link:focus-visible {
+  right: 14px; bottom: 12px; width: auto; height: auto; min-height: 40px; padding: 0 6px; overflow: visible; clip-path: none;
+  display: inline-flex; align-items: center; pointer-events: auto;
+  color: var(--ink); font-size: 16px; line-height: 1.2; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+}
+.mt-admit-one__link:not(.is-yours):focus-visible { z-index: 2; }
+.mt-admit-one__link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* no WebGL 2: the same list as plain cards */
+.mt-admit-one[data-gl="0"] .mt-admit-one__canvas, .mt-admit-one[data-gl="0"] .mt-admit-one__hit { display: none; }
+.mt-admit-one[data-gl="0"] .mt-admit-one__list { display: flex; gap: 14px; padding: 9% 5%; overflow: hidden; pointer-events: auto; }
+.mt-admit-one[data-gl="0"] .mt-admit-one__item {
+  display: grid; align-content: start; gap: 6px; flex: 0 0 min(260px, 62%); padding: 18px 20px; background: var(--card); color: #17141c;
+  font-size: 15px; line-height: 1.3; font-weight: 600; box-shadow: 0 8px 10px -6px rgb(0 0 0 / .5);
+}
+.mt-admit-one[data-gl="0"] .mt-admit-one__sr { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; display: grid; gap: 4px; }
+.mt-admit-one[data-gl="0"] .mt-admit-one__sr time { font-size: 34px; line-height: 1; font-weight: 900; font-family: var(--mt-display, "Anybody"), sans-serif; }
+.mt-admit-one[data-gl="0"] .mt-admit-one__link { position: static; width: auto; height: auto; clip-path: none; overflow: visible; color: #17141c; font-size: 14px; font-weight: 700; }

@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.8,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "A blue workshop wall with six rendered tools, each on its painted outline; the taken tool comes off its hooks towards you and its empty outline stays, with the words in it. Real steel, wood and paint under one lamp; six facts that nobody would call a grid of cards.",
+ "open": [
+  "In tall boxes the tools stand a little small",
+  "The words are short: a name and one sentence each"
+ ],
+ "day": "2026-12-26"
+}

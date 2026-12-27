@@ -1,0 +1,125 @@
+.mt-conveyor {
+  --ground: var(--mt-surface, var(--wall, #3E4B45));
+  --paint: var(--mt-accent, var(--frame, #F2B70F));
+  --ink: oklch(from var(--ground) clamp(.06, (.565 - l) * 100000, 1) 0 0);
+  --on-paint: oklch(from var(--paint) clamp(.06, (.565 - l) * 100000, 1) 0 0);
+  --s: 1;
+  --pad: 0px;
+  --floor: 0px;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--mt-display, "Big Shoulders Stencil"), "Big Shoulders", sans-serif;
+  container-type: size;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+  outline: none;
+}
+.mt-conveyor[data-drag] { cursor: grabbing; }
+.mt-conveyor:focus-visible { outline: 3px solid var(--on-paint, #111); outline-offset: -6px; box-shadow: inset 0 0 0 6px var(--paint); }
+
+/* The wall: painted concrete. A grey light picture laid on the colour with hard-light, so it works on any ground. */
+.mt-conveyor__wall { position: absolute; inset: 0; background: url("/assets/parts/conveyor/wall.webp") left top / cover no-repeat; mix-blend-mode: hard-light; opacity: .9; pointer-events: none; }
+.mt-conveyor__floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--floor);
+  background: color-mix(in oklab, var(--ground) 84%, black);
+  box-shadow: 0 -2px 0 color-mix(in oklab, var(--ground) 70%, black), 0 -1px 0 1px color-mix(in oklab, var(--ground) 100%, white 6%);
+  pointer-events: none;
+}
+.mt-conveyor__vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 90% at 38% 46%, transparent 52%, rgb(0 0 0 / .34) 100%); }
+
+.mt-conveyor__world {
+  position: absolute; left: 0; bottom: var(--pad);
+  width: calc(100% / var(--s)); height: 392px;
+  transform: scale(var(--s)); transform-origin: 0 100%;
+  opacity: 0;
+  animation: mt-conveyor-in .7s cubic-bezier(.2, .7, .2, 1) .1s forwards;
+}
+.mt-conveyor[data-floor] .mt-conveyor__world { -webkit-box-reflect: below 0 linear-gradient(to bottom, transparent 66%, rgb(255 255 255 / .2)); }
+@keyframes mt-conveyor-in { to { opacity: 1; } }
+
+/* The frame: paint colour multiplied by the grey light, detail (scratches, bolts, stripes, steel) on top. */
+.mt-conveyor__frame { position: absolute; left: 0; right: 0; bottom: 0; height: 191px; isolation: isolate; pointer-events: none; }
+.mt-conveyor__paint, .mt-conveyor__shade, .mt-conveyor__detail { position: absolute; inset: 0; background-repeat: repeat-x; background-size: 540px 191px; background-position: 0 100%; }
+.mt-conveyor__paint { background-color: var(--paint); -webkit-mask: url("/assets/parts/conveyor/frame-shade.webp") 0 100% / 540px 191px repeat-x; mask: url("/assets/parts/conveyor/frame-shade.webp") 0 100% / 540px 191px repeat-x; }
+.mt-conveyor__shade { background-image: url("/assets/parts/conveyor/frame-shade.webp"); mix-blend-mode: multiply; }
+.mt-conveyor__detail { background-image: url("/assets/parts/conveyor/frame-detail.webp"); }
+.mt-conveyor__rollers { position: absolute; inset: 0; }
+.mt-conveyor__roller { position: absolute; width: 0; height: 0; will-change: transform; }
+.mt-conveyor__mark {
+  position: absolute; left: -2.1px; top: -17.2px; width: 4.2px; height: 12.4px; background: #f0eadb; border-radius: 1px 2px 1px 1.5px;
+  clip-path: polygon(0 8%, 22% 0, 100% 5%, 94% 52%, 100% 100%, 12% 94%, 4% 60%);
+  box-shadow: 0 0 0 .5px rgb(0 0 0 / .25);
+}
+
+/* The belt: one repeating picture, moved by transform. */
+.mt-conveyor__belt { position: absolute; left: 0; right: 0; bottom: 185px; height: 66px; overflow: hidden; pointer-events: none; }
+.mt-conveyor__ribs { position: absolute; top: 0; bottom: 0; left: -270px; right: 0; background: url("/assets/parts/conveyor/belt.webp") repeat-x 0 0 / 270px 66px; will-change: transform; }
+
+.mt-conveyor__crates { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.mt-conveyor__crate { position: absolute; left: 0; bottom: 0; margin: 0; padding: 0; display: block; transform-origin: 50% 100%; will-change: transform; pointer-events: auto; color: inherit; text-decoration: none; outline: none; -webkit-user-drag: none; }
+.mt-conveyor__crate:not(a) { cursor: inherit; }
+.mt-conveyor__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mt-conveyor__pic { position: absolute; display: block; max-width: none; pointer-events: none; -webkit-user-drag: none; }
+.mt-conveyor__word {
+  position: absolute; display: grid; place-items: center; text-align: center; overflow: visible; pointer-events: none;
+  font-family: "Big Shoulders Stencil", "Big Shoulders", sans-serif; font-weight: 800; text-transform: uppercase; line-height: .9; letter-spacing: .02em;
+  transform: scaleY(.978); transform-origin: 50% 100%; white-space: nowrap;
+}
+.mt-conveyor__word > span { display: block; -webkit-mask: var(--wear, none) 0 0 / 160px 160px; mask: var(--wear, none) 0 0 / 160px 160px; }
+.mt-conveyor__crate[data-kind="wood"] .mt-conveyor__word { color: #17120d; mix-blend-mode: multiply; }
+.mt-conveyor__crate[data-kind="plastic"] .mt-conveyor__word { color: #f3f5fb; text-shadow: 0 0 .7px rgb(255 255 255 / .9), 0 0 3px rgb(255 255 255 / .35); letter-spacing: .035em; }
+.mt-conveyor__crate[data-kind="card"] .mt-conveyor__word > span { background: #ece4d0; color: #1b1814; padding: .14em .36em .1em; border-radius: 1px; box-shadow: 0 .6px 1.2px rgb(0 0 0 / .45), inset 0 0 0 .5px rgb(0 0 0 / .12); transform: rotate(-1.1deg); -webkit-mask: none; mask: none; letter-spacing: .05em; border-top: .16em solid #b3321f; }
+.mt-conveyor__crate[data-kind="metal"] .mt-conveyor__word { color: #1d2430; mix-blend-mode: multiply; }
+.mt-conveyor__crate[data-kind="fibre"] .mt-conveyor__word { color: #f0e4c8; text-shadow: 0 .5px 0 rgb(0 0 0 / .25); }
+
+/* The tag: a paper tag on a string; it swings out when the belt is held and names the crate. */
+.mt-conveyor__tag {
+  position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .12s linear; transform-origin: 0 0;
+}
+.mt-conveyor__crate[data-hold] .mt-conveyor__tag { opacity: 1; }
+.mt-conveyor__crate[data-hold] .mt-conveyor__tag > * { pointer-events: auto; }
+.mt-conveyor__string { position: absolute; left: -.6px; top: 0; width: 1.4px; height: 15px; background: #c9b78f; border-radius: 1px; }
+.mt-conveyor__paper {
+  position: absolute; left: -33px; top: 14px; min-width: 66px; padding: 15px 8px 7px; box-sizing: border-box; text-align: center;
+  background: #d8bf8a; color: #241a10; border-radius: 2px 2px 3px 3px;
+  clip-path: polygon(14% 0, 86% 0, 100% 15%, 100% 100%, 0 100%, 0 15%);
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / .5));
+  font-family: "Big Shoulders", "Big Shoulders Stencil", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap;
+}
+.mt-conveyor__eye { position: absolute; left: 50%; top: 4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #3b3428; box-shadow: 0 0 0 1.6px #f3ead3; }
+.mt-conveyor__tag-kicker { display: block; font-size: 8.5px; line-height: 1; color: #6b5330; letter-spacing: .02em; }
+.mt-conveyor__tag-kicker::before { content: attr(data-k); }
+.mt-conveyor__tag-name { display: block; font-size: 15px; line-height: 1.05; margin-top: 2px; }
+.mt-conveyor__tag-go { display: block; font-size: 8.5px; line-height: 1; margin-top: 3px; color: #7a2b17; letter-spacing: .03em; }
+
+/* The pause button: a yellow plate with a black symbol, the one thing on the machine that is a control. */
+.mt-conveyor__pause {
+  position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 6px; cursor: pointer;
+  background: var(--paint); color: var(--on-paint);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), inset 0 -2px 0 rgb(0 0 0 / .28), 0 0 0 2px rgb(0 0 0 / .55), 0 4px 8px rgb(0 0 0 / .45);
+  transition: transform .09s cubic-bezier(.3, 1.4, .5, 1);
+  z-index: 3; touch-action: manipulation;
+}
+.mt-conveyor__pause:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), inset 0 -1px 0 rgb(0 0 0 / .28), 0 0 0 2px rgb(0 0 0 / .55), 0 1px 3px rgb(0 0 0 / .45); }
+.mt-conveyor__pause:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.mt-conveyor__pause svg { fill: currentColor; display: block; }
+.mt-conveyor__go { display: none; }
+.mt-conveyor__pause[aria-pressed="true"] .mt-conveyor__bars { display: none; }
+.mt-conveyor__pause[aria-pressed="true"] .mt-conveyor__go { display: block; }
+
+@media (hover: none) { .mt-conveyor { cursor: default; } }
+@media (prefers-reduced-motion: reduce) {
+  .mt-conveyor__world { animation-duration: .15s; animation-delay: 0s; }
+  .mt-conveyor__tag { transition-duration: .01s; }
+  .mt-conveyor__pause { transition: none; }
+}

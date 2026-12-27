@@ -1,0 +1,25 @@
+.mt-thinking-steps { @keys part; width: min(calc(560 * var(--u)), 100%); }
+.mt-thinking-steps__head { @keys key, quiet; display: flex; justify-content: flex-start; gap: calc(14 * var(--u)); width: 100%; min-height: calc(56 * var(--u)); padding: calc(9 * var(--u)) calc(20 * var(--u)); text-align: start; }
+.mt-thinking-steps__head svg { @keys icon; margin-left: auto; transition: rotate .2s var(--go); }
+.mt-thinking-steps__head[aria-expanded="true"] svg { rotate: 180deg; }
+.mt-thinking-steps__lamp { @keys lamp; width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+.mt-thinking-steps:not([data-done]) .mt-thinking-steps__lamp { animation: mt-thinking-steps-glow 1.5s ease-in-out infinite; }
+.mt-thinking-steps[data-done] .mt-thinking-steps__lamp { --lamp: var(--good); }
+@keyframes mt-thinking-steps-glow { 50% { opacity: .38; } }
+.mt-thinking-steps__now { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.mt-thinking-steps__sum { color: var(--soft); font-weight: 600; white-space: nowrap; }
+.mt-thinking-steps__fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .28s var(--go), opacity .2s linear; }
+.mt-thinking-steps__fold > * { min-height: 0; overflow: hidden; }
+.mt-thinking-steps__fold[data-shut] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .28s var(--go), opacity .2s linear, visibility 0s .28s; }
+.mt-thinking-steps__list { margin: 0; padding: 0 0 0 calc(18 * var(--u)); list-style: none; }
+.mt-thinking-steps__step { position: relative; display: flex; align-items: center; gap: calc(18 * var(--u)); min-height: calc(50 * var(--u)); padding: calc(7 * var(--u)) calc(20 * var(--u)) calc(7 * var(--u)) 0; color: var(--ink); font-weight: 600; }
+.mt-thinking-steps__step::before { content: ""; position: absolute; left: calc(9.5 * var(--u)); top: 0; bottom: 0; width: calc(3 * var(--u)); background: #0f1011; box-shadow: 1px 0 rgb(255 255 255 / .1); }
+.mt-thinking-steps__step:last-child::before { bottom: 50%; }
+.mt-thinking-steps__step > i { @keys disc; --lamp: #4a4b4f; position: relative; width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+.mt-thinking-steps__step[data-is="done"] > i { --lamp: var(--good); }
+.mt-thinking-steps__step[data-is="now"] > i { --lamp: var(--mark); }
+.mt-thinking-steps__step[data-is="later"] { color: var(--soft); font-weight: 500; }
+.mt-thinking-steps__step > span { min-width: 0; overflow-wrap: anywhere; }
+.mt-thinking-steps__step > b { margin-left: auto; color: var(--soft); font-weight: 600; white-space: nowrap; }
+.mt-thinking-steps__is { @keys hidden; }
+@media (prefers-reduced-motion: reduce) { .mt-thinking-steps:not([data-done]) .mt-thinking-steps__lamp { animation: none; } .mt-thinking-steps :is(.mt-thinking-steps__fold, .mt-thinking-steps__head svg) { transition: none; } }

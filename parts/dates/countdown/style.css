@@ -1,0 +1,14 @@
+.mt-countdown { @keys part; --big: 104; display: inline-grid; gap: calc(16 * var(--u)); max-width: 100%; }
+.mt-countdown[data-size="small"] { --big: 46; gap: calc(9 * var(--u)); }
+.mt-countdown__label { @keys label; font-size: calc(18 * var(--u)); }
+.mt-countdown__label:empty { display: none; }
+.mt-countdown__line { display: flex; flex-wrap: wrap; gap: calc(var(--big) * .16 * var(--u)); }
+.mt-countdown__line[hidden], .mt-countdown__done[hidden] { display: none; }
+.mt-countdown__one { display: grid; justify-items: center; gap: calc(8 * var(--u)); }
+.mt-countdown__window { @keys window; display: flex; padding: calc(var(--big) * .13 * var(--u)) calc(var(--big) * .17 * var(--u)); border-radius: calc(var(--big) * .2 * var(--u)); font-size: calc(var(--big) * var(--u)); font-weight: 700; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums lining-nums; }
+.mt-countdown__digit { position: relative; display: inline-block; width: .64em; height: 1.02em; overflow: hidden; text-align: center; }
+.mt-countdown__digit span { position: absolute; inset: 0; }
+.mt-countdown__one:last-child .mt-countdown__window { color: var(--mark); }
+.mt-countdown__name { color: var(--soft); font-size: calc(17 * var(--u)); }
+.mt-countdown__done { @keys big; }
+.mt-countdown__said { @keys hidden; }

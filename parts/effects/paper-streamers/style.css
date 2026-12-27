@@ -1,0 +1,67 @@
+/* The effect: long paper streamers are shot over whatever lies inside, hang from it and lie on it. The stage below is only a sample of what can lie there. */
+.mt-paper-streamers {
+  --focus: var(--mt-focus, #f4b719);
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 300px;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: manipulation;
+}
+.mt-paper-streamers > * { min-width: 0; min-height: 0; }
+
+/* The paper is drawn by the script and lies over everything. Where there is none it is clear, and the real page shows and answers the pointer. */
+.mt-paper-streamers__canvas { position: absolute; inset: 0; z-index: 8; display: block; width: 100%; height: 100%; pointer-events: none; }
+
+.mt-paper-streamers__stage {
+  --ground: #1d0f26;
+  --paper: #f3eadb;
+  container-type: size;
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1.25fr);
+  justify-items: center;
+  align-items: center;
+  row-gap: 5cqb;
+  min-height: 300px;
+  padding: 0 4cqi;
+  background: var(--ground);
+  color: var(--paper);
+}
+.mt-paper-streamers__big {
+  grid-row: 1;
+  align-self: end;
+  margin: 0;
+  padding-top: 7cqb;
+  max-inline-size: 7.6em;
+  font: 400 clamp(40px, min(13.5cqi, 17cqb), 250px)/.92 "Rubik Mono One", sans-serif;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+}
+.mt-paper-streamers__button {
+  grid-row: 2;
+  box-sizing: border-box;
+  min-width: clamp(180px, 22cqi, 380px);
+  min-height: clamp(56px, 11cqb, 112px);
+  padding: .5em 1.6em;
+  border: 0;
+  border-radius: 14px;
+  background: #ece2cf;
+  color: var(--ground);
+  font: 700 clamp(18px, min(2.1cqi, 4.2cqb), 32px)/1 "Schibsted Grotesk", sans-serif;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-paper-streamers__button:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+.mt-paper-streamers__button:active { translate: 0 2px; }
+
+/* Without WebGL there is no paper: the page stays as it is. */
+@media (prefers-reduced-motion: reduce) {
+  .mt-paper-streamers__button:active { translate: none; }
+}

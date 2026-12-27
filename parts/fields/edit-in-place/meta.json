@@ -1,0 +1,78 @@
+{
+  "slug": "edit-in-place",
+  "name": "Edit in place",
+  "library": "fields",
+  "std": "Edit in place",
+  "links": [],
+  "line": "A title that can be changed right where it stands. Press it, write, press Enter.",
+  "why": "No window and no form for one word. The text stays exactly in its place while it turns into a field.",
+  "meantToBe": [
+    "The letters do not move when the text becomes a field",
+    "Enter keeps the change, Escape brings the old text back",
+    "A pencil shows that the text can be changed"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "value",
+      "label": "Text",
+      "type": "text",
+      "default": "Six bowls, white",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "select",
+      "options": [
+        "small",
+        "large"
+      ],
+      "default": "large",
+      "target": "attr"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-edit-in-place__text"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 31,
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Renaming, as in every file window. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "select",
+  "name": "Select",
+  "library": "choices",
+  "std": "Select",
+  "links": [],
+  "line": "A list that folds out of a key. Pick one with the pointer, the arrow keys, or by typing its first letters.",
+  "why": "The most used control of every app, solid: it opens in the browser's top layer, so nothing cuts it off, and it works fully without a mouse.",
+  "meantToBe": [
+    "The closed control is one ivory key that shows what is picked, with its colour if it has one",
+    "The list opens under the key, or above it when there is no room, and is never cut off",
+    "The picked line is an ivory key with a check, the line under the pointer is lighter",
+    "Arrow keys, Home, End, letters, Enter, Escape and Tab all do what people expect"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Glaze",
+      "target": "text"
+    },
+    {
+      "key": "choices",
+      "label": "Choices, separated by commas. A colour after a name gives it a lamp",
+      "type": "text",
+      "default": "Celadon #9cc5b0, Cobalt #2f55d4, Oxblood #a3201f, Tenmoku #4a2a1a, Shino white #efe6d6, Ash green #7d8f5a",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Picked: the number of the line, 0 for none",
+      "type": "range",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 2,
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "Help under it",
+      "type": "text",
+      "default": "Fired once at 1260 degrees.",
+      "target": "text"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "wrong",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-select__key"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26,
+    "at": "start center",
+    "room": "84px 56px 48px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Every app needs a select. This one is made for MATTER in the Keys look, after the select-only combobox pattern of the W3C's ARIA practices."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

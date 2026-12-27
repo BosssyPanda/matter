@@ -1,0 +1,102 @@
+{
+  "slug": "password-field",
+  "name": "Password field",
+  "library": "fields",
+  "std": "Password field",
+  "links": [],
+  "line": "Four lamps show how strong the word is while it is being typed. The eye shows what was typed.",
+  "why": "No list of rules: longer and more mixed lights more lamps. Password managers fill it as they should.",
+  "meantToBe": [
+    "The lamps go on one after the other, from red to yellow to green",
+    "A short word says next to the lamps what is missing",
+    "The eye key stays down while the word can be read"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "New password",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "What it says",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "least",
+      "label": "Letters at least",
+      "type": "range",
+      "min": 6,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "target": "js"
+    },
+    {
+      "key": "lamps",
+      "label": "Lamps",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "open",
+      "label": "Can be read",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "While it is empty",
+      "type": "text",
+      "default": "A short sentence is easy to keep.",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-password-field__in"
+    },
+    {
+      "type": "blue vase"
+    },
+    {
+      "click": ".mt-password-field__eye"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 40,
+    "values": {
+      "value": "seven blue bowls",
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A password input with a show key, after the advice of the W3C on forms. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

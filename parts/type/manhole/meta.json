@@ -1,0 +1,64 @@
+{
+  "slug": "manhole",
+  "name": "Manhole cover",
+  "library": "type",
+  "std": "Text on a curve",
+  "links": ["materials", "interaction"],
+  "line": "Words cast in two rings round an iron cover in a wet street. Push it and tons of iron grind round while the lamp stays put.",
+  "why": "Text on a curve is usually a flat label bent on a path. Here every letter stands up from real cast iron, lit from one side, so the lit edges change as the words pass under the lamp.",
+  "meantToBe": [
+    "A round iron cover seen from above in a wet street at night, whole, with air on every side and wet asphalt around it",
+    "Letters stand about one fourteenth of their height above the iron: a lit side, a dark side, a rounded edge, polished tops, rust in the corners",
+    "The words close the ring exactly, from three letters to sixty, with a cast star between repeats and no gap or squeeze showing",
+    "A push turns the iron slowly with great weight and stops slowly; the lamp stays where it is and the lit edges of the letters change as they pass",
+    "Water lies in the low places of the cover and in a puddle on the lamp side, mirrors the lamp, and only ripples while the cover moves"
+  ],
+  "fit": "fill",
+  "stage": { "bg": "#14161A", "ink": "#E9DFD0" },
+  "size": { "w": 8, "h": 7 },
+  "settle": 2000,
+  "demoMs": 3800,
+  "fonts": ["Special Gothic Expanded One"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Outer words (3 to 60 letters)", "type": "text", "default": "Water · Sewer · Street", "target": "text" },
+    { "key": "inner", "label": "Inner words (empty switches the ring off)", "type": "text", "default": "Cast in iron · Keep clear", "target": "text" },
+    { "key": "sign", "label": "Sign in the middle (1 to 4 characters, empty: a star)", "type": "text", "default": "14", "target": "text" },
+    { "key": "lamp", "label": "Lamp colour", "type": "color", "default": "#F0A044" },
+    { "key": "wet", "label": "How wet (dry to flooded)", "type": "range", "min": 0, "max": 100, "step": 1, "default": 55, "unit": "%", "target": "js" },
+    { "key": "iron", "label": "Iron tone (coal to worn grey)", "type": "range", "min": 0, "max": 100, "step": 1, "default": 30, "unit": "%", "target": "js" }
+  ],
+  "demo": [
+    { "hover": [600, 220] },
+    { "click": [600, 220] },
+    { "wait": 3000 }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Special Gothic Expanded One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "0.02em",
+      "--mt-display-case": "uppercase"
+    },
+    "layer": false
+  },
+  "worn": { "inner": "", "sign": "" },
+  "preview": {
+    "interactive": true,
+    "title": "Built to be driven over.",
+    "text": "Two tons of iron that nobody ever reads. Give it a push and see what it has been saying all this time.",
+    "action": "Push it"
+  },
+  "mix": {
+    "why": "Near-black iron and wet asphalt carry about nine tenths of the picture. One sodium orange lamp lights a third of it, and a cold blue sky fill about a twentieth keeps the shadow sides from going dead.",
+    "feeling": "A street after rain, two in the morning: heavy, quiet and a little warm where the lamp reaches.",
+    "fits": "Studios, bars, builders, record labels, municipal and industrial brands, anything that wants weight."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: text on a curve is a flat label bent along a path. This one is words cast in relief into a real heavy object, lit by a fixed lamp, so the lit edges of the letters change as the ring turns."
+  },
+  "views": { "standout": "The relief is real height: lit and dark sides of every letter swap as the cover grinds round under a lamp that does not move.", "pattern": null }
+}

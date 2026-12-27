@@ -1,0 +1,28 @@
+.mt-picture-cropper { @keys part; display: grid; gap: calc(20 * var(--u)); width: min(calc(760 * var(--u)), 100%); }
+.mt-picture-cropper__stage { @keys window; position: relative; overflow: hidden; border-radius: calc(16 * var(--u)); touch-action: none; user-select: none; -webkit-user-select: none; }
+.mt-picture-cropper__stage::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); pointer-events: none; }
+.mt-picture-cropper__picture { display: block; width: 100%; max-height: calc(520 * var(--u)); object-fit: cover; }
+.mt-picture-cropper__frame { position: absolute; left: 0; top: 0; box-shadow: 0 0 0 5000px rgb(10 10 11 / .7), 0 0 0 calc(1.6 * var(--u)) rgb(255 255 255 / .9); cursor: grab; outline: 0; }
+.mt-picture-cropper__frame:active { cursor: grabbing; }
+.mt-picture-cropper[data-round="true"] .mt-picture-cropper__frame { border-radius: 50%; }
+.mt-picture-cropper__frame:focus-visible { box-shadow: 0 0 0 5000px rgb(10 10 11 / .7), 0 0 0 calc(4 * var(--u)) var(--mark); }
+.mt-picture-cropper__lines { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, transparent calc(33.33% - .5px), rgb(255 255 255 / .5) 0 calc(33.33% + .5px), transparent 0 calc(66.66% - .5px), rgb(255 255 255 / .5) 0 calc(66.66% + .5px), transparent 0), linear-gradient(transparent calc(33.33% - .5px), rgb(255 255 255 / .5) 0 calc(33.33% + .5px), transparent 0 calc(66.66% - .5px), rgb(255 255 255 / .5) 0 calc(66.66% + .5px), transparent 0); }
+.mt-picture-cropper[data-thirds="false"] .mt-picture-cropper__lines { display: none; }
+.mt-picture-cropper__corner { position: absolute; width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.mt-picture-cropper__corner::before { content: ""; position: absolute; width: calc(24 * var(--u)); height: calc(24 * var(--u)); border: solid var(--mark); border-width: 0; filter: drop-shadow(0 calc(1 * var(--u)) calc(1 * var(--u)) rgb(0 0 0 / .5)); }
+.mt-picture-cropper__corner[data-at="tl"] { left: calc(-8 * var(--u)); top: calc(-8 * var(--u)); cursor: nwse-resize; }
+.mt-picture-cropper__corner[data-at="tl"]::before { left: calc(5 * var(--u)); top: calc(5 * var(--u)); border-width: calc(6 * var(--u)) 0 0 calc(6 * var(--u)); border-top-left-radius: calc(4 * var(--u)); }
+.mt-picture-cropper__corner[data-at="tr"] { right: calc(-8 * var(--u)); top: calc(-8 * var(--u)); cursor: nesw-resize; }
+.mt-picture-cropper__corner[data-at="tr"]::before { right: calc(5 * var(--u)); top: calc(5 * var(--u)); border-width: calc(6 * var(--u)) calc(6 * var(--u)) 0 0; border-top-right-radius: calc(4 * var(--u)); }
+.mt-picture-cropper__corner[data-at="bl"] { left: calc(-8 * var(--u)); bottom: calc(-8 * var(--u)); cursor: nesw-resize; }
+.mt-picture-cropper__corner[data-at="bl"]::before { left: calc(5 * var(--u)); bottom: calc(5 * var(--u)); border-width: 0 0 calc(6 * var(--u)) calc(6 * var(--u)); border-bottom-left-radius: calc(4 * var(--u)); }
+.mt-picture-cropper__corner[data-at="br"] { right: calc(-8 * var(--u)); bottom: calc(-8 * var(--u)); cursor: nwse-resize; }
+.mt-picture-cropper__corner[data-at="br"]::before { right: calc(5 * var(--u)); bottom: calc(5 * var(--u)); border-width: 0 calc(6 * var(--u)) calc(6 * var(--u)) 0; border-bottom-right-radius: calc(4 * var(--u)); }
+.mt-picture-cropper__line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(14 * var(--u)); }
+.mt-picture-cropper__shapes { display: inline-flex; gap: calc(3 * var(--u)); }
+.mt-picture-cropper__shape { @keys key, small; min-height: calc(48 * var(--u)); border-radius: calc(4 * var(--u)); font-size: calc(16 * var(--u)); }
+.mt-picture-cropper__shape:first-child { border-start-start-radius: calc(12 * var(--u)); border-end-start-radius: calc(12 * var(--u)); }
+.mt-picture-cropper__shape:last-child { border-start-end-radius: calc(12 * var(--u)); border-end-end-radius: calc(12 * var(--u)); }
+.mt-picture-cropper__shape[aria-checked="false"] { @keys quiet; }
+.mt-picture-cropper__shape[aria-checked="true"] { translate: 0 calc(1.5 * var(--u)); box-shadow: var(--down); }
+.mt-picture-cropper__key { @keys key, strong; }

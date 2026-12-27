@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.7,
+ "comparedWith": [
+  "Why Zero",
+  "Igloo",
+  "Daylight",
+  "Aether 1",
+  "100 Years Without Monet"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A paper theatre: eight sheets of cut card one behind the other, each with its own soft shadow, a village with lit windows, a viaduct with a small train, a moon on a thread. Lean and the sheets part. Press and the night card is pulled up, the sun stands behind it and the train leaves.",
+ "open": [
+  "In narrow boxes only the right half of the landscape shows",
+  "The landscape changes by a number, not by your own drawing"
+ ],
+ "day": "2026-12-27"
+}

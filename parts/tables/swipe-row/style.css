@@ -1,0 +1,20 @@
+.mt-swipe-row { @keys part, panel; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: min(calc(540 * var(--u)), 100%); padding: calc(13 * var(--u)); border-radius: calc(26 * var(--u)); }
+.mt-swipe-row__rows { @keys window; --soft: var(--k-soft, #a3a4a9); display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(10 * var(--u)); margin: 0; padding: calc(11 * var(--u)); min-height: calc(94 * var(--u)); overflow: hidden; border-radius: calc(17 * var(--u)); list-style: none; }
+.mt-swipe-row__row { position: relative; min-width: 0; border-radius: var(--r); }
+.mt-swipe-row__act { @keys key; position: absolute; top: calc(4 * var(--u)); bottom: calc(4 * var(--u)); min-height: 0; width: calc(122 * var(--u)); padding: 0 calc(12 * var(--u)); font-size: calc(17 * var(--u)); visibility: hidden; }
+.mt-swipe-row__act[data-way="right"] { @keys strong; left: 0; }
+.mt-swipe-row__act[data-way="left"] { @keys danger; right: 0; }
+.mt-swipe-row__row[data-way="right"] .mt-swipe-row__act[data-way="right"], .mt-swipe-row__row[data-way="left"] .mt-swipe-row__act[data-way="left"] { visibility: visible; }
+.mt-swipe-row__row[data-far] .mt-swipe-row__act { width: 100%; }
+.mt-swipe-row__face { @keys key, quiet; display: flex; justify-content: flex-start; gap: calc(14 * var(--u)); width: 100%; min-height: calc(72 * var(--u)); padding: calc(9 * var(--u)) calc(12 * var(--u)) calc(9 * var(--u)) calc(19 * var(--u)); text-align: left; cursor: grab; touch-action: pan-y; transition: none; }
+.mt-swipe-row__face:active { translate: 0 0; box-shadow: var(--up); cursor: grabbing; }
+.mt-swipe-row__text { display: grid; gap: calc(3 * var(--u)); flex: 1; min-width: 0; font-size: calc(19 * var(--u)); line-height: 1.2; overflow-wrap: anywhere; }
+.mt-swipe-row__text small { color: #cfcdc7; font-size: calc(16 * var(--u)); font-weight: 500; }
+.mt-swipe-row__done { @keys lamp; --lamp: var(--good); display: none; }
+.mt-swipe-row__row[data-done] .mt-swipe-row__done { display: inline-block; }
+.mt-swipe-row__more { @keys key, quiet; z-index: 1; width: calc(42 * var(--u)); height: calc(42 * var(--u)); min-height: 0; padding: 0; border-radius: calc(10 * var(--u)); }
+.mt-swipe-row__more svg { @keys icon; }
+@sheet menu;
+.mt-swipe-row__back { display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)); min-height: calc(50 * var(--u)); margin: 0; padding: calc(7 * var(--u)) calc(6 * var(--u)) 0 calc(12 * var(--u)); color: var(--soft); font-size: calc(17 * var(--u)); }
+.mt-swipe-row__back[hidden] { display: none; }
+.mt-swipe-row__undo { @keys word; padding: calc(8 * var(--u)) calc(10 * var(--u)); font-size: calc(17 * var(--u)); }

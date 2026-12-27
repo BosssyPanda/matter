@@ -1,0 +1,92 @@
+{
+  "slug": "floating-button",
+  "name": "Floating button",
+  "library": "buttons",
+  "std": "Floating button",
+  "links": [],
+  "line": "One big round key that stays in the corner of the screen. Press it and three smaller ones rise above it.",
+  "why": "The thing people do most is always under the thumb, and the next three are one press away.",
+  "meantToBe": [
+    "A large yellow key with a plus",
+    "When it opens, the plus turns into a cross and the small keys rise one after the other",
+    "Every small key says what it does"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 4,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "actions",
+      "label": "Small keys: \"Name: sign\", separated by commas",
+      "type": "text",
+      "default": "New order: cart, New glaze: drop, Take a photo: image",
+      "target": "js"
+    },
+    {
+      "key": "corner",
+      "label": "Where",
+      "type": "select",
+      "options": [
+        "here",
+        "right corner",
+        "left corner"
+      ],
+      "default": "here",
+      "target": "attr"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "main",
+        "plain"
+      ],
+      "default": "main",
+      "target": "attr"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-floating-button__key"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 39,
+    "at": "end center",
+    "room": "40px 56px 60px 250px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The disclosure pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

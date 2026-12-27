@@ -1,0 +1,6 @@
+.mt-menu { @keys part; display: inline-block; max-width: 100%; }
+.mt-menu__key { @keys key; max-width: 100%; padding: calc(10 * var(--u)) calc(16 * var(--u)) calc(10 * var(--u)) calc(21 * var(--u)); }
+.mt-menu[data-kind="main"] .mt-menu__key { @keys strong; }
+.mt-menu[data-kind="quiet"] .mt-menu__key { @keys quiet; }
+.mt-menu__key svg { @keys icon; }
+@sheet menu;

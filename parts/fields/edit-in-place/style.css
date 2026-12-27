@@ -1,0 +1,17 @@
+.mt-edit-in-place { @keys part; --letters: calc(24 * var(--u)); width: min(calc(560 * var(--u)), 100%); }
+.mt-edit-in-place[data-size="large"] { --letters: calc(40 * var(--u)); }
+.mt-edit-in-place__text, .mt-edit-in-place__form { display: flex; align-items: center; gap: calc(10 * var(--u)); width: 100%; min-height: calc(var(--letters) * 1.2 + 34 * var(--u)); margin: 0; padding: calc(9 * var(--u)) calc(10 * var(--u)) calc(9 * var(--u)) calc(18 * var(--u)); border-radius: calc(18 * var(--u)); font-size: var(--letters); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.mt-edit-in-place__text { appearance: none; border: 0; background: none; text-align: left; cursor: text; }
+.mt-edit-in-place__text[hidden], .mt-edit-in-place__form[hidden] { display: none; }
+.mt-edit-in-place__text:hover { background: rgb(255 255 255 / .06); }
+.mt-edit-in-place__text:focus-visible { outline: calc(3 * var(--u)) solid var(--focus); }
+.mt-edit-in-place__words { min-width: 0; overflow-wrap: anywhere; }
+.mt-edit-in-place__words[data-empty] { color: var(--faint); }
+.mt-edit-in-place__pencil svg { @keys icon; display: block; margin-left: calc(6 * var(--u)); color: var(--faint); }
+.mt-edit-in-place__text:hover svg, .mt-edit-in-place__text:focus-visible svg { color: var(--mark); }
+.mt-edit-in-place__form { background: var(--well); box-shadow: var(--sunk); }
+.mt-edit-in-place__form:has(input:focus-visible) { box-shadow: var(--sunk), 0 0 0 calc(3 * var(--u)) var(--focus); }
+.mt-edit-in-place .mt-edit-in-place__in { @keys input; font: inherit; letter-spacing: inherit; }
+.mt-edit-in-place__key { @keys key, quiet; flex: none; min-height: 0; width: calc(52 * var(--u)); height: calc(52 * var(--u)); padding: 0; }
+.mt-edit-in-place__key[data-main] { @keys strong; }
+.mt-edit-in-place__key svg { @keys icon; }

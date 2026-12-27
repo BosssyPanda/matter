@@ -1,0 +1,114 @@
+{
+  "slug": "odometer",
+  "name": "Odometer",
+  "library": "motion",
+  "std": "Counting number",
+  "links": [
+    "sections",
+    "controls"
+  ],
+  "line": "A number that counts the way a car does: heavy wheels behind glass, each carried on by the one beside it. Flick one and it runs back.",
+  "why": "Numbers that count up are everywhere and nobody believes them. This one has weight: you see it arrive, and you can turn it yourself.",
+  "meantToBe": [
+    "A wheel moves only while the wheel to its right goes from 9 to 0",
+    "The fast wheels blur, the slow ones wait and then go, the last one drops into its catch",
+    "Figures curve away at the top and the bottom of the window",
+    "Red crackle paint with raised letters and fins milled down to the metal, a chrome frame, a true shadow inside the window",
+    "Every wheel can be turned by hand; after a moment the counter returns to the right number"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#170b0a",
+    "ink": "#f1e6cf"
+  },
+  "settle": 2100,
+  "demoMs": 1700,
+  "fonts": [
+    "Saira"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "value",
+      "label": "Number (figures after a point get the red wheels)",
+      "type": "text",
+      "default": "48261.7",
+      "target": "js"
+    },
+    {
+      "key": "from",
+      "label": "Starts at",
+      "type": "text",
+      "default": "0",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "label",
+      "label": "Name in raised letters",
+      "type": "text",
+      "default": "Sample kilometres",
+      "target": "js"
+    },
+    {
+      "key": "paint",
+      "label": "Crackle paint",
+      "type": "color",
+      "default": "#a5161b"
+    },
+    {
+      "key": "wheel",
+      "label": "Wheels",
+      "type": "color",
+      "default": "#17181b"
+    },
+    {
+      "key": "last",
+      "label": "Wheels after the point",
+      "type": "color",
+      "default": "#d3281f"
+    },
+    {
+      "key": "seconds",
+      "label": "Runs for",
+      "type": "range",
+      "min": 0.6,
+      "max": 8,
+      "step": 0.1,
+      "default": 1.5,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [],
+  "worn": {
+    "label": "{name}"
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Every one of them counted.",
+    "text": "Flick a wheel. It takes its neighbours along, thinks it over and runs back to the truth.",
+    "action": "See the log"
+  },
+  "slot": false,
+  "own": true,
+  "page": null,
+  "mix": {
+    "why": "The red of engine covers against bare metal, chrome and black: loud paint, quiet figures.",
+    "feeling": "Warm oil, a heavy door, a machine somebody still looks after.",
+    "fits": "One number worth showing: distance, cups, years, tickets; workshops, races, anything that has been running for long."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: counting numbers elsewhere are text that flickers from 0 to a total."
+  },
+  "views": {
+    "standout": "Flick the last wheel hard and watch the 9s hand over to the left.",
+    "pattern": null
+  }
+}

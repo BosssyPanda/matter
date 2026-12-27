@@ -1,0 +1,9 @@
+import { parts, rove, signs, tell } from 'keys';
+
+/** mt-change gives the question. From your own page: { asks: ['…', { text: '…', sign: 'fire' }] }. The lit key goes out with the next update(). */
+export function mount(root, options = {}) {
+  let o = { asks: '', kind: 'Cards', title: '', signs: true, ...options }; const c = 'mt-suggestions__', list = root.querySelector(`.${c}list`), off = new AbortController(), ring = rove(list, 'button', { signal: off.signal, moved: (el) => el.scrollIntoView({ block: 'nearest', inline: 'nearest' }) });
+  const read = () => (Array.isArray(o.asks) ? o.asks.map((a) => (typeof a === 'string' ? { text: a } : { text: String(a.text ?? ''), sign: a.sign })) : String(o.asks).split(';').map((s) => /^\s*(.+?)\s*(?:\((\w[\w-]*)\))?\s*$/.exec(s)).filter(Boolean).map((m) => ({ text: m[1], sign: m[2] }))), ends = () => { const most = list.scrollWidth - list.clientWidth; list.style.setProperty('--a', list.scrollLeft > 2 ? 0 : 1); list.style.setProperty('--b', list.scrollLeft < most - 2 ? 0 : 1); };
+  function draw() { root.dataset.kind = o.kind; root.querySelector(`.${c}title`).textContent = o.title; list.replaceChildren(...read().map((a) => parts('button', { class: `${c}key`, type: 'button', onclick: (e) => { list.querySelectorAll('[data-lit]').forEach((el) => el.removeAttribute('data-lit')); e.currentTarget.dataset.lit = ''; tell(root, a.text); } }, o.signs && signs[a.sign] ? parts('i', { 'aria-hidden': 'true', svg: signs[a.sign] }) : null, parts('span', {}, a.text)))); ring.set(list.firstElementChild); ends(); }
+  list.addEventListener('scroll', ends, { signal: off.signal, passive: true }); const eye = new ResizeObserver(ends); eye.observe(list); draw(); return { update(next) { o = { ...o, ...next }; draw(); }, destroy() { eye.disconnect(); off.abort(); list.replaceChildren(); } };
+}

@@ -1,0 +1,12 @@
+@sheet chart;
+.mt-price-candles { @keys part, panel; --tall: 380; --rise: var(--c2); --fall: var(--c4); width: min(calc(860 * var(--u)), 100%); }
+.mt-price-candles[data-tone="Green and red"] { --rise: #43b083; }
+.mt-price-candles[data-tone="Red and green"] { --rise: var(--c4); --fall: #43b083; }
+.mt-price-candles__svg [data-k="wick"] { stroke: var(--c); stroke-width: calc(2.2 * var(--u)); stroke-linecap: round; }
+.mt-price-candles__svg [data-k="body"] { fill: var(--c); }
+.mt-price-candles__svg [data-k="shine"] { fill: #fff; opacity: .4; }
+.mt-price-candles__svg [data-k="across"] { stroke: var(--ink); stroke-width: calc(1.5 * var(--u)); opacity: 0; }
+.mt-price-candles__svg [data-k="across"][data-on] { opacity: .7; }
+.mt-price-candles__svg [data-k="now"] { stroke: var(--soft); stroke-width: calc(1.5 * var(--u)); stroke-dasharray: calc(2 * var(--u)) calc(5 * var(--u)); }
+.mt-price-candles__svg [data-k="tag"] { fill: var(--key); }
+.mt-price-candles__svg [data-k="price"] { fill: var(--key-ink); font-weight: 700; }

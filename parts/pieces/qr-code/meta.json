@@ -1,0 +1,106 @@
+{
+  "slug": "qr-code",
+  "name": "QR code",
+  "library": "pieces",
+  "std": "QR code",
+  "links": [],
+  "line": "An address as a code for the camera of a phone, on an enamel plate. It is made in the page, no service is asked, and one key saves it.",
+  "why": "What is on the screen goes to the phone without typing.",
+  "meantToBe": [
+    "It is computed in the page: nobody else sees the address",
+    "The quiet edge around it is always wide enough",
+    "Below it stands in words where it leads"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 4,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "Address or text",
+      "type": "text",
+      "default": "https://example.com/orders/1036",
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Below the code",
+      "type": "text",
+      "default": "Order 1036",
+      "target": "text"
+    },
+    {
+      "key": "shape",
+      "label": "Made of",
+      "type": "select",
+      "options": [
+        "Squares",
+        "Dots"
+      ],
+      "default": "Squares",
+      "target": "js"
+    },
+    {
+      "key": "ink",
+      "label": "Colour",
+      "type": "select",
+      "options": [
+        "Black",
+        "Green",
+        "Red",
+        "Blue"
+      ],
+      "default": "Black",
+      "target": "js"
+    },
+    {
+      "key": "level",
+      "label": "May be damaged",
+      "type": "select",
+      "options": [
+        "A little",
+        "Some",
+        "Much",
+        "Very much"
+      ],
+      "default": "Some",
+      "target": "js"
+    },
+    {
+      "key": "save",
+      "label": "Key to save it",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-qr-code__save"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The enamel plates on machines. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

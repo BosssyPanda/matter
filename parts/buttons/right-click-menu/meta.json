@@ -1,0 +1,86 @@
+{
+  "slug": "right-click-menu",
+  "name": "Right-click menu",
+  "library": "buttons",
+  "std": "Right-click menu",
+  "links": [],
+  "line": "Press the right button on a thing and its actions open where the pointer is. On a phone: hold the finger.",
+  "why": "The actions belong to the thing under the pointer, so the menu opens there and names it. The keyboard reaches it too.",
+  "meantToBe": [
+    "The menu opens exactly at the pointer",
+    "The thing it belongs to is picked out while it is open",
+    "It opens with the keyboard and with a held finger too"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "rows",
+      "label": "Things, separated by commas",
+      "type": "text",
+      "default": "Tall vase / blue, Six bowls / white, Teapot / celadon",
+      "target": "js"
+    },
+    {
+      "key": "items",
+      "label": "Lines of the menu",
+      "type": "text",
+      "default": "Open =Enter, Duplicate =D, Put on hold (-), -, Delete! =Del",
+      "target": "js"
+    },
+    {
+      "key": "hint",
+      "label": "Hint",
+      "type": "text",
+      "default": "Press the right button on one of them.",
+      "target": "text"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "key": "Tab"
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 31,
+    "at": "start center",
+    "room": "72px 56px 48px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The menu pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

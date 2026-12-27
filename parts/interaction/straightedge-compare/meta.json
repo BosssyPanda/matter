@@ -1,0 +1,126 @@
+{
+  "slug": "straightedge-compare",
+  "name": "Straightedge compare",
+  "library": "interaction",
+  "std": "Before and after",
+  "links": [
+    "imagery",
+    "effects"
+  ],
+  "line": "Two states of one picture either side of a heavy steel straightedge. Throw it, click it, or use the arrow keys.",
+  "why": "Most before and after sliders are a thin line with a dot. This one is a tool: brushed steel with engraved ticks, a red grip and a window that counts the share while it glides, slows and stops against a soft stop.",
+  "meantToBe": [
+    "The picture is split by a steel straightedge about 56 px wide, full height and a little beyond: brushed grain, a lit bevel with one sharp light line, engraved ticks and numbers, a red grip with two screws and a window that shows the share",
+    "One side is the same picture as an engraver's drawing, in one ink on paper, lines thick in the dark and hair-thin in the light; the other side is the colour picture; both line up exactly and nothing inside them moves when the rule moves",
+    "The rule has mass: thrown, it glides, slows by friction and leans into a soft stop at the sides while the number in its window runs along",
+    "Drag, click anywhere, arrow keys, Home and End all move it; it is a real slider with a value such as 40 percent before",
+    "It stands upright, lies across or leans, and the cut follows its edge exactly",
+    "The rule casts a soft, tight shadow on both halves, from the lamp at the top left"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#0b0d10",
+    "ink": "#e9e6df"
+  },
+  "settle": 1800,
+  "demoMs": 3000,
+  "fonts": [
+    "Kode Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "After picture (full colour)",
+      "type": "image",
+      "default": "/assets/pictures/staircase.webp",
+      "target": "image"
+    },
+    {
+      "key": "image2",
+      "label": "Before picture (empty: drawn from the after picture)",
+      "type": "image",
+      "default": "",
+      "target": "image"
+    },
+    {
+      "key": "start",
+      "label": "Where the rule starts",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 38,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "stand",
+      "label": "How the rule stands",
+      "type": "select",
+      "options": [
+        "Upright",
+        "Across",
+        "Leaning"
+      ],
+      "default": "Upright",
+      "target": "js"
+    },
+    {
+      "key": "grip",
+      "label": "Colour of the grip",
+      "type": "color",
+      "default": "#c8321e"
+    },
+    {
+      "key": "ink",
+      "label": "Ink of the drawing (the paper follows)",
+      "type": "color",
+      "default": "#18222e"
+    },
+    {
+      "key": "words",
+      "label": "Words for the two sides (before, after)",
+      "type": "text",
+      "default": "Before, After",
+      "target": "js"
+    }
+  ],
+  "worn": {
+    "words": ""
+  },
+  "demo": [
+    {
+      "drag": [
+        ".mt-straightedge-compare__demo",
+        [
+          -420,
+          0
+        ]
+      ],
+      "ms": 380
+    }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Before, after, and a rule.",
+    "text": "Throw the rule across. It stops where the friction says.",
+    "action": "Throw the rule"
+  },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: before and after sliders are a line and a handle. This one is a heavy measuring tool with a real scale, a share window, throw and friction, that also lies across or leans."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  },
+  "simplified": "Slot content that is not a picture, video or canvas is not supported. On a leaning rule the share is measured along the rule's normal, not by area."
+}

@@ -1,0 +1,92 @@
+{
+  "slug": "command-palette",
+  "name": "Command palette",
+  "library": "frames",
+  "std": "Command palette",
+  "links": [],
+  "line": "One key opens it, a few letters find it, Enter does it: every place and every action of an app in one list.",
+  "why": "People who work in an app all day stop looking for things. They type three letters.",
+  "meantToBe": [
+    "Cmd K or Ctrl K opens it everywhere",
+    "Letters may be left out: \"kt\" finds \"Kiln two\"",
+    "The focus stays in the field, arrows choose, Enter does it, Escape goes back"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "What is in it: Group: Name =keys (sign), …; next group",
+      "type": "text",
+      "default": "Do: New order =N (plus), Print labels =P (file), Start a firing (fire); Go to: Orders =G O (cart), Kiln one (fire), Kiln two (fire), Glazes (drop), Customers (users); Orders: 1036 Vase with two handles (vase), 1037 Bowls for Ada (bowl)",
+      "target": "js"
+    },
+    {
+      "key": "hint",
+      "label": "In the empty field",
+      "type": "text",
+      "default": "Where to, or what to do?",
+      "target": "js"
+    },
+    {
+      "key": "button",
+      "label": "Key that opens it",
+      "type": "text",
+      "default": "Go to",
+      "target": "text"
+    },
+    {
+      "key": "open",
+      "label": "Shown open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-command-palette__key"
+    },
+    {
+      "wait": 300
+    },
+    {
+      "type": "ki"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "key": "ArrowDown"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 23,
+    "at": "start",
+    "room": "34px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The command line, with the names already in it. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

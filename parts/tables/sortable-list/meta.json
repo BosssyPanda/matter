@@ -1,0 +1,76 @@
+{
+  "slug": "sortable-list",
+  "name": "Sortable list",
+  "library": "tables",
+  "std": "Sortable list",
+  "links": [],
+  "line": "A list that people put in their own order: by dragging, with the small keys, or with the keyboard alone.",
+  "why": "Dragging is quick, but not everyone can drag. Here all three ways do the same thing.",
+  "meantToBe": [
+    "The row lifts off and its next place opens",
+    "Small keys move a row by one place",
+    "The numbers in front count themselves"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Rows: \"Name / text\", separated by commas",
+      "type": "text",
+      "default": "First firing / Shelf one to three, Glaze the bowls / Celadon, Photos of the vase / Order 1036, Pack 1041 / Two fruit plates, Order white clay / 42 kg are left",
+      "target": "js"
+    },
+    {
+      "key": "numbers",
+      "label": "With numbers",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "keys",
+      "label": "With small keys",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-sortable-list__row",
+        [
+          0,
+          150
+        ]
+      ],
+      "ms": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "WCAG 2.2, dragging movements. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.1,
+ "comparedWith": [
+  "Why Zero",
+  "Igloo",
+  "Daylight",
+  "Aether 1",
+  "100 Years Without Monet"
+ ],
+ "closest": "Why Zero",
+ "failed": [],
+ "why": "A survey sheet of land that does not exist: exact contour lines, a lake, a ridge, a steep cone. Press, and a hill grows under your finger while lines, shading, numbers and the river make room.",
+ "open": [],
+ "day": "2026-12-26"
+}

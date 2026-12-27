@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9,
+ "comparedWith": [
+  "Lando Norris",
+  "ERA Residence",
+  "PP Neue Montreal",
+  "Lama Lama",
+  "Stripe Press"
+ ],
+ "closest": "Lando Norris",
+ "failed": [],
+ "why": "You stand in a steel lift: press a floor and the concrete slabs travel past in true depth until the next room stops exactly in front of you.",
+ "open": [],
+ "day": "2026-12-26"
+}

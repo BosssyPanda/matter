@@ -1,0 +1,95 @@
+{
+  "slug": "reviews",
+  "name": "Reviews",
+  "library": "shop",
+  "std": "Reviews",
+  "links": [],
+  "line": "Stars, how they are spread, and what people wrote. Press a row of the spread and only those are left to read.",
+  "why": "The bad ones are read first, so they have to be easy to find.",
+  "meantToBe": [
+    "The spread is a filter, not a decoration",
+    "Every star is also said as a number",
+    "Long ones are opened, not cut off for ever"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Sample reviews",
+      "target": "js"
+    },
+    {
+      "key": "spread",
+      "label": "How many with 5, 4, 3, 2, 1 stars",
+      "type": "text",
+      "default": "84, 28, 9, 4, 3",
+      "target": "js"
+    },
+    {
+      "key": "list",
+      "label": "Reviews: name stars date: words; …",
+      "type": "text",
+      "default": "Ada 5 2027-01-12: The glaze is even deeper than in the picture. I ordered two more the same evening.; Bo 4 2027-01-09: Heavy, and that is exactly right. One star off because the lid sits a little loose.; Cleo 5 2027-01-05: Three months in daily use and not a scratch.; Dan 2 2026-12-28: Beautiful, but smaller than I thought. Look at the size before you order.; Edda 3 2026-12-20: Good pot, slow post.",
+      "target": "js"
+    },
+    {
+      "key": "show",
+      "label": "To be seen at first",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 2,
+      "target": "js"
+    },
+    {
+      "key": "write",
+      "label": "Key to write one",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-reviews__row:nth-child(4)"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-reviews__row:nth-child(4)"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 18,
+    "room": "26px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The counters of a voting machine. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

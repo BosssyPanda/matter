@@ -1,0 +1,104 @@
+{
+  "slug": "one-time-code",
+  "name": "One-time code",
+  "library": "fields",
+  "std": "One-time code",
+  "links": [],
+  "line": "One well for every digit. Type or paste the code, and the lamp says whether it fits.",
+  "why": "It is one real field underneath, so pasting, phones that offer the code, and screen readers all just work.",
+  "meantToBe": [
+    "Large digits, one in each well, with a gap in the middle",
+    "The next empty well shows a yellow bar",
+    "Pasting a code fills all wells at once"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "The code from your phone",
+      "target": "text"
+    },
+    {
+      "key": "digits",
+      "label": "Digits",
+      "type": "range",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "default": 6,
+      "target": "js"
+    },
+    {
+      "key": "value",
+      "label": "What it says",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "gap",
+      "label": "Gap in the middle",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "help",
+      "label": "Help under it",
+      "type": "text",
+      "default": "It is good for ten minutes.",
+      "target": "text"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "good",
+        "wrong",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-one-time-code__in"
+    },
+    {
+      "type": "4821"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 40,
+    "values": {
+      "value": "4821"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "One input with autocomplete=\"one-time-code\", as the browsers ask for it. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

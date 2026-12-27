@@ -1,0 +1,76 @@
+{
+  "slug": "board",
+  "name": "Board",
+  "library": "tables",
+  "std": "Board",
+  "links": [],
+  "line": "Cards in columns. Take one and put it where it belongs, with the pointer or with the keyboard.",
+  "why": "Everyone sees at a glance what waits, what runs and what is done. The place a card came from stays open until it is put down.",
+  "meantToBe": [
+    "A carried card lifts off, its next place opens as an empty slot",
+    "Columns count their cards",
+    "A new card is written right in its column"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "columns",
+      "label": "Columns: \"Name: card / text / who, card …\", columns separated by semicolons",
+      "type": "text",
+      "default": "To make: Teapot / 1045 / Cleo, Lamp foot / 1050 / Edda, Butter dish / 1047 / Bo; Drying: Vase with two handles / 1036 / Edda, Two mugs / 1044 / Finn; Firing: Six bowls / 1030 / Ada / yellow; Ready: Small vase / 1031 / Bo / grey, Fruit plate / 1041 / Ada / grey",
+      "target": "js"
+    },
+    {
+      "key": "add",
+      "label": "New cards can be written",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "short",
+      "label": "Names only",
+      "type": "toggle",
+      "default": false,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-board__card",
+        [
+          300,
+          60
+        ]
+      ],
+      "ms": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 21,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The kanban boards of car factories. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

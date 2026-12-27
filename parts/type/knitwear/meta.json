@@ -1,0 +1,161 @@
+{
+  "slug": "knitwear",
+  "name": "Knitwear",
+  "library": "type",
+  "std": "Knitted letters",
+  "links": [
+    "materials",
+    "interaction"
+  ],
+  "line": "Your headline knitted into a wool jumper, one twisted V of yarn per cell. Push through the cloth to stretch it; press to knit it again.",
+  "why": "Knit type is usually a flat pixel drawing. Here every stitch is two real twisted strands with shadows, fuzz and uneven tension, so the word is cloth you want to touch.",
+  "meantToBe": [
+    "Every stitch is a V of two twisted strands, lit softly from the upper left, with tiny shadows between the columns",
+    "The word is knitted into the cloth in a second colour: 34 to 46 stitches across a six-letter word, every stitch seen as yarn",
+    "A red patterned band lies above a ribbed hem at the lower edge, and the cloth lies in a few soft, wide folds",
+    "The pointer pushes through the cloth from behind: the loops open, warm light comes through, and they relax with one slow wave",
+    "A press knits the word again, row by row from the bottom, in about 1.4 seconds"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#141f3b",
+    "ink": "#E0A21B"
+  },
+  "settle": 1800,
+  "demoMs": 3600,
+  "fonts": [
+    "Tilt Warp"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Word (one to five)",
+      "type": "text",
+      "default": "Warmth",
+      "target": "text"
+    },
+    {
+      "key": "cloth",
+      "label": "Cloth",
+      "type": "color",
+      "default": "#1F3463"
+    },
+    {
+      "key": "letters",
+      "label": "Letters",
+      "type": "color",
+      "default": "#E0A21B"
+    },
+    {
+      "key": "band",
+      "label": "Band",
+      "type": "color",
+      "default": "#C8321F"
+    },
+    {
+      "key": "gauge",
+      "label": "Stitch size (smaller is finer)",
+      "type": "range",
+      "min": 60,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "fuzz",
+      "label": "Fuzz of the wool",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 55,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "pattern",
+      "label": "Band pattern",
+      "type": "select",
+      "options": [
+        "Zigzag",
+        "Diamonds",
+        "Squares"
+      ],
+      "default": "Zigzag",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        160,
+        330
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "hover": [
+        520,
+        210
+      ]
+    },
+    {
+      "wait": 700
+    },
+    {
+      "hover": [
+        880,
+        250
+      ]
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": [
+        700,
+        240
+      ]
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Tilt Warp\"",
+      "--mt-display-weight": "400",
+      "--mt-display-case": "uppercase"
+    },
+    "layer": false
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Knitted, not printed.",
+    "text": "Every stitch is two strands of real wool twisted together. Push the cloth from behind and the loops open; press and the word is knitted again.",
+    "action": "Knit it again"
+  },
+  "mix": {
+    "why": "Navy carries most of the picture and keeps the wool deep. Mustard is the only light colour, so the word is found at once; the red band is the third voice and stays low.",
+    "feeling": "A pub on a wet Sunday: thick, warm, slightly itchy, and somebody has made it for you.",
+    "fits": "Outdoor shops, bakeries, craft sellers, autumn campaigns and anything that wants to feel hand made."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: knit type on the web is a flat pixel drawing. This one draws every stitch as two twisted strands of wool, lit and shadowed, and lets the cloth be pushed from behind and knitted again."
+  },
+  "views": {
+    "standout": "Each stitch is a real V of twisted yarn with fuzz and uneven tension, and a press knits the whole jumper again row by row.",
+    "pattern": null
+  }
+}

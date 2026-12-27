@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.2,
+ "comparedWith": [
+  "Igloo",
+  "Oryzo",
+  "Shopify Renaissance Edition",
+  "Why Zero",
+  "Lusion"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A copier that reads one line at a time: press and move, and every line of the copy keeps the place the original had when the light passed, printed in hard toner and a second colour a little beside it",
+ "open": [
+  "On a phone the page scrolls when the first move is up or down",
+  "A picture without the second colour gets it in its middle greys"
+ ],
+ "day": "2026-12-26"
+}

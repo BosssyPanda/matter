@@ -1,0 +1,92 @@
+{
+  "slug": "status-sign",
+  "name": "Status sign",
+  "library": "messages",
+  "std": "Status sign",
+  "links": [],
+  "line": "The lit sign beside a studio door: live, busy, free or off. Readable from the other end of the room.",
+  "why": "Whether somebody may come in, or whether something runs, is seen before it is read.",
+  "meantToBe": [
+    "The window is lit from behind when it is on, and dark when it is off",
+    "The word says it too, so nobody depends on the colour",
+    "It can be a plain sign or a key that goes to the next word"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "state",
+      "label": "What it says",
+      "type": "select",
+      "options": [
+        "Live",
+        "Busy",
+        "Free",
+        "Off"
+      ],
+      "default": "Live",
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Words for live, busy, free, off",
+      "type": "text",
+      "default": "Live, Busy, Free, Off",
+      "target": "js"
+    },
+    {
+      "key": "note",
+      "label": "Small line",
+      "type": "text",
+      "default": "since 10:24",
+      "target": "text"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "range",
+      "min": 24,
+      "max": 72,
+      "step": 1,
+      "default": 46
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-status-sign"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-status-sign"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 34,
+    "values": {
+      "size": 72
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The red sign over the door of a recording studio. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

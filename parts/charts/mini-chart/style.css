@@ -1,0 +1,9 @@
+.mt-mini-chart { @keys part; width: min(calc(760 * var(--u)), 100%); margin: 0; font-size: calc(24 * var(--u)); font-weight: 600; line-height: 1.72; overflow-wrap: anywhere; text-wrap: pretty; }
+.mt-mini-chart__one { @keys window; display: inline-block; position: relative; width: calc(var(--wide, 90) * var(--u)); height: 1.24em; margin: 0 .16em; border-radius: calc(8 * var(--u)); vertical-align: -.27em; }
+.mt-mini-chart__one svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-mini-chart__one path { fill: none; stroke: var(--mark); stroke-width: calc(2.6 * var(--u)); stroke-linecap: round; stroke-linejoin: round; }
+.mt-mini-chart__one rect { fill: #8d8e93; }
+.mt-mini-chart__one rect[data-k="last"] { fill: var(--mark); }
+.mt-mini-chart__one rect[data-k="band"] { fill: rgb(255 255 255 / .1); }
+.mt-mini-chart__one rect[data-k="lost"] { fill: #e8603a; }
+.mt-mini-chart__one circle { fill: var(--mark); stroke: var(--well); stroke-width: calc(2 * var(--u)); }

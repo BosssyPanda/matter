@@ -1,0 +1,55 @@
+{
+  "slug": "written-picture",
+  "name": "Written picture",
+  "library": "effects",
+  "std": "Picture in letters",
+  "links": ["imagery", "type"],
+  "line": "A picture made of your own words, fat and wide where it is light, thin and narrow where it is dark, with a reading glass for a pointer.",
+  "why": "The weight is cut through the letter itself at every pixel, so edges of shapes stay crisp even inside a word, and the tone table is measured from the real letters, so the photograph keeps its brightness.",
+  "meantToBe": [
+    "From two metres it is clearly the picture; at a hand's distance it is a page of text that can be read in order from the first line to the last",
+    "Tone comes from the weight and width of the letters only: fat and wide in the light, thin and narrow in the dark, down to a hairline and then nothing but the ground",
+    "Edges of shapes are crisp: the weight changes inside a word, and inside a letter where the picture's edge crosses it",
+    "The pointer is a reading glass: the text bulges, letters there grow to 34 px and turn black on white, and close again with a little weight when the pointer moves on",
+    "Amount 0 is the untouched picture and amount 100 is only letters; a press writes the picture once, line by line from the top left"
+  ],
+  "fit": "fill",
+  "size": { "w": 9, "h": 7 },
+  "stage": { "bg": "#0e1f4d", "ink": "#f4e58a" },
+  "settle": 2200,
+  "demoMs": 3200,
+  "fonts": ["Science Gothic"],
+  "deps": {},
+  "controls": [
+    { "key": "image", "label": "Picture", "type": "image", "default": { "src": "/assets/pictures/dahlia.webp", "alt": "A coral dahlia seen close up, its petals spiralling to a deep red heart on a dark aubergine ground." }, "target": "image" },
+    { "key": "text", "label": "Words", "type": "text", "default": "Look closely at a picture and it stops being one thing. A face turns into small patches of light, a sky into a slow change from warm to cool, and every edge into a decision somebody made. Step back and the patches join again. This is how every picture is read: first as a whole, in one glance, and then slowly, one part at a time, with the eye going back to the places that were not quite finished. The trick is to trust both views. Come close for the grain, the brush, the crease in the paper. Move away for the weight, the balance, the quiet corner where nothing happens. A picture is a long sentence read at two distances, and it only makes sense when you have stood at both.", "target": "text" },
+    { "key": "letters", "label": "Ink", "type": "color", "default": "#F4E58A" },
+    { "key": "field", "label": "Ground", "type": "color", "default": "#0E1F4D" },
+    { "key": "size", "label": "Size of the letters", "type": "range", "min": 7, "max": 22, "step": 0.5, "default": 8.5, "unit": "px", "target": "js" },
+    { "key": "amount", "label": "Amount", "type": "range", "min": 0, "max": 100, "step": 1, "default": 100, "unit": "%", "target": "js" },
+    { "key": "swap", "label": "Dark letters on light", "type": "toggle", "default": false, "target": "js" }
+  ],
+  "demo": [
+    { "hover": [520, 330] },
+    { "wait": 900 },
+    { "hover": [760, 400] },
+    { "wait": 900 }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Read the flower.",
+    "text": "From across the room it is a photograph. Lean in and it is a page of small print.",
+    "action": "Lean in",
+    "inside": "/assets/pictures/dahlia.webp"
+  },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: text pictures are usually a grid of letters in grey steps. This one is a real running text whose letters are cut through at every pixel, so both the photograph and the words survive."
+  },
+  "views": {
+    "standout": "A reading glass that bulges the text itself, so letters grow to 34 px and can be read, with no copy laid on top.",
+    "pattern": null
+  }
+}

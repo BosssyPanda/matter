@@ -1,0 +1,13 @@
+.mt-date-picker { @keys part; display: grid; gap: calc(9 * var(--u)); width: min(calc(420 * var(--u)), 100%); }
+@sheet field;
+@sheet month;
+.mt-date-picker .mt-date-picker__well { min-height: calc(60 * var(--u)); padding-right: calc(8 * var(--u)); border-radius: calc(15 * var(--u)); }
+.mt-date-picker__key { @keys key, small; width: calc(46 * var(--u)); min-height: calc(44 * var(--u)); padding: 0; }
+.mt-date-picker__key svg { @keys icon; }
+.mt-date-picker__pop { @keys pop; width: calc(420 * var(--u)); max-width: 96%; padding: calc(14 * var(--u)); border: 0; overflow: auto; color: var(--ink); }
+.mt-date-picker__pop:not(:popover-open) { display: none; }
+.mt-date-picker__pop[data-in] { animation: mt-date-picker-in .16s var(--go); transform-origin: var(--from-x) var(--from-y); }
+@keyframes mt-date-picker-in { from { opacity: 0; transform: translateY(calc(-6 * var(--u))) scale(.98); } }
+.mt-date-picker__quick { display: flex; flex-wrap: wrap; gap: calc(9 * var(--u)); margin-bottom: calc(14 * var(--u)); }
+.mt-date-picker__one { @keys key, quiet, small; flex: 1; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .mt-date-picker__pop[data-in] { animation: none; } }

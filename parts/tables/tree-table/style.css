@@ -1,0 +1,15 @@
+.mt-tree-table { @keys part, panel; display: grid; grid-template-columns: minmax(0, 1fr); width: min(calc(760 * var(--u)), 100%); padding: calc(20 * var(--u)); border-radius: calc(26 * var(--u)); }
+.mt-tree-table__title { @keys title; margin: 0 0 calc(16 * var(--u)) calc(6 * var(--u)); font-size: calc(26 * var(--u)); }
+.mt-tree-table__title:empty { display: none; }
+@sheet table;
+.mt-tree-table__table tr { outline: 0; }
+.mt-tree-table__table tbody tr:hover td { background: rgb(255 255 255 / .05); }
+.mt-tree-table__table tr:focus-visible td { background: rgb(255 255 255 / .1); }
+.mt-tree-table__table tr:focus-visible td:first-child { box-shadow: inset calc(4 * var(--u)) 0 var(--focus); }
+.mt-tree-table__table tr[aria-expanded] td { font-weight: 700; }
+.mt-tree-table__name { display: flex; align-items: center; gap: calc(9 * var(--u)); padding-left: calc(var(--deep, 0) * 28 * var(--u)); }
+.mt-tree-table__fold { @keys key, quiet; flex: none; width: calc(32 * var(--u)); height: calc(32 * var(--u)); min-height: 0; padding: 0; border-radius: calc(9 * var(--u)); }
+.mt-tree-table__fold svg { @keys icon; width: calc(16 * var(--u)); height: calc(16 * var(--u)); stroke-width: 3; transition: rotate .18s var(--go); }
+.mt-tree-table__table tr[aria-expanded="true"] .mt-tree-table__fold svg { rotate: 90deg; }
+.mt-tree-table__gap { flex: none; width: calc(32 * var(--u)); }
+@media (prefers-reduced-motion: reduce) { .mt-tree-table__fold svg { transition: none; } }

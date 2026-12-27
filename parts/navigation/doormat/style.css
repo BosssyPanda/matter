@@ -1,0 +1,70 @@
+/* A doormat on stone tiles. The mat and the floor are one canvas drawn by the script; the names stand on a slab of the floor and are real links. */
+.mt-doormat {
+  --focus: var(--mt-focus, #F0BE6A);
+  --tuft: #B07A3C;
+  --dm-fs: 19px;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: min(300px, var(--mt-menu-h, 300px));
+  overflow: hidden;
+  isolation: isolate;
+  background: #121214;
+  color: #F1ECE2;
+  font-family: "Atkinson Hyperlegible Next", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-doormat__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.mt-doormat__list {
+  position: absolute;
+  z-index: 2;
+  left: 0; top: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--dm-cols, 1), max-content);
+  grid-auto-flow: row;
+  justify-content: center;
+  align-content: center;
+  column-gap: 26px;
+  row-gap: 2px;
+}
+.mt-doormat__list[data-mode="row"] { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 0 12px; }
+.mt-doormat__list > li { display: block; }
+.mt-doormat__link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-sizing: border-box;
+  min-height: max(40px, var(--dm-item, 40px));
+  padding: 0 10px 0 6px;
+  border-radius: 2px;
+  color: rgba(241, 236, 226, .86);
+  font-size: var(--dm-fs);
+  font-weight: 480;
+  letter-spacing: .004em;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: color 120ms cubic-bezier(.3, .7, .2, 1);
+}
+.mt-doormat__link:hover { color: #fff; }
+.mt-doormat__link[aria-current="true"] { color: #fff; font-weight: 760; }
+.mt-doormat__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mt-doormat__tuft { flex: none; width: 16px; height: 14px; fill: none; stroke: var(--tuft); stroke-width: 1.5; stroke-linecap: round; opacity: 0; }
+.mt-doormat__link[aria-current="true"] .mt-doormat__tuft { opacity: 1; }
+.mt-doormat__say { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mt-doormat__still { position: absolute; display: none; place-items: center; box-sizing: border-box; background: #B07A3C; color: #15110B; border: 6px solid #3a2414; font-family: "Boldonse", sans-serif; text-align: center; overflow: hidden; }
+/* Without WebGL: a flat mat on a checkerboard. */
+.mt-doormat[data-nogl] { background: repeating-conic-gradient(#17171B 0 25%, #D6D2C7 0 50%) 0 0 / 120px 120px; }
+.mt-doormat[data-nogl] .mt-doormat__still { display: grid; }
+.mt-doormat[data-nogl] .mt-doormat__list { background: #0C0C0E; }
+@media (prefers-reduced-motion: reduce) { .mt-doormat__link { transition: none; } }

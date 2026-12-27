@@ -1,0 +1,95 @@
+{
+  "slug": "result",
+  "name": "Result",
+  "library": "messages",
+  "std": "Result",
+  "links": [],
+  "line": "The end of a way: it worked, it did not, or it still takes a while. With what counts now and the next step.",
+  "why": "People stop holding their breath when they see it, and know where to go from here.",
+  "meantToBe": [
+    "The big lamp drops into its place once, then everything is still",
+    "When it did not work the text says why and what helps",
+    "What people need later (number, sum, day) stands in a small list"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "state",
+      "label": "How it went",
+      "type": "select",
+      "options": [
+        "It worked",
+        "It did not work",
+        "Still waiting"
+      ],
+      "default": "It worked",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Order 1036 is paid",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Text",
+      "type": "text",
+      "default": "Edda gets a letter with the receipt.",
+      "target": "text"
+    },
+    {
+      "key": "facts",
+      "label": "What counts: name = value, separated by semicolons",
+      "type": "text",
+      "default": "Paid = $96; By = Card; Ready on = 12 January",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Yellow key",
+      "type": "text",
+      "default": "Back to the orders",
+      "target": "text"
+    },
+    {
+      "key": "second",
+      "label": "Second key",
+      "type": "text",
+      "default": "Show receipt",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-result__key"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 25,
+    "room": "22px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The stamp on a finished form. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

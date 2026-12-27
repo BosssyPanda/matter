@@ -1,0 +1,103 @@
+{
+  "slug": "side-panel",
+  "name": "Side panel",
+  "library": "dialogs",
+  "std": "Side panel",
+  "links": [],
+  "line": "A panel that slides in from the edge and stands beside the page. For the details of one thing, or for a short form.",
+  "why": "People keep their place in the list behind it, look at one thing, and go on.",
+  "meantToBe": [
+    "It slides in from the right or from the left",
+    "Its foot with the keys always stays in view",
+    "Escape or a press beside it shuts it"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "key",
+      "label": "Key that opens it",
+      "type": "text",
+      "default": "Open order 1036",
+      "target": "text"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Order 1036",
+      "target": "text"
+    },
+    {
+      "key": "facts",
+      "label": "Facts: \"Name: value\", separated by semicolons",
+      "type": "text",
+      "default": "Piece: Vase with two handles; For: Edda; Glaze: Celadon; Ready: 12 January; Price: $96",
+      "target": "js"
+    },
+    {
+      "key": "side",
+      "label": "Comes from",
+      "type": "select",
+      "options": [
+        "right",
+        "left"
+      ],
+      "default": "right",
+      "target": "attr"
+    },
+    {
+      "key": "wide",
+      "label": "Width",
+      "type": "range",
+      "min": 320,
+      "max": 620,
+      "step": 10,
+      "default": 420
+    },
+    {
+      "key": "open",
+      "label": "Shown open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-side-panel__key"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 23,
+    "at": "center start",
+    "room": "70px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The drawers of a tool cabinet. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

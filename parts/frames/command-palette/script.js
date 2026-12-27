@@ -1,0 +1,24 @@
+import { modal, names, parts, places, say, tell } from 'keys';
+
+/** The event mt-change says what was chosen. `hotkey` is the letter that opens it with Cmd or Ctrl, '' for none. */
+export function mount(root, options = {}) {
+  let o = { items: '', hint: '', open: false, hotkey: 'k', ...options }, at = 0; const c = 'mt-command-palette__', key = root.querySelector(`.${c}key`), box = root.querySelector('dialog'), field = root.querySelector('input'), list = root.querySelector('[role="listbox"]'), cap = root.querySelector(`.${c}cap`), off = new AbortController(), on = { signal: off.signal }, id = names('palette'), mac = /Mac|iP(hone|ad)/.test(navigator.platform);
+  const win = modal(box, { signal: off.signal, shut: () => { field.value = ''; } }), rows = () => [...list.querySelectorAll('[role="option"]')];
+  /** Where the letters stand in a name: first the letters in one piece, then one after the other. Fewer points are better. */
+  function find(name, word) {
+    if (!word) return { points: 0, at: [] }; const low = name.toLowerCase(), i = low.indexOf(word); if (i >= 0) return { points: i === 0 ? 0 : /[^\p{L}\p{N}]/u.test(low[i - 1]) ? 1 : 3, at: [...word].map((_, k) => i + k) };
+    const at = []; let from = 0; for (const s of word.replace(/\s+/g, '')) { const start = [...low.matchAll(/(^|[^\p{L}\p{N}])([\p{L}\p{N}])/gu)].map((m) => m.index + m[1].length).find((p) => p >= from && low[p] === s), p = start ?? low.indexOf(s, from); if (p < 0) return null; at.push(p); from = p + 1; } return { points: 5 + at.at(-1) - at[0], at };
+  }
+  const lit = (name, at) => { const out = []; let run = ''; [...name].forEach((s, i) => { if (at.includes(i)) { if (run) out.push(run); run = ''; out.push(parts('mark', {}, s)); } else run += s; }); return run ? [...out, run] : out; };
+  function reach(i) { const all = rows(); if (!all.length) { field.removeAttribute('aria-activedescendant'); return; } at = (i + all.length) % all.length; all.forEach((r, k) => r.setAttribute('aria-selected', String(k === at))); const r = all[at]; field.setAttribute('aria-activedescendant', r.id); const top = r.offsetTop - list.offsetTop; if (top - 34 < list.scrollTop) list.scrollTop = at ? top - 34 : 0; else if (top + r.offsetHeight + 8 > list.scrollTop + list.clientHeight) list.scrollTop = top + r.offsetHeight + 8 - list.clientHeight; }
+  function draw(spoken) {
+    const word = field.value.trim().toLowerCase(); let n = 0; const groups = places(o.items).map((g) => ({ name: g.name, hits: g.places.map((p) => ({ p, hit: find(p.name, word) })).filter((x) => x.hit).sort((a, b) => a.hit.points - b.hit.points) })).filter((g) => g.hits.length); if (word) groups.sort((a, b) => a.hits[0].hit.points - b.hits[0].hit.points);
+    list.replaceChildren(...(groups.length ? groups.map((g, k) => parts('div', { role: 'group', 'aria-labelledby': `${id}-g${k}` }, parts('div', { class: `${c}name`, id: `${id}-g${k}` }, g.name), ...g.hits.map(({ p, hit }) => parts('div', { class: `${c}row`, role: 'option', id: `${id}-${n++}`, 'data-name': p.name, 'aria-selected': 'false', svg: p.sign }, parts('span', {}, ...lit(p.name, hit.at)), p.count && parts('kbd', { 'aria-hidden': 'true' }, p.count))))) : [parts('div', { class: `${c}none` }, `Nothing is called “${field.value.trim()}”`)])); list.scrollTop = 0; reach(0); if (spoken) say(box, n ? `${n} found` : 'Nothing found');
+  }
+  const open = (quiet) => { if (box.open) return; draw(); win.open(quiet); if (!quiet) field.focus({ preventScroll: true }); }, use = () => { const r = rows()[at]; if (!r) return; win.close('use'); tell(root, r.dataset.name); };
+  key.addEventListener('click', () => open(), on); field.addEventListener('input', () => draw(true), on); field.addEventListener('keydown', (e) => { const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (step) reach(at + step); else if (e.key === 'Enter' && !e.isComposing) use(); else return; e.preventDefault(); }, on);
+  list.addEventListener('pointermove', (e) => { const i = rows().indexOf(e.target.closest('[role="option"]')); if (i >= 0 && i !== at) { const y = list.scrollTop; reach(i); list.scrollTop = y; } }, on); list.addEventListener('pointerdown', (e) => e.preventDefault(), on); list.addEventListener('click', (e) => { if (e.target.closest('[role="option"]')) use(); }, on);
+  document.addEventListener('keydown', (e) => { if (o.hotkey && e.key.toLowerCase() === o.hotkey && (mac ? e.metaKey : e.ctrlKey) && !e.altKey && !e.shiftKey) { e.preventDefault(); if (box.open) win.close('key'); else open(); } }, on);
+  const show = () => { field.placeholder = o.hint; cap.hidden = !o.hotkey; cap.textContent = `${mac ? '⌘' : 'Ctrl '}${o.hotkey.toUpperCase()}`; if (box.open) draw(); if (o.open) open(true); else if (box.hasAttribute('data-quiet')) win.close('setting'); };
+  show(); return { update(next) { o = { ...o, ...next }; show(); }, destroy() { off.abort(); list.replaceChildren(); } };
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "text-field",
+  "name": "Text field",
+  "library": "fields",
+  "std": "Text field",
+  "links": [],
+  "line": "One line of text with its label, a word of help, and a lamp that says whether it is right.",
+  "why": "The field every form is made of, with all its states done and every word tied to it for people who cannot see it.",
+  "meantToBe": [
+    "The text lies in a sunken well, large enough to read back",
+    "What is wrong stands under the field in words, with a red lamp and a red edge",
+    "The label stays above, also while somebody types"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "What should it be?",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "What it says",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "hint",
+      "label": "In the field while it is empty",
+      "type": "text",
+      "default": "A bowl, a vase, a plate",
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "Help under it",
+      "type": "text",
+      "default": "As it should stand on the box.",
+      "target": "text"
+    },
+    {
+      "key": "must",
+      "label": "Has to be filled in",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "good",
+        "wrong",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-text-field__in"
+    },
+    {
+      "key": "End"
+    },
+    {
+      "type": " and blue"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 42,
+    "values": {
+      "state": "good",
+      "value": "Fruit plate, large"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A labelled input after the forms tutorial of the W3C. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

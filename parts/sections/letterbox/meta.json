@@ -1,0 +1,144 @@
+{
+  "slug": "letterbox",
+  "name": "Through the letterbox",
+  "library": "sections",
+  "std": "Contact",
+  "role": "contact",
+  "links": [
+    "materials",
+    "interaction",
+    "motion",
+    "colour"
+  ],
+  "line": "A contact form on a sheet of paper in front of a glossy front door. Post it and the sheet folds in three and goes through the brass flap.",
+  "why": "A contact section where sending is the event people remember: their own letter goes through a front door. It is a real form underneath, with words for every mistake.",
+  "meantToBe": [
+    "A deep, saturated high-gloss door seen dead straight, with two raised fielded panels per column and clean mitred mouldings; reflections stay faint (one soft tall window with a cross across the upper right panel, thin lines along the mouldings), no white veil; rubbed paint below the flap and round the number, a few soft scuffs, one tiny chip",
+    "A cast brass letterbox right of the middle with a hinged flap whose raised letters LETTERS are complete in every position, brass numerals above, and two blue enamel plates fully on the right-hand stile with their left edges in one line",
+    "A pale blue sheet of real letter paper on the left (fine tooth, laid lines, two fold lines, a lifted lower corner) with a real form; the whole sheet is always visible with at least 24 px of door round it, and in low boxes name and e-mail stand side by side with the stamp button in the last line of the message",
+    "Posting a complete form folds the sheet in three with shading, flies it to the flap, the flap lifts, the letter goes up under the lip and is cut off by it, the flap falls shut with two bounces and the door shivers by one pixel; then a fresh sheet says this sample sends nothing",
+    "Every mistake is said in words next to its field and aloud, the focus goes to the first wrong field, nothing typed is lost; pressing the brass flap lifts it and lets it fall; with reduced motion the sheet fades into the slot in 150 ms"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0b0607",
+    "ink": "#f1ede4"
+  },
+  "settle": 1400,
+  "demoMs": 6200,
+  "fonts": [
+    "Young Serif",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading on the sheet",
+      "type": "text",
+      "default": "Put it through the door.",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Line under the heading",
+      "type": "text",
+      "default": "Write a few lines and post them. Your letter goes in through the brass flap.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Stamp button (8 letters fit best)",
+      "type": "text",
+      "default": "Post it",
+      "target": "text"
+    },
+    {
+      "key": "paint",
+      "label": "Paint of the door",
+      "type": "select",
+      "options": [
+        "Ox red",
+        "Bottle green",
+        "Midnight blue",
+        "Chimney black",
+        "Mustard",
+        "My colours"
+      ],
+      "default": "Ox red",
+      "target": "attr"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#D5E2E8"
+    },
+    {
+      "key": "address",
+      "label": "Address plate: line | line (two lines)",
+      "type": "text",
+      "default": "Sample Street 14 | Sample Town",
+      "target": "js"
+    },
+    {
+      "key": "hours",
+      "label": "Hours plate: line | line | line (three lines)",
+      "type": "text",
+      "default": "Open Monday to Friday | 9 to 17 | Sample hours",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-letterbox__name"
+    },
+    {
+      "type": "Sample Name"
+    },
+    {
+      "key": "Tab"
+    },
+    {
+      "type": "sample@example.test"
+    },
+    {
+      "key": "Tab"
+    },
+    {
+      "type": "A sample letter, posted."
+    },
+    {
+      "wait": 250
+    },
+    {
+      "click": ".mt-letterbox__stamp"
+    },
+    {
+      "wait": 3300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "paint": "My colours"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: contact forms are boxes on a page. This one is a letter that physically goes through a door, and the form underneath is complete and honest."
+  },
+  "views": {
+    "standout": "The sheet folds in three with real shading, flies to a rendered brass flap, goes up under its lip and the flap falls shut with two bounces.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Say it in writing.",
+    "text": "A form is a letter with better manners. Ours is read by a person, who will answer.",
+    "action": "Read the rest"
+  }
+}

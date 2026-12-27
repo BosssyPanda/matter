@@ -1,0 +1,99 @@
+{
+  "slug": "button-group",
+  "name": "Button group",
+  "library": "buttons",
+  "std": "Button group",
+  "links": [],
+  "line": "Keys that sit side by side like on a machine. The last one can open a list with more ways to do the same thing.",
+  "why": "A split button and a joined group in one: the common action is one press away, the rare ones are one step further.",
+  "meantToBe": [
+    "The keys touch, only a dark gap lies between them",
+    "Only the outer corners are round",
+    "The arrow stays down while its list is open"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "keys",
+      "label": "Keys, separated by commas",
+      "type": "text",
+      "default": "Add order",
+      "target": "js"
+    },
+    {
+      "key": "more",
+      "label": "In the list under the arrow, empty for no arrow",
+      "type": "text",
+      "default": "Add and print, Add as a draft, -, Add ten at once",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "main",
+        "plain",
+        "quiet"
+      ],
+      "default": "main",
+      "target": "attr"
+    },
+    {
+      "key": "way",
+      "label": "Direction",
+      "type": "select",
+      "options": [
+        "across",
+        "down"
+      ],
+      "default": "across",
+      "target": "attr"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-button-group__key:last-of-type"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 38,
+    "at": "start center",
+    "room": "110px 56px 48px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The menu button pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

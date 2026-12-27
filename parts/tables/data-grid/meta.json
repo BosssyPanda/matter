@@ -1,0 +1,93 @@
+{
+  "slug": "data-grid",
+  "name": "Data grid",
+  "library": "tables",
+  "std": "Data grid",
+  "links": [],
+  "line": "A table to work in: sort by a column, tick rows, change a cell where it stands, pull columns wider, hide what you do not need.",
+  "why": "It works like the table programs people know, with the arrow keys from cell to cell, and stays one plain table underneath.",
+  "meantToBe": [
+    "Arrow keys walk from cell to cell, Enter opens a cell for writing",
+    "A press on a head sorts, its edge can be pulled",
+    "Ticked rows light up and are counted"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 11,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Orders",
+      "target": "text"
+    },
+    {
+      "key": "columns",
+      "label": "Columns: # a number, $ money, * a lamp",
+      "type": "text",
+      "default": "Order, Piece, Who, Pieces #, State *, Price $",
+      "target": "js"
+    },
+    {
+      "key": "rows",
+      "label": "Rows: cells by commas, rows by semicolons",
+      "type": "text",
+      "default": "1030, Six bowls, Ada, 6, Firing, 288; 1031, Small vase, Bo, 1, Packed, 42; 1036, Vase with two handles, Edda, 1, Drying, 96; 1041, Fruit plate, Ada, 2, Glazing, 104; 1044, Two mugs, Finn, 2, Late, 36; 1045, Teapot, Cleo, 1, Drying, 120; 1047, Butter dish, Bo, 3, Packed, 87; 1050, Lamp foot, Edda, 1, Glazing, 140",
+      "target": "js"
+    },
+    {
+      "key": "lamps",
+      "label": "Lamps: word and colour, separated by commas",
+      "type": "text",
+      "default": "Firing yellow, Packed green, Late red, Drying grey, Glazing white",
+      "target": "js"
+    },
+    {
+      "key": "tick",
+      "label": "Rows can be ticked",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "tight",
+      "label": "Tight lines",
+      "type": "toggle",
+      "default": false,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-data-grid__sort"
+    },
+    {
+      "wait": 400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The grid pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

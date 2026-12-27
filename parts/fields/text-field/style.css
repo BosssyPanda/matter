@@ -1,0 +1,4 @@
+.mt-text-field { @keys part; display: grid; gap: calc(9 * var(--u)); width: min(calc(420 * var(--u)), 100%); }
+@sheet field;
+.mt-text-field__must { @keys help; font-size: calc(14 * var(--u)); }
+.mt-text-field[data-must="false"] .mt-text-field__must { display: none; }

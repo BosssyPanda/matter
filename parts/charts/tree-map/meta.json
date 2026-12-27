@@ -1,0 +1,92 @@
+{
+  "slug": "tree-map",
+  "name": "Tree map",
+  "library": "charts",
+  "std": "Tree map",
+  "links": [],
+  "line": "Sizes inside sizes, as a keyboard: the larger the share, the larger the key. Press one and you see what it is made of.",
+  "why": "Forty amounts fit on one small surface, and the big ones still win.",
+  "meantToBe": [
+    "Every field is a real key, also for the keyboard",
+    "One key back, and the way back is always written above",
+    "Long names shrink away before they are cut"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Everything on the shelves",
+      "target": "js"
+    },
+    {
+      "key": "sizes",
+      "label": "Group: thing size, …; …",
+      "type": "text",
+      "default": "Vases: Floor vases 38, Bud vases 21, Jugs 14, Moon jars 9; Bowls: Soup bowls 26, Rice bowls 18, Serving bowls 11; Cups: Mugs 24, Espresso cups 13, Beakers 8; Plates: Dinner plates 17, Side plates 10; Bells 7; Tiles 5",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "pieces",
+      "target": "js"
+    },
+    {
+      "key": "yellow",
+      "label": "The yellow key",
+      "type": "text",
+      "default": "Vases",
+      "target": "js"
+    },
+    {
+      "key": "gap",
+      "label": "Space between keys",
+      "type": "range",
+      "min": 3,
+      "max": 14,
+      "step": 1,
+      "default": 7,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-tree-map__key"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-tree-map__back"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 22,
+    "room": "24px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A keyboard whose keys have the size of their job. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

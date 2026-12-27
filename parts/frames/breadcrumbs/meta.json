@@ -1,0 +1,96 @@
+{
+  "slug": "breadcrumbs",
+  "name": "Breadcrumbs",
+  "library": "frames",
+  "std": "Breadcrumbs",
+  "links": [],
+  "line": "The way from the start to where you are. Every place on it can be pressed, a long way folds in the middle.",
+  "why": "Whoever arrives in the middle sees where they are and can go up one step without searching.",
+  "meantToBe": [
+    "The last place is not a link: you are there",
+    "A long way keeps its first and its last places, the rest opens as a list",
+    "It is a list with a name for screen readers"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "path",
+      "label": "Places, separated by \" / \"",
+      "type": "text",
+      "default": "Workshop / Orders / January / Vases / Order 1036",
+      "target": "js"
+    },
+    {
+      "key": "most",
+      "label": "Shown at most",
+      "type": "range",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "target": "js"
+    },
+    {
+      "key": "sign",
+      "label": "Between them",
+      "type": "select",
+      "options": [
+        "Arrow",
+        "Slash",
+        "Dot"
+      ],
+      "default": "Arrow",
+      "target": "js"
+    },
+    {
+      "key": "home",
+      "label": "House at the start",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Folded places shown",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-breadcrumbs__more"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 34,
+    "at": "start center",
+    "room": "190px 30px 40px",
+    "values": {
+      "open": true,
+      "most": 3
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The path a story leaves in the wood. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

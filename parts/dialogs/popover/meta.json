@@ -1,0 +1,108 @@
+{
+  "slug": "popover",
+  "name": "Popover",
+  "library": "dialogs",
+  "std": "Popover",
+  "links": [],
+  "line": "A small box that opens at its key and points back at it. For one or two settings that do not need a page.",
+  "why": "It keeps the settings where they are used, and leaves by itself when people go on working.",
+  "meantToBe": [
+    "It turns to the other side when there is no room",
+    "Its arrow always points at the key",
+    "A press elsewhere or Escape shuts it"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "key",
+      "label": "Key that opens it",
+      "type": "text",
+      "default": "Share",
+      "target": "text"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Share order 1036",
+      "target": "text"
+    },
+    {
+      "key": "link",
+      "label": "Address that is shared",
+      "type": "text",
+      "default": "example.com/orders/1036",
+      "target": "js"
+    },
+    {
+      "key": "side",
+      "label": "Side",
+      "type": "select",
+      "options": [
+        "bottom",
+        "top",
+        "right",
+        "left"
+      ],
+      "default": "bottom",
+      "target": "js"
+    },
+    {
+      "key": "align",
+      "label": "Lined up at",
+      "type": "select",
+      "options": [
+        "start",
+        "centre",
+        "end"
+      ],
+      "default": "centre",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Shown open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-popover__key"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 31,
+    "at": "start center",
+    "room": "110px 40px 40px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The popover of the browser, with an arrow and a place that turns. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

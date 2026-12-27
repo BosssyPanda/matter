@@ -1,0 +1,85 @@
+{
+  "slug": "skip-link",
+  "name": "Skip link",
+  "library": "frames",
+  "std": "Skip link",
+  "links": [],
+  "line": "A key that drops in from above with the first press of Tab and jumps past the menu, straight to the content.",
+  "why": "People who work without a mouse would otherwise have to walk through the whole menu on every page.",
+  "meantToBe": [
+    "Nobody sees it before the Tab key is pressed",
+    "It is the first thing on the page",
+    "Afterwards the focus is in the content, not only the view"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "On the key",
+      "type": "text",
+      "default": "Skip to the content",
+      "target": "text"
+    },
+    {
+      "key": "menu",
+      "label": "The menu it skips, separated by commas",
+      "type": "text",
+      "default": "Orders, Kilns, Glazes, Shelves, Customers",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Title of the content",
+      "type": "text",
+      "default": "Orders in January",
+      "target": "text"
+    },
+    {
+      "key": "shown",
+      "label": "Shown without Tab",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "key": "Tab"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "key": "Enter"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 25,
+    "room": "36px",
+    "values": {
+      "shown": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The bypass of a town. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

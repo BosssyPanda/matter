@@ -1,0 +1,17 @@
+<section class="mt-paper-plane" aria-label="Newsletter sign-up">
+  <canvas class="mt-paper-plane__sky" aria-hidden="true"></canvas>
+  <form class="mt-paper-plane__sheet" novalidate>
+    <h2 class="mt-paper-plane__title" data-text="title">Send it flying.</h2>
+    <p class="mt-paper-plane__lede" data-text="text">One short letter a month. Nothing else.</p>
+    <label class="mt-paper-plane__label" for="{{uid}}-mail">Your e-mail address</label>
+    <input class="mt-paper-plane__field" id="{{uid}}-mail" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" aria-describedby="{{uid}}-err">
+    <p class="mt-paper-plane__err" id="{{uid}}-err" role="alert"></p>
+    <button class="mt-paper-plane__send" type="submit"><span class="mt-paper-plane__sendtext" data-text="action">Send</span></button>
+  </form>
+  <div class="mt-paper-plane__thanks" hidden>
+    <h2 class="mt-paper-plane__thankstitle" data-text="thanks" tabindex="-1">Thank you.</h2>
+    <p class="mt-paper-plane__honest">This sample sends nothing.</p>
+    <button class="mt-paper-plane__again" type="button">Send another</button>
+  </div>
+  <p class="mt-paper-plane__live" role="status" aria-live="polite"></p>
+</section>

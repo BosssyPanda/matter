@@ -1,0 +1,151 @@
+{
+  "slug": "plucked-strings",
+  "name": "Plucked strings",
+  "library": "backgrounds",
+  "std": "Waves and lines",
+  "links": [
+    "interaction",
+    "motion"
+  ],
+  "line": "The inside of an open grand piano. Brush over the strings and each one swings, slow and wide the low ones, quick and small the high ones.",
+  "why": "Everybody has wanted to run a hand over these. Ninety wires that answer the pointer one by one make a page feel alive without one moving thing at rest.",
+  "meantToBe": [
+    "Copper-wound singles, wound pairs, then steel in threes, like in a real grand",
+    "Every string a round wire with its own light and its own shadow",
+    "A cast frame, a maple bridge with steel pins and a strip of green felt below",
+    "A plucked string swings as a true sum of standing waves and dies away",
+    "The lid shades the left side, so words stay readable"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#2a070c",
+    "ink": "#f4e6d2"
+  },
+  "settle": 2600,
+  "demoMs": 2400,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "lacquer",
+      "label": "Lacquer",
+      "type": "color",
+      "default": "#2a070c"
+    },
+    {
+      "key": "copper",
+      "label": "Wound strings",
+      "type": "color",
+      "default": "#c87b4a"
+    },
+    {
+      "key": "frame",
+      "label": "Cast frame",
+      "type": "color",
+      "default": "#b5853f"
+    },
+    {
+      "key": "thick",
+      "label": "Thickness of the strings",
+      "type": "range",
+      "min": 50,
+      "max": 170,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "swing",
+      "label": "How far they swing",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "ring",
+      "label": "How long they swing",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "quiet",
+      "label": "Shade for words on the left",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 75,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 300
+    },
+    {
+      "drag": [
+        [
+          0.72,
+          0.15
+        ],
+        [
+          0.7,
+          0.85
+        ]
+      ],
+      "ms": 420
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "worn": null,
+  "preview": {
+    "interactive": true,
+    "title": "Run your hand over it.",
+    "text": "Ninety strings, and every one answers. The low ones take their time.",
+    "action": "Hear more"
+  },
+  "slot": false,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {lacquer} min(l, .30) c h)",
+      "--mt-surface": "oklch(from {lacquer} clamp(.17, calc(l + .05), .34) c h)",
+      "--mt-ink": "oklch(from {lacquer} .94 .03 70)",
+      "--mt-ink-2": "oklch(from {lacquer} .84 .035 65)",
+      "--mt-accent": "oklch(from {copper} clamp(.70, l, .82) c h)",
+      "--mt-on-accent": "oklch(from {copper} .19 .04 h)",
+      "--mt-line": "oklch(from {copper} l calc(c * .8) h)",
+      "--mt-focus": "oklch(from {copper} clamp(.70, l, .82) c h)"
+    },
+    "layer": true
+  },
+  "mix": {
+    "why": "Red-black lacquer, copper and one strip of green felt.",
+    "feeling": "An evening with the lights half down.",
+    "fits": "Concert halls, a record label, a hotel bar, a watchmaker, anything that is played by hand."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Wavy line backgrounds move by themselves and mean nothing. These lines are strings: they move because you touched them."
+  },
+  "views": {
+    "standout": "Sweep the pointer from top to bottom across the strings.",
+    "pattern": null
+  }
+}

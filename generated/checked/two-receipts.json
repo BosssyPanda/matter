@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "The same order on two till receipts on a diner counter: a short calm total beside a long red one, and the button prints one hidden cost after another with the jerk of a real printer",
+ "open": [
+  "On a phone the two receipts overlap a little",
+  "The bend over the counter's edge is short"
+ ],
+ "day": "2026-12-26"
+}

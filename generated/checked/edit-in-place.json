@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.6,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "No window and no form for one word. The text stays exactly in its place while it turns into a field.",
+ "open": [],
+ "day": "2026-12-27"
+}

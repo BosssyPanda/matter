@@ -1,0 +1,22 @@
+.mt-select { @keys part; display: grid; justify-items: stretch; gap: calc(9 * var(--u)); width: min(calc(330 * var(--u)), 100%); }
+.mt-select__label { @keys label; }
+.mt-select__key { @keys key; justify-content: space-between; min-height: calc(56 * var(--u)); padding: 0 calc(15 * var(--u)) 0 calc(19 * var(--u)); font-size: calc(19 * var(--u)); }
+.mt-select__key[data-empty] .mt-select__value { font-weight: 500; opacity: .72; }
+.mt-select__key svg, .mt-select__option svg { @keys icon; }
+.mt-select__value { display: inline-flex; align-items: center; gap: calc(13 * var(--u)); min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-block: calc(4 * var(--u)); }
+.mt-select__lamp { @keys lamp; width: calc(16 * var(--u)); height: calc(16 * var(--u)); margin-left: calc(2 * var(--u)); }
+.mt-select__list { @keys pop; min-width: calc(330 * var(--u)); max-width: min(calc(520 * var(--u)), 92%); padding: calc(8 * var(--u)); border: 0; overflow: auto; overscroll-behavior: contain; color: var(--ink); scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+.mt-select__list:not(:popover-open) { display: none; }
+.mt-select__list[data-in] { animation: mt-select-in .16s var(--go); transform-origin: var(--from-x) var(--from-y); }
+@keyframes mt-select-in { from { opacity: 0; transform: translateY(calc(-6 * var(--u))) scale(.98); } }
+.mt-select__option { @keys row; justify-content: space-between; font-size: calc(18 * var(--u)); font-weight: 600; user-select: none; -webkit-user-select: none; }
+.mt-select__option svg { visibility: hidden; }
+.mt-select__option[aria-selected="true"] { @keys picked; }
+.mt-select__option[aria-selected="true"] svg { visibility: visible; }
+.mt-select__option[data-active]:not([aria-selected="true"]) { background: rgb(255 255 255 / .13); }
+.mt-select__list[data-keys] .mt-select__option[data-active] { outline: calc(2 * var(--u)) solid var(--mark); outline-offset: calc(2 * var(--u)); }
+.mt-select__help { @keys help; }
+.mt-select__key[aria-expanded="true"] ~ .mt-select__help { visibility: hidden; }
+.mt-select[data-state="wrong"] .mt-select__help { @keys wrong; }
+.mt-select[data-state="wrong"] .mt-select__key { outline: calc(2 * var(--u)) solid var(--bad); outline-offset: calc(3 * var(--u)); }
+@media (prefers-reduced-motion: reduce) { .mt-select__list[data-in] { animation: none; } }

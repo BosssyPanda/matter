@@ -1,0 +1,36 @@
+.mt-attachments { @keys part; display: grid; gap: calc(14 * var(--u)); width: min(calc(560 * var(--u)), 100%); }
+.mt-attachments__pictures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(8 * var(--u)); }
+.mt-attachments__pictures[data-n="0"] { display: none; }
+.mt-attachments__tile { appearance: none; position: relative; display: block; min-width: 0; aspect-ratio: 3 / 2; margin: 0; padding: 0; border: 0; border-radius: calc(16 * var(--u)); background: var(--well); box-shadow: var(--sunk); overflow: hidden; cursor: zoom-in; outline: 0; }
+.mt-attachments__tile[hidden] { display: none; }
+.mt-attachments__tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mt-attachments__tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); }
+.mt-attachments__tile:hover::after { background: rgb(255 255 255 / .1); }
+.mt-attachments__tile:focus-visible::after { box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--focus), inset 0 0 0 calc(6 * var(--u)) #111; }
+.mt-attachments__pictures[data-n="1"] .mt-attachments__tile { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.mt-attachments__pictures[data-n="3"] .mt-attachments__tile:first-child { grid-row: span 2; aspect-ratio: auto; }
+.mt-attachments__more { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: rgb(14 14 16 / .66); color: #fff; font-size: calc(34 * var(--u)); font-weight: 700; }
+.mt-attachments__files { display: grid; gap: calc(9 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.mt-attachments__files:empty { display: none; }
+.mt-attachments__file { @keys panel; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: calc(3 * var(--u)) calc(15 * var(--u)); min-height: calc(68 * var(--u)); padding: calc(11 * var(--u)) calc(14 * var(--u)) calc(11 * var(--u)) calc(13 * var(--u)); border-radius: calc(16 * var(--u)); }
+.mt-attachments__sign { @keys slot; display: grid; place-items: center; width: calc(44 * var(--u)); height: calc(44 * var(--u)); border-radius: calc(11 * var(--u)); }
+.mt-attachments__sign svg { @keys icon; }
+.mt-attachments__name { display: block; font-size: calc(17 * var(--u)); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.mt-attachments__state { display: flex; align-items: center; gap: calc(8 * var(--u)); margin-top: calc(2 * var(--u)); color: var(--soft); font-size: calc(15 * var(--u)); }
+.mt-attachments__state i { @keys lamp; --lamp: #d8412a; width: calc(11 * var(--u)); height: calc(11 * var(--u)); }
+.mt-attachments__way { @keys slot; display: block; height: calc(9 * var(--u)); margin-top: calc(8 * var(--u)); padding: calc(2 * var(--u)); border-radius: calc(5 * var(--u)); }
+.mt-attachments__way i { display: block; width: calc(var(--at) * 1%); height: 100%; border-radius: calc(3 * var(--u)); background: var(--mark); transition: width .3s linear; }
+.mt-attachments__key { @keys key, quiet, small; width: calc(42 * var(--u)); padding: 0; }
+.mt-attachments__key svg { @keys icon; width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
+.mt-attachments__file[data-is="wrong"] .mt-attachments__key { --face: var(--key); --on: var(--key-ink); }
+.mt-attachments__large { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0b0b0d; color: var(--ink); overflow: hidden; }
+.mt-attachments__large:not([open]) { display: none; }
+.mt-attachments__stage { position: absolute; inset: 0 0 calc(88 * var(--u)); }
+.mt-attachments__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.mt-attachments__bar { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: calc(14 * var(--u)); height: calc(88 * var(--u)); padding: 0 calc(84 * var(--u)); }
+.mt-attachments__text { flex: 0 1 calc(340 * var(--u)); min-width: 0; font-weight: 600; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.mt-attachments :is(.mt-attachments__go, .mt-attachments__close) { @keys key, quiet, small; width: calc(48 * var(--u)); min-height: calc(46 * var(--u)); padding: 0; }
+.mt-attachments :is(.mt-attachments__go, .mt-attachments__close) svg { @keys icon; }
+.mt-attachments__go[hidden] { display: none; }
+.mt-attachments__close { position: absolute; right: calc(20 * var(--u)); }
+@media (prefers-reduced-motion: reduce) { .mt-attachments .mt-attachments__way i { transition: none; } }

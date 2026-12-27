@@ -1,0 +1,24 @@
+.mt-odometer {
+  --coat: var(--paint, #a5161b);
+  --body: var(--wheel, #17181b);
+  --end: var(--last, #d3281f);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  background: var(--coat);
+  color: oklch(from var(--coat) clamp(.2, (.66 - l) * 100000, .96) .02 80);
+  font-family: "Saira", sans-serif;
+}
+.mt-odometer__scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* The number and its name for screen readers, and for browsers that cannot draw the counter. */
+.mt-odometer__text { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mt-odometer__hand { position: absolute; left: 0; top: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.mt-odometer__hand.is-held { cursor: grabbing; }
+.mt-odometer.is-flat { display: grid; place-items: center; }
+.mt-odometer.is-flat .mt-odometer__scene { display: none; }
+.mt-odometer.is-flat .mt-odometer__text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; text-align: center; font-size: 24px; font-weight: 600; }
+.mt-odometer.is-flat .mt-odometer__number { display: block; font: 600 clamp(48px, 14cqi, 200px)/1 "Saira", sans-serif; font-stretch: 75%; }

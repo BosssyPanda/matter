@@ -1,0 +1,7 @@
+.mt-text-area { @keys part; display: grid; gap: calc(9 * var(--u)); width: min(calc(520 * var(--u)), 100%); }
+@sheet field;
+.mt-text-area__well { display: grid; gap: calc(6 * var(--u)); padding: calc(15 * var(--u)) calc(17 * var(--u)) calc(11 * var(--u)); }
+.mt-text-area__in { display: block; resize: none; overflow: auto; max-height: calc(320 * var(--u)); line-height: 1.42; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+.mt-text-area__count { @keys number; justify-self: end; min-height: 1.35em; color: var(--soft); font-size: calc(15 * var(--u)); }
+.mt-text-area__count[data-near] { color: var(--mark); }
+.mt-text-area__count[data-over] { color: var(--bad); }

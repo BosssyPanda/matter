@@ -1,0 +1,91 @@
+{
+  "slug": "countdown",
+  "name": "Countdown",
+  "library": "dates",
+  "std": "Countdown",
+  "links": [],
+  "line": "Days, hours, minutes and seconds in four sunken windows. Each number rolls over into the next.",
+  "why": "It counts to a real moment, so it is right after a reload and in every time zone.",
+  "meantToBe": [
+    "Four windows with large numbers",
+    "Only the digit that changes rolls",
+    "When the time has come, your words stand there instead"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "to",
+      "label": "Until: a moment like 2027-01-30 18:00, or minutes from now",
+      "type": "text",
+      "default": "4327",
+      "target": "js"
+    },
+    {
+      "key": "parts",
+      "label": "Show",
+      "type": "select",
+      "options": [
+        "days",
+        "hours",
+        "minutes"
+      ],
+      "default": "days",
+      "target": "js"
+    },
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "The kiln opens in",
+      "target": "text"
+    },
+    {
+      "key": "done",
+      "label": "When it is over",
+      "type": "text",
+      "default": "The kiln is open.",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "select",
+      "options": [
+        "small",
+        "large"
+      ],
+      "default": "large",
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 1300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The counters on old kitchen clocks. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

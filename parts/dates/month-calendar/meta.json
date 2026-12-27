@@ -1,0 +1,76 @@
+{
+  "slug": "month-calendar",
+  "name": "Month calendar",
+  "library": "dates",
+  "std": "Month calendar",
+  "links": [],
+  "line": "A whole month on a panel. Days with something on them carry small lamps, and the picked day says what it is.",
+  "why": "For looking first and pressing second: what is on, when it is full, when it is free.",
+  "meantToBe": [
+    "Lamps under a day say how much is on it, in the colour of its kind",
+    "The picked day is a yellow key and its entries stand below",
+    "Arrow keys walk through the days, Page keys through the months"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "day",
+      "label": "Picked day",
+      "type": "text",
+      "default": "2027-01-12",
+      "target": "js"
+    },
+    {
+      "key": "marks",
+      "label": "Entries: \"day words / colour\", separated by commas",
+      "type": "text",
+      "default": "2027-01-05 Clay arrives / green, 2027-01-08 First firing / yellow, 2027-01-12 Glaze day / yellow, 2027-01-12 Ada and Bo at the wheel / green, 2027-01-15 Second firing / yellow, 2027-01-19 Orders leave / red, 2027-01-22 First firing / yellow, 2027-01-26 Open evening / green",
+      "target": "js"
+    },
+    {
+      "key": "sunday",
+      "label": "Week starts on Sunday",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "list",
+      "label": "Entries of the day below",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": "[data-day=\"2027-01-19\"]"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 21.5,
+    "room": "20px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The grid pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

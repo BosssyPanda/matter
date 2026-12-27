@@ -1,0 +1,94 @@
+{
+  "slug": "answer-that-types",
+  "name": "Answer that types",
+  "library": "chat",
+  "std": "Answer that types",
+  "links": [],
+  "line": "Text that arrives word by word: fresh words glow and cool down to ivory, lines never jump, and one key stops it.",
+  "why": "People start reading after half a second instead of waiting for the whole answer.",
+  "meantToBe": [
+    "Words that come later do not push the ones before them",
+    "The lamp turns green when that was all, so nobody waits for more",
+    "Screen readers get the whole answer once, not every word"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "Text (\\n\\n is a new paragraph)",
+      "type": "text",
+      "default": "Your glaze ran because the kiln stayed **above 1,240 °C** for too long.\\n\\nTry this next time:\\n1. Stop at 1,220 °C and hold for ten minutes.\\n2. Keep the foot free of glaze, about 4 mm.\\n3. Set the pot on `alumina` sand.\\n\\nThe colour stays, the foot stays clean.",
+      "target": "js"
+    },
+    {
+      "key": "pace",
+      "label": "Words in a second",
+      "type": "range",
+      "min": 4,
+      "max": 80,
+      "step": 2,
+      "default": 22,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "how",
+      "label": "Words come",
+      "type": "select",
+      "options": [
+        "Glowing",
+        "From below",
+        "At once"
+      ],
+      "default": "Glowing",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "keys",
+      "label": "Key to stop and repeat",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 1200
+    },
+    {
+      "click": ".mt-answer-that-types__key"
+    },
+    {
+      "wait": 3300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The paper strip of a telegraph. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  },
+  "settle": 3300
+}

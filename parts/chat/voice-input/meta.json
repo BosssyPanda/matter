@@ -1,0 +1,92 @@
+{
+  "slug": "voice-input",
+  "name": "Voice input",
+  "library": "chat",
+  "std": "Voice input",
+  "links": [],
+  "line": "Press the round key and speak: the sound runs through the display like tape, and the words are written below while you talk.",
+  "why": "Many things are said faster than typed, with clay on your hands above all.",
+  "meantToBe": [
+    "You see at once that it hears you",
+    "It asks for the microphone only after you pressed the key",
+    "When it may not listen it says where to allow it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "state",
+      "label": "State to look at",
+      "type": "select",
+      "options": [
+        "Ready",
+        "Listening",
+        "Written",
+        "Not allowed"
+      ],
+      "default": "Ready",
+      "target": "js"
+    },
+    {
+      "key": "hint",
+      "label": "Words before it starts",
+      "type": "text",
+      "default": "Press and speak",
+      "target": "js"
+    },
+    {
+      "key": "time",
+      "label": "Time",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "wide",
+      "label": "Display",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 1400
+    },
+    {
+      "click": ".mt-voice-input__key"
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 28,
+    "room": "34px",
+    "values": {
+      "state": "Listening"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A small dictation machine with a level display. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  },
+  "continuous": true
+}

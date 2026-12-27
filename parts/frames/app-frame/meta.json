@@ -1,0 +1,94 @@
+{
+  "slug": "app-frame",
+  "name": "App frame",
+  "library": "frames",
+  "std": "App frame",
+  "links": [],
+  "line": "The whole shell of an app: places at the side, search and messages on top, the content in the middle. On a phone the side becomes a drawer.",
+  "why": "Everything people need on every page has its fixed place, and the work in the middle gets all the room.",
+  "meantToBe": [
+    "Only the middle scrolls",
+    "Under 640 px the places slide in from the side and the page behind goes dark",
+    "Search, messages and person stand in the same corner on every page"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name of the app",
+      "type": "text",
+      "default": "Workshop",
+      "target": "text"
+    },
+    {
+      "key": "groups",
+      "label": "Places: Group: Name =number (sign), …; next group",
+      "type": "text",
+      "default": "Workshop: Orders =5 (cart), Kilns =2 (fire), Glazes (drop), Shelves (grid); Office: Customers (users), Bills (file)",
+      "target": "js"
+    },
+    {
+      "key": "now",
+      "label": "Where you are",
+      "type": "text",
+      "default": "Orders",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Yellow key",
+      "type": "text",
+      "default": "New order",
+      "target": "text"
+    },
+    {
+      "key": "side",
+      "label": "Places stand",
+      "type": "select",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "default": "Left",
+      "target": "js"
+    },
+    {
+      "key": "find",
+      "label": "In the search field",
+      "type": "text",
+      "default": "Find an order",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-app-frame__place:not([aria-current])"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 19,
+    "room": "0"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The housing of a mixing desk: controls round the edge, the work in the middle. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

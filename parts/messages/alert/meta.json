@@ -1,0 +1,96 @@
+{
+  "slug": "alert",
+  "name": "Alert",
+  "library": "messages",
+  "std": "Alert",
+  "links": [],
+  "line": "A message that stays inside the page: something to know, something that worked, something to look at, something that broke.",
+  "why": "It stands where the trouble is and says what to do next, not only what went wrong.",
+  "meantToBe": [
+    "Four kinds, each with its own lamp and its own sign, never colour alone",
+    "It says what to do and offers the key for it",
+    "What is urgent is read out at once"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "state",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "Note",
+        "Good",
+        "Look out",
+        "Wrong"
+      ],
+      "default": "Look out",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Kiln two is too hot",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Text",
+      "type": "text",
+      "default": "1,262 °C, 22 more than planned. The firing goes on, but open the damper a little.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Key",
+      "type": "text",
+      "default": "Open kiln two",
+      "target": "text"
+    },
+    {
+      "key": "second",
+      "label": "Second key",
+      "type": "text",
+      "default": "Not now",
+      "target": "text"
+    },
+    {
+      "key": "close",
+      "label": "Can be closed",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-alert__key"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 29,
+    "room": "50px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The warning light on a machine, with words beside it. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

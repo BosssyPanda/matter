@@ -1,0 +1,12 @@
+.mt-search-field { @keys part; width: min(calc(470 * var(--u)), 100%); }
+@sheet field;
+@sheet options;
+.mt-search-field__well { min-height: calc(60 * var(--u)); padding-right: calc(9 * var(--u)); border-radius: calc(16 * var(--u)); }
+.mt-search-field__well > svg { @keys icon; color: var(--soft); }
+.mt-search-field__quick { padding: calc(4 * var(--u)) calc(9 * var(--u)); margin-right: calc(4 * var(--u)); border-radius: calc(6 * var(--u)); background: color-mix(in oklab, var(--well) 88%, #fff); color: var(--soft); font: inherit; font-size: calc(14 * var(--u)); font-weight: 600; line-height: 1.2; }
+.mt-search-field__quick:empty, .mt-search-field__well:focus-within .mt-search-field__quick, .mt-search-field__quick:has(+ .mt-search-field__clear:not([hidden])) { display: none; }
+.mt-search-field__clear { @keys key, quiet; flex: none; min-height: 0; width: calc(42 * var(--u)); height: calc(42 * var(--u)); padding: 0; border-radius: calc(10 * var(--u)); }
+.mt-search-field__clear[hidden] { display: none; }
+.mt-search-field__clear svg { @keys icon; width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+.mt-search-field__option small { flex: none; font-size: calc(16 * var(--u)); font-weight: 500; color: var(--soft); font-variant-numeric: tabular-nums; }
+.mt-search-field__option span { min-width: 0; }

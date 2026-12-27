@@ -1,0 +1,26 @@
+/* The treatment: the bright stretches of a picture are sorted by brightness, strand by strand, and run like wet enamel. The figure below is only a sample of what can sit inside. */
+.mt-pixel-sort {
+  --focus: var(--mt-focus, var(--mt-ink, #ffffff));
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-pixel-sort[data-held] { cursor: grabbing; }
+.mt-pixel-sort > * { min-width: 0; min-height: 0; }
+
+/* The running paint is drawn by the script and lies exactly over the picture. */
+.mt-pixel-sort__paint { position: absolute; display: block; pointer-events: none; }
+.mt-pixel-sort__hand { position: absolute; inset: 0; z-index: 6; pointer-events: none; outline: none; }
+.mt-pixel-sort__hand:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
+
+.mt-pixel-sort__demo { position: relative; min-height: 340px; margin: 0; background: #d6246e; }
+.mt-pixel-sort__photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }

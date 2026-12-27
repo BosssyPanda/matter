@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.1,
+ "comparedWith": [
+  "Igloo",
+  "Oryzo",
+  "Shopify Renaissance Edition",
+  "Why Zero",
+  "Lusion"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "The screen of an old pocket game: a few thousand square dots that stand above a silver back and throw their shadows on it, a glass that tilts and dents, and a picture that writes itself again row by row",
+ "open": [
+  "A video in it runs at 30 pictures a second",
+  "In very small boxes little of a busy picture is left"
+ ],
+ "day": "2026-12-26"
+}

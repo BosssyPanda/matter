@@ -1,0 +1,135 @@
+{
+  "slug": "salon-hang",
+  "name": "Salon hang",
+  "library": "imagery",
+  "std": "Wall of pictures",
+  "links": [
+    "effects",
+    "interaction"
+  ],
+  "line": "A wall of framed pictures hung close in the old salon way, one lit by its brass lamp. Choose another and the light moves.",
+  "why": "A picture gallery that reads as a photograph of a museum wall at night: mitred frames, bevelled mounts and one picture lamp, and a hang that packs any number of pictures of any shape by one rule.",
+  "meantToBe": [
+    "At first sight a photograph of a museum wall at night in arsenic green plaster, with a dark picture rail and a chair rail, never a grid of images with borders",
+    "Eight to twelve pictures hang close by one rule: equal gaps, one eye line, no two neighbours the same size, any number from 3 to 24 and any proportions",
+    "Frames are ebonised with a gold slip, clean carved gilt with a bead row, or raw oak, with true mitred corners lit by one light from above and cream mounts with a real bevel",
+    "One brass picture lamp is on: a warm cone falls over its picture, spills onto the wall and its neighbours' frames; every frame throws a soft shadow that leans away from the lit lamp",
+    "Choosing another picture, by press or arrow keys, flickers its filament up in 180 ms, lets the old lamp die down slowly and swings the shadows; changing the number of pictures re-hangs the wall, pictures sliding to their places one after another",
+    "At 90 px it is three frames on green with one lit; the page's own picture, when lit, has its caption on a brass plate"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "settle": 1800,
+  "demoMs": 4200,
+  "stage": {
+    "bg": "#0a130e",
+    "ink": "#f3e7c8"
+  },
+  "fonts": [
+    "Newsreader"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Lit picture, hung in the middle (a page picture is hung alone, and shown in details)",
+      "type": "image",
+      "default": "/assets/pictures/dahlia.webp",
+      "target": "image"
+    },
+    {
+      "key": "title",
+      "label": "Title on the brass plate of the first picture (at most three words; empty: the picture's own alt text if it is that short)",
+      "type": "text",
+      "default": "",
+      "target": "text"
+    },
+    {
+      "key": "wall",
+      "label": "Wall colour (in the light)",
+      "type": "color",
+      "default": "#2f6b4f",
+      "target": "js"
+    },
+    {
+      "key": "count",
+      "label": "How many pictures (3 to 24; fewer in a small box)",
+      "type": "range",
+      "min": 3,
+      "max": 24,
+      "step": 1,
+      "default": 10,
+      "target": "js"
+    },
+    {
+      "key": "frames",
+      "label": "Frames",
+      "type": "select",
+      "options": [
+        "All three",
+        "Black",
+        "Gold",
+        "Oak"
+      ],
+      "default": "All three",
+      "target": "js"
+    },
+    {
+      "key": "bright",
+      "label": "How bright the room is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "lit",
+      "label": "Which picture is lit (its number)",
+      "type": "range",
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-salon-hang__pic:nth-child(4) .mt-salon-hang__hit",
+      "wait": 1100
+    },
+    {
+      "click": ".mt-salon-hang__pic:nth-child(8) .mt-salon-hang__hit",
+      "wait": 1100
+    },
+    {
+      "click": ".mt-salon-hang__pic:nth-child(2) .mt-salon-hang__hit",
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "title": ""
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Ten frames, one lamp.",
+    "text": "The other lamps are for show. Press a picture and it takes the light, and every shadow on the wall leans away from it.",
+    "action": "Light another"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: picture galleries are grids of thumbnails with a border. This one hangs pictures the way old salons did, with real mitred frames and one picture lamp that follows your choice."
+  },
+  "views": {
+    "standout": "Choose another picture and its lamp flickers on, the old one fades slowly, and the shadow of every frame swings away from the new light.",
+    "pattern": null
+  }
+}

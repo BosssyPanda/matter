@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.1,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A notice on real barrier tape above the page: thin shiny plastic with a twist, a wave under the pointer, and closing it stretches the print pale, tears it with teeth and lets the page move up",
+ "open": [
+  "On a phone the message itself becomes the link",
+  "After closing, 16 px of air stay above the menu"
+ ],
+ "day": "2026-12-26"
+}

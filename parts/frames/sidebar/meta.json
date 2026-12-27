@@ -1,0 +1,97 @@
+{
+  "slug": "sidebar",
+  "name": "Sidebar",
+  "library": "frames",
+  "std": "Sidebar",
+  "links": [],
+  "line": "The places of an app at its side, in groups, with numbers. One key folds it down to its signs, and it stays usable.",
+  "why": "Everything is one press away, and people who know the signs get their room back.",
+  "meantToBe": [
+    "The place you are in is the ivory key, there is one",
+    "Folded, every sign still says its name when you point at it or reach it by keyboard",
+    "Numbers become lamps when there is no room for them"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 4,
+    "h": 10
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "groups",
+      "label": "Places: Group: Name =number (sign), …; next group",
+      "type": "text",
+      "default": "Workshop: Orders =12 (cart), Kilns (fire), Glazes (drop), Shelves (grid); People: Customers (users), Messages =3 (chat); Office: Bills (file), Numbers (chart)",
+      "target": "js"
+    },
+    {
+      "key": "now",
+      "label": "Where you are",
+      "type": "text",
+      "default": "Orders",
+      "target": "js"
+    },
+    {
+      "key": "folded",
+      "label": "Signs only",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Name of the app",
+      "type": "text",
+      "default": "Workshop",
+      "target": "text"
+    },
+    {
+      "key": "person",
+      "label": "Who is there",
+      "type": "text",
+      "default": "Hana",
+      "target": "text"
+    },
+    {
+      "key": "role",
+      "label": "Below the name",
+      "type": "text",
+      "default": "Owner",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-sidebar__place:not([aria-current])"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-sidebar__fold"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 18,
+    "at": "stretch center",
+    "room": "20px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The key rows of a mixing desk. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

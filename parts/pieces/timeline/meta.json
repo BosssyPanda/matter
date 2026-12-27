@@ -1,0 +1,76 @@
+{
+  "slug": "timeline",
+  "name": "Timeline",
+  "library": "pieces",
+  "std": "Timeline",
+  "links": [],
+  "line": "What happened, one thing below the other on a rail, with the time and who did it. Older things wait behind one key.",
+  "why": "Anybody who asks \"what happened here?\" gets the answer without asking anybody.",
+  "meantToBe": [
+    "The state is a lamp and a word for screen readers",
+    "Days get a heading, times stay short",
+    "It works from either end: newest first or last"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "events",
+      "label": "Events: day; time: what, who (good, wait or wrong); …",
+      "type": "text",
+      "default": "12 January; 08:40: Picked up, Edda (good); 11 January; 16:15: Handles wrapped, Hana (good); 09:05: Kiln two opened, Bo; 10 January; 21:30: Last firing finished, 1,240 °C, Bo (good); 07:50: Glaze ran at the foot, Ada (wrong); 9 January; 14:20: Second coat of celadon, Ada; 10:00: First coat of celadon, Ada",
+      "target": "js"
+    },
+    {
+      "key": "most",
+      "label": "Shown at first",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 5,
+      "target": "js"
+    },
+    {
+      "key": "first",
+      "label": "On top",
+      "type": "select",
+      "options": [
+        "The newest",
+        "The oldest"
+      ],
+      "default": "The newest",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-timeline__more"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 23,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The log on a ship’s bridge. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

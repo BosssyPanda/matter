@@ -1,0 +1,101 @@
+{
+  "slug": "combobox",
+  "name": "Combobox",
+  "library": "choices",
+  "std": "Combobox",
+  "links": [],
+  "line": "A field with a list behind it. Type two letters and only what fits is left.",
+  "why": "For long lists: quicker than scrolling, and it still takes the arrow keys, Enter and Escape.",
+  "meantToBe": [
+    "The letters that fit are yellow in every line",
+    "What fits at the start of a word comes first",
+    "A word that is not in the list can be added, if that is allowed"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Clay",
+      "target": "text"
+    },
+    {
+      "key": "items",
+      "label": "Choices: \"Name / more\", separated by commas",
+      "type": "text",
+      "default": "White stoneware / 42 kg, Speckled stoneware / 18 kg, Porcelain / 6 kg, Terracotta / 30 kg, Black clay / 12 kg, Sand clay / 25 kg, Recycled clay / 9 kg",
+      "target": "js"
+    },
+    {
+      "key": "value",
+      "label": "What is in it",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "hint",
+      "label": "While it is empty",
+      "type": "text",
+      "default": "Which clay?",
+      "target": "js"
+    },
+    {
+      "key": "add",
+      "label": "New words allowed",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-combobox__in"
+    },
+    {
+      "type": "cl"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 33,
+    "at": "start center",
+    "room": "54px 50px 24px",
+    "values": {
+      "value": "stone",
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The combobox pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

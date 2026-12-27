@@ -1,0 +1,109 @@
+{
+  "slug": "two-receipts",
+  "name": "Two receipts",
+  "library": "sections",
+  "std": "Comparison",
+  "role": "compare",
+  "links": [
+    "materials",
+    "motion",
+    "type"
+  ],
+  "line": "Us and them as two till receipts on a painted counter. The long one keeps printing hidden costs until it curls on the floor.",
+  "why": "A comparison that is felt before it is read: one short calm total against one long red total. Ticking a line crosses it out on both receipts with a pen, and a real table sits behind it for screen readers.",
+  "meantToBe": [
+    "A glossy emerald counter seen from about 60 degrees: a flat top with a broad soft window reflection, a rounded front edge with one light line, a darker front, a dark floor",
+    "Two thin bluish-white receipts, each about 330 px wide, printed in Chivo Mono with fine thermal dot lines; both totals in Big Shoulders, the second one red",
+    "Yours is short, lies flat, ends in a torn zigzag with a small curl; The others runs over the front edge, hangs down it and ends in a loose curl on the floor",
+    "The paper bends where the curve bends: print, light and shadow follow it; shadows are sharp where the paper touches and wide and soft where it lifts",
+    "The button prints hidden costs one line at a time with a short jerk, the red total jumps up, the curl grows; pressing again draws it back and prints again",
+    "Ticking a row, with the mouse or the keyboard in the real table, crosses it out on both receipts with one quick blue pen stroke and changes both totals"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0B5E45",
+    "ink": "#F2F5F7"
+  },
+  "settle": 1800,
+  "demoMs": 3600,
+  "fonts": [
+    "Chivo Mono",
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading",
+      "type": "text",
+      "default": "Same order, two prices",
+      "target": "text"
+    },
+    {
+      "key": "rows",
+      "label": "Rows, one after another: Name | yours | theirs ; Name | yours | theirs (up to 7). Prices carry their own currency sign",
+      "type": "text",
+      "default": "Base price | $40.00 | $40.00 ; Setup | $0.00 | $9.00 ; Support | $0.00 | $6.00 ; Updates | $0.00 | $4.00 ; Storage | $2.00 | $2.00",
+      "target": "js"
+    },
+    {
+      "key": "hidden",
+      "label": "Hidden costs, printed one after another: Name | amount ; Name | amount (up to 7). The last one ends the print",
+      "type": "text",
+      "default": "Service fee | $4.50 ; Booking fee | $3.20 ; Card fee | $2.10 ; Admin fee | $1.80 ; Handling | $5.40 ; Convenience fee | $3.60 ; This receipt fee | $0.99",
+      "target": "js"
+    },
+    {
+      "key": "more",
+      "label": "Word on the button",
+      "type": "text",
+      "default": "What else?",
+      "target": "text"
+    },
+    {
+      "key": "counter",
+      "label": "Counter paint",
+      "type": "color",
+      "default": "#0B5E45"
+    },
+    {
+      "key": "red",
+      "label": "Second total",
+      "type": "color",
+      "default": "#D3262A",
+      "target": "js"
+    }
+  ],
+  "worn": {},
+  "demo": [
+    {
+      "wait": 400
+    },
+    {
+      "click": ".mt-two-receipts__more"
+    },
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: comparison sections are two columns of ticks. This one is two real till receipts on a painted counter, and the second one keeps printing."
+  },
+  "views": {
+    "standout": "The receipts are bent by one profile curve, so print, light and shadow follow the paper over the counter edge and down to a curl on the floor; the table behind them is real.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Read it to the end.",
+    "text": "One of them has more to say.",
+    "action": "Compare prices"
+  }
+}

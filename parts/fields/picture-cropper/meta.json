@@ -1,0 +1,96 @@
+{
+  "slug": "picture-cropper",
+  "name": "Picture cropper",
+  "library": "fields",
+  "std": "Picture cropper",
+  "links": [],
+  "line": "Drag the frame over the picture, pull its corners, pick a shape. What is outside goes dark.",
+  "why": "Avatars and headers in the right shape before they are sent, on the device, without a server.",
+  "meantToBe": [
+    "Outside the frame the picture is dark, inside it is untouched",
+    "Yellow corners can be pulled, the shape stays as chosen",
+    "The arrow keys move the frame, with Shift they change its size"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture",
+      "type": "image",
+      "default": "/assets/pictures/enamel-pots.webp",
+      "target": "image"
+    },
+    {
+      "key": "shape",
+      "label": "Shape",
+      "type": "select",
+      "options": [
+        "free",
+        "square",
+        "4:3",
+        "16:9"
+      ],
+      "default": "square",
+      "target": "js"
+    },
+    {
+      "key": "round",
+      "label": "Show it round",
+      "type": "toggle",
+      "default": false,
+      "target": "attr"
+    },
+    {
+      "key": "action",
+      "label": "Key",
+      "type": "text",
+      "default": "Cut it out",
+      "target": "text"
+    },
+    {
+      "key": "thirds",
+      "label": "Lines inside",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-picture-cropper__frame",
+        [
+          60,
+          20
+        ]
+      ],
+      "ms": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 18.5,
+    "room": "24px 56px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The slider keys of the ARIA Authoring Practices, used for a frame. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "A price has a mood within one day, and a single line hides it.",
+ "open": [],
+ "day": "2026-12-27"
+}

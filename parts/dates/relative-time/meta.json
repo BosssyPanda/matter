@@ -1,0 +1,88 @@
+{
+  "slug": "relative-time",
+  "name": "Relative time",
+  "library": "dates",
+  "std": "Relative time",
+  "links": [],
+  "line": "\"3 minutes ago\", in any language, and it stays true while the page is open. Pointing at it shows the exact moment.",
+  "why": "People think in \"just now\" and \"yesterday\". The machine keeps the exact time, and shows it when somebody asks.",
+  "meantToBe": [
+    "The words change by themselves, minute by minute",
+    "A lamp is lit as long as it is fresh",
+    "The exact day and time come up on pointing and on focus"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "minutes",
+      "label": "Minutes ago, below zero for the future",
+      "type": "range",
+      "min": -3000,
+      "max": 3000,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "before",
+      "label": "Words before it",
+      "type": "text",
+      "default": "Fired",
+      "target": "text"
+    },
+    {
+      "key": "tongue",
+      "label": "Language",
+      "type": "select",
+      "options": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "ja"
+      ],
+      "default": "en",
+      "target": "js"
+    },
+    {
+      "key": "short",
+      "label": "Short",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-relative-time__time"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 38
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The time element of the browser and its own list of languages. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

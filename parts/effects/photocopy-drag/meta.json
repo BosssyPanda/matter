@@ -1,0 +1,53 @@
+{
+  "slug": "photocopy-drag",
+  "name": "Photocopy drag",
+  "library": "effects",
+  "std": "Scanned picture",
+  "links": ["imagery", "motion"],
+  "line": "A photocopy of a picture that was moved while the light passed. Press, then move: every line stays where it was when it was read.",
+  "why": "It is not a wave laid over a picture. The copy is written line by line, and each line keeps the place the original had at that moment, so the hand can be read in it like handwriting.",
+  "meantToBe": [
+    "A bar of light travels down and reads the picture line by line",
+    "While it travels, the original moves with the hand, and exactly the lines being read are bent; moving along with the light stretches one line over many",
+    "Toner is hard and grainy, loves edges and runs out in large black areas; streaks, dust, the shadow of the paper's edge and a burnt border come from the machine",
+    "A second colour is a second pass, a little beside the first",
+    "It can be copied again and again; a copy without moving is a clean one"
+  ],
+  "fit": "fill",
+  "size": { "w": 7, "h": 8 },
+  "stage": { "bg": "#ff5a1f", "ink": "#140d0a" },
+  "settle": 1800,
+  "demoMs": 3000,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    { "key": "image", "label": "Picture", "type": "image", "default": { "src": "/assets/pictures/staircase.webp", "alt": "Terracotta stairs folding up and around a square tower under a clear sky." }, "target": "image" },
+    { "key": "pull", "label": "How far it was moved, 0 is a clean copy", "type": "range", "min": 0, "max": 180, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "toner", "label": "Toner", "type": "range", "min": 0, "max": 100, "step": 1, "default": 50, "unit": "%", "target": "js" },
+    { "key": "dirt", "label": "Dirt and grain", "type": "range", "min": 0, "max": 100, "step": 1, "default": 55, "unit": "%", "target": "js" },
+    { "key": "second", "label": "Second colour", "type": "color", "default": "#ff5a1f", "target": "js" },
+    { "key": "cover", "label": "How much of it, 0 is none", "type": "range", "min": 0, "max": 100, "step": 1, "default": 90, "unit": "%", "target": "js" },
+    { "key": "amount", "label": "Amount", "type": "range", "min": 0, "max": 100, "step": 1, "default": 100, "unit": "%", "target": "js" }
+  ],
+  "demo": [
+    { "drag": [".mt-photocopy-drag", [180, 60]], "ms": 900 },
+    { "wait": 1400 }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Please hold still.",
+    "text": "Somebody moved the picture while the copier was reading it. Nobody has asked for a second copy yet.",
+    "action": "Copy again",
+    "inside": "/assets/pictures/staircase.webp"
+  },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: scanned distortions are made by hand on a real copier or drawn in an image editor. Here the copier runs in the page and the visitor's hand moves the original."
+  },
+  "views": {
+    "standout": "Press and move: the light passes, and your hand is written into the picture line by line.",
+    "pattern": null
+  }
+}

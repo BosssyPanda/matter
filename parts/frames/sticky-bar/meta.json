@@ -1,0 +1,87 @@
+{
+  "slug": "sticky-bar",
+  "name": "Sticky bar",
+  "library": "frames",
+  "std": "Sticky bar",
+  "links": [],
+  "line": "A bar that stays at the edge while the page runs beneath it. It gets lower and throws a shadow as soon as something goes under it.",
+  "why": "The most important key and the name of the page are always there, and they take little room.",
+  "meantToBe": [
+    "At the very top it is large and flat",
+    "On the way down it may leave, and it comes back at the first move up",
+    "It never covers the thing that has the focus"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name",
+      "type": "text",
+      "default": "Order 1036",
+      "target": "text"
+    },
+    {
+      "key": "note",
+      "label": "Beside the name",
+      "type": "text",
+      "default": "Not saved yet",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Yellow key",
+      "type": "text",
+      "default": "Save",
+      "target": "text"
+    },
+    {
+      "key": "edge",
+      "label": "It stays",
+      "type": "select",
+      "options": [
+        "On top",
+        "At the bottom"
+      ],
+      "default": "On top",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-sticky-bar__view",
+        [
+          0,
+          -260
+        ]
+      ],
+      "ms": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 23,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The bridge of a gantry crane. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

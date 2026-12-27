@@ -1,0 +1,139 @@
+{
+  "slug": "plunger",
+  "name": "Plunger",
+  "library": "navigation",
+  "std": "Back to top",
+  "links": [
+    "interaction",
+    "motion"
+  ],
+  "line": "Back to the top like the first ball of a game: pull the spring, let go, the ball flies round the bend and the page with it.",
+  "why": "The button at the end of a page is always a small arrow. Here the end of the page is the start of a game, and the harder you pull, the faster the page flies.",
+  "meantToBe": [
+    "Seen from straight above: green lacquer with big printed letters, a lane of clear maple, a polished rail that bends once",
+    "The spring is a true helix of thick steel wire; its coils close when the knob is pulled",
+    "The ball is a mirror: the lane, the red tip and the lamp of the hall are in it",
+    "Let go and the ball runs along the lane, round the bend and out at the top, and every arrow lights up as it passes",
+    "The harder the shot, the faster the page is at its top; it lands with a small bump"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#0c3a2b",
+    "ink": "#f3e3bd"
+  },
+  "settle": 1800,
+  "demoMs": 3200,
+  "fonts": [
+    "Jaro"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "action",
+      "label": "Big words",
+      "type": "text",
+      "default": "Back to top",
+      "target": "text"
+    },
+    {
+      "key": "links",
+      "label": "Links, with commas (up to six)",
+      "type": "text",
+      "default": "Work, Prices, Studio, Contact",
+      "target": "js"
+    },
+    {
+      "key": "field",
+      "label": "Table",
+      "type": "color",
+      "default": "#0c3a2b"
+    },
+    {
+      "key": "red",
+      "label": "Tip, shade of the letters, every second arrow",
+      "type": "color",
+      "default": "#e2321c"
+    },
+    {
+      "key": "lights",
+      "label": "Lights",
+      "type": "color",
+      "default": "#ffc53d"
+    },
+    {
+      "key": "wood",
+      "label": "Lane",
+      "type": "select",
+      "options": [
+        "Maple",
+        "Walnut",
+        "White"
+      ],
+      "default": "Maple",
+      "target": "js"
+    },
+    {
+      "key": "power",
+      "label": "How hard a single press shoots",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 200
+    },
+    {
+      "drag": [
+        [
+          0.72,
+          0.82
+        ],
+        [
+          0.86,
+          0.82
+        ]
+      ],
+      "ms": 420
+    },
+    {
+      "wait": 2300
+    }
+  ],
+  "worn": {
+    "links": "{links}"
+  },
+  "preview": {
+    "interactive": true,
+    "place": "around",
+    "title": "The end is a start.",
+    "text": "Pull back the spring and let go. The page flies up as hard as you shoot.",
+    "action": "Shoot"
+  },
+  "slot": false,
+  "own": true,
+  "page": null,
+  "mix": {
+    "why": "The end of a page is usually where people leave. Here it is the one place they want to touch.",
+    "feeling": "A pinball hall on a Friday evening, first ball of the game.",
+    "fits": "Long pages, stories, portfolios, shops, anything people have scrolled all the way down."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Back-to-top is everywhere a small arrow in a corner."
+  },
+  "views": {
+    "standout": "Drag the plunger to the right and let go.",
+    "pattern": null
+  },
+  "at": "end"
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "tree-select",
+  "name": "Tree select",
+  "library": "choices",
+  "std": "Tree select",
+  "links": [],
+  "line": "Pick from levels inside levels. A tick on a branch ticks everything under it.",
+  "why": "Long lists with groups stay short until somebody opens a branch, and the key always says what is picked.",
+  "meantToBe": [
+    "Branches fold open and shut with the arrow in front",
+    "A branch with only some ticks shows a bar",
+    "The key names what is picked, not only how many"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Show these pieces",
+      "target": "text"
+    },
+    {
+      "key": "items",
+      "label": "Choices as ways: \"Branch > Branch > Name (on)\", separated by commas",
+      "type": "text",
+      "default": "Tableware > Bowls > Small (on), Tableware > Bowls > Large, Tableware > Plates, Tableware > Mugs (on), Vases > Tall, Vases > Round, Tiles",
+      "target": "js"
+    },
+    {
+      "key": "many",
+      "label": "Several at once",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-tree-select__key"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 23.5,
+    "at": "start center",
+    "room": "36px 50px 20px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The tree view pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

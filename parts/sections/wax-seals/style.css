@@ -1,0 +1,132 @@
+.mt-wax-seals {
+  --ground: var(--mt-surface, var(--paper, #251028));
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.1, (.565 - l) * 100000, .92) calc(c * .5) h));
+  --ink-soft: var(--mt-ink-2, oklch(from var(--ground) clamp(.1, (.565 - l) * 100000, .86) calc(c * .5) h / .86));
+  --focus: var(--mt-focus, var(--ink));
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: clip;
+  isolation: isolate;
+  container-type: inline-size;
+  background: var(--mt-surface-image, none) var(--ground);
+  color: var(--ink);
+  font-family: var(--mt-text, "Newsreader"), serif;
+}
+.mt-wax-seals__paper {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mt-wax-seals__head {
+  position: absolute;
+  z-index: 1;
+  left: clamp(18px, 4.2cqi, 64px);
+  top: clamp(16px, 3.6cqi, 52px);
+  width: min(42cqi, 560px);
+  pointer-events: none;
+}
+.mt-wax-seals__title {
+  margin: 0;
+  font-family: var(--mt-display, "Gloock"), serif;
+  font-weight: var(--mt-display-weight, 400);
+  font-stretch: var(--mt-display-stretch, 100%);
+  letter-spacing: var(--mt-display-spacing, -.01em);
+  text-transform: var(--mt-display-case, none);
+  font-size: clamp(22px, 3.3cqi, 46px);
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.mt-wax-seals__text {
+  margin: .7em 0 0;
+  max-width: 30ch;
+  font-size: clamp(15px, 1.5cqi + 4px, 19px);
+  line-height: 1.38;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+}
+@container (max-width: 640px) { .mt-wax-seals__text { display: none; } }
+.mt-wax-seals__list {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mt-wax-seals__item {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 0;
+  height: 0;
+}
+.mt-wax-seals__seal {
+  position: absolute;
+  left: calc(var(--r, 60px) * -1);
+  top: calc(var(--r, 60px) * -1);
+  box-sizing: border-box;
+  width: calc(var(--r, 60px) * 2);
+  height: calc(var(--r, 60px) * 2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+}
+.mt-wax-seals__seal:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+.mt-wax-seals__seal:focus:not(:focus-visible) { outline: none; }
+.mt-wax-seals__flat {
+  display: none;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, color-mix(in oklab, var(--wax, #c92a17) 70%, #fff), var(--wax, #c92a17) 55%, color-mix(in oklab, var(--wax, #c92a17) 60%, #000));
+  color: #fff;
+  font-family: "Bodoni Moda", serif;
+  font-weight: 700;
+  font-size: calc(var(--r, 60px) * .9);
+}
+.mt-wax-seals[data-flat] .mt-wax-seals__flat { display: grid; }
+.mt-wax-seals__name {
+  position: absolute;
+  left: 0;
+  top: calc(var(--r, 60px) * 1.34 + 4px);
+  width: var(--nw, 120px);
+  transform: translateX(-50%);
+  text-align: center;
+  font-family: "Pinyon Script", cursive;
+  font-size: clamp(25px, 1.1cqi + 17px, 34px);
+  line-height: 1.1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.mt-wax-seals[data-arrive] .mt-wax-seals__name { opacity: 0; transition: opacity .45s var(--ease); }
+.mt-wax-seals[data-arrive] .mt-wax-seals__item[data-in] .mt-wax-seals__name { opacity: 1; }
+.mt-wax-seals__own { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.mt-wax-seals__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (max-width: 560px) {
+  .mt-wax-seals { min-height: 620px; }
+  .mt-wax-seals__head { width: auto; right: clamp(18px, 4.2cqi, 64px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-wax-seals[data-arrive] .mt-wax-seals__name { transition-duration: .1s; }
+}
+
+.mt-wax-seals[data-flat] .mt-wax-seals__paper { display: none; }

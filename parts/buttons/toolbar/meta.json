@@ -1,0 +1,93 @@
+{
+  "slug": "toolbar",
+  "name": "Toolbar",
+  "library": "buttons",
+  "std": "Toolbar",
+  "links": [],
+  "line": "Small keys in groups. Some act once, some stay down, and of some only one can be down.",
+  "why": "One Tab stop for the whole bar, arrow keys inside it, and a small lamp on every key that is on.",
+  "meantToBe": [
+    "Keys of a group touch each other, groups stand apart",
+    "A key that is on lies lower and shows a lit lamp",
+    "In a narrow place the groups go onto a second line"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "tools",
+      "label": "Tools in order, \"-\" starts a new group",
+      "type": "text",
+      "default": "undo, redo, -, bold, italic, underline, -, left, centre, right, -, link, picture",
+      "target": "js"
+    },
+    {
+      "key": "on",
+      "label": "What is down at the start",
+      "type": "text",
+      "default": "bold, left",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "select",
+      "options": [
+        "small",
+        "middle"
+      ],
+      "default": "middle",
+      "target": "attr"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "plain",
+        "quiet"
+      ],
+      "default": "plain",
+      "target": "attr"
+    },
+    {
+      "key": "base",
+      "label": "On a panel",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-toolbar__key[aria-label=\"Italic\"]"
+    },
+    {
+      "wait": 400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 33
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The toolbar pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}
