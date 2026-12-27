@@ -1,0 +1,124 @@
+{
+  "slug": "dialog",
+  "name": "Dialog",
+  "library": "dialogs",
+  "std": "Dialog",
+  "links": [],
+  "line": "A window in front of the page for whatever you put in it. Its head and its keys stay, only the middle scrolls.",
+  "why": "For one job that needs the whole attention: a form, a longer text, a picture. Everything behind it waits.",
+  "meantToBe": [
+    "Anything can be put into the middle",
+    "Long things scroll inside, the title and the keys are always there",
+    "Escape, the cross or a press beside it shuts it, and the focus goes back"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "key",
+      "label": "Key that opens it",
+      "type": "text",
+      "default": "Add order",
+      "target": "text"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "New order",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Line below, may be empty",
+      "type": "text",
+      "default": "It goes to the wheel on Monday.",
+      "target": "text"
+    },
+    {
+      "key": "content",
+      "label": "In the middle",
+      "type": "select",
+      "options": [
+        "a form",
+        "a long text",
+        "a picture"
+      ],
+      "default": "a form",
+      "target": "js"
+    },
+    {
+      "key": "yes",
+      "label": "Key that does it",
+      "type": "text",
+      "default": "Add order",
+      "target": "text"
+    },
+    {
+      "key": "no",
+      "label": "Key that leaves",
+      "type": "text",
+      "default": "Cancel",
+      "target": "text"
+    },
+    {
+      "key": "wide",
+      "label": "Width",
+      "type": "select",
+      "options": [
+        "narrow",
+        "middle",
+        "wide"
+      ],
+      "default": "middle",
+      "target": "attr",
+      "with": {
+        "open": true
+      }
+    },
+    {
+      "key": "open",
+      "label": "Shown open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-dialog__key"
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 25,
+    "at": "start center",
+    "room": "40px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The modal dialog pattern of the ARIA Authoring Practices, on the dialog element. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

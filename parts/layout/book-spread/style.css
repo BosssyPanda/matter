@@ -1,0 +1,57 @@
+.mt-book-spread {
+  --desk: var(--table, #4b2d1d);
+  --bound: var(--cloth, #c33a20);
+  --second: var(--tint, #f0cfc1);
+  --paper: #f6f3ee;
+  --inked: #1c2b1f;
+  --u: 1px;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  container-type: size;
+  background: var(--desk);
+  color: var(--inked);
+  font: 420 17px/1.5 "Newsreader", serif;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-book-spread *, .mt-book-spread *::before, .mt-book-spread *::after { box-sizing: border-box; }
+.mt-book-spread__scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.mt-book-spread__spreads { position: absolute; inset: 0; }
+
+/* The words are real and lie on the pages. The drawing shows them bent with the paper; here they are for reading aloud, selecting and pressing. */
+.mt-book-spread__spread { position: absolute; inset: 0; visibility: hidden; }
+.mt-book-spread__spread.is-open { visibility: visible; }
+.mt-book-spread__page { position: absolute; left: 0; top: 0; width: var(--pw); height: var(--ph); }
+.mt-book-spread h2 { position: absolute; margin: 0; left: var(--l); right: var(--r); top: var(--t); font: 560 var(--big, 72px)/.96 "Schibsted Grotesk", sans-serif; letter-spacing: -.042em; text-wrap: balance; }
+.mt-book-spread__foot { position: absolute; left: var(--l); right: var(--r); bottom: var(--b); }
+.mt-book-spread p { margin: 0; max-width: 21em; font-size: max(13px, var(--u) * 18.5); line-height: max(18px, var(--u) * 26); text-wrap: pretty; }
+.mt-book-spread a { position: relative; display: inline-block; margin-top: max(8px, var(--u) * 20); color: inherit; font: 640 max(13px, var(--u) * 16)/max(19px, var(--u) * 26) "Schibsted Grotesk", sans-serif; letter-spacing: -.01em; text-decoration: none; }
+.mt-book-spread a::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 1); height: 2px; background: var(--inked); transform: scaleX(0); transform-origin: 0 50%; transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+.mt-book-spread a:hover::after, .mt-book-spread a:focus-visible::after { transform: scaleX(1) scaleY(2); }
+.mt-book-spread small { position: absolute; bottom: var(--n); font: 640 max(10.5px, var(--u) * 14)/max(14px, var(--u) * 18) "Schibsted Grotesk", sans-serif; font-variant-numeric: tabular-nums; }
+.mt-book-spread [data-side="left"] small { left: var(--l); }
+.mt-book-spread [data-side="right"] small { right: var(--r); }
+.mt-book-spread small.is-plate { left: var(--l); right: auto; }
+.mt-book-spread.is-lying .mt-book-spread__page { color: transparent; }
+.mt-book-spread.is-lying .mt-book-spread__own { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.mt-book-spread ::selection { background: rgb(28 43 31 / .28); }
+.mt-book-spread a:focus-visible { outline: 3px solid var(--inked); outline-offset: 5px; }
+
+/* The outer edges of the pages are two buttons. */
+.mt-book-spread__turn { position: absolute; left: 0; top: 0; width: var(--tw, 12%); height: var(--th, 90%); margin: 0; padding: 0; border: 0; background: none; color: transparent; font-size: 0; cursor: grab; }
+.mt-book-spread.is-held, .mt-book-spread.is-held * { cursor: grabbing; }
+.mt-book-spread__turn[data-way="on"]:not(.is-set) { left: auto; right: 0; }
+.mt-book-spread__turn:focus-visible { outline: none; }
+.mt-book-spread__turn:focus-visible::after { content: ""; position: absolute; inset: 7px; border: 3px solid var(--inked); box-shadow: 0 0 0 2px #fff; }
+.mt-book-spread__turn[hidden] { display: none; }
+
+/* Without the drawing: two flat pages with a shaded fold. */
+.mt-book-spread.is-flat .mt-book-spread__page { background: var(--paper); }
+.mt-book-spread.is-flat .mt-book-spread__page[data-side="right"] { background: linear-gradient(90deg, rgb(0 0 0 / .34), rgb(0 0 0 / 0) 12%), var(--second); }
+.mt-book-spread.is-flat .mt-book-spread__page[data-side="left"] { background: linear-gradient(270deg, rgb(0 0 0 / .34), rgb(0 0 0 / 0) 12%), var(--paper); }
+.mt-book-spread.is-flat .mt-book-spread__own { position: absolute; z-index: 1; left: var(--ox); top: var(--oy); width: var(--ow); height: var(--oh); object-fit: cover; }

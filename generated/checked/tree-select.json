@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.7,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "Long lists with groups stay short until somebody opens a branch, and the key always says what is picked.",
+ "open": [],
+ "day": "2026-12-27"
+}

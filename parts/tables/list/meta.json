@@ -1,0 +1,75 @@
+{
+  "slug": "list",
+  "name": "List",
+  "library": "tables",
+  "std": "List",
+  "links": [],
+  "line": "Rows with a picture or a sign, two lines of text, a value and a key to do something.",
+  "why": "The most used form of all: quick to look over, large enough to press, with one clear action in every row.",
+  "meantToBe": [
+    "Each row has its picture in a small sunken window",
+    "The whole row reacts, the key at its end does the work",
+    "It takes real pictures as well as drawn signs"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Rows: \"Name / text / value / sign or picture address\", separated by semicolons",
+      "type": "text",
+      "default": "Tall vase / 1036, for Edda / $96 / vase; Six bowls / 1030, for Ada / $288 / bowl; Two mugs / 1044, for Finn / $36 / cup; White clay / 42 kg on the shelf / $58 / box",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Key in each row, empty for an arrow",
+      "type": "text",
+      "default": "Open",
+      "target": "js"
+    },
+    {
+      "key": "pictures",
+      "label": "With pictures",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "tight",
+      "label": "Tight rows",
+      "type": "toggle",
+      "default": false,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-list__row:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The lists of every phone. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 9.3,
+ "comparedWith": [
+  "Shopify Renaissance Edition",
+  "Oryzo",
+  "ERA Residence",
+  "Teenage Engineering",
+  "Lusion"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A video player that is a real orange television of the seventies: the knob turns, a dot, a line, then the picture, and its light falls on the table.",
+ "open": [
+  "Film address setting changes little",
+  "Wall nearly black at the right edge",
+  "Only the knobs turn, the set is one rendered picture"
+ ],
+ "day": "2026-12-27"
+}

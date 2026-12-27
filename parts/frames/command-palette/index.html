@@ -1,0 +1,7 @@
+<div class="mt-command-palette"><button class="mt-command-palette__key" type="button" aria-haspopup="dialog">{{icon:search}}<span data-text="button">Go to</span><kbd class="mt-command-palette__cap">K</kbd></button>
+  <dialog class="mt-command-palette__box" aria-label="Go to or do">
+    <label class="mt-command-palette__field">{{icon:search}}<input class="mt-command-palette__in" type="text" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="{{uid}}-list" aria-label="Go to or do" autocomplete="off" spellcheck="false" placeholder="Where to, or what to do?"></label>
+    <div class="mt-command-palette__list" id="{{uid}}-list" role="listbox" aria-label="Places and actions"></div>
+    <div class="mt-command-palette__foot" aria-hidden="true"><span><kbd>{{icon:up}}</kbd><kbd>{{icon:down}}</kbd> choose</span><span><kbd>Enter</kbd> do it</span><span><kbd>Esc</kbd> back</span></div>
+  </dialog>
+</div>

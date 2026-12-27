@@ -1,0 +1,117 @@
+{
+  "slug": "cart-drawer",
+  "name": "Cart drawer",
+  "library": "shop",
+  "std": "Cart drawer",
+  "links": [],
+  "line": "A key with a number on it opens the cart at the side: pieces, how many, the sum, and one yellow key to pay.",
+  "why": "People check their cart without leaving the page they are on, and go on looking when they shut it.",
+  "meantToBe": [
+    "The number on the key is always right",
+    "Change how many, take one out and put it back, the sum follows",
+    "An empty cart says so and leads back"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "lines",
+      "label": "Pieces: \"name / picture / price x count\", separated by semicolons",
+      "type": "text",
+      "default": "Tall bottle / /assets/pictures/bottles-800.webp / 38 x 2; Enamel pot / /assets/pictures/enamel-pots-800.webp / 24 x 1; Workshop radio / /assets/pictures/pocket-radio-800.webp / 64 x 1",
+      "target": "js"
+    },
+    {
+      "key": "key",
+      "label": "On the key",
+      "type": "text",
+      "default": "Cart",
+      "target": "text"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Your cart",
+      "target": "text"
+    },
+    {
+      "key": "note",
+      "label": "Line under the sum",
+      "type": "text",
+      "default": "Delivery is counted at the next step.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Key that pays",
+      "type": "text",
+      "default": "Go to pay",
+      "target": "text"
+    },
+    {
+      "key": "side",
+      "label": "Side",
+      "type": "select",
+      "options": [
+        "right",
+        "left"
+      ],
+      "default": "right",
+      "target": "attr",
+      "with": {
+        "open": true
+      }
+    },
+    {
+      "key": "open",
+      "label": "Shown open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-cart-drawer__key"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-cart-drawer__more"
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 22,
+    "at": "start",
+    "room": "44px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The modal dialog pattern of the ARIA Authoring Practices, on the dialog element. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

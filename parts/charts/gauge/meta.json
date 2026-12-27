@@ -1,0 +1,102 @@
+{
+  "slug": "gauge",
+  "name": "Gauge",
+  "library": "charts",
+  "std": "Gauge",
+  "links": [],
+  "line": "One value against its goal, on a real round instrument: the needle swings, settles, and the yellow mark says where it should be.",
+  "why": "For the one number that must not be missed, nothing is faster to read than a needle.",
+  "meantToBe": [
+    "The needle has weight: it swings past a little and comes to rest",
+    "The danger zone is hatched, not only red",
+    "The number stands below it as well"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 5,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "What it shows",
+      "type": "text",
+      "default": "Kiln one",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "Value",
+      "type": "range",
+      "min": 0,
+      "max": 1400,
+      "step": 10,
+      "default": 1080,
+      "target": "js"
+    },
+    {
+      "key": "most",
+      "label": "End of the scale",
+      "type": "range",
+      "min": 100,
+      "max": 2000,
+      "step": 100,
+      "default": 1400,
+      "target": "js"
+    },
+    {
+      "key": "goal",
+      "label": "Goal",
+      "type": "range",
+      "min": 0,
+      "max": 1400,
+      "step": 10,
+      "default": 1220,
+      "target": "js"
+    },
+    {
+      "key": "danger",
+      "label": "Danger from",
+      "type": "range",
+      "min": 0,
+      "max": 1400,
+      "step": 10,
+      "default": 1290,
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "°C",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-gauge"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The temperature gauge on the door of a kiln. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

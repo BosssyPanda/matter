@@ -1,0 +1,13 @@
+import { calm, parts, tell } from 'keys';
+
+export function mount(root, options = {}) {
+  let o = { events: '', most: 5, first: 'The newest', ...options }, all = false; const list = root.querySelector('ol'), more = root.querySelector('button'), off = new AbortController(), c = 'mt-timeline__', SAY = { good: 'went well', wait: 'still open', wrong: 'went wrong' }, SIGNS = { good: '{{icon:check}}', wrong: '{{icon:exclaim}}' };
+  /** "08:40: Picked up, Edda (good)" is an event; a piece without a time is the day of those that follow. The last comma parts who did it. */
+  const read = () => { let day = ''; const out = []; for (const s of String(o.events).split(';')) { const m = /^\s*(\d{1,2}[:.]\d{2}(?:\s*[ap]m)?)\s*:\s*([\s\S]*?)\s*(?:\((good|wait|wrong)\))?\s*$/i.exec(s); if (!m) { if (s.trim()) day = s.trim(); continue; } const i = m[2].lastIndexOf(','); out.push({ day, time: m[1], what: i < 0 ? m[2] : m[2].slice(0, i).trim(), who: i < 0 ? '' : m[2].slice(i + 1).trim(), is: m[3]?.toLowerCase() }); } return o.first === 'The oldest' ? out.reverse() : out; };
+  function draw() {
+    const events = read(), most = Math.round(o.most), some = all ? events : events.slice(0, most), out = []; some.forEach((e, i) => { const next = some[i + 1]; if (e.day && e.day !== some[i - 1]?.day) out.push(parts('li', { class: `${c}day` }, e.day)); out.push(parts('li', { class: `${c}event`, 'data-gap': !!next && next.day !== e.day, 'data-last': !next }, parts('span', { class: `${c}dot`, 'aria-hidden': 'true', 'data-state': e.is ?? null, svg: SIGNS[e.is] ?? null }), parts('div', {}, parts('strong', { class: `${c}what` }, e.what), e.who && parts('span', { class: `${c}who` }, e.who), e.is && parts('span', { class: `${c}spoken` }, SAY[e.is])), parts('time', { class: `${c}time` }, e.time))); });
+    list.replaceChildren(...out); const rest = events.length - some.length; more.hidden = rest <= 0; more.textContent = `Show ${rest} ${o.first === 'The oldest' ? 'later' : 'earlier'}`;
+  }
+  more.addEventListener('click', () => { const from = list.children.length; all = true; draw(); const fresh = [...list.children].slice(from); fresh[0]?.setAttribute('tabindex', '-1'); fresh[0]?.focus({ preventScroll: true }); if (!calm()) fresh.forEach((el, i) => el.animate([{ opacity: 0, translate: '0 -8px' }, { opacity: 1, translate: '0 0' }], { duration: 200, delay: i * 45, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' })); tell(root, 'all'); }, { signal: off.signal });
+  draw(); return { update(next) { o = { ...o, ...next }; all = false; draw(); }, destroy() { off.abort(); list.replaceChildren(); } };
+}

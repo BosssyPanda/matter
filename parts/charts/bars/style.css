@@ -1,0 +1,7 @@
+@sheet chart;
+.mt-bars { @keys part, panel; width: min(calc(640 * var(--u)), 100%); }
+.mt-bars__svg [data-k="slot"] { fill: rgb(0 0 0 / .3); stroke: rgb(255 255 255 / .06); stroke-width: 1; }
+.mt-bars__svg [data-k="bar"] { fill: var(--c); }
+.mt-bars__svg [data-k="bar"][data-on] { fill: color-mix(in oklab, var(--c) 72%, #fff); }
+.mt-bars__svg [data-k="shine"] { fill: #fff; opacity: .34; }
+.mt-bars__svg [data-k="under"] { fill: #000; opacity: .2; }

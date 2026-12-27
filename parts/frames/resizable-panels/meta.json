@@ -1,0 +1,83 @@
+{
+  "slug": "resizable-panels",
+  "name": "Resizable panels",
+  "library": "frames",
+  "std": "Resizable panels",
+  "links": [],
+  "line": "Two or three areas side by side. A ridged grip between them moves the border, by hand or with the arrow keys.",
+  "why": "Everybody has a different screen and a different task. Each person gives the room to what matters right now.",
+  "meantToBe": [
+    "Arrow keys move the grip, Home and End go to the ends",
+    "A double press sets it back",
+    "Pulled far enough, a side folds away, and it comes back the same way"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "panels",
+      "label": "Panels: Name: line / line; next panel (two or three)",
+      "type": "text",
+      "default": "Orders: 1036 Vase with two handles / 1037 Bowls, set of six / 1038 Teapot, matt black / 1039 Plates, set of four; 1036 Vase with two handles: Celadon, 34 cm high. Edda picks it up on 12 January. The handles are pulled, not cast.; Notes: Wrap the handles twice. Send a picture before it leaves.",
+      "target": "js"
+    },
+    {
+      "key": "shares",
+      "label": "Shares in percent",
+      "type": "text",
+      "default": "28, 44, 28",
+      "target": "js"
+    },
+    {
+      "key": "way",
+      "label": "They stand",
+      "type": "select",
+      "options": [
+        "Side by side",
+        "One above the other"
+      ],
+      "default": "Side by side",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-resizable-panels__grip",
+        [
+          130,
+          0
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 21,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The sliding divider in a tool drawer. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "signature",
+  "name": "Signature",
+  "library": "fields",
+  "std": "Signature",
+  "links": [],
+  "line": "Sign with the pointer, a pen or a finger. The ink gets thick and thin like from a real nib.",
+  "why": "The line is smooth however quickly somebody writes, stays sharp on every screen and comes out as a small drawing.",
+  "meantToBe": [
+    "The line swells and thins with its direction, like a broad nib",
+    "It is smooth, without corners, and sharp when the window grows",
+    "One key takes everything back"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Sign for the delivery",
+      "target": "text"
+    },
+    {
+      "key": "nib",
+      "label": "Width of the nib",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "default": 6,
+      "target": "js"
+    },
+    {
+      "key": "ink",
+      "label": "Ink",
+      "type": "select",
+      "options": [
+        "ivory",
+        "yellow"
+      ],
+      "default": "ivory",
+      "target": "js"
+    },
+    {
+      "key": "sample",
+      "label": "Show a sample",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "done",
+      "label": "Key",
+      "type": "text",
+      "default": "Done",
+      "target": "text"
+    },
+    {
+      "key": "clear",
+      "label": "Key to start again",
+      "type": "text",
+      "default": "Start again",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-signature__sheet",
+        [
+          160,
+          -30
+        ]
+      ],
+      "ms": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 29,
+    "values": {
+      "sample": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Signing deliveries and forms on a screen. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

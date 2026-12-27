@@ -1,0 +1,19 @@
+.mt-link { @keys part; width: min(calc(720 * var(--u)), 100%); margin: 0; font-size: calc(23 * var(--u)); line-height: 1.62; overflow-wrap: anywhere; text-wrap: pretty; }
+.mt-link__a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: calc(2.4 * var(--u)); text-underline-offset: .2em; outline: 0; }
+.mt-link__a:hover { text-decoration-thickness: calc(5 * var(--u)); }
+.mt-link__a:active { color: var(--mark); }
+.mt-link__a:focus-visible { border-radius: calc(4 * var(--u)); box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus); }
+.mt-link__end { white-space: nowrap; }
+.mt-link__a svg { @keys icon; display: inline-block; width: .74em; height: .74em; margin-left: .2em; color: var(--mark); stroke-width: 3; vertical-align: -.03em; }
+.mt-link__a[data-seen] { text-decoration-color: var(--faint); }
+.mt-link__a[data-seen] svg { color: var(--soft); }
+.mt-link__spoken { @keys hidden; }
+.mt-link[data-kind="Marker"] .mt-link__a { padding: .08em .22em .12em; margin: 0 -.06em; border-radius: calc(5 * var(--u)); background: var(--mark); color: #1b1608; text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mt-link[data-kind="Marker"] .mt-link__a svg { color: inherit; }
+.mt-link[data-kind="Marker"] .mt-link__a:hover { background: color-mix(in oklab, var(--mark) 78%, #fff); }
+.mt-link[data-kind="Marker"] .mt-link__a[data-seen] { background: #8d8b84; }
+.mt-link[data-kind="Key"] { line-height: 2; }
+.mt-link[data-kind="Key"] .mt-link__a { display: inline-block; padding: .06em .5em .1em; border-radius: calc(9 * var(--u)); background: linear-gradient(135deg, color-mix(in oklab, var(--quiet) 95%, #fff), var(--quiet) 45%, color-mix(in oklab, var(--quiet) 95%, #000)); box-shadow: 0 0 0 calc(1.5 * var(--u)) #0a0a0b, inset 0 1px rgb(255 255 255 / .24), calc(1.5 * var(--u)) calc(3 * var(--u)) calc(4 * var(--u)) rgb(0 0 0 / .4); color: var(--quiet-ink); font-size: .84em; line-height: 1.4; text-decoration: none; }
+.mt-link[data-kind="Key"] .mt-link__a:hover { background: color-mix(in oklab, var(--quiet) 84%, #fff); }
+.mt-link[data-kind="Key"] .mt-link__a:active { translate: 0 1px; }
+.mt-link[data-kind="Key"] .mt-link__a:focus-visible { box-shadow: 0 0 0 calc(2 * var(--u)) #0a0a0b, 0 0 0 calc(5 * var(--u)) var(--focus); }

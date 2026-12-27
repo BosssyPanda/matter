@@ -1,0 +1,8 @@
+.mt-hold-to-confirm { @keys part, key, quiet; min-height: calc(62 * var(--u)); max-width: 100%; gap: calc(18 * var(--u)); overflow: clip; touch-action: none; }
+.mt-hold-to-confirm__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, color-mix(in oklab, var(--danger) 92%, #fff), var(--danger) 40%, color-mix(in oklab, var(--danger) 94%, #000)); box-shadow: inset calc(1.2 * var(--u)) calc(1.6 * var(--u)) calc(1.8 * var(--u)) rgb(255 255 255 / .3), inset calc(-1.8 * var(--u)) calc(-2.6 * var(--u)) calc(3.4 * var(--u)) rgb(0 0 0 / .24); clip-path: inset(0 calc(100% - var(--full, 0) * 100%) 0 0); }
+.mt-hold-to-confirm__words { position: relative; display: grid; text-align: left; }
+.mt-hold-to-confirm__words > span { grid-area: 1 / 1; opacity: 0; transition: opacity .12s; }
+.mt-hold-to-confirm__words > span[data-on] { opacity: 1; }
+.mt-hold-to-confirm__time { position: relative; font-size: calc(15 * var(--u)); font-weight: 600; }
+.mt-hold-to-confirm[data-state="done"] .mt-hold-to-confirm__time { visibility: hidden; }
+.mt-hold-to-confirm:disabled .mt-hold-to-confirm__fill { display: none; }

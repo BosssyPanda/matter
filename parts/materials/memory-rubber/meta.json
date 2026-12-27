@@ -1,0 +1,157 @@
+{
+  "slug": "memory-rubber",
+  "name": "Memory rubber",
+  "library": "materials",
+  "std": "Soft rubber",
+  "links": [
+    "interaction"
+  ],
+  "line": "A slab of soft rubber with a word moulded in. Press it and a heavy steel ball rolls to your dent; the furrow slowly closes.",
+  "why": "Most surfaces on a screen answer with a colour change. This one gives way: it dents, bulges at the edge and takes its time to come back, and the ball shows you that it means it.",
+  "meantToBe": [
+    "Matt brick pink with a fine moulded grain and a raised rim",
+    "A dent is deepest under the finger and its edge bulges",
+    "It comes back quickly at first, then creeps",
+    "Letters are flattened under the weight and rise again",
+    "A polished steel ball lies deep in the rubber, mirrors the window above and the pink below, and rolls to where you press"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#c9505c",
+    "ink": "#2a090d"
+  },
+  "settle": 1900,
+  "demoMs": 2600,
+  "fonts": [
+    "Rubik Mono One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Words moulded in",
+      "type": "text",
+      "default": "Soft",
+      "target": "text"
+    },
+    {
+      "key": "rubber",
+      "label": "Colour of the rubber",
+      "type": "color",
+      "default": "#e2606b"
+    },
+    {
+      "key": "soft",
+      "label": "How soft it is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "memory",
+      "label": "How long it remembers",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "relief",
+      "label": "Height of the letters",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "target": "js"
+    },
+    {
+      "key": "grain",
+      "label": "Moulded grain",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "target": "js"
+    },
+    {
+      "key": "ball",
+      "label": "Steel ball",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 200
+    },
+    {
+      "drag": [
+        [
+          210,
+          170
+        ],
+        [
+          30,
+          40
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "worn": null,
+  "preview": {
+    "interactive": true,
+    "title": "Leave a mark.",
+    "text": "It remembers you for about three seconds, which is longer than most.",
+    "action": "Press it",
+    "place": "around"
+  },
+  "slot": true,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {rubber} calc(l * .90) c h)",
+      "--mt-surface": "{rubber}",
+      "--mt-surface-image": "url(/assets/parts/memory-rubber/face.webp)",
+      "--mt-surface-shadow": "inset 0 2px 2px rgb(255 255 255 / .30), inset 0 -4px 6px rgb(0 0 0 / .24), inset 3px 0 4px rgb(255 255 255 / .10), 0 7px 12px -5px rgb(0 0 0 / .50)",
+      "--mt-ink": "oklch(from {rubber} clamp(.17, (.6 - l) * 100000, .97) .06 h)",
+      "--mt-ink-2": "oklch(from {rubber} clamp(.24, (.6 - l) * 100000, .90) .06 h)",
+      "--mt-accent": "oklch(from {rubber} clamp(.17, (.6 - l) * 100000, .97) .06 h)",
+      "--mt-on-accent": "{rubber}",
+      "--mt-line": "oklch(from {rubber} clamp(.17, (.6 - l) * 100000, .97) .06 h / .6)",
+      "--mt-focus": "oklch(from {rubber} clamp(.17, (.6 - l) * 100000, .97) .06 h)"
+    },
+    "layer": false,
+    "face": true,
+    "edge": 14
+  },
+  "mix": {
+    "why": "One saturated colour all over, matt, so the only bright thing is the polished steel. The word is the same colour as the ground and lives from light alone.",
+    "feeling": "Heavy, warm, a little silly to touch. The grain keeps it from looking like plastic.",
+    "fits": "Toys, tools, sport, ceramics, food, any page that wants to feel handled."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: material parts elsewhere are pictures of a surface. This one has a body that gives way and remembers."
+  },
+  "views": {
+    "standout": "Press near a corner: the ball rolls there over the letters and leaves a furrow that closes behind it.",
+    "pattern": null
+  }
+}

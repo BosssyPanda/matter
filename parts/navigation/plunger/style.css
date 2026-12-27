@@ -1,0 +1,31 @@
+.mt-plunger {
+  --ground: var(--field, #0c3a2b);
+  --shade: var(--red, #e2321c);
+  --bulb: var(--lights, #ffc53d);
+  --print: oklch(from var(--ground) clamp(.24, (.66 - l) * 100000, .93) .045 88);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--print);
+  isolation: isolate;
+  font-family: "Jaro", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-plunger__table { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.mt-plunger__shot { position: absolute; inset: 0; z-index: 1; display: grid; place-items: start center; width: 100%; height: 100%; margin: 0; padding: 4cqh 3cqw; border: 0; background: none; color: inherit; font: 400 clamp(44px, 16cqw, 240px)/1 "Jaro", sans-serif; text-transform: uppercase; cursor: grab; touch-action: pan-y; }
+.mt-plunger__shot:active { cursor: grabbing; }
+.mt-plunger.is-live .mt-plunger__shot span { opacity: 0; }
+.mt-plunger__shot:focus-visible { outline: none; }
+.mt-plunger__shot:focus-visible::after { content: ""; position: absolute; inset: 6px; border: 3px solid var(--bulb); border-radius: 6px; }
+.mt-plunger__links { position: absolute; left: var(--from, 12%); right: var(--to, 3%); top: var(--row, 56%); z-index: 2; display: flex; gap: clamp(6px, 1.1cqw, 18px); height: var(--tall, 56px); margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.mt-plunger__links li { flex: 1 1 0; min-width: 0; }
+.mt-plunger__links a { display: block; box-sizing: border-box; height: 100%; padding: 0 .4em; border-radius: calc(var(--tall, 56px) * .24); color: oklch(from var(--bulb) clamp(.19, (.60 - l) * 100000, .97) .045 70); text-align: center; text-overflow: ellipsis; font: 400 clamp(15px, calc(var(--tall, 56px) * .52), 34px)/var(--tall, 56px) "Jaro", sans-serif; letter-spacing: .01em; text-decoration: none; white-space: nowrap; overflow: hidden; pointer-events: auto; background: var(--bulb); }
+.mt-plunger.is-live .mt-plunger__links a { background: none; }
+.mt-plunger__links a:focus-visible { outline: 3px solid var(--print); outline-offset: 3px; }
+.mt-plunger:not(.is-live) .mt-plunger__table { display: none; }

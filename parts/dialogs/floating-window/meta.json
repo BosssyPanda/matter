@@ -1,0 +1,93 @@
+{
+  "slug": "floating-window",
+  "name": "Floating window",
+  "library": "dialogs",
+  "std": "Floating window",
+  "links": [],
+  "line": "A small window that lives inside the page. Move it by its head, pull its edges, fold it up when it is in the way.",
+  "why": "Something people want to keep an eye on stays in sight while they work on something else.",
+  "meantToBe": [
+    "It never leaves the area it belongs to",
+    "Arrow keys move it, with Shift they change its size",
+    "Folded, only its head is left"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Kiln one",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "Large number",
+      "type": "text",
+      "default": "1,060 °C",
+      "target": "text"
+    },
+    {
+      "key": "line",
+      "label": "Line, numbers separated by commas",
+      "type": "text",
+      "default": "20, 90, 180, 300, 430, 560, 640, 760, 880, 980, 1040, 1060, 1060",
+      "target": "js"
+    },
+    {
+      "key": "goal",
+      "label": "Line to reach",
+      "type": "range",
+      "min": 0,
+      "max": 1400,
+      "step": 10,
+      "default": 1060,
+      "target": "js"
+    },
+    {
+      "key": "folded",
+      "label": "Folded",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-floating-window__head",
+        [
+          160,
+          60
+        ]
+      ],
+      "ms": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "26px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The windows of every computer since the Star, 1981. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

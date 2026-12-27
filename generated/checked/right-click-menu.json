@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.7,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "The actions belong to the thing under the pointer, so the menu opens there and names it. The keyboard reaches it too.",
+ "open": [],
+ "day": "2026-12-27"
+}

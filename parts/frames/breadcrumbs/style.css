@@ -1,0 +1,12 @@
+.mt-breadcrumbs { @keys part; width: 100%; }
+.mt-breadcrumbs__list { display: flex; flex-wrap: wrap; align-items: center; justify-content: var(--side, center); gap: calc(4 * var(--u)) calc(2 * var(--u)); margin: 0; padding: 0; list-style: none; font-size: calc(18 * var(--u)); font-weight: 600; }
+.mt-breadcrumbs__list li { display: flex; align-items: center; gap: calc(2 * var(--u)); min-width: 0; }
+.mt-breadcrumbs__place { display: inline-flex; align-items: center; gap: calc(9 * var(--u)); min-height: calc(40 * var(--u)); padding: 0 calc(10 * var(--u)); border-radius: calc(10 * var(--u)); color: var(--soft); text-decoration: none; overflow-wrap: anywhere; outline: 0; }
+.mt-breadcrumbs__place:is(a):hover { background: rgb(255 255 255 / .09); color: var(--ink); }
+.mt-breadcrumbs__place:focus-visible { box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus); }
+.mt-breadcrumbs__place[aria-current] { color: var(--ink); font-weight: 700; }
+.mt-breadcrumbs__place svg, .mt-breadcrumbs__more svg { @keys icon; width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.mt-breadcrumbs__more { @keys key, quiet, small; min-height: calc(36 * var(--u)); padding: 0 calc(10 * var(--u)); margin: 0 calc(6 * var(--u)); }
+.mt-breadcrumbs__sign { display: grid; place-items: center; width: calc(18 * var(--u)); height: calc(20 * var(--u)); color: var(--faint); font-weight: 500; }
+.mt-breadcrumbs__sign svg { @keys icon; width: calc(15 * var(--u)); height: calc(15 * var(--u)); stroke-width: 2.6; }
+@sheet menu;

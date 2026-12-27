@@ -1,0 +1,34 @@
+{
+  "slug": "projector-beam", "name": "Projector beam", "library": "backgrounds", "std": "Dust in light",
+  "links": ["imagery", "effects"],
+  "line": "A dark room, one projector, dust turning in its light. The pointer swings the beam, a press cuts to the next shot.",
+  "why": "Every dark website wants light. This one has a real lamp: it falls off with the distance, bends the picture on the wall and shows the air it goes through.",
+  "meantToBe": [
+    "A near-black room, cut by one warm beam that is brightest at the lamp",
+    "The beam throws your own picture on a plastered wall, bent by the angle it falls at",
+    "Dust hangs in the light: big soft discs near, fine points far, each one flashing as it turns; outside the beam there is none",
+    "The streaks in the beam are the bright parts of the picture itself",
+    "The pointer swings the lamp with weight and stirs the dust; a press makes the light flicker twice and cuts to the next shot"
+  ],
+  "fit": "fill", "size": { "w": 12, "h": 8 }, "continuous": true,
+  "stage": { "bg": "#0d0b0a", "ink": "#f6ead8" },
+  "settle": 1600, "demoMs": 3000,
+  "fonts": [], "deps": {},
+  "controls": [
+    { "key": "image", "label": "Film", "type": "image", "default": { "src": "/assets/pictures/peaks.webp", "alt": "" }, "target": "image" },
+    { "key": "lamp", "label": "Lamp", "type": "color", "default": "#ffd9a0" },
+    { "key": "room", "label": "Room", "type": "color", "default": "#0d0b0a" },
+    { "key": "dust", "label": "Dust", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
+    { "key": "smoke", "label": "Haze in the air", "type": "range", "min": 0, "max": 100, "step": 5, "default": 55, "target": "js" },
+    { "key": "quiet", "label": "Shade for words", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
+    { "key": "from", "label": "Lamp stands", "type": "select", "options": ["Right", "Left"], "default": "Right", "target": "js" }
+  ],
+  "demo": [{ "hover": [1300, 200] }, { "wait": 300 }, { "hover": [700, 700] }, { "wait": 500 }, { "hover": [1250, 300] }, { "wait": 500 }],
+  "worn": { "image": "{image}" },
+  "preview": { "interactive": true, "title": "Quiet in the back.", "text": "The lamp is warm and the film is in. Swing the light, press for the next shot.", "action": "Find a seat" },
+  "slot": false, "own": null,
+  "page": { "tokens": { "--mt-bg": "oklch(from {room} min(l, .30) c h)", "--mt-surface": "oklch(from {room} clamp(.17, calc(l + .06), .36) c h)", "--mt-ink": "oklch(from {lamp} .955 .022 h)", "--mt-ink-2": "oklch(from {lamp} .85 .035 h)", "--mt-accent": "oklch(from {lamp} max(l, .72) c h)", "--mt-on-accent": "oklch(from {lamp} .19 .03 h)", "--mt-line": "oklch(from {lamp} .52 .05 h)", "--mt-focus": "oklch(from {lamp} max(l, .72) c h)" }, "layer": true },
+  "mix": { "why": "The page gets one light, and it comes from somewhere.", "feeling": "The minute before the film starts, when you see the dust.", "fits": "Films, music, portfolios, evenings, launches, every dark page that needs air." },
+  "source": { "kind": "original", "observation": "Light rays on websites come from nowhere and light nothing." },
+  "views": { "standout": "Move the pointer slowly through the beam, then press an empty place.", "pattern": null }
+}

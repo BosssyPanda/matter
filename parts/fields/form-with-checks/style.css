@@ -1,0 +1,16 @@
+.mt-form-with-checks { @keys part, panel; display: grid; gap: calc(22 * var(--u)); width: min(calc(520 * var(--u)), 100%); margin: 0; padding: calc(30 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u)); }
+.mt-form-with-checks__title { @keys title; margin: 0; }
+.mt-form-with-checks__title:empty { display: none; }
+.mt-form-with-checks__list { display: grid; gap: calc(4 * var(--u)); padding: calc(15 * var(--u)) calc(18 * var(--u)); border-radius: calc(13 * var(--u)); background: var(--well); box-shadow: var(--sunk); outline: 0; }
+.mt-form-with-checks__list[hidden] { display: none; }
+.mt-form-with-checks__list strong { display: flex; align-items: center; gap: calc(11 * var(--u)); font-size: calc(17 * var(--u)); }
+.mt-form-with-checks__lamp { @keys lamp; --lamp: #d8412a; }
+.mt-form-with-checks__jump { @keys word; justify-self: start; margin-left: calc(20 * var(--u)); padding-block: calc(3 * var(--u)); font-size: calc(16 * var(--u)); text-align: left; }
+.mt-form-with-checks__fields { display: grid; gap: calc(16 * var(--u)); }
+.mt-form-with-checks__field { display: grid; gap: calc(7 * var(--u)); }
+.mt-form-with-checks__label { @keys label; }
+.mt-form-with-checks__well { @keys well; }
+.mt-form-with-checks__in { @keys input; }
+.mt-form-with-checks__bad { @keys wrong; }
+.mt-form-with-checks__key { @keys key, strong, large; justify-self: start; min-height: calc(60 * var(--u)); }
+.mt-form-with-checks__key i { @keys lamp; --lamp: var(--good); }

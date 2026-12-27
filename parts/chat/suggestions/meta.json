@@ -1,0 +1,81 @@
+{
+  "slug": "suggestions",
+  "name": "Suggestions",
+  "library": "chat",
+  "std": "Suggestions",
+  "links": [],
+  "line": "Questions to press, for people who do not know how to begin. As small keys, as cards or as one row that slides.",
+  "why": "An empty box is the hardest place to start.",
+  "meantToBe": [
+    "Each one is a complete question, not a topic",
+    "The pressed one goes in and stays lit until your page answers",
+    "In one row, both ends say when there is more"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "asks",
+      "label": "Questions; … (a sign in brackets)",
+      "type": "text",
+      "default": "Why does my celadon run? (drop); What is in kiln two right now? (fire); Which orders leave today? (truck); How do I pack a floor vase? (box)",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "As",
+      "type": "select",
+      "options": [
+        "Cards",
+        "Small keys",
+        "One row"
+      ],
+      "default": "Cards",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Words above",
+      "type": "text",
+      "default": "Good first questions",
+      "target": "js"
+    },
+    {
+      "key": "signs",
+      "label": "Signs",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-suggestions__key"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The song keys of a jukebox. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

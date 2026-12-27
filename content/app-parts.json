@@ -1,0 +1,878 @@
+[
+ {
+  "kind": "fields",
+  "name": "Text field",
+  "what": "One line of text with label, help, error and switched-off state",
+  "slug": "text-field"
+ },
+ {
+  "kind": "fields",
+  "name": "Text area",
+  "what": "Several lines, grows with the text, counts characters",
+  "slug": "text-area"
+ },
+ {
+  "kind": "fields",
+  "name": "Field frame",
+  "what": "Label, help and error message around any field",
+  "slug": "field-frame"
+ },
+ {
+  "kind": "fields",
+  "name": "Form with checks",
+  "what": "A whole form: order, checking, list of errors",
+  "slug": "form-with-checks"
+ },
+ {
+  "kind": "fields",
+  "name": "Search field",
+  "what": "Search box with clear button and results",
+  "slug": "search-field"
+ },
+ {
+  "kind": "fields",
+  "name": "Number field",
+  "what": "Plus and minus, limits, typing",
+  "slug": "number-field"
+ },
+ {
+  "kind": "fields",
+  "name": "Password field",
+  "what": "Show and hide, strength",
+  "slug": "password-field"
+ },
+ {
+  "kind": "fields",
+  "name": "One-time code",
+  "what": "One box per digit",
+  "slug": "one-time-code"
+ },
+ {
+  "kind": "fields",
+  "name": "Field with add-ons",
+  "what": "Unit, icon or button inside the field",
+  "slug": "field-with-add-ons"
+ },
+ {
+  "kind": "fields",
+  "name": "Shaped field",
+  "what": "Phone, card number, money",
+  "slug": "shaped-field"
+ },
+ {
+  "kind": "fields",
+  "name": "Tag field",
+  "what": "Type words, they become tags",
+  "slug": "tag-field"
+ },
+ {
+  "kind": "fields",
+  "name": "Mentions",
+  "what": "Type @ and pick a person",
+  "slug": "mentions"
+ },
+ {
+  "kind": "fields",
+  "name": "Text editor",
+  "what": "Bold, lists, links, headings",
+  "slug": "text-editor"
+ },
+ {
+  "kind": "fields",
+  "name": "File upload",
+  "what": "Drop or pick files, progress, errors",
+  "slug": "file-upload"
+ },
+ {
+  "kind": "fields",
+  "name": "Picture cropper",
+  "what": "Cut a picture to shape before upload",
+  "slug": "picture-cropper"
+ },
+ {
+  "kind": "fields",
+  "name": "Signature",
+  "what": "Sign with pointer or finger",
+  "slug": "signature"
+ },
+ {
+  "kind": "fields",
+  "name": "Edit in place",
+  "what": "Click a text and change it there",
+  "slug": "edit-in-place"
+ },
+ {
+  "kind": "fields",
+  "name": "Step-by-step form",
+  "what": "One question per step",
+  "slug": "step-by-step-form"
+ },
+ {
+  "kind": "fields",
+  "name": "Filter bar",
+  "what": "Filters with chips and clear-all",
+  "slug": "filter-bar"
+ },
+ {
+  "kind": "choices",
+  "name": "Checkbox",
+  "what": "One or several, half-ticked state",
+  "slug": "checkbox"
+ },
+ {
+  "kind": "choices",
+  "name": "Segmented control",
+  "what": "Two to five choices side by side",
+  "slug": "segmented-control"
+ },
+ {
+  "kind": "choices",
+  "name": "Choice cards",
+  "what": "Big cards to pick from",
+  "slug": "choice-cards"
+ },
+ {
+  "kind": "choices",
+  "name": "Select",
+  "what": "A list that folds out",
+  "slug": "select"
+ },
+ {
+  "kind": "choices",
+  "name": "Combobox",
+  "what": "Type to narrow the list",
+  "slug": "combobox"
+ },
+ {
+  "kind": "choices",
+  "name": "Multi-select",
+  "what": "Pick several, shown as tags",
+  "slug": "multi-select"
+ },
+ {
+  "kind": "choices",
+  "name": "Tree select",
+  "what": "Pick from nested levels",
+  "slug": "tree-select"
+ },
+ {
+  "kind": "choices",
+  "name": "List box",
+  "what": "A list that stays open",
+  "slug": "list-box"
+ },
+ {
+  "kind": "choices",
+  "name": "Slider",
+  "what": "One value or a range",
+  "slug": "slider"
+ },
+ {
+  "kind": "choices",
+  "name": "Rating",
+  "what": "Stars or another scale",
+  "slug": "rating"
+ },
+ {
+  "kind": "choices",
+  "name": "Colour picker",
+  "what": "Field, strips, saved colours",
+  "slug": "colour-picker"
+ },
+ {
+  "kind": "choices",
+  "name": "Emoji picker",
+  "what": "Search and pick, react with one",
+  "slug": "emoji-picker"
+ },
+ {
+  "kind": "choices",
+  "name": "Transfer list",
+  "what": "Move things between two lists",
+  "slug": "transfer-list"
+ },
+ {
+  "kind": "dates",
+  "name": "Date picker",
+  "what": "Pick one day",
+  "slug": "date-picker"
+ },
+ {
+  "kind": "dates",
+  "name": "Date range",
+  "what": "From and to",
+  "slug": "date-range"
+ },
+ {
+  "kind": "dates",
+  "name": "Time picker",
+  "what": "Hours and minutes",
+  "slug": "time-picker"
+ },
+ {
+  "kind": "dates",
+  "name": "Month calendar",
+  "what": "A month to look at and pick from",
+  "slug": "month-calendar"
+ },
+ {
+  "kind": "dates",
+  "name": "Event calendar",
+  "what": "Day, week and month with entries",
+  "slug": "event-calendar"
+ },
+ {
+  "kind": "dates",
+  "name": "Countdown",
+  "what": "Time left until a moment",
+  "slug": "countdown"
+ },
+ {
+  "kind": "dates",
+  "name": "Relative time",
+  "what": "\"3 minutes ago\", kept fresh",
+  "slug": "relative-time"
+ },
+ {
+  "kind": "buttons",
+  "name": "Button",
+  "what": "Main, quiet, danger, busy, switched off",
+  "slug": "button"
+ },
+ {
+  "kind": "buttons",
+  "name": "Icon button",
+  "what": "A button with only a sign, such as close",
+  "slug": "icon-button"
+ },
+ {
+  "kind": "buttons",
+  "name": "Button group",
+  "what": "Joined buttons, split button",
+  "slug": "button-group"
+ },
+ {
+  "kind": "buttons",
+  "name": "Floating button",
+  "what": "Stays in the corner, opens more",
+  "slug": "floating-button"
+ },
+ {
+  "kind": "buttons",
+  "name": "Copy button",
+  "what": "Copies and says so",
+  "slug": "copy-button"
+ },
+ {
+  "kind": "buttons",
+  "name": "Button that reports",
+  "what": "Waiting, done, failed in the button itself",
+  "slug": "button-that-reports"
+ },
+ {
+  "kind": "buttons",
+  "name": "Hold to confirm",
+  "what": "Only acts when held",
+  "slug": "hold-to-confirm"
+ },
+ {
+  "kind": "buttons",
+  "name": "Menu",
+  "what": "A list of actions, with levels",
+  "slug": "menu"
+ },
+ {
+  "kind": "buttons",
+  "name": "Right-click menu",
+  "what": "Actions where the pointer is",
+  "slug": "right-click-menu"
+ },
+ {
+  "kind": "buttons",
+  "name": "Menu bar",
+  "what": "File, Edit, View",
+  "slug": "menu-bar"
+ },
+ {
+  "kind": "buttons",
+  "name": "Toolbar",
+  "what": "Tools in a row, by keyboard too",
+  "slug": "toolbar"
+ },
+ {
+  "kind": "buttons",
+  "name": "Action bar",
+  "what": "Appears when rows are chosen",
+  "slug": "action-bar"
+ },
+ {
+  "kind": "buttons",
+  "name": "Toggle button",
+  "what": "Stays pressed",
+  "slug": "toggle-button"
+ },
+ {
+  "kind": "buttons",
+  "name": "Brand buttons",
+  "what": "\"Sign in with\", app stores (needs the brands' own rules)",
+  "slug": "brand-buttons"
+ },
+ {
+  "kind": "tables",
+  "name": "Data grid",
+  "what": "Choose rows, edit cells, resize and hide columns",
+  "slug": "data-grid"
+ },
+ {
+  "kind": "tables",
+  "name": "List",
+  "what": "Rows with picture, text and action",
+  "slug": "list"
+ },
+ {
+  "kind": "tables",
+  "name": "Facts list",
+  "what": "Name and value pairs",
+  "slug": "facts-list"
+ },
+ {
+  "kind": "tables",
+  "name": "Tree",
+  "what": "Folders that open",
+  "slug": "tree"
+ },
+ {
+  "kind": "tables",
+  "name": "Tree table",
+  "what": "A table with levels",
+  "slug": "tree-table"
+ },
+ {
+  "kind": "tables",
+  "name": "Board",
+  "what": "Cards in columns to drag",
+  "slug": "board"
+ },
+ {
+  "kind": "tables",
+  "name": "Plan over time",
+  "what": "Bars on a time line (Gantt)",
+  "slug": "plan-over-time"
+ },
+ {
+  "kind": "tables",
+  "name": "Sortable list",
+  "what": "Drag or use buttons",
+  "slug": "sortable-list"
+ },
+ {
+  "kind": "tables",
+  "name": "Very long list",
+  "what": "Thousands of rows, smooth",
+  "slug": "very-long-list"
+ },
+ {
+  "kind": "tables",
+  "name": "Page numbers",
+  "what": "Go through pages",
+  "slug": "page-numbers"
+ },
+ {
+  "kind": "tables",
+  "name": "Activity feed",
+  "what": "What happened, with comments",
+  "slug": "activity-feed"
+ },
+ {
+  "kind": "tables",
+  "name": "Swipe row",
+  "what": "Swipe a row to act",
+  "slug": "swipe-row"
+ },
+ {
+  "kind": "dialogs",
+  "name": "Question dialog",
+  "what": "\"Delete this?\" with two answers",
+  "slug": "question-dialog"
+ },
+ {
+  "kind": "dialogs",
+  "name": "Side panel",
+  "what": "Slides in from the edge",
+  "slug": "side-panel"
+ },
+ {
+  "kind": "dialogs",
+  "name": "Bottom sheet",
+  "what": "Slides up, drags away",
+  "slug": "bottom-sheet"
+ },
+ {
+  "kind": "dialogs",
+  "name": "Popover",
+  "what": "A small box at its button",
+  "slug": "popover"
+ },
+ {
+  "kind": "dialogs",
+  "name": "Tooltip",
+  "what": "A word of help on pointing",
+  "slug": "tooltip"
+ },
+ {
+  "kind": "dialogs",
+  "name": "Preview card",
+  "what": "A look at what a link holds",
+  "slug": "preview-card"
+ },
+ {
+  "kind": "dialogs",
+  "name": "Floating window",
+  "what": "Move and resize it",
+  "slug": "floating-window"
+ },
+ {
+  "kind": "dialogs",
+  "name": "Big picture view",
+  "what": "Picture over the page, zoom, next",
+  "slug": "big-picture-view"
+ },
+ {
+  "kind": "dialogs",
+  "name": "Guided tour",
+  "what": "Points at things, step by step",
+  "slug": "guided-tour"
+ },
+ {
+  "kind": "messages",
+  "name": "Toast",
+  "what": "A short message that leaves by itself",
+  "slug": "toast"
+ },
+ {
+  "kind": "messages",
+  "name": "Alert",
+  "what": "A message inside the page",
+  "slug": "alert"
+ },
+ {
+  "kind": "messages",
+  "name": "Progress bar",
+  "what": "How far it is",
+  "slug": "progress-bar"
+ },
+ {
+  "kind": "messages",
+  "name": "Ring and meter",
+  "what": "How full it is",
+  "slug": "ring-and-meter"
+ },
+ {
+  "kind": "messages",
+  "name": "Loader",
+  "what": "Something is happening",
+  "slug": "loader"
+ },
+ {
+  "kind": "messages",
+  "name": "Placeholder",
+  "what": "Holds the place while loading",
+  "slug": "placeholder"
+ },
+ {
+  "kind": "messages",
+  "name": "Empty state",
+  "what": "Nothing here yet, and what to do",
+  "slug": "empty-state"
+ },
+ {
+  "kind": "messages",
+  "name": "Result",
+  "what": "It worked, or it did not",
+  "slug": "result"
+ },
+ {
+  "kind": "messages",
+  "name": "Status sign",
+  "what": "Live, busy, off",
+  "slug": "status-sign"
+ },
+ {
+  "kind": "frames",
+  "name": "Sidebar",
+  "what": "Groups, icons only, folds away",
+  "slug": "sidebar"
+ },
+ {
+  "kind": "frames",
+  "name": "App frame",
+  "what": "Sidebar, top bar and content together",
+  "slug": "app-frame"
+ },
+ {
+  "kind": "frames",
+  "name": "Tabs",
+  "what": "Switch views in one place",
+  "slug": "tabs"
+ },
+ {
+  "kind": "frames",
+  "name": "Breadcrumbs",
+  "what": "Where am I",
+  "slug": "breadcrumbs"
+ },
+ {
+  "kind": "frames",
+  "name": "Steps",
+  "what": "Where am I in a process",
+  "slug": "steps"
+ },
+ {
+  "kind": "frames",
+  "name": "Command palette",
+  "what": "Type to go anywhere",
+  "slug": "command-palette"
+ },
+ {
+  "kind": "frames",
+  "name": "Bottom bar",
+  "what": "Three to five places, by thumb",
+  "slug": "bottom-bar"
+ },
+ {
+  "kind": "frames",
+  "name": "On this page",
+  "what": "Marks the section you are in",
+  "slug": "on-this-page"
+ },
+ {
+  "kind": "frames",
+  "name": "Page header",
+  "what": "Title, path and actions",
+  "slug": "page-header"
+ },
+ {
+  "kind": "frames",
+  "name": "Resizable panels",
+  "what": "Drag the line between two areas",
+  "slug": "resizable-panels"
+ },
+ {
+  "kind": "frames",
+  "name": "Scroll area",
+  "what": "Own scroll bar and edge shadows",
+  "slug": "scroll-area"
+ },
+ {
+  "kind": "frames",
+  "name": "Skip link",
+  "what": "Jump past the menu by keyboard",
+  "slug": "skip-link"
+ },
+ {
+  "kind": "frames",
+  "name": "Sticky bar",
+  "what": "Stays in view while the page scrolls",
+  "slug": "sticky-bar"
+ },
+ {
+  "kind": "pieces",
+  "name": "Avatar",
+  "what": "Picture or initials, in groups",
+  "slug": "avatar"
+ },
+ {
+  "kind": "pieces",
+  "name": "Badge",
+  "what": "A number or word on something",
+  "slug": "badge"
+ },
+ {
+  "kind": "pieces",
+  "name": "Chip",
+  "what": "A small tag you can remove",
+  "slug": "chip"
+ },
+ {
+  "kind": "pieces",
+  "name": "Card",
+  "what": "Plain, pressable, with picture",
+  "slug": "card"
+ },
+ {
+  "kind": "pieces",
+  "name": "Show more",
+  "what": "Long text cut short, opens",
+  "slug": "show-more"
+ },
+ {
+  "kind": "pieces",
+  "name": "Divider",
+  "what": "A line, also with a word",
+  "slug": "divider"
+ },
+ {
+  "kind": "pieces",
+  "name": "Keyboard key",
+  "what": "Shows a shortcut",
+  "slug": "keyboard-key"
+ },
+ {
+  "kind": "pieces",
+  "name": "Code block",
+  "what": "Colours, copy, file names",
+  "slug": "code-block"
+ },
+ {
+  "kind": "pieces",
+  "name": "Before and after in code",
+  "what": "What changed",
+  "slug": "before-and-after-in-code"
+ },
+ {
+  "kind": "pieces",
+  "name": "QR code",
+  "what": "Made from a link",
+  "slug": "qr-code"
+ },
+ {
+  "kind": "pieces",
+  "name": "Number card",
+  "what": "A number, its change, a small line",
+  "slug": "number-card"
+ },
+ {
+  "kind": "pieces",
+  "name": "Timeline",
+  "what": "Steps in time",
+  "slug": "timeline"
+ },
+ {
+  "kind": "pieces",
+  "name": "Picture with states",
+  "what": "Loading, missing, zoom",
+  "slug": "picture-with-states"
+ },
+ {
+  "kind": "pieces",
+  "name": "Quote",
+  "what": "A quote with its source",
+  "slug": "quote"
+ },
+ {
+  "kind": "pieces",
+  "name": "Map",
+  "what": "A place on a map",
+  "slug": "map"
+ },
+ {
+  "kind": "pieces",
+  "name": "Link",
+  "what": "In text, outside, visited",
+  "slug": "link"
+ },
+ {
+  "kind": "pieces",
+  "name": "Terminal window",
+  "what": "Commands and answers",
+  "slug": "terminal-window"
+ },
+ {
+  "kind": "pieces",
+  "name": "Number in the right form",
+  "what": "Money, sizes, thousands, per country",
+  "slug": "number-in-the-right-form"
+ },
+ {
+  "kind": "pieces",
+  "name": "Watermark",
+  "what": "A mark laid over content",
+  "slug": "watermark"
+ },
+ {
+  "kind": "charts",
+  "name": "Lines and areas",
+  "what": "Values over time",
+  "slug": "lines-and-areas"
+ },
+ {
+  "kind": "charts",
+  "name": "Bars",
+  "what": "Compare amounts",
+  "slug": "bars"
+ },
+ {
+  "kind": "charts",
+  "name": "Pie and ring",
+  "what": "Parts of a whole",
+  "slug": "pie-and-ring"
+ },
+ {
+  "kind": "charts",
+  "name": "Radar",
+  "what": "Several scales at once",
+  "slug": "radar"
+ },
+ {
+  "kind": "charts",
+  "name": "Dots",
+  "what": "Two values against each other",
+  "slug": "dots"
+ },
+ {
+  "kind": "charts",
+  "name": "Calendar heatmap",
+  "what": "Days by strength of colour",
+  "slug": "calendar-heatmap"
+ },
+ {
+  "kind": "charts",
+  "name": "Gauge",
+  "what": "One value against its goal",
+  "slug": "gauge"
+ },
+ {
+  "kind": "charts",
+  "name": "Mini chart",
+  "what": "A line inside a sentence or table",
+  "slug": "mini-chart"
+ },
+ {
+  "kind": "charts",
+  "name": "Flow",
+  "what": "Where they go, where they drop out",
+  "slug": "flow"
+ },
+ {
+  "kind": "charts",
+  "name": "Tree map",
+  "what": "Sizes inside sizes",
+  "slug": "tree-map"
+ },
+ {
+  "kind": "charts",
+  "name": "Price candles",
+  "what": "Open, high, low, close",
+  "slug": "price-candles"
+ },
+ {
+  "kind": "charts",
+  "name": "Diagram",
+  "what": "Boxes joined by lines, to move",
+  "slug": "diagram"
+ },
+ {
+  "kind": "chat",
+  "name": "Prompt box",
+  "what": "Grows, sends, stops, takes files",
+  "slug": "prompt-box"
+ },
+ {
+  "kind": "chat",
+  "name": "Messages",
+  "what": "Yours, theirs, actions",
+  "slug": "chat-messages"
+ },
+ {
+  "kind": "chat",
+  "name": "Answer that types",
+  "what": "Text arrives word by word",
+  "slug": "answer-that-types"
+ },
+ {
+  "kind": "chat",
+  "name": "Thinking steps",
+  "what": "What it is doing now",
+  "slug": "thinking-steps"
+ },
+ {
+  "kind": "chat",
+  "name": "Tool step",
+  "what": "A tool was used, with its result",
+  "slug": "tool-step"
+ },
+ {
+  "kind": "chat",
+  "name": "Sources",
+  "what": "Where it comes from",
+  "slug": "sources"
+ },
+ {
+  "kind": "chat",
+  "name": "Suggestions",
+  "what": "Questions to press",
+  "slug": "suggestions"
+ },
+ {
+  "kind": "chat",
+  "name": "Attachments",
+  "what": "Files and pictures in the message",
+  "slug": "attachments"
+ },
+ {
+  "kind": "chat",
+  "name": "Model picker",
+  "what": "Choose who answers",
+  "slug": "model-picker"
+ },
+ {
+  "kind": "chat",
+  "name": "Voice input",
+  "what": "Speak, see the sound, get text",
+  "slug": "voice-input"
+ },
+ {
+  "kind": "chat",
+  "name": "Approval card",
+  "what": "Allow or refuse a step",
+  "slug": "approval-card"
+ },
+ {
+  "kind": "chat",
+  "name": "Result window",
+  "what": "What was made, beside the chat",
+  "slug": "result-window"
+ },
+ {
+  "kind": "chat",
+  "name": "Memory meter",
+  "what": "How full the chat is",
+  "slug": "memory-meter"
+ },
+ {
+  "kind": "chat",
+  "name": "Question to you",
+  "what": "Answers to press inside the chat",
+  "slug": "question-to-you"
+ },
+ {
+  "kind": "shop",
+  "name": "Product card",
+  "what": "Picture, name, price, add",
+  "slug": "product-card"
+ },
+ {
+  "kind": "shop",
+  "name": "Product header",
+  "what": "Pictures, choices, add to cart",
+  "slug": "product-header"
+ },
+ {
+  "kind": "shop",
+  "name": "Order summary",
+  "what": "What it costs, line by line",
+  "slug": "order-summary"
+ },
+ {
+  "kind": "shop",
+  "name": "Reviews",
+  "what": "Stars, spread, comments",
+  "slug": "reviews"
+ },
+ {
+  "kind": "shop",
+  "name": "Checkout fields",
+  "what": "Address, delivery, payment look",
+  "slug": "checkout-fields"
+ }
+]

@@ -1,0 +1,89 @@
+{
+  "slug": "time-picker",
+  "name": "Time picker",
+  "library": "dates",
+  "std": "Time picker",
+  "links": [],
+  "line": "Two drums behind two windows. Turn them by dragging, with the wheel or with the arrow keys, or simply type the time.",
+  "why": "Hours and minutes are always in sight with their neighbours, and nothing has to open first.",
+  "meantToBe": [
+    "The numbers run on a drum and lock in place softly",
+    "Typing 1 4 3 0 sets half past two",
+    "With twelve hours a key for morning and afternoon stands beside it"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Kiln starts at",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "Time",
+      "type": "text",
+      "default": "14:30",
+      "target": "js"
+    },
+    {
+      "key": "step",
+      "label": "Minutes in steps of",
+      "type": "select",
+      "options": [
+        "1",
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "default": "5",
+      "target": "js"
+    },
+    {
+      "key": "twelve",
+      "label": "Twelve hours",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-time-picker__drum",
+        [
+          0,
+          -60
+        ]
+      ],
+      "ms": 400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 33
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The spin button pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

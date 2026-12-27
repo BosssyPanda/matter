@@ -1,0 +1,79 @@
+{
+  "slug": "menu-bar",
+  "name": "Menu bar",
+  "library": "buttons",
+  "std": "Menu bar",
+  "links": [],
+  "line": "File, Edit, View: the row of menus of a big program. Open one, and the next opens when the pointer moves on.",
+  "why": "For apps with many actions people know this bar by heart. The arrow keys walk through all of it.",
+  "meantToBe": [
+    "A solid bar with plain words, the open one is a key that is down",
+    "Once one menu is open, moving along the bar opens the others",
+    "Left and right on the keyboard go from menu to menu"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "menus",
+      "label": "Menus: \"File: New =N / Open / - / Print\", separated by commas",
+      "type": "text",
+      "default": "File: New order =N / Open =O / - / Print labels =P, Edit: Undo =Z / Redo / - / Find =F, View: Small rows (-) / Prices (on) / Glaze colours (on), Kiln: Start / Hold / - / Open the door!",
+      "target": "js"
+    },
+    {
+      "key": "name",
+      "label": "Name at the start, empty for none",
+      "type": "text",
+      "default": "Workshop",
+      "target": "text"
+    },
+    {
+      "key": "open",
+      "label": "Start open: number of the menu, 0 for none",
+      "type": "range",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 0,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-menu-bar__word:nth-of-type(3)"
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27,
+    "at": "start center",
+    "room": "110px 24px 48px",
+    "values": {
+      "open": 3
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The menubar pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

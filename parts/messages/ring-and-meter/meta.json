@@ -1,0 +1,111 @@
+{
+  "slug": "ring-and-meter",
+  "name": "Ring and meter",
+  "library": "messages",
+  "std": "Ring and meter",
+  "links": [],
+  "line": "How full something is: a ring with the figure in its middle and a row of lamps for reading at a glance.",
+  "why": "A share is understood faster as a shape than as two numbers.",
+  "meantToBe": [
+    "Below the limit the ring, the lamps and the words change, not only the colour",
+    "The figure is real text and is read out with its unit",
+    "It moves only when the value changes"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "What it measures",
+      "type": "text",
+      "default": "Clay in store",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "How much",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 38,
+      "target": "js"
+    },
+    {
+      "key": "most",
+      "label": "Full at",
+      "type": "range",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "kg",
+      "target": "js"
+    },
+    {
+      "key": "low",
+      "label": "Low below",
+      "type": "range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 15,
+      "target": "js"
+    },
+    {
+      "key": "note",
+      "label": "Line below",
+      "type": "text",
+      "default": "Enough for about nine days",
+      "target": "text"
+    },
+    {
+      "key": "shape",
+      "label": "Shape",
+      "type": "select",
+      "options": [
+        "Ring and lamps",
+        "Ring",
+        "Lamps"
+      ],
+      "default": "Ring and lamps",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-ring-and-meter__ring"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 31,
+    "room": "46px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fuel gauges and the level lamps of tape decks. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

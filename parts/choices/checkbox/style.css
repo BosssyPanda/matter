@@ -1,0 +1,23 @@
+.mt-checkbox { @keys part; width: min(calc(400 * var(--u)), 100%); min-width: 0; margin: 0; padding: 0; border: 0; }
+.mt-checkbox__legend { @keys label; padding: 0; margin-bottom: calc(10 * var(--u)); }
+.mt-checkbox__row { display: flex; align-items: center; gap: calc(16 * var(--u)); min-height: calc(54 * var(--u)); cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.mt-checkbox[data-group] .mt-checkbox__list { padding-left: calc(50 * var(--u)); }
+.mt-checkbox__hold { position: relative; flex: none; display: grid; }
+.mt-checkbox__box { @keys key, quiet; width: calc(34 * var(--u)); height: calc(34 * var(--u)); min-height: 0; padding: 0; border-radius: calc(9 * var(--u)); }
+.mt-checkbox__box:is(:checked, :indeterminate) { --face: var(--key); translate: 0 calc(1.5 * var(--u)); box-shadow: var(--down); }
+.mt-checkbox__row:hover .mt-checkbox__box { --lift: 14%; }
+.mt-checkbox__tick, .mt-checkbox__some { position: absolute; inset: 0; display: grid; place-items: center; translate: 0 calc(1.5 * var(--u)); color: var(--key-ink); pointer-events: none; opacity: 0; scale: .6; transition: opacity .1s, scale .18s var(--drop); }
+.mt-checkbox__hold svg { @keys icon; stroke-width: 3.4; }
+.mt-checkbox__box:checked:not(:indeterminate) ~ .mt-checkbox__tick, .mt-checkbox__box:indeterminate ~ .mt-checkbox__some { opacity: 1; scale: 1; }
+.mt-checkbox__box:disabled ~ span { color: var(--faint); }
+.mt-checkbox__name { min-width: 0; font-size: calc(20 * var(--u)); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.mt-checkbox__all .mt-checkbox__name { font-weight: 700; }
+.mt-checkbox__more { margin-left: auto; padding-left: calc(12 * var(--u)); color: var(--soft); font-size: calc(17 * var(--u)); font-variant-numeric: tabular-nums; }
+.mt-checkbox__row:has(:disabled) { cursor: not-allowed; }
+.mt-checkbox__row:has(:disabled) :is(.mt-checkbox__name, .mt-checkbox__more) { color: var(--faint); }
+.mt-checkbox__help { @keys help; margin: calc(10 * var(--u)) 0 0; }
+.mt-checkbox :is(.mt-checkbox__help, .mt-checkbox__legend, .mt-checkbox__all):empty { display: none; }
+.mt-checkbox[data-state="wrong"] .mt-checkbox__help { @keys wrong; }
+.mt-checkbox[data-state="wrong"] .mt-checkbox__box { outline: calc(2 * var(--u)) solid var(--bad); outline-offset: calc(3 * var(--u)); }
+.mt-checkbox[data-state="wrong"] .mt-checkbox__box:focus-visible { outline: calc(3 * var(--u)) solid var(--focus); }
+@media (prefers-reduced-motion: reduce) { .mt-checkbox__tick, .mt-checkbox__some { transition: none; } }

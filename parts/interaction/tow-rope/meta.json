@@ -1,0 +1,137 @@
+{
+  "slug": "tow-rope",
+  "name": "Tow rope",
+  "library": "interaction",
+  "std": "Hover picture list",
+  "links": [
+    "imagery",
+    "type"
+  ],
+  "line": "A list of huge names. Point at one and its picture swings in on a braided rope and a steel hook; point at the next and the old one drops.",
+  "why": "Hover lists usually slide a flat picture after the cursor. Here the picture has weight: a rope held by your pointer, a heavy board that lags, overshoots and swings out, and a drop when it is replaced.",
+  "meantToBe": [
+    "Five names in Reddit Sans Condensed 800, pale pink on deep bottle green, between thick rules, each with one small real word at the right end; the rule of the pointed name thickens and turns rope orange",
+    "In the still a braided orange rope comes down from the upper edge at two thirds of the width, ends in a whipped eye round a polished steel hook, and the hook goes through the steel eyelet of a picture on thick board that hangs a few degrees turned",
+    "The names lie in front of the picture and the rope and hook in front of the names; letters stay readable on the brightest and darkest picture",
+    "The pointer holds the top of the rope, the picture lags, swings through and overshoots by its weight; the rope bends and never stretches; at rest nothing is drawn",
+    "Pointing at another name lets the old picture drop out of the box turning, while the new one is already on the hook and snaps the rope tight; keyboard focus holds the rope at the focused row; a tap holds, a second tap follows the link"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 11,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#0F2A22",
+    "ink": "#E9D8D3"
+  },
+  "settle": 1800,
+  "demoMs": 5600,
+  "fonts": [
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "list",
+      "label": "The list: Name / small word / picture / link, separated by commas (1 to 8)",
+      "type": "text",
+      "default": "Enamel pots / Enamel / / #enamel-pots, Citrus / Peel / citrus / #citrus, Pocket radio / Plastic / pocket-radio / #pocket-radio, Tube chair / Steel / tube-chair / #tube-chair, Ammonite / Stone / ammonite / #ammonite",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "Picture of the first name",
+      "type": "image",
+      "default": "/assets/pictures/enamel-pots.webp",
+      "target": "image"
+    },
+    {
+      "key": "bed",
+      "label": "Ground colour",
+      "type": "color",
+      "default": "#0F2A22"
+    },
+    {
+      "key": "rope",
+      "label": "Rope colour",
+      "type": "color",
+      "default": "#E4571B"
+    },
+    {
+      "key": "length",
+      "label": "How long the rope is",
+      "type": "range",
+      "min": 40,
+      "max": 220,
+      "step": 5,
+      "default": 150,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "weight",
+      "label": "How heavy the picture is (card to steel plate)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 55,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the picture",
+      "type": "range",
+      "min": 220,
+      "max": 560,
+      "step": 5,
+      "default": 460,
+      "unit": "px",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 500
+    },
+    {
+      "hover": ".mt-tow-rope__row[data-i=\"1\"]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "hover": ".mt-tow-rope__row[data-i=\"3\"]"
+    },
+    {
+      "wait": 1400
+    },
+    {
+      "hover": ".mt-tow-rope__row[data-i=\"2\"]"
+    },
+    {
+      "wait": 800
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Hover picture lists in other libraries move a flat picture after the pointer. This one hangs the picture on a real rope that bends, with weight that lags, overshoots and drops."
+  },
+  "views": {
+    "standout": "The picture is a heavy board on a rope held by your pointer.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Point. It swings.",
+    "text": "Each name hangs its picture on a rope. Point away and it drops.",
+    "action": "See the work",
+    "place": "around"
+  },
+  "worn": {
+    "list": "{links}"
+  }
+}

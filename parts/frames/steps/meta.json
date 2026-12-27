@@ -1,0 +1,76 @@
+{
+  "slug": "steps",
+  "name": "Steps",
+  "library": "frames",
+  "std": "Steps",
+  "links": [],
+  "line": "Where you are in a process: done, now, still to come. Along the top of a form or down the side of a page.",
+  "why": "People keep going when they see how far they have come and what is left.",
+  "meantToBe": [
+    "Done steps carry a tick, the present one is lit, the rest is dark: never colour alone",
+    "Done steps can be pressed to go back, later ones cannot",
+    "In a narrow place the row stands upright by itself"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "steps",
+      "label": "Steps: Name: small line; next step",
+      "type": "text",
+      "default": "Shape: on the wheel; Dry: two days; First firing: 950 °C; Glaze: two coats; Last firing: 1,240 °C",
+      "target": "js"
+    },
+    {
+      "key": "now",
+      "label": "Now at step",
+      "type": "range",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "way",
+      "label": "They stand",
+      "type": "select",
+      "options": [
+        "Side by side",
+        "One below the other"
+      ],
+      "default": "Side by side",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-steps__step:nth-child(2) .mt-steps__press"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The row of lamps on a washing machine. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "mentions",
+  "name": "Mentions",
+  "library": "fields",
+  "std": "Mentions",
+  "links": [],
+  "line": "Type @ and the first letters of a name: the people of the workshop stand right there at the caret.",
+  "why": "It is a plain text field underneath, so everything people know about writing keeps working.",
+  "meantToBe": [
+    "The list opens at the @ itself, not at the edge of the field",
+    "A picked name stands in the text in yellow",
+    "Arrow keys and Enter pick, Escape goes on writing"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Message to the workshop",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "What it says",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "people",
+      "label": "People: \"Name / what they do\", separated by commas",
+      "type": "text",
+      "default": "Ada / wheel, Bo / glazes, Cleo / kiln, Dan / packing, Edda / wheel, Finn / clay, Gus / deliveries, Hana / shop",
+      "target": "js"
+    },
+    {
+      "key": "rows",
+      "label": "Lines",
+      "type": "range",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "Help under it",
+      "type": "text",
+      "default": "Type @ to call somebody.",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-mentions__in"
+    },
+    {
+      "key": "End"
+    },
+    {
+      "type": " @c"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 32,
+    "at": "start center",
+    "room": "64px 56px 30px",
+    "values": {
+      "value": "@Cleo is the kiln free on Friday? Then @d"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The combobox pattern of the ARIA Authoring Practices, inside a textarea. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

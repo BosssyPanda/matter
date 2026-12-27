@@ -1,0 +1,147 @@
+{
+  "slug": "roll-out",
+  "name": "Roll out",
+  "library": "type",
+  "std": "Arriving headline",
+  "links": [
+    "materials",
+    "motion"
+  ],
+  "line": "A headline printed on thick felt runners that roll themselves out one after another and flap flat.",
+  "why": "Headlines usually fade or slide in. Here every line is a real heavy roll with a visible spiral, a travelling shadow and a last turn that drops with one bounce.",
+  "meantToBe": [
+    "Each line of the headline is a runner of thick felt lying across the whole width, its letters filling it from edge to edge",
+    "Each runner unrolls from one side: the spiral of the roll shows at its end and thins as it runs, the roll throws its own shadow",
+    "It has weight: it starts slowly, speeds up, and the last turn flaps down with one small bounce",
+    "At rest the felt lies heavy and flat with a slight wave where it stopped, and the last runner's end stays curled a little",
+    "Words of any length fit: long words shrink the letters, short ones get more room, and the ink turns dark or light by itself",
+    "A press or Enter rolls it out again; with less movement wanted the runners simply lie there"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#10301f",
+    "ink": "#f4eedf"
+  },
+  "settle": 2000,
+  "demoMs": 2600,
+  "fonts": [
+    "Dela Gothic One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline (/ starts a new runner, one to six words)",
+      "type": "text",
+      "default": "Rolled out / line by line / and laid flat",
+      "target": "text"
+    },
+    {
+      "key": "floor",
+      "label": "Floor",
+      "type": "color",
+      "default": "#10301f"
+    },
+    {
+      "key": "set",
+      "label": "Runners",
+      "type": "select",
+      "options": [
+        "Tomato, butter, sky",
+        "Pink, lilac, cream",
+        "Cobalt, ochre, blush",
+        "Bone, ash, coal",
+        "Your own"
+      ],
+      "default": "Tomato, butter, sky",
+      "target": "js"
+    },
+    {
+      "key": "own",
+      "label": "Your own colour (with Runners: Your own)",
+      "type": "color",
+      "default": "#df3e1c",
+      "target": "js"
+    },
+    {
+      "key": "thick",
+      "label": "Thickness of the felt",
+      "type": "range",
+      "min": 60,
+      "max": 180,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "direction",
+      "label": "Rolls out",
+      "type": "select",
+      "options": [
+        "From the left",
+        "From the right"
+      ],
+      "default": "From the left",
+      "target": "js"
+    },
+    {
+      "key": "speed",
+      "label": "Speed",
+      "type": "range",
+      "min": 60,
+      "max": 160,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": [
+        700,
+        300
+      ]
+    },
+    {
+      "wait": 2300
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Dela Gothic One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "0em",
+      "--mt-display-case": "uppercase"
+    },
+    "layer": false
+  },
+  "worn": {},
+  "preview": {
+    "interactive": true,
+    "title": "Felt that knows its place.",
+    "text": "Each line is a roll of wool felt that lays itself out once and stays put. Press the block if you missed it.",
+    "action": "Roll it again"
+  },
+  "mix": {
+    "why": "Bottle green carries about seven tenths of the picture. Tomato, butter and pale sky are three strengths of warm and cool laid on it, the heat of the tomato against the cool green, the pale sky resting.",
+    "feeling": "A craft room in the afternoon: heavy, dry, new wool on a painted floor.",
+    "fits": "Studios, shops, workshops, festivals and anything that wants its first line to arrive with weight."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: headlines arrive by fading or sliding. This one is a roll of real thick felt with an exact spiral, its own travelling shadow and a last turn that drops and bounces."
+  },
+  "views": {
+    "standout": "The roll is geometry, not an animation: an exact Archimedean spiral whose radius and unrolled length belong together.",
+    "pattern": null
+  }
+}

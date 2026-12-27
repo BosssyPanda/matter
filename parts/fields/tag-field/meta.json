@@ -1,0 +1,102 @@
+{
+  "slug": "tag-field",
+  "name": "Tag field",
+  "library": "fields",
+  "std": "Tag field",
+  "links": [],
+  "line": "Type a word and press Enter: it becomes a small key inside the field. A press on it takes it out again.",
+  "why": "For glazes, names, places: many short words in one field, quick with the keyboard and with the pointer.",
+  "meantToBe": [
+    "Every word is a small ivory key inside the well",
+    "The field grows with its words and never scrolls sideways",
+    "A word that is there already gives a short shake instead of coming twice"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Glazes we need",
+      "target": "text"
+    },
+    {
+      "key": "tags",
+      "label": "Words in it, separated by commas",
+      "type": "text",
+      "default": "Celadon, Cobalt, Oxblood, Ash green",
+      "target": "js"
+    },
+    {
+      "key": "hint",
+      "label": "Where one can type",
+      "type": "text",
+      "default": "Type a glaze",
+      "target": "js"
+    },
+    {
+      "key": "most",
+      "label": "Words at most",
+      "type": "range",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 8,
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "Help under it",
+      "type": "text",
+      "default": "Enter adds one, Backspace takes the last one out.",
+      "target": "text"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-tag-field__in"
+    },
+    {
+      "type": "Shino"
+    },
+    {
+      "key": "Enter"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 38
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The browsers have no such field of their own. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,245 @@
+/* A folded newspaper on a dark table. The paper, the print and the table are drawn once by the script; the words stay real text on the paper. */
+.mt-above-the-fold {
+  --table: var(--mt-bg, #1b1d1c);
+  --paper-use: var(--paper, #bfcacd);
+  --spot-use: var(--mt-accent, var(--spot, #d7261e));
+  --ink-use: #131415;
+  --hint: rgba(191, 202, 205, .66);
+  --focus: var(--mt-focus, #d7261e);
+  --sw: 900px;
+  --sh: 480px;
+  --fh: 480px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  background: var(--table);
+  color: var(--ink-use);
+  font-family: var(--mt-text, "Newsreader"), serif;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+.mt-above-the-fold[data-drag="1"] { cursor: grabbing; }
+.mt-above-the-fold[data-drag="1"] * { -webkit-user-select: none; user-select: none; }
+.mt-above-the-fold__table {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.mt-above-the-fold__probe { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.mt-above-the-fold__probe--table { color: var(--table); }
+.mt-above-the-fold__probe--paper { color: var(--paper-use); }
+.mt-above-the-fold__probe--spot { color: var(--spot-use); }
+
+.mt-above-the-fold__view {
+  position: absolute;
+  inset: 0;
+  perspective: 2600px;
+  perspective-origin: 50% 50%;
+}
+.mt-above-the-fold__rig {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--sw);
+  height: calc(var(--sh) + var(--fh));
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.mt-above-the-fold__rig > * { position: absolute; display: block; }
+.mt-above-the-fold canvas { display: block; }
+
+/* flat colours first: the words and the paper are there before the drawing is */
+.mt-above-the-fold__sheet {
+  left: 0;
+  top: 0;
+  width: var(--sw);
+  height: var(--sh);
+  background: var(--paper-use);
+  transform: translateZ(0);
+}
+.mt-above-the-fold__paper, .mt-above-the-fold__ink { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .5s cubic-bezier(.2, .7, .2, 1); }
+.mt-above-the-fold[data-ready="1"] .mt-above-the-fold__paper,
+.mt-above-the-fold[data-ready="1"] .mt-above-the-fold__ink { opacity: 1; }
+.mt-above-the-fold__shadow, .mt-above-the-fold__far, .mt-above-the-fold__edges { left: 0; top: 0; pointer-events: none; transform: translateZ(-2px); }
+.mt-above-the-fold__edges { transform: translateZ(-1px); }
+.mt-above-the-fold__far { opacity: 0; }
+
+.mt-above-the-fold__mast {
+  position: absolute;
+  left: var(--m, 36px);
+  right: var(--m, 36px);
+  top: var(--mast-top, 22px);
+  display: flex;
+  justify-content: space-between;
+  gap: 2ch;
+  font-size: var(--mast-fs, 11px);
+  line-height: 1.3;
+  font-weight: 560;
+  letter-spacing: .02em;
+  color: var(--ink-use);
+  white-space: nowrap;
+}
+.mt-above-the-fold__topic, .mt-above-the-fold__by { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mt-above-the-fold__by { text-align: right; opacity: .8; }
+.mt-above-the-fold__topic:empty, .mt-above-the-fold__by:empty { display: none; }
+
+.mt-above-the-fold__title {
+  position: absolute;
+  left: var(--m, 36px);
+  top: var(--t-top, 56px);
+  width: calc(var(--sw) - 2 * var(--m, 36px));
+  margin: 0;
+  font-family: "Special Gothic Expanded One", sans-serif;
+  font-weight: 400;
+  font-size: var(--t-fs, 80px);
+  line-height: .96;
+  letter-spacing: 0;
+  text-transform: none;
+  font-kerning: normal;
+  color: var(--ink-use);
+  overflow-wrap: normal;
+}
+.mt-above-the-fold__line { display: block; position: relative; height: .96em; white-space: nowrap; }
+.mt-above-the-fold[data-ink="1"] .mt-above-the-fold__title { color: transparent; }
+.mt-above-the-fold[data-ink="1"] .mt-above-the-fold__title::selection,
+.mt-above-the-fold[data-ink="1"] .mt-above-the-fold__line::selection { color: var(--ink-use); background: color-mix(in srgb, var(--spot-use) 34%, transparent); }
+
+.mt-above-the-fold__text {
+  position: absolute;
+  left: var(--m, 36px);
+  top: var(--x-top, 300px);
+  width: var(--x-w, 600px);
+  margin: 0;
+  font-size: var(--x-fs, 15px);
+  line-height: 1.34;
+  font-weight: var(--mt-text-weight, 420);
+  color: var(--ink-use);
+  columns: var(--x-cols, 2);
+  column-gap: 1.7em;
+  column-rule: 1px solid color-mix(in srgb, var(--ink-use) 34%, transparent);
+  column-fill: balance;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  text-wrap: pretty;
+  orphans: 2;
+  widows: 2;
+  text-shadow: 0 0 .5px color-mix(in srgb, var(--ink-use) 60%, transparent);
+}
+.mt-above-the-fold__text:empty { display: none; }
+.mt-above-the-fold[data-notext="1"] .mt-above-the-fold__text { visibility: hidden; }
+
+.mt-above-the-fold__source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.mt-above-the-fold__cast { left: 0; top: 0; pointer-events: none; opacity: 0; }
+.mt-above-the-fold__flap {
+  left: 0;
+  top: var(--sh);
+  width: var(--sw);
+  height: var(--fh);
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-180deg);
+  visibility: hidden;
+}
+.mt-above-the-fold__leaves { position: absolute; left: 0; top: 0; transform: translateZ(-1px); }
+.mt-above-the-fold__face { position: absolute; inset: 0; overflow: hidden; background: var(--paper-use); transform: translateZ(0); }
+.mt-above-the-fold__face canvas { position: absolute; left: 0; top: 0; }
+.mt-above-the-fold__face i { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.mt-above-the-fold__shade { background: #070b0e; }
+.mt-above-the-fold__ao { background: linear-gradient(to top, rgba(5, 9, 12, .62), rgba(5, 9, 12, .2) 16%, rgba(5, 9, 12, 0) 52%); }
+
+/* open: the sheet stays a little raised at the fold, so the part above it faces the lamp and the part below it turns away */
+.mt-above-the-fold__crease {
+  left: 0;
+  top: calc(var(--sh) - 64px);
+  width: var(--sw);
+  height: 150px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateZ(1px);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .13) 50px, rgba(255, 255, 255, .34) 62px, rgba(255, 255, 255, .5) 63.5px, rgba(6, 12, 16, .62) 64px, rgba(6, 12, 16, .42) 65.5px, rgba(6, 12, 16, .26) 70px, rgba(6, 12, 16, .1) 104px, rgba(6, 12, 16, 0) 150px);
+}
+/* folded: the paper turns round the fold and away from the light */
+.mt-above-the-fold__fold {
+  left: 0;
+  top: calc(var(--sh) - 22px);
+  width: var(--sw);
+  height: 22px;
+  pointer-events: none;
+  transform: translateZ(1px);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .2) 34%, rgba(255, 255, 255, .06) 56%, rgba(8, 14, 18, .14) 72%, rgba(8, 14, 18, .4) 90%, rgba(8, 14, 18, .66) 100%);
+}
+
+.mt-above-the-fold__pull {
+  position: absolute;
+  left: var(--hint-x, 24px);
+  bottom: var(--hint-b, 9px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 0 10px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--hint);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: color .25s cubic-bezier(.2, .7, .2, 1), opacity .25s cubic-bezier(.2, .7, .2, 1);
+}
+.mt-above-the-fold[data-narrow]:not([data-state="folded"]) .mt-above-the-fold__pull:not(:focus-visible) { opacity: 0; }
+.mt-above-the-fold__pull:hover { color: var(--paper-use); }
+.mt-above-the-fold__pull:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.mt-above-the-fold__arrow {
+  position: relative;
+  width: 2px;
+  height: 14px;
+  background: currentColor;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+.mt-above-the-fold__arrow::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg) scale(.82);
+  transform-origin: 50% 50%;
+}
+.mt-above-the-fold[data-state="open"] .mt-above-the-fold__arrow { transform: rotate(180deg); }
+@container (max-height: 300px) { .mt-above-the-fold__pull { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-above-the-fold__paper, .mt-above-the-fold__ink { transition-duration: .15s; }
+  .mt-above-the-fold__arrow { transition: none; }
+}
+
+@container (max-width: 520px) { .mt-above-the-fold__by { display: none; } }

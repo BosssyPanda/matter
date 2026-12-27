@@ -1,0 +1,106 @@
+{
+  "slug": "field-frame",
+  "name": "Field frame",
+  "library": "fields",
+  "std": "Field frame",
+  "links": [],
+  "line": "Label, help and error message round any field, also round the ones the browser brings along.",
+  "why": "One frame for a whole form: words in the same places, tied to the field, and the message where people look.",
+  "meantToBe": [
+    "Label, field and message stand in the same places for every kind of field",
+    "Beside each other on wide screens, below each other on narrow ones",
+    "The message belongs to the field for screen readers too"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Ready by",
+      "target": "text"
+    },
+    {
+      "key": "inside",
+      "label": "Field inside",
+      "type": "select",
+      "options": [
+        "text",
+        "list",
+        "date",
+        "lines"
+      ],
+      "default": "list",
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "Help",
+      "type": "text",
+      "default": "We fire on Tuesdays and Fridays.",
+      "target": "text"
+    },
+    {
+      "key": "wrong",
+      "label": "What is wrong, empty for nothing",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "place",
+      "label": "Label",
+      "type": "select",
+      "options": [
+        "above",
+        "beside"
+      ],
+      "default": "beside",
+      "target": "attr"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-field-frame__in"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 33,
+    "values": {
+      "wrong": "The kiln is full that week."
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Labels and messages after the forms tutorial of the W3C. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

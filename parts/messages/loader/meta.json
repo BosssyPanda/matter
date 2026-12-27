@@ -1,0 +1,90 @@
+{
+  "slug": "loader",
+  "name": "Loader",
+  "library": "messages",
+  "std": "Loader",
+  "links": [],
+  "line": "Something is happening, and nobody knows for how long: a ring of lamps, three lamps or a row of keys that go down in turn.",
+  "why": "A quiet sign of life. It says \"wait\" without pretending to know how long.",
+  "meantToBe": [
+    "The size and the words are yours",
+    "The words are read out once, not again and again",
+    "With less movement wanted it stands still and the words say it"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 4,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "shape",
+      "label": "Shape",
+      "type": "select",
+      "options": [
+        "Ring of lamps",
+        "Row of keys",
+        "Three lamps"
+      ],
+      "default": "Ring of lamps",
+      "target": "js"
+    },
+    {
+      "key": "text",
+      "label": "Words",
+      "type": "text",
+      "default": "Loading orders",
+      "target": "text"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "range",
+      "min": 24,
+      "max": 160,
+      "step": 2,
+      "default": 96
+    },
+    {
+      "key": "side",
+      "label": "Words stand",
+      "type": "select",
+      "options": [
+        "Below",
+        "Beside"
+      ],
+      "default": "Below",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 31,
+    "values": {
+      "size": 160
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The running lamps on old machines. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  },
+  "continuous": true
+}

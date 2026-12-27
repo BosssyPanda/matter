@@ -1,0 +1,92 @@
+{
+  "slug": "keyboard-key",
+  "name": "Keyboard key",
+  "library": "pieces",
+  "std": "Keyboard key",
+  "links": [],
+  "line": "A shortcut as real key caps. Press the keys on your own keyboard and they go down here too.",
+  "why": "People learn a shortcut by seeing it where they need it, and by trying it at once.",
+  "meantToBe": [
+    "\"Mod\" becomes the sign for Command on a Mac and Ctrl everywhere else",
+    "Real presses are shown while they are held",
+    "Screen readers hear words, not signs"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "keys",
+      "label": "Keys: with + together, with a comma one after the other",
+      "type": "text",
+      "default": "Mod + Shift + P",
+      "target": "js"
+    },
+    {
+      "key": "text",
+      "label": "What it does",
+      "type": "text",
+      "default": "Print the label",
+      "target": "text"
+    },
+    {
+      "key": "tone",
+      "label": "Colour",
+      "type": "select",
+      "options": [
+        "Ivory",
+        "Grey"
+      ],
+      "default": "Ivory",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "range",
+      "min": 24,
+      "max": 96,
+      "step": 2,
+      "default": 62
+    },
+    {
+      "key": "last",
+      "label": "Last key yellow",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "key": "Shift"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 31,
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The caps of an old terminal keyboard. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

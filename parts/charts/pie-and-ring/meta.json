@@ -1,0 +1,102 @@
+{
+  "slug": "pie-and-ring",
+  "name": "Pie and ring",
+  "library": "charts",
+  "std": "Pie and ring",
+  "links": [],
+  "line": "Parts of a whole as enamel pieces in a round channel. The one you mean slides out and its share stands in the middle.",
+  "why": "That something makes up almost half is understood without a number.",
+  "meantToBe": [
+    "The list beside it says every share, no guessing by colour",
+    "More than six pieces: the small ones become \"Others\"",
+    "Press a piece and it stays picked"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "What was ordered",
+      "target": "text"
+    },
+    {
+      "key": "pieces",
+      "label": "Pieces: name and amount, …",
+      "type": "text",
+      "default": "Vases 42, Bowls 27, Cups 18, Plates 9, Bells 4",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "pieces",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "Shape",
+      "type": "select",
+      "options": [
+        "Ring",
+        "Pie",
+        "Half"
+      ],
+      "default": "Ring",
+      "target": "js"
+    },
+    {
+      "key": "say",
+      "label": "Beside the names",
+      "type": "select",
+      "options": [
+        "Share",
+        "Amount"
+      ],
+      "default": "Share",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Picked piece",
+      "type": "range",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-pie-and-ring__row:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The selector ring of an old radio. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

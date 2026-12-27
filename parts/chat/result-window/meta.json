@@ -1,0 +1,103 @@
+{
+  "slug": "result-window",
+  "name": "Result window",
+  "library": "chat",
+  "std": "Result window",
+  "links": [],
+  "line": "What the assistant made stands beside the chat on a lit sheet: look at it or at its code, go back to older versions, take it with you.",
+  "why": "A finished thing should not be buried in a talk.",
+  "meantToBe": [
+    "The result is the brightest thing in the room",
+    "Every version stays, one key goes back",
+    "A web page runs in a closed box and cannot touch yours"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Glaze plan for January",
+      "target": "js"
+    },
+    {
+      "key": "text",
+      "label": "Result (\\n--- parts versions)",
+      "type": "text",
+      "default": "# Glaze plan for January\\nFour pieces, two firings.\\n\\n1. **Monday** first firing, 950 °C\\n2. **Wednesday** celadon, on the inside only\\n3. **Thursday** second firing\\n---\\n# Glaze plan for January\\nFour pieces, two firings.\\n\\n1. **Monday** first firing, 950 °C\\n2. **Wednesday** celadon, on the inside only\\n3. **Thursday** second firing, 1,220 °C\\n4. **Friday** open the kiln below 120 °C\\n\\nKeep 4 mm of every foot free of glaze.",
+      "target": "js"
+    },
+    {
+      "key": "view",
+      "label": "To be seen",
+      "type": "select",
+      "options": [
+        "Result",
+        "Code"
+      ],
+      "default": "Result",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Sheet",
+      "type": "select",
+      "options": [
+        "Light",
+        "Dark"
+      ],
+      "default": "Light",
+      "target": "js"
+    },
+    {
+      "key": "tall",
+      "label": "Height",
+      "type": "range",
+      "min": 360,
+      "max": 900,
+      "step": 20,
+      "default": 560
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-result-window__step"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-result-window__step:last-of-type"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "room": "22px",
+    "values": {
+      "tall": 470
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A light table with one sheet on it. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

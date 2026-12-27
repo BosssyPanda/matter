@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.6,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "People think in \"just now\" and \"yesterday\". The machine keeps the exact time, and shows it when somebody asks.",
+ "open": [],
+ "day": "2026-12-27"
+}

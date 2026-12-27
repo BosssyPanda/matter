@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.1,
+ "comparedWith": [
+  "Igloo",
+  "Oryzo",
+  "Shopify Renaissance Edition",
+  "Why Zero",
+  "Lusion"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "The bright strands of a picture run like wet enamel, really sorted from light to dark strand by strand: a pull sets the direction, the pointer starts new runs, and the shadows stop them",
+ "open": [
+  "In a dark, smooth picture little runs",
+  "The strands have stepped edges when they are wide"
+ ],
+ "day": "2026-12-26"
+}

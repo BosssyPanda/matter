@@ -1,0 +1,97 @@
+{
+  "slug": "picture-with-states",
+  "name": "Picture with states",
+  "library": "pieces",
+  "std": "Picture with states",
+  "links": [],
+  "line": "A picture that knows how it stands: it comes in calmly, says so when it is missing, tries again on one press, and opens large.",
+  "why": "Pictures arrive late or not at all. People should see which of the two it is.",
+  "meantToBe": [
+    "The place for it is there from the start, nothing jumps",
+    "A missing one says what it would have shown",
+    "Large it can be moved with the pointer, Escape closes it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture",
+      "type": "image",
+      "default": "/assets/pictures/enamel-pots.webp",
+      "target": "image"
+    },
+    {
+      "key": "words",
+      "label": "What it shows",
+      "type": "text",
+      "default": "Three enamel pots in the evening sun",
+      "target": "js"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "Here",
+        "On its way",
+        "Missing"
+      ],
+      "default": "Here",
+      "target": "js"
+    },
+    {
+      "key": "shape",
+      "label": "Shape",
+      "type": "select",
+      "options": [
+        "3:2",
+        "1:1",
+        "16:9",
+        "4:5"
+      ],
+      "default": "3:2",
+      "target": "js"
+    },
+    {
+      "key": "caption",
+      "label": "Words below",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-picture-with-states__open"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 25,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A slide projector with its shutter. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

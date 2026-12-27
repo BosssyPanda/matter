@@ -1,0 +1,103 @@
+{
+  "slug": "fold-out",
+  "name": "Fold-out",
+  "library": "pieces",
+  "std": "Accordion",
+  "links": [],
+  "line": "Questions in a row; press one and its answer folds out below, while its small key turns over.",
+  "why": "People find their question in a glance and read only that answer. The rest of the page stays short.",
+  "meantToBe": [
+    "One line for each question, the whole line can be pressed",
+    "The answer comes out from under its own question",
+    "One open at a time, or as many as you like"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Lines: \"Question / answer\", separated by semicolons",
+      "type": "text",
+      "default": "When is my order ready? / Most things need three weeks: one to throw, one to dry, and one for the two firings.; Can I still change the glaze? / Yes, until the second firing. Write to us with the number of your order.; What if something breaks on the way? / Send us a picture. We make it again, and you pay nothing.; May I visit the workshop? / Every Friday from two to six. Ring the bell at the green door.",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Open one, 0 is none",
+      "type": "range",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "one",
+      "label": "Only one open",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "key",
+      "label": "Small key",
+      "type": "select",
+      "options": [
+        "at the end",
+        "in front"
+      ],
+      "default": "at the end",
+      "target": "attr"
+    },
+    {
+      "key": "frame",
+      "label": "Frame",
+      "type": "select",
+      "options": [
+        "panel",
+        "none"
+      ],
+      "default": "panel",
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-fold-out__item:nth-child(2) .mt-fold-out__head"
+    },
+    {
+      "wait": 600
+    },
+    {
+      "click": ".mt-fold-out__item:nth-child(3) .mt-fold-out__head"
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 25
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The accordion pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

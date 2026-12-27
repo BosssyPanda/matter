@@ -1,0 +1,104 @@
+{
+  "slug": "radio-buttons",
+  "name": "Radio buttons",
+  "library": "choices",
+  "std": "Radio buttons",
+  "links": [],
+  "line": "A few answers, one of them right. Press a round key and it stays down; the one before comes up again.",
+  "why": "When there are two to six answers, all of them should be seen at once. Longer lists fold away better in a Select.",
+  "meantToBe": [
+    "Every answer can be read before anything is pressed",
+    "The picked one is an ivory key that lies lower, with a dark centre",
+    "The whole line can be pressed, the arrow keys walk through"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Question",
+      "type": "text",
+      "default": "How do you get your order?",
+      "target": "text"
+    },
+    {
+      "key": "items",
+      "label": "Answers: \"Name / line below\", separated by commas, \"(off)\" cannot be picked",
+      "type": "text",
+      "default": "Pick it up / from the shelf by the green door, By bicycle / the same afternoon, By post / two days (off), With the next market / on Saturday",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Picked one, 0 is none",
+      "type": "range",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "way",
+      "label": "Way",
+      "type": "select",
+      "options": [
+        "down",
+        "across"
+      ],
+      "default": "down",
+      "target": "attr"
+    },
+    {
+      "key": "help",
+      "label": "Line at the end",
+      "type": "text",
+      "default": "",
+      "target": "text"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "wrong",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-radio-buttons__row:nth-child(2)"
+    },
+    {
+      "wait": 400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 34
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The radio group pattern of the ARIA Authoring Practices, on real radio buttons. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

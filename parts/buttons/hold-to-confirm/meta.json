@@ -1,0 +1,98 @@
+{
+  "slug": "hold-to-confirm",
+  "name": "Hold to confirm",
+  "library": "buttons",
+  "std": "Hold to confirm",
+  "links": [],
+  "line": "For what cannot be undone: the key fills with red while it is held. Let go too early and nothing happens.",
+  "why": "Safer than a question that everybody clicks away, and quicker. It also works with the keyboard and with a screen reader.",
+  "meantToBe": [
+    "The red runs through the key from left to right while it is held",
+    "Let go, and it runs back",
+    "A short press says what to do instead"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Words",
+      "type": "text",
+      "default": "Hold to delete",
+      "target": "js"
+    },
+    {
+      "key": "keep",
+      "label": "After a press that was too short",
+      "type": "text",
+      "default": "Keep holding",
+      "target": "js"
+    },
+    {
+      "key": "done",
+      "label": "Afterwards",
+      "type": "text",
+      "default": "Deleted",
+      "target": "js"
+    },
+    {
+      "key": "time",
+      "label": "How long to hold",
+      "type": "range",
+      "min": 500,
+      "max": 3000,
+      "step": 100,
+      "unit": "ms",
+      "default": 1200,
+      "target": "js"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "held",
+        "done",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-hold-to-confirm"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 60,
+    "values": {
+      "state": "held"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Deleting and paying need a moment of thought. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

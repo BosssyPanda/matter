@@ -1,0 +1,90 @@
+{
+  "slug": "filter-bar",
+  "name": "Filter bar",
+  "library": "fields",
+  "std": "Filter bar",
+  "links": [],
+  "line": "Every filter that is on stands there as a small key. Press it to take it off, press the plus for more.",
+  "why": "People see at once why a list is short, and one press gives them everything back.",
+  "meantToBe": [
+    "A filter that is on is a key with its kind and its value",
+    "The plus opens all kinds, each with its values and ticks",
+    "\"Clear all\" only stands there when there is something to clear"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "filters",
+      "label": "Filters: \"Kind: value / value\", separated by commas",
+      "type": "text",
+      "default": "State: Drying / Firing / Packed, Glaze: Celadon / Cobalt / Oxblood, Price: Under $50 / $50 to $100 / Over $100, For when: Today / This week",
+      "target": "js"
+    },
+    {
+      "key": "on",
+      "label": "On at the start: \"Kind: value\"",
+      "type": "text",
+      "default": "State: Firing, Glaze: Cobalt",
+      "target": "js"
+    },
+    {
+      "key": "add",
+      "label": "Words on the plus key",
+      "type": "text",
+      "default": "Filter",
+      "target": "text"
+    },
+    {
+      "key": "clear",
+      "label": "Words to clear",
+      "type": "text",
+      "default": "Clear all",
+      "target": "text"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-filter-bar__add"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 29,
+    "at": "start center",
+    "room": "110px 40px 40px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The menu pattern of the ARIA Authoring Practices, with ticks. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

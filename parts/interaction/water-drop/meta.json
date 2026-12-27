@@ -1,0 +1,147 @@
+{
+  "slug": "water-drop",
+  "name": "Water drop",
+  "library": "interaction",
+  "std": "Own pointer",
+  "links": [
+    "effects",
+    "imagery"
+  ],
+  "line": "The pointer becomes one drop of water: it magnifies what lies under it, stretches when quick, leaves small drops and clings to buttons.",
+  "why": "Custom cursors are a dot or a ring. This one is a lens with weight and skin, lit by a window, throwing a caustic on the paper, so the page under it is read through real water.",
+  "meantToBe": [
+    "One clear drop about 150 px across stands on the poster: a flat bottom, a steep contact edge, an outline that is never a perfect circle, highest in the middle",
+    "What is under it is larger and bent towards the rim like a real lens, and it is exactly the picture that lies under it, at 1x and 2x and after a resize",
+    "One bright window is mirrored at the top left, the rim is darker, a caustic of light lies on the side away from the lamp, and a soft shadow lies on the paper",
+    "It follows the pointer with weight, stretches when quick, leaves two or three small drops that it drinks again, clings to a button or link and magnifies the word under it, and a press dents it with one ring that runs out",
+    "When the pointer stands still the drop comes to rest and nothing is worked out any more; reduced motion moves it without stretching or small drops",
+    "The real pointer stays, real text and links stay underneath and are never blocked, and a touch moves the drop to where the finger was"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#12090a",
+    "ink": "#f4e7d4"
+  },
+  "fonts": [
+    "Big Shoulders",
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "settle": 1800,
+  "demoMs": 3600,
+  "controls": [
+    {
+      "key": "title",
+      "label": "Poster words (one to three short words)",
+      "type": "text",
+      "default": "After rain",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Button on the poster",
+      "type": "text",
+      "default": "Get the print",
+      "target": "text"
+    },
+    {
+      "key": "paper",
+      "label": "Colour of the paper",
+      "type": "color",
+      "default": "#a1121b"
+    },
+    {
+      "key": "size",
+      "label": "Size of the drop",
+      "type": "range",
+      "min": 90,
+      "max": 230,
+      "step": 5,
+      "default": 150,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "lens",
+      "label": "How strongly it magnifies",
+      "type": "range",
+      "min": 1.1,
+      "max": 2.8,
+      "step": 0.05,
+      "default": 1.55,
+      "unit": "x",
+      "target": "js"
+    },
+    {
+      "key": "drops",
+      "label": "Small drops beside it",
+      "type": "range",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 2,
+      "target": "js"
+    },
+    {
+      "key": "follow",
+      "label": "How quickly it follows",
+      "type": "range",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        120,
+        330
+      ]
+    },
+    {
+      "wait": 260
+    },
+    {
+      "hover": [
+        640,
+        120
+      ]
+    },
+    {
+      "wait": 700
+    },
+    {
+      "hover": [
+        250,
+        440
+      ]
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": true,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Water on the page.",
+    "text": "The drop follows the pointer with some reluctance. Stop, and it settles as if that was the plan all along.",
+    "action": "See the print"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: pointer effects are a dot, a ring or a flat spotlight. This one is a lens of water with weight, skin and light, drawn live over a texture of the page."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  },
+  "simplified": "Around another part the drop magnifies a copy of that part and shades it, so the words are larger but not bent at the rim, and the small drops are not magnified. Canvases and video in that part are copied once."
+}

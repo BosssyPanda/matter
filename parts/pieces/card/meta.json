@@ -1,0 +1,107 @@
+{
+  "slug": "card",
+  "name": "Card",
+  "library": "pieces",
+  "std": "Card",
+  "links": [],
+  "line": "A panel that holds one thing together: picture, name, a few words. The whole card can be a key, or it carries one.",
+  "why": "What belongs together lies on one plate, and there is one clear thing to do.",
+  "meantToBe": [
+    "The link is the name, so screen readers hear a short one",
+    "The picture never pushes the words out of place",
+    "It can stand upright or lie on its side"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 4,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture",
+      "type": "image",
+      "default": "/assets/pictures/bottles.webp",
+      "target": "image"
+    },
+    {
+      "key": "place",
+      "label": "Picture stands",
+      "type": "select",
+      "options": [
+        "Above",
+        "Beside",
+        "Nowhere"
+      ],
+      "default": "Above",
+      "target": "js"
+    },
+    {
+      "key": "label",
+      "label": "Small line",
+      "type": "text",
+      "default": "Order 1041",
+      "target": "text"
+    },
+    {
+      "key": "title",
+      "label": "Name",
+      "type": "text",
+      "default": "Three tall bottles",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Words",
+      "type": "text",
+      "default": "Blown clear, two coats of colour. Gus picks them up on Friday.",
+      "target": "text"
+    },
+    {
+      "key": "press",
+      "label": "What can be pressed",
+      "type": "select",
+      "options": [
+        "A key",
+        "The whole card",
+        "Nothing"
+      ],
+      "default": "A key",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "On the key",
+      "type": "text",
+      "default": "Open the order",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-card"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 21,
+    "room": "26px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The plates on a sample wall. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

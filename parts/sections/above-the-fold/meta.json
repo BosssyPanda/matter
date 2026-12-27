@@ -1,0 +1,124 @@
+{
+  "slug": "above-the-fold",
+  "name": "Above the fold",
+  "library": "sections",
+  "role": "article",
+  "std": "Article header",
+  "links": [
+    "type",
+    "imagery",
+    "materials"
+  ],
+  "line": "The start of an article as a folded newspaper: the headline lies on top, and one pull opens the page and the rest of the picture.",
+  "why": "A page that looks like a photograph of a real newspaper. The headline is fitted to the width, the picture is cut by the fold the way every front page is, and opening it has weight: the paper lifts, the lower half swings out and lands.",
+  "meantToBe": [
+    "Seen from above by a lamp at the top left, the folded sheet looks photographed: cool newsprint with specks, real words of the other side showing through, layered pages at the cut edge, a round fold and a contact shadow",
+    "The headline fills the width in one to four lines, never a short word alone at the end, with the uneven ink of a real press; one red line; writer, date and first sentence; the picture is cut by the fold",
+    "Pull (drag, scroll, press, Enter or Space): the paper lifts off the table, the lower half swings out from behind with its free edge sliding on the table, the view steps back, and the page lands flat with one small bounce; the fold stays as a light and a dark line",
+    "The picture is real halftone: black and one spot colour, dots drawn from the picture's brightness, unbroken across the fold",
+    "Dragging follows the hand; letting go lets the paper fall with weight; the same movement closes it",
+    "Reduced motion: it changes between folded and open without the turn"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#1b1d1c",
+    "ink": "#bfcacd"
+  },
+  "settle": 1800,
+  "demoMs": 4300,
+  "fonts": [
+    "Special Gothic Expanded One",
+    "Newsreader"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline (two to fourteen words; it breaks itself)",
+      "type": "text",
+      "default": "What the afternoon light does to a white arcade",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "First sentence (sample text)",
+      "type": "text",
+      "default": "By late afternoon the arches have handed the terrace over to their shadows, and what was a plain white colonnade at noon becomes a pattern of stripes that crosses the ground and climbs the wall.",
+      "target": "text"
+    },
+    {
+      "key": "kicker",
+      "label": "Topic",
+      "type": "text",
+      "default": "Architecture",
+      "target": "text"
+    },
+    {
+      "key": "byline",
+      "label": "Writer and date (sample)",
+      "type": "text",
+      "default": "Sample writer, 27 December 2026",
+      "target": "text"
+    },
+    {
+      "key": "image",
+      "label": "Picture (printed in halftone; any photograph)",
+      "type": "image",
+      "default": "/assets/pictures/arcade.webp",
+      "target": "image"
+    },
+    {
+      "key": "spot",
+      "label": "Spot colour",
+      "type": "color",
+      "default": "#d7261e"
+    },
+    {
+      "key": "paper",
+      "label": "Paper colour",
+      "type": "color",
+      "default": "#bfcacd"
+    },
+    {
+      "key": "open",
+      "label": "Open at the start",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-above-the-fold__sheet",
+      "wait": 2600
+    },
+    {
+      "click": ".mt-above-the-fold__sheet",
+      "wait": 1800
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "kicker": "",
+    "byline": ""
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Read on, in a bit",
+    "text": "The article carries on below. We have not written it yet, which is what sample pages are for.",
+    "action": "Keep reading"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: an article header is a headline over a picture. This one is a folded newspaper that opens like paper does, with a fold, weight and a real halftone, so the picture is something you pull out."
+  },
+  "views": {
+    "standout": "The paper lifts, the lower half swings out from behind and slides down the table, and the picture that was cut by the fold is suddenly whole.",
+    "pattern": null
+  }
+}

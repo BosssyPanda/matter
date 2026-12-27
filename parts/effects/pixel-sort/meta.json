@@ -1,0 +1,56 @@
+{
+  "slug": "pixel-sort",
+  "name": "Pixel sort",
+  "library": "effects",
+  "std": "Glitch picture",
+  "links": ["imagery", "motion"],
+  "line": "The bright parts of a picture run down like wet enamel, because every strand of it is sorted by brightness. Pull to set the direction.",
+  "why": "Nothing is smeared or invented: every colour in a run was in the picture before, only its place has changed. Dark outlines stop the paint, so the subject stays where it is.",
+  "meantToBe": [
+    "Every run is a real sorted strand of the picture: one smooth ramp from light to dark",
+    "Only stretches between two brightness limits are sorted, so the dark outline of things holds and the picture stays readable",
+    "The pointer works like a finger in wet paint: strands near it start there, run up to 400 px further and stay",
+    "Press and pull sets the direction in which everything runs, any angle",
+    "A press draws all runs back up and lets them run again",
+    "The same settings always give the same picture, and amount 0 is the untouched one"
+  ],
+  "fit": "fill",
+  "size": { "w": 8, "h": 7 },
+  "stage": { "bg": "#1c0a14", "ink": "#ffd9e6" },
+  "settle": 1800,
+  "demoMs": 2600,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    { "key": "image", "label": "Picture", "type": "image", "default": { "src": "/assets/pictures/citrus.webp", "alt": "Halved grapefruit, orange, lemon and lime on a hot pink surface." }, "target": "image" },
+    { "key": "angle", "label": "Direction", "type": "range", "min": 0, "max": 345, "step": 15, "default": 90, "unit": "°", "target": "js" },
+    { "key": "length", "label": "How far it runs", "type": "range", "min": 20, "max": 900, "step": 10, "default": 520, "unit": "px", "target": "js" },
+    { "key": "start", "label": "Where it starts", "type": "range", "min": 0, "max": 90, "step": 1, "default": 34, "unit": "%", "target": "js" },
+    { "key": "low", "label": "What is too dark to run", "type": "range", "min": 0, "max": 80, "step": 1, "default": 26, "unit": "%", "target": "js" },
+    { "key": "strand", "label": "Width of a strand", "type": "range", "min": 1, "max": 12, "step": 1, "default": 2, "unit": "px", "target": "js" },
+    { "key": "amount", "label": "Amount", "type": "range", "min": 0, "max": 100, "step": 1, "default": 100, "unit": "%", "target": "js" }
+  ],
+  "demo": [
+    { "hover": [330, 150] },
+    { "wait": 300 },
+    { "hover": [520, 170] },
+    { "wait": 900 }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Still a little wet.",
+    "text": "The colours were told to stay where they are. They are sorted by brightness now, which is also a kind of order.",
+    "action": "Touch the paint",
+    "inside": "/assets/pictures/citrus.webp"
+  },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: pixel sorting is known from still pictures made with tools. This one runs live, keeps the outline of the subject and answers to the hand."
+  },
+  "views": {
+    "standout": "Drag across the picture and the wet colours start where you touched them and run on, in any direction.",
+    "pattern": null
+  }
+}

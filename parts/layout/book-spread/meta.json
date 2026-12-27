@@ -1,0 +1,136 @@
+{
+  "slug": "book-spread",
+  "name": "Book spread",
+  "library": "layout",
+  "std": "Two pages, one picture",
+  "links": [
+    "imagery",
+    "sections"
+  ],
+  "line": "An open art book on a walnut desk: a picture runs across the fold, and a page you pull by its edge bends, turns and falls.",
+  "why": "Everybody knows what to do with a corner that stands up a little. A page that really bends makes the next one worth waiting for.",
+  "meantToBe": [
+    "White coated pages that curve into the fold; the picture bends with them",
+    "One page tinted, big quiet type, ink taken from the picture",
+    "The lower right corner stands up a little and lets the next page show",
+    "A leaf turns by its outer edge, leads with the corner, and throws a true soft shadow",
+    "Cloth boards, the edges of the lower sheets and a striped band at the spine"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 10
+  },
+  "stage": {
+    "bg": "#1b110b",
+    "ink": "#f3e3d6"
+  },
+  "settle": 2200,
+  "demoMs": 2600,
+  "fonts": [
+    "Schibsted Grotesk",
+    "Newsreader"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "spreads",
+      "label": "The pages (title / text / picture)",
+      "type": "text",
+      "default": "Shade is a guest / It comes in at eight, sits on the wall all morning and is gone by noon. It has never broken anything. / leaf-shadow | A chair at four / All day it does very little. At four in the afternoon it does one thing perfectly. / tube-chair | What wind writes / Every ridge is a line, corrected overnight. Walk across it and you are a typing error. / dunes | Nobody home / So many doors, and not one of them closes. The evening walks straight through. / arcade",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Link under the text",
+      "type": "text",
+      "default": "Keep reading",
+      "target": "text"
+    },
+    {
+      "key": "image",
+      "label": "Picture across the fold",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/leaf-shadow.webp",
+        "alt": "Green leaves on a peach wall in low sun, with sharp brown shadows."
+      },
+      "target": "image"
+    },
+    {
+      "key": "cloth",
+      "label": "Cloth of the cover",
+      "type": "color",
+      "default": "#c33a20"
+    },
+    {
+      "key": "tint",
+      "label": "The tinted page",
+      "type": "color",
+      "default": "#f0cfc1"
+    },
+    {
+      "key": "table",
+      "label": "Wood of the desk",
+      "type": "color",
+      "default": "#4b2d1d"
+    },
+    {
+      "key": "open",
+      "label": "Which pages lie open",
+      "type": "range",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 200
+    },
+    {
+      "drag": [
+        [
+          0.9,
+          0.8
+        ],
+        [
+          -0.72,
+          -0.12
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "worn": {
+    "spreads": "page",
+    "action": "{action}"
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Pull the page, not the thread.",
+    "text": "",
+    "action": "Turn it"
+  },
+  "slot": false,
+  "own": true,
+  "page": null,
+  "mix": {
+    "why": "Peach wall and green leaves, one blush page, a tomato cover on dark walnut: warm, with green as the only cool voice.",
+    "feeling": "A late morning with a big book and nowhere to be.",
+    "fits": "Photographers, museums, publishers, hotels, anybody with a story of three or four chapters."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Page-flip widgets turn a stiff card. Here the paper bends, the light runs over it and the type lies on it."
+  },
+  "views": {
+    "standout": "Take the lower right corner and pull it slowly to the left.",
+    "pattern": "open-book"
+  }
+}

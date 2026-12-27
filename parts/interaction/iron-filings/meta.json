@@ -29,7 +29,7 @@
   "demo": [{ "hover": [430, 300] }, { "wait": 700 }, { "hover": [700, 240] }, { "wait": 700 }, { "click": ".mt-iron-filings" }, { "wait": 700 }],
   "slot": false,
   "page": null,
-  "preview": { "interactive": true, "title": "Pull", "text": "", "action": "" },
+  "preview": { "interactive": true, "title": "Nobody drew this.", "text": "Every line is loose iron, and the word is where it holds on. Take the magnet for a walk.", "action": "Take the magnet" },
   "source": { "kind": "original", "observation": "Fills a gap: pointer effects push words away. This one pulls them apart with a real two-pole field, friction and shadows." },
   "views": { "standout": null, "pattern": null },
   "simplified": "Filings do not push each other; the chains come from the lines of force of the two poles."

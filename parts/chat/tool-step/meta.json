@@ -1,0 +1,96 @@
+{
+  "slug": "tool-step",
+  "name": "Tool step",
+  "library": "chat",
+  "std": "Tool step",
+  "links": [],
+  "line": "The assistant used a tool: one line says which, a lamp says how it went, and inside stand what was asked and what came back.",
+  "why": "People trust an answer more when they can look at what it was made of.",
+  "meantToBe": [
+    "Closed it is one quiet line",
+    "When it went wrong it says so and offers one more try",
+    "What was asked and what came back can be copied"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "name",
+      "label": "What it did (sign)",
+      "type": "text",
+      "default": "Looked into the glaze book (search)",
+      "target": "js"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "Running",
+        "Done",
+        "Wrong"
+      ],
+      "default": "Done",
+      "target": "js"
+    },
+    {
+      "key": "asked",
+      "label": "What was asked",
+      "type": "text",
+      "default": "glazes.find({ name: \"celadon\", cone: 9 })",
+      "target": "js"
+    },
+    {
+      "key": "answer",
+      "label": "What came back",
+      "type": "text",
+      "default": "{\\n  \"name\": \"Celadon, pale\",\\n  \"from\": 1200,\\n  \"to\": 1240,\\n  \"runs\": true\\n}",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Open",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-tool-step__head"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-tool-step__head"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A slip of paper from the store room. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  },
+  "continuous": true
+}

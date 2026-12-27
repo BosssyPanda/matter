@@ -1,0 +1,56 @@
+{
+  "slug": "four-greens",
+  "name": "Four greens",
+  "library": "effects",
+  "std": "Coarse print",
+  "links": ["imagery", "interaction"],
+  "line": "Any picture on the screen of an old pocket game: four greens, fat dots that throw shadows, and glass that dents under a finger.",
+  "why": "The dots are not a filter laid over a picture. They stand a hair above a silver back, so each one throws its own shadow there, and the shadows move when you tilt the screen.",
+  "meantToBe": [
+    "From across the room it is clearly the picture; close up it is a few thousand square dots in four shades and nothing between them",
+    "Every dot stands a little above the silver back and throws a soft shadow on it; tilting the screen moves dots and shadows apart",
+    "Two shades are mixed by a fixed 4 by 4 pattern, never by noise, and thin things and edges survive the reduction",
+    "The pointer tilts the glass: seen from below the dots turn pale, seen from above they flip, as on a real one",
+    "A finger pushes the crystal away: a dark ring with a pale middle. Let go and the picture is written again row by row, slowly enough to see it smear",
+    "Amount 0 is the untouched picture"
+  ],
+  "fit": "fill",
+  "size": { "w": 8, "h": 6 },
+  "stage": { "bg": "#0f2a12", "ink": "#c9d56a" },
+  "settle": 1700,
+  "demoMs": 2600,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    { "key": "image", "label": "Picture", "type": "image", "default": { "src": "/assets/pictures/arcade.webp", "alt": "A long white arcade of round arches stands on a terrace above the sea, with the evening shadows of its columns striping the ground." }, "target": "image" },
+    { "key": "set", "label": "Colours", "type": "select", "options": ["Greens", "Amber", "Ice", "Red"], "default": "Greens", "target": "js" },
+    { "key": "dots", "label": "Dot size", "type": "range", "min": 4, "max": 18, "step": 1, "default": 7, "unit": "px", "target": "js" },
+    { "key": "depth", "label": "Height of the dots", "type": "range", "min": 0, "max": 100, "step": 5, "default": 70, "unit": "%", "target": "js" },
+    { "key": "pattern", "label": "Pattern between two shades", "type": "range", "min": 0, "max": 100, "step": 5, "default": 75, "unit": "%", "target": "js" },
+    { "key": "amount", "label": "Amount", "type": "range", "min": 0, "max": 100, "step": 1, "default": 100, "unit": "%", "target": "js" }
+  ],
+  "demo": [
+    { "hover": [360, 160] },
+    { "wait": 500 },
+    { "hover": [430, 330] },
+    { "click": ".mt-four-greens" },
+    { "wait": 900 }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Four greens will do.",
+    "text": "A photograph on the screen of a very old pocket game. Press it. It minds a little.",
+    "action": "Switch it on",
+    "inside": "/assets/pictures/arcade.webp"
+  },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: dithered pictures are usually flat black and white pixels. This one is the screen itself, with dots that stand above a silver back, crystal that is slow and glass that has an angle."
+  },
+  "views": {
+    "standout": "Press on the picture and the liquid crystal dents under your finger, then the picture is written again row by row.",
+    "pattern": null
+  }
+}

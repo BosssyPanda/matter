@@ -1,0 +1,82 @@
+{
+  "slug": "form-with-checks",
+  "name": "Form with checks",
+  "library": "fields",
+  "std": "Form with checks",
+  "links": [],
+  "line": "A whole form that checks itself: what is missing is listed on top, and every line leads to its field.",
+  "why": "Nothing is lost, nothing is guessed: people see at once what to do, in words, and get there with one press.",
+  "meantToBe": [
+    "Checks run when the form is sent, not while somebody is still typing",
+    "The list on top names every field and jumps to it",
+    "When everything is right, the key says so"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "New order",
+      "target": "text"
+    },
+    {
+      "key": "fields",
+      "label": "Fields: \"*\" has to be filled, \"(mail)\" \"(1-50)\" what is allowed",
+      "type": "text",
+      "default": "What *, Pieces * (1-50), E-mail * (mail)",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Key",
+      "type": "text",
+      "default": "Add order",
+      "target": "js"
+    },
+    {
+      "key": "show",
+      "label": "Show it checked",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-form-with-checks__key"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 17.5,
+    "room": "24px",
+    "values": {
+      "show": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Form validation and notifications after the forms tutorial of the W3C. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

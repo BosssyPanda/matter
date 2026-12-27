@@ -80,7 +80,7 @@ Banned because they read as machine-made or were rejected by the founder: froste
 - `size`: the box it wants on a 12-column grid. One column is about 100 px, one row 80 px, 16 px between them. `w` 3 to 12, `h` 1 to 10.
 - `stage`: the colour the preview puts behind a `hug` part.
 - `settle`: milliseconds until the opening movement is over (900 if left out). `demoMs`: length of the demo film (1100 if left out). `"continuous": true` only for things that never rest, such as water.
-- `sets` (on a `select`): one choice that stands for several settings, for example `"sets": { "Fresh": { "first": "#FFE600", "second": "#0078BF" } }`. The page colours use them unless the visitor gives those settings by name.
+- `sets` (on a `select`): one choice that stands for several settings, for example `"sets": { "Fresh": { "first": "#FFE600", "second": "#0078BF" } }`. The page colours use them unless the visitor gives those settings by name. A name that starts with `_` is no setting: it is a private number that only the page colours use (`colour/coloured-shadows`: which lamps reach the page).
 - `demo`: the one action that shows the part at its best. Start drags where a hand would grab.
 - `simplified`: only if something in the brief was left out to finish the rest properly: one plain sentence saying what and why. It is reported to the founder, so be exact.
 - `source.kind`: `observed` (seen on a real site, all fields required) or `original` (designed for MATTER; then only `observation` is needed, saying which gap it fills). Never claim more than was seen. `award` only with a proof link that was opened.
@@ -202,7 +202,7 @@ node scripts/look.mjs <library>/<slug>
 
 One command checks the rules, renders the part, its React copy, a narrow box, two page palettes, the demo action frame by frame, reduced motion, and a double mount, then writes one contact sheet to `.cache/look/<slug>.jpg` and prints what is wrong. Open the sheet and judge it honestly against `meantToBe`. Fix, look again. A part is finished when the tool prints `PASS` and you would sign it.
 
-Then run `node scripts/controls.mjs <library>/<slug>`: it moves every control to its limits and shows what each one does (`.cache/look/<slug>-controls.jpg`). A control that only shows while something moves gets `"acts": "motion"` in meta.json and is filmed instead. Then `node scripts/look.mjs <library>/<slug> --close`: real pixels, and the part beside the award sites (`-close.jpg`, `-versus.jpg`). Open all four pictures.
+Then run `node scripts/controls.mjs <library>/<slug>`: it moves every control to its limits and shows what each one does (`.cache/look/<slug>-controls.jpg`). A control that only shows while something moves gets `"acts": "motion"` in meta.json and is filmed instead. One that only shows in a certain state names it, `"with": { "state": "Over" }`, and is tried there. Then `node scripts/look.mjs <library>/<slug> --close`: real pixels, and the part beside the award sites (`-close.jpg`, `-versus.jpg`). Open all four pictures.
 
 While working use `--quick` (the part and its demo action only, a few seconds). `--steps '[…]'` runs your own steps and frames, and `{"crop":[x,y,w,h]}` shows a piece at real pixels (see the top of the file). `--fps` measures the demo action: `workPerFrame` is the page's own processor time per frame (8 ms or less is good) and is true even while the Mac is busy; frames per second are measured for all parts at the very end. Use it once, at the end, for anything that draws on a canvas.
 

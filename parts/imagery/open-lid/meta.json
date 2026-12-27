@@ -1,0 +1,127 @@
+{
+  "slug": "open-lid",
+  "name": "Open the lid",
+  "library": "imagery",
+  "std": "Device frame",
+  "links": [
+    "interaction",
+    "motion"
+  ],
+  "line": "Your picture on a laptop that opens: a line of light, keys lit row by row, then the picture. Also a phone and a browser window.",
+  "why": "Device frames are a flat mockup. Here the machine is real geometry and your picture is its lamp: its colours fall on the keys, the palm rest, the hinge and the table.",
+  "meantToBe": [
+    "A dark aluminium laptop without any brand on slate, seen from the front and a little above, lid open at about 108 degrees, filling nearly the whole height",
+    "The picture is on the screen exactly: sharp, unbent, true colours, any shape cropped to fit, never stretched",
+    "The picture lights the machine: soft colour on 6 rows of real rounded key caps without letters, on the palm rest, the hinge and the table, which also reflects the lower edge softly",
+    "The lid opens from closed in about 1.5 s: a line of light at the slit, the glow runs over the keys row by row, then the picture; a press closes and opens it, dragging the upper edge moves it by hand, arrow keys do the same",
+    "One setting turns it into an upright phone or a flat browser window of the same metal, each as finished as the laptop"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 11,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#1A1E22",
+    "ink": "#E6EAEE"
+  },
+  "settle": 1800,
+  "demoMs": 3600,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture on the screen",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/dahlia.webp",
+        "alt": "A single huge coral-to-crimson dahlia seen close up, its cupped petals spiralling from a deep red heart to pale rims against a dark aubergine background."
+      },
+      "target": "image"
+    },
+    {
+      "key": "form",
+      "label": "Form",
+      "type": "select",
+      "options": [
+        "Laptop",
+        "Phone",
+        "Browser window"
+      ],
+      "default": "Laptop",
+      "target": "js"
+    },
+    {
+      "key": "metal",
+      "label": "Metal",
+      "type": "color",
+      "default": "#3B4047"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#1A1E22"
+    },
+    {
+      "key": "angle",
+      "label": "How far the lid is open",
+      "type": "range",
+      "min": 60,
+      "max": 125,
+      "step": 1,
+      "default": 108,
+      "unit": "deg",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "light",
+      "label": "How strongly the picture lights the machine",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 70,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 300
+    },
+    {
+      "click": ".mt-open-lid__lid"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": ".mt-open-lid__lid"
+    },
+    {
+      "wait": 1800
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "image": "{image}"
+  },
+  "preview": { "place": "beside",
+    "interactive": true,
+    "title": "Open it and look.",
+    "text": "Your picture is the room's only lamp. Press it shut, drag it open.",
+    "action": "Open it"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: device frames are flat mockups. This one is real geometry lit by the picture it shows, with a lid that opens by press, drag or key, and the same machine as phone and browser window."
+  },
+  "views": {
+    "standout": "Press the machine: the glow leaves the keys, row by row, and the lid falls shut with a line of light at the slit.",
+    "pattern": null
+  }
+}

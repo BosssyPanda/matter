@@ -1,0 +1,17 @@
+.mt-choice-cards { @keys part; container-type: inline-size; width: min(calc(790 * var(--u)), 100%); min-width: 0; margin: 0; padding: 0; border: 0; }
+.mt-choice-cards__legend { @keys name; padding: 0; margin-bottom: calc(18 * var(--u)); }
+.mt-choice-cards__legend:empty { display: none; }
+.mt-choice-cards__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(calc(210 * var(--u)), 100%), 1fr)); gap: calc(16 * var(--u)); }
+.mt-choice-cards__card { @keys key, quiet; display: grid; grid-template-rows: auto auto 1fr auto; align-items: start; justify-content: stretch; justify-items: start; gap: calc(6 * var(--u)); min-width: 0; min-height: calc(238 * var(--u)); padding: calc(22 * var(--u)); border-radius: calc(20 * var(--u)); font-weight: 500; text-align: left; }
+.mt-choice-cards[data-signs="false"] .mt-choice-cards__card { min-height: calc(150 * var(--u)); }
+.mt-choice-cards__card:has(:checked) { --face: var(--key); --on: var(--key-ink); translate: 0 calc(2 * var(--u)); box-shadow: var(--down); }
+.mt-choice-cards__card:has(:focus-visible) { outline: calc(3 * var(--u)) solid var(--focus); outline-offset: calc(4 * var(--u)); }
+.mt-choice-cards__radio { @keys hidden; }
+.mt-choice-cards__sign svg { @keys icon; display: block; width: calc(66 * var(--u)); height: calc(66 * var(--u)); margin: calc(-2 * var(--u)) 0 calc(16 * var(--u)) calc(-6 * var(--u)); stroke-width: 1.7; }
+.mt-choice-cards[data-signs="false"] .mt-choice-cards__sign { display: none; }
+.mt-choice-cards__name { @keys name; font-size: calc(22 * var(--u)); overflow-wrap: anywhere; }
+.mt-choice-cards__text { font-size: calc(17 * var(--u)); line-height: 1.35; opacity: .84; overflow-wrap: anywhere; }
+.mt-choice-cards__price { @keys number; margin-top: calc(12 * var(--u)); font-size: calc(20 * var(--u)); }
+.mt-choice-cards__lamp { @keys lamp; --lamp: #333438; position: absolute; right: calc(20 * var(--u)); top: calc(20 * var(--u)); width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.mt-choice-cards__card:has(:checked) .mt-choice-cards__lamp { --lamp: var(--mark); }
+@container (max-width: 520px) { .mt-choice-cards__card { min-height: 0; } .mt-choice-cards__sign { position: absolute; right: calc(48 * var(--u)); bottom: calc(4 * var(--u)); } }

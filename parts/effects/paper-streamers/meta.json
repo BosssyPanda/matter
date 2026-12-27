@@ -1,0 +1,140 @@
+{
+  "slug": "paper-streamers",
+  "name": "Paper streamers",
+  "library": "effects",
+  "std": "Celebration",
+  "links": [
+    "motion",
+    "interaction"
+  ],
+  "line": "Press the button and rolls of paper streamers shoot up, unroll in the air and drape over the page. Pull one and it falls.",
+  "why": "Confetti libraries throw dots. This throws long, curled ribbons of real-looking paper that twist, hang from the page and lie on its words and buttons, and can be pulled off again.",
+  "meantToBe": [
+    "Ten to fourteen ribbons of thin matt paper, 14 to 20 px wide, in strong red, warm yellow, cobalt and white with one printed red line, on a flat dark plum ground",
+    "Each ribbon is curled from its roll (wide loops, tighter towards the end), twists, is thin where it turns edge-on, and has a light side and a shade side",
+    "One lamp from the upper left: every ribbon throws a soft shadow on the ground, the button and the words, and a small tight one on the ribbon it crosses",
+    "A press shoots small rolls up in a fan, they unroll with a whip, slow down, hang, sink with waves and drape over the button, the headline and the upper edge, then lie completely still",
+    "A ribbon can be pulled with the pointer: it stretches tight, comes loose, slides off and falls out at the bottom; at rest nothing is drawn and no frame runs"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#1d0f26",
+    "ink": "#f3eadb"
+  },
+  "fonts": [
+    "Rubik Mono One",
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "settle": 2300,
+  "demoMs": 3600,
+  "controls": [
+    {
+      "key": "amount",
+      "label": "Rolls per shot (100 % is 18)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 88,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "width",
+      "label": "Width of the paper",
+      "type": "range",
+      "min": 8,
+      "max": 30,
+      "step": 1,
+      "default": 12,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "colours",
+      "label": "Colours of the paper (up to four, written as #e0261c, gold, navy)",
+      "type": "text",
+      "default": "#e0261c, #f4b719, #2556d8, #f6f1e7",
+      "target": "js"
+    },
+    {
+      "key": "length",
+      "label": "Length of the paper",
+      "type": "range",
+      "min": 50,
+      "max": 170,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "curl",
+      "label": "How curled the paper is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 70,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "auto",
+      "label": "Fires by itself when it comes into view",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Words on the button (12 letters fit)",
+      "type": "text",
+      "default": "Celebrate",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        450,
+        330
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": [
+        450,
+        330
+      ]
+    },
+    {
+      "wait": 2800
+    }
+  ],
+  "slot": true,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "The minute after the party.",
+    "text": "Somebody pressed the button. Nobody has found the floor yet.",
+    "action": "Press it again",
+    "place": "around"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: celebration effects throw a burst of flat confetti dots; this one shoots real rolls of paper that unroll, hang, drape over the page and can be pulled down."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  },
+  "simplified": "The paper lies on plain rounded boxes (button, headline block, upper edge), not on the letters themselves, and ribbons keep a small depth gap instead of colliding, so a ribbon never tangles into a knot or folds over itself."
+}

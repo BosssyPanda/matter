@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import { withBrowser, filmstrip, settled, pagePool, lap, CACHE, ROOT } from './browser.mjs';
 import { loadPart, lint } from '../lib/parts.mjs';
 import { exportPreview, defaults } from '../lib/export.mjs';
+import { APP } from '../lib/keys/kinds.mjs';
 import { actor, boxOf, contact, serve, HOME, fingerprint, remembered } from './look.mjs';
 
 const LONG = 'Nothing here was easy to move';
@@ -38,13 +39,16 @@ const readable = async (page, pic, part) => {
       const words = n.data.trim(); const el = n.parentElement; if (!words || el.closest('title, desc, option, select, [hidden]')) continue; const s = getComputedStyle(el); if (s.visibility === 'hidden' || s.display === 'none') continue;
       let seen = 1; for (let e = el; e && e !== root.parentElement; e = e.parentElement) { const q = getComputedStyle(e); seen *= +q.opacity; if (q.clipPath === 'inset(50%)' || (q.clip !== 'auto' && q.position === 'absolute')) seen = 0; } if (seen < .15) continue;
       const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (b.width < 3 || b.height < 6) continue; const clip = el.getBoundingClientRect(); if (clip.width < 3 || clip.height < 3) continue;
+      // What opens in front (a menu, a dialog) has its own frame; what it covers, or what is scrolled away in it, is not looked at.
+      const front = el.closest(':popover-open, dialog[open]'), F = front ? front.getBoundingClientRect() : R, mx = b.left + b.width / 2, my = b.top + b.height / 2; if (front && (mx < F.left || mx > F.right || my < F.top || my > F.bottom)) continue; if (!front && (root.querySelector('dialog[open]') || document.elementFromPoint(mx, my)?.closest(':popover-open'))) continue;
+      let away = false; for (let e = el; e && e !== root.parentElement && !away; e = e.parentElement) { const q = getComputedStyle(e); if (!/auto|scroll/.test(q.overflowX + q.overflowY)) continue; const c = e.getBoundingClientRect(); away = mx < c.left || mx > c.right || (/auto|scroll/.test(q.overflowX) && e.scrollWidth > e.clientWidth + 1 && (b.left < c.left - 1 || b.left + b.width > c.right + 1)) || b.top + b.height * .7 < c.top || b.top + b.height * .3 > c.bottom || my < c.top || my > c.bottom; } if (away) continue; // scrolled away in a window of the part
       // The box of a tilted word has empty corners (above the capitals, below the line): they may stand outside, the letters may not.
       let M = new DOMMatrix(); for (let e = el; e && e !== root.parentElement; e = e.parentElement) { const t = getComputedStyle(e).transform; if (t !== 'none') M = new DOMMatrix(t).multiply(M); }
       const size = Math.hypot(M.a, M.b), lean = Math.abs(Math.sin(Math.atan2(M.b, M.a))), air = lean > .05 ? .3 * parseFloat(s.fontSize) * size : 0;
       // So does the box of large upright letters: what counts is the ink, from the top of the capitals to the lowest tail.
       const pen = (window.__pen ??= document.createElement('canvas').getContext('2d')); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const ink = pen.measureText(s.textTransform === 'uppercase' ? words.toUpperCase() : words);
       const up = Math.max(air, (ink.fontBoundingBoxAscent - ink.actualBoundingBoxAscent) * size), down = Math.max(air, (ink.fontBoundingBoxDescent - ink.actualBoundingBoxDescent) * size);
-      all.push({ words: words.slice(0, 26), b }); if (words.length > 1 && (b.left < R.left - 3 - air || b.right > R.right + 3 + air || b.top + up < R.top - 6 || b.bottom - down > R.bottom + 6)) out.add(words.slice(0, 26));
+      all.push({ words: words.slice(0, 26), b }); if (words.length > 1 && (b.left < F.left - 3 - air || b.right > F.right + 3 + air || (!front && (b.top + up < F.top - 6 || b.bottom - down > F.bottom + 6)))) out.add(words.slice(0, 26));
     }
     for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const a = all[i], c = all[j]; if (a.words === c.words || a.words.length < 2 || c.words.length < 2) continue; const w = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left), h = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top); if (w > 4 && h > 5 && w * h > .22 * Math.min(a.b.width * a.b.height, c.b.width * c.b.height)) over.add(`${a.words} / ${c.words}`); }
     return { out: [...out].slice(0, 5), over: [...over].slice(0, 5), boxes: all.filter((x) => x.words.length > 1).slice(0, 40).map((x) => ({ words: x.words, x: x.b.x, y: x.b.y, w: x.b.width, h: x.b.height })) };
@@ -63,15 +67,26 @@ const readable = async (page, pic, part) => {
 /** The tests of one part are independent of each other, so a few pages take them in turns (the waits inside a test are most of its time). Results are put back in the order of the controls. */
 async function pool(n, jobs, work) { const out = new Array(jobs.length); let next = 0; await Promise.all(Array.from({ length: Math.min(n, jobs.length) }, async (_, w) => { for (;;) { const i = next++; if (i >= jobs.length) return; out[i] = await work(jobs[i], w); } })); return out; }
 
-/** Tries one part. `browser` is given when check.mjs already holds the shared Chrome. Returns { result, code }. */
+/** Tries one part. `browser` is given when check.mjs already holds the shared Chrome. Returns { result, code }.
+    An app part is tried as its picture shows it, with its list open and its field filled. What changes nothing there is tried again on the plain part. */
 export async function runControls(part, browser = null, { fresh = false } = {}) {
+  const seen = APP.includes(part.library) ? part.preview?.values ?? {} : {}; if (!Object.keys(seen).length) return tryControls(part, browser, { fresh });
+  const file = join(CACHE, 'look', `${part.slug}-controls.json`), own = fingerprint(part), old = !fresh && remembered(file, own); if (old) return { result: { ...old, cached: true }, code: old.errors.length ? 1 : 0 };
+  const keep = (result) => { writeFileSync(file, JSON.stringify({ ...result, key: own, when: new Date().toISOString() })); return { result, code: result.errors.length ? 1 : 0 }; };
+  const first = await tryControls({ ...part, controls: (part.controls || []).map((c) => (c.key in seen ? { ...c, default: seen[c.key] } : c)) }, browser, { fresh: true });
+  const dead = (e) => /changes nothing you can see/.test(e), still = (c) => first.result.errors.some((e) => dead(e) && e.startsWith(`"${c.label}"`)); if (!first.result.errors.some(dead)) return keep(first.result);
+  const again = await tryControls({ ...part, controls: part.controls.map((c) => (still(c) ? c : { ...c, skip: true })) }, browser, { fresh: true });
+  const errors = [...first.result.errors.filter((e) => !dead(e)), ...again.result.errors]; const result = { ...first.result, errors, result: errors.length ? 'FAIL' : 'CONTROLS WORK' };
+  return keep(result);
+}
+async function tryControls(part, browser = null, { fresh = false } = {}) {
   const key = fingerprint(part); const store = join(CACHE, 'look', `${part.slug}-controls.json`);
   const old = !fresh && remembered(store, key);
   if (old) return { result: { ...old, cached: true }, code: old.errors.length ? 1 : 0 };
   const base = defaults(part);
   const box = boxOf(part);
   const view = part.fit === 'fill' ? box : { width: Math.max(box.width, 320), height: Math.max(box.height, 240) };
-  const only = (part.controls || []).filter((c) => c.acts !== 'motion');
+  const only = (part.controls || []).filter((c) => c.acts !== 'motion' && !c.skip);
   const sliders = (part.controls || []).filter((c) => c.type === 'range');
   const movers = (part.controls || []).filter((c) => c.acts === 'motion');
   const pages = pagePool;
@@ -113,11 +128,11 @@ export async function runControls(part, browser = null, { fresh = false } = {}) 
       const results = await pool(ws.length, jobs, async (job, wi) => {
         const w = ws[wi]; const errors = []; const notes = []; const tried = []; const pics = []; w.sink = errors; const compare = compareFor(w, notes, errors);
         if (job.c) {
-          const c = job.c; let best = 0;
+          const c = job.c; let best = 0, from = w.start; if (c.with) { await w.send({ ...base, ...c.with }); await w.page.waitForTimeout(420); from = await w.shot(); } // a setting that only shows in one state is tried in that state
           for (const [value, name] of tests(c)) {
             w.doing = `${c.label} = ${name}`;
-            await w.send({ ...base, [c.key]: value }); await w.page.waitForTimeout(c.type === 'image' ? 900 : 420);
-            const pic = await w.shot(); const amount = await changed(w.start, pic); best = Math.max(best, amount);
+            await w.send({ ...base, ...c.with, [c.key]: value }); await w.page.waitForTimeout(c.type === 'image' ? 900 : 420);
+            const pic = await w.shot(); const amount = await changed(from, pic); best = Math.max(best, amount);
             const over = await w.page.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 1) errors.push(`${w.doing}: ${over} px too wide`);
             if (['text', 'color', 'range', 'select'].includes(c.type)) await compare(pic);
             tried.push({ control: c.label, value: name, changed: amount }); lap(`${w.doing} ${amount}`);

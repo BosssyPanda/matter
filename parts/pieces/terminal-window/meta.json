@@ -1,0 +1,85 @@
+{
+  "slug": "terminal-window",
+  "name": "Terminal window",
+  "library": "pieces",
+  "std": "Terminal window",
+  "links": [],
+  "line": "Commands and what the computer answers. One key plays it: the commands are typed, the answers come. Another copies the commands.",
+  "why": "People see what they have to type and what should come back, before they try it themselves.",
+  "meantToBe": [
+    "It stands complete and still until somebody plays it",
+    "Only the commands are copied, without the sign in front",
+    "With reduced motion the whole text is there at once"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name",
+      "type": "text",
+      "default": "Kiln two",
+      "target": "text"
+    },
+    {
+      "key": "lines",
+      "label": "Lines, a new one: \\n ($ command, + good, ! wrong)",
+      "type": "text",
+      "default": "$ kiln open --shelf 3\\nChecking the heat … 64 °C\\n+ Shelf 3 is open\\n$ kiln orders --ready\\n1036  Vase with two handles   Edda\\n1040  Lamp foot, tall         Hana\\n! 1039 is still too hot to touch",
+      "target": "js"
+    },
+    {
+      "key": "tone",
+      "label": "Colour of the letters",
+      "type": "select",
+      "options": [
+        "White",
+        "Green",
+        "Amber"
+      ],
+      "default": "White",
+      "target": "js"
+    },
+    {
+      "key": "keys",
+      "label": "Keys to play and copy",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-terminal-window__play"
+    },
+    {
+      "wait": 3200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27,
+    "room": "36px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A green and amber terminal of the eighties. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

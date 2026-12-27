@@ -1,0 +1,35 @@
+.mt-approval-card { @keys part, panel; width: min(calc(560 * var(--u)), 100%); padding: calc(22 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)); border-radius: calc(26 * var(--u)); }
+.mt-approval-card__head { display: flex; align-items: center; gap: calc(15 * var(--u)); }
+.mt-approval-card__sign { @keys disc; --lamp: var(--mark); }
+.mt-approval-card[data-risk] .mt-approval-card__sign { --lamp: var(--danger); color: var(--danger-ink); }
+.mt-approval-card__title { margin: 0; font-size: calc(24 * var(--u)); font-weight: 700; line-height: 1.16; letter-spacing: -.016em; overflow-wrap: anywhere; }
+.mt-approval-card__facts { @keys window; display: grid; gap: calc(11 * var(--u)); margin: calc(19 * var(--u)) 0 0; padding: calc(17 * var(--u)) calc(20 * var(--u)) calc(18 * var(--u)); border-radius: calc(16 * var(--u)); }
+.mt-approval-card__facts:empty { display: none; }
+.mt-approval-card__facts div { display: grid; grid-template-columns: calc(82 * var(--u)) minmax(0, 1fr); gap: calc(12 * var(--u)); }
+.mt-approval-card__facts dt { color: var(--k-soft, #a3a4a9); overflow-wrap: anywhere; }
+.mt-approval-card__facts dd { margin: 0; font-weight: 600; line-height: 1.42; overflow-wrap: anywhere; white-space: pre-line; }
+.mt-approval-card__risk { display: none; align-items: center; gap: calc(10 * var(--u)); margin: calc(17 * var(--u)) 0 0; font-weight: 600; }
+.mt-approval-card[data-risk] .mt-approval-card__risk { display: flex; }
+.mt-approval-card__risk i { @keys lamp; --lamp: #e5452c; }
+.mt-approval-card__always { position: relative; display: none; align-items: center; gap: calc(12 * var(--u)); width: fit-content; min-height: calc(32 * var(--u)); margin-top: calc(17 * var(--u)); color: var(--soft); font-weight: 600; cursor: pointer; }
+.mt-approval-card[data-always] .mt-approval-card__always { display: flex; }
+.mt-approval-card__always input { position: absolute; left: 0; width: calc(28 * var(--u)); height: calc(28 * var(--u)); margin: 0; opacity: 0; cursor: inherit; }
+.mt-approval-card__always span { @keys slot; display: grid; place-items: center; width: calc(28 * var(--u)); height: calc(28 * var(--u)); color: transparent; }
+.mt-approval-card__always span svg { @keys icon; width: calc(18 * var(--u)); height: calc(18 * var(--u)); stroke-width: 3; }
+.mt-approval-card__always input:checked + span { background: var(--key); box-shadow: var(--up); color: var(--key-ink); }
+.mt-approval-card__always input:focus-visible + span { outline: calc(3 * var(--u)) solid var(--focus); outline-offset: calc(3 * var(--u)); }
+.mt-approval-card__foot { display: grid; grid-template-columns: 1fr 1.5fr; gap: calc(13 * var(--u)); margin-top: calc(23 * var(--u)); }
+.mt-approval-card__no { @keys key, quiet; padding: 0 calc(12 * var(--u)); }
+.mt-approval-card__yes { @keys key, strong; padding: 0 calc(12 * var(--u)); overflow: hidden; }
+.mt-approval-card__yes span { position: relative; }
+.mt-approval-card[data-risk] .mt-approval-card__yes { --face: var(--danger); --on: var(--danger-ink); touch-action: none; }
+.mt-approval-card[data-risk] .mt-approval-card__yes::before { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .3); transform-origin: left; transform: scaleX(var(--held, 0)); }
+.mt-approval-card__done { display: none; align-items: center; gap: calc(13 * var(--u)); min-height: calc(40 * var(--u)); margin: 0; font-weight: 700; }
+.mt-approval-card__done > span { flex: 1; min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
+.mt-approval-card__done i { @keys lamp; --lamp: var(--good); width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.mt-approval-card[data-state="Refused"] .mt-approval-card__done i { --lamp: #e5452c; }
+.mt-approval-card__back { @keys key, quiet, small; }
+.mt-approval-card:not([data-state="Asks"]) { padding: calc(13 * var(--u)) calc(14 * var(--u)) calc(13 * var(--u)) calc(22 * var(--u)); border-radius: calc(20 * var(--u)); }
+.mt-approval-card:not([data-state="Asks"]) > :not(.mt-approval-card__done) { display: none; }
+.mt-approval-card:not([data-state="Asks"]) .mt-approval-card__done { display: flex; }
+@container (max-width: 400px) { .mt-approval-card__facts div { grid-template-columns: minmax(0, 1fr); gap: calc(2 * var(--u)); } }

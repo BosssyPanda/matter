@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "For settings that count the moment they are changed, without a Save key. You see how it stands without reading and without the colour.",
+ "open": [],
+ "day": "2026-12-27"
+}

@@ -1,0 +1,15 @@
+.mt-button { @keys part, key; max-width: 100%; padding-block: calc(12 * var(--u)); }
+.mt-button[data-kind="main"] { @keys strong; }
+.mt-button[data-kind="quiet"] { @keys quiet; }
+.mt-button[data-kind="danger"] { @keys danger; }
+.mt-button[data-size="small"] { @keys small; padding-block: calc(8 * var(--u)); }
+.mt-button[data-size="large"] { @keys large; }
+.mt-button[data-wide="true"] { width: 100%; }
+@sheet wait;
+.mt-button__word { min-width: 0; overflow-wrap: anywhere; }
+.mt-button__word:empty, .mt-button__sign:empty { display: none; }
+.mt-button__sign svg { @keys icon; display: block; width: 1.3em; height: 1.3em; margin-left: -.2em; }
+.mt-button__wait { position: absolute; inset: 0; justify-content: center; }
+.mt-button:not([aria-busy="true"]) .mt-button__wait { display: none; }
+.mt-button[aria-busy="true"] { cursor: progress; }
+.mt-button[aria-busy="true"] .mt-button__word, .mt-button[aria-busy="true"] .mt-button__sign { opacity: 0; }

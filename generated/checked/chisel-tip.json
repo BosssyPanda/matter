@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.4,
+ "comparedWith": [
+  "ERA Residence",
+  "PP Neue Montreal",
+  "100 Years Without Monet",
+  "Lando Norris",
+  "SAKAZUKI"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A sentence somebody has worked on with a fat marker: painted over, struck out, corrected by hand, ringed and underlined, in ink that gets darker where it crosses. And you can take the pen.",
+ "open": [
+  "Handwritten words are capitals and figures only",
+  "The new word can touch a long letter of the line above"
+ ],
+ "day": "2026-12-27"
+}

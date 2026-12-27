@@ -1,0 +1,15 @@
+.mt-chip { @keys part; display: flex; width: 100%; justify-content: var(--side, center); }
+.mt-chip__list { display: flex; flex-wrap: wrap; align-items: center; justify-content: inherit; gap: calc(12 * var(--u)); min-height: calc(42 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.mt-chip__tag { --face: var(--key); --on: var(--key-ink); position: relative; display: inline-flex; align-items: center; gap: calc(9 * var(--u)); min-height: calc(42 * var(--u)); max-width: 100%; padding: calc(5 * var(--u)) calc(16 * var(--u)); border-radius: calc(12 * var(--u)); background: linear-gradient(135deg, color-mix(in oklab, var(--face) 97%, #fff), var(--face) 38%, color-mix(in oklab, var(--face) 97%, #000)); box-shadow: 0 0 0 calc(1.5 * var(--u)) #0a0a0b, inset 0 calc(1.2 * var(--u)) rgb(255 255 255 / .35), calc(2 * var(--u)) calc(4 * var(--u)) calc(6 * var(--u)) rgb(0 0 0 / .4); color: var(--on); font-size: calc(17 * var(--u)); font-weight: 700; line-height: 1.2; }
+.mt-chip[data-tone="Yellow"] .mt-chip__tag { --face: var(--strong); --on: var(--strong-ink); }
+.mt-chip[data-tone="Grey"] .mt-chip__tag { --face: var(--quiet); --on: var(--quiet-ink); }
+.mt-chip[data-hole] .mt-chip__tag { padding-left: calc(33 * var(--u)); border-radius: calc(21 * var(--u)) calc(12 * var(--u)) calc(12 * var(--u)) calc(21 * var(--u)); }
+.mt-chip[data-hole] .mt-chip__tag::before { content: ""; position: absolute; left: calc(13 * var(--u)); top: 50%; width: calc(11 * var(--u)); height: calc(11 * var(--u)); margin-top: calc(-5.5 * var(--u)); border-radius: 50%; background: #17181a; box-shadow: inset 0 calc(1.5 * var(--u)) calc(2 * var(--u)) #000, 0 calc(1 * var(--u)) 0 rgb(255 255 255 / .55); }
+.mt-chip[data-hole][data-tone="Grey"] .mt-chip__tag::before { box-shadow: inset 0 calc(1.5 * var(--u)) calc(2 * var(--u)) #000, 0 calc(1 * var(--u)) 0 rgb(255 255 255 / .22); }
+.mt-chip__tag > span { min-width: 0; overflow-wrap: anywhere; }
+.mt-chip__tag:has(.mt-chip__off) { padding-right: calc(8 * var(--u)); }
+.mt-chip__off { appearance: none; flex: none; display: grid; place-items: center; width: calc(28 * var(--u)); height: calc(28 * var(--u)); margin: 0; padding: 0; border: 0; border-radius: calc(8 * var(--u)); background: rgb(0 0 0 / .1); color: inherit; cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent; }
+.mt-chip__off:hover { background: var(--danger); color: var(--danger-ink); }
+.mt-chip__off:focus-visible { box-shadow: 0 0 0 calc(2 * var(--u)) #0a0a0b, 0 0 0 calc(4.6 * var(--u)) var(--focus); }
+.mt-chip__off svg { @keys icon; width: calc(16 * var(--u)); height: calc(16 * var(--u)); stroke-width: 3; }
+.mt-chip__back { @keys word; font-size: calc(17 * var(--u)); }

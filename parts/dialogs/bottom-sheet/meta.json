@@ -1,0 +1,90 @@
+{
+  "slug": "bottom-sheet",
+  "name": "Bottom sheet",
+  "library": "dialogs",
+  "std": "Bottom sheet",
+  "links": [],
+  "line": "A sheet that comes up from below. Take it by its grip and push it away again.",
+  "why": "Choices stand near the hand that asked for them, and the page behind stays in sight.",
+  "meantToBe": [
+    "It follows the pointer and falls away when it is pushed down",
+    "It settles back when it was not far enough",
+    "Arrow keys walk through its lines"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "key",
+      "label": "Key that opens it",
+      "type": "text",
+      "default": "Send order 1030",
+      "target": "text"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "How shall it leave?",
+      "target": "text"
+    },
+    {
+      "key": "items",
+      "label": "Lines: \"Name / text / sign\", separated by commas",
+      "type": "text",
+      "default": "Post / Two days / mail, Courier / Today before six / truck, Ada comes by / From nine on Friday / user",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Picked line",
+      "type": "text",
+      "default": "Courier",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Shown open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-bottom-sheet__key"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 29,
+    "at": "start center",
+    "room": "64px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The sheets of phones, made to work with a mouse as well. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

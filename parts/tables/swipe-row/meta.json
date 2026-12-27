@@ -1,0 +1,92 @@
+{
+  "slug": "swipe-row",
+  "name": "Swipe row",
+  "library": "tables",
+  "std": "Swipe row",
+  "links": [],
+  "line": "Push a row aside to act on it: one way it is done, the other way it is gone, and gone can be taken back.",
+  "why": "The two most used actions need one movement, and every row stays free of buttons. A small key opens the same actions for everyone who does not swipe.",
+  "meantToBe": [
+    "The row slides on its rail and shows the key under it",
+    "Far enough, and it acts when it is let go",
+    "What was removed can be brought back for a while"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Rows: \"Name / text\", separated by semicolons",
+      "type": "text",
+      "default": "Six bowls / 1030, for Ada; Small vase / 1031, for Bo; Two mugs / 1044, for Finn; Teapot / 1045, for Cleo",
+      "target": "js"
+    },
+    {
+      "key": "right",
+      "label": "Pushed to the right",
+      "type": "text",
+      "default": "Packed",
+      "target": "js"
+    },
+    {
+      "key": "left",
+      "label": "Pushed to the left",
+      "type": "text",
+      "default": "Remove",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Shown pushed aside",
+      "type": "select",
+      "options": [
+        "no",
+        "left",
+        "right",
+        "both"
+      ],
+      "default": "no",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-swipe-row__face",
+        [
+          -150,
+          0
+        ]
+      ],
+      "ms": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 28,
+    "room": "30px",
+    "values": {
+      "open": "both"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Mail on phones since 2009. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

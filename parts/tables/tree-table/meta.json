@@ -1,0 +1,87 @@
+{
+  "slug": "tree-table",
+  "name": "Tree table",
+  "library": "tables",
+  "std": "Tree table",
+  "links": [],
+  "line": "A table whose lines open into more lines. The sums of a group are counted by themselves and stand in its own line.",
+  "why": "Totals first, details on demand: people open only the group they care about.",
+  "meantToBe": [
+    "Groups show their sums, even while they are shut",
+    "Lines open with a press or with the arrow keys",
+    "Deeper levels stand further in"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Made this month",
+      "target": "text"
+    },
+    {
+      "key": "columns",
+      "label": "Columns after the first: # a number, $ money",
+      "type": "text",
+      "default": "Pieces #, Hours #, Income $",
+      "target": "js"
+    },
+    {
+      "key": "rows",
+      "label": "Lines: \"Way > Name, cells\", separated by semicolons",
+      "type": "text",
+      "default": "Tableware > Bowls > Small, 24, 9, 576; Tableware > Bowls > Large, 8, 6, 384; Tableware > Mugs, 30, 11, 540; Vases > Tall, 6, 8, 576; Vases > Round, 9, 7, 378; Repairs, 4, 3, 90",
+      "target": "js"
+    },
+    {
+      "key": "first",
+      "label": "Head of the first column",
+      "type": "text",
+      "default": "Kind",
+      "target": "js"
+    },
+    {
+      "key": "wide",
+      "label": "Open at the start",
+      "type": "select",
+      "options": [
+        "all",
+        "first",
+        "none"
+      ],
+      "default": "first",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-tree-table__fold"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 25
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The treegrid pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

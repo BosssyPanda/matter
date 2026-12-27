@@ -1,0 +1,97 @@
+{
+  "slug": "date-picker",
+  "name": "Date picker",
+  "library": "dates",
+  "std": "Date picker",
+  "links": [],
+  "line": "Type \"12 jan\" or \"friday\", or pick the day from the month that opens under the field.",
+  "why": "Typing is quicker for a birthday, picking is quicker for next week. Both work, and closed days cannot be picked.",
+  "meantToBe": [
+    "Plain words are understood: \"tomorrow\", \"friday\", \"12 jan\"",
+    "The picked day is a yellow key in the month",
+    "Days that are closed stand there pale and cannot be pressed"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Ready by",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "Day",
+      "type": "text",
+      "default": "2027-01-12",
+      "target": "js"
+    },
+    {
+      "key": "closed",
+      "label": "Closed: names of days or dates, separated by commas",
+      "type": "text",
+      "default": "Sat, Sun, 2027-01-01",
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "Help under it",
+      "type": "text",
+      "default": "The workshop is closed at the weekend.",
+      "target": "text"
+    },
+    {
+      "key": "sunday",
+      "label": "Week starts on Sunday",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-date-picker__key"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 22,
+    "at": "start center",
+    "room": "30px 50px 20px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The date picker pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

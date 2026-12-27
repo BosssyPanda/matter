@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.2,
+ "comparedWith": [
+  "Oryzo",
+  "Oryzo",
+  "Igloo",
+  "Stripe Press",
+  "Teenage Engineering"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "Five thick vinyl stickers on a mint locker door. The word is half peeled already: take the curl, pull, and it follows the hand, shows its white back and throws a shadow that opens under it. Let go and it sticks down again, a little crooked.",
+ "open": [
+  "The second word on the sticker is hidden under the curl until somebody pulls it back",
+  "In very wide boxes the cherries come close to the lower edge"
+ ],
+ "day": "2026-12-27"
+}

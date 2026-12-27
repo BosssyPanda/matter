@@ -1,0 +1,91 @@
+{
+  "slug": "empty-state",
+  "name": "Empty state",
+  "library": "messages",
+  "std": "Empty state",
+  "links": [],
+  "line": "Nothing here yet: empty sockets where the keys will sit, one sentence why, and the key that puts the first thing in.",
+  "why": "An empty page is the first thing a new person sees. It should say what belongs here and how to begin.",
+  "meantToBe": [
+    "It says what will stand here, not only that it is empty",
+    "There is one yellow key, and it does the next step",
+    "After a search the same part says that nothing was found and offers the way back"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "sign",
+      "label": "Sign",
+      "type": "select",
+      "options": [
+        "Order",
+        "Search",
+        "Picture",
+        "Message",
+        "Person",
+        "Shelf"
+      ],
+      "default": "Order",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "No orders yet",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Text",
+      "type": "text",
+      "default": "The first one appears here as soon as somebody writes to you, or when you add it yourself.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Yellow key",
+      "type": "text",
+      "default": "New order",
+      "target": "text"
+    },
+    {
+      "key": "second",
+      "label": "Second key",
+      "type": "text",
+      "default": "Import a list",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-empty-state__key"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 29,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A keyboard before its keys are pressed on. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

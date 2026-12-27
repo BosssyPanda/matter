@@ -1,0 +1,124 @@
+{
+  "slug": "icon-button",
+  "name": "Icon button",
+  "library": "buttons",
+  "std": "Icon button",
+  "links": [],
+  "line": "A key with only a sign on it, round or square, with a small number on its shoulder when something is waiting.",
+  "why": "Close, search, notifications: every bar needs them. The sign is drawn for small sizes and always has a spoken name.",
+  "meantToBe": [
+    "A round key with a clear sign in the middle",
+    "The number sits on the shoulder of the key and never hides the sign",
+    "The sign has a name for people who cannot see it"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 2,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "sign",
+      "label": "Sign",
+      "type": "select",
+      "options": [
+        "close",
+        "bell",
+        "search",
+        "plus",
+        "settings",
+        "heart",
+        "more",
+        "menu",
+        "mic"
+      ],
+      "default": "bell",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "plain",
+        "main",
+        "quiet"
+      ],
+      "default": "plain",
+      "target": "attr"
+    },
+    {
+      "key": "shape",
+      "label": "Shape",
+      "type": "select",
+      "options": [
+        "round",
+        "square"
+      ],
+      "default": "round",
+      "target": "attr"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "select",
+      "options": [
+        "small",
+        "middle",
+        "large"
+      ],
+      "default": "middle",
+      "target": "attr"
+    },
+    {
+      "key": "count",
+      "label": "Number on it, 0 for none",
+      "type": "range",
+      "min": 0,
+      "max": 120,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-icon-button"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 104
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The button pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "It shows at once what depends on what, and what a delay of one day costs at the end.",
+ "open": [],
+ "day": "2026-12-27"
+}

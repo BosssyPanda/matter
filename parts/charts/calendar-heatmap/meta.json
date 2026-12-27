@@ -1,0 +1,95 @@
+{
+  "slug": "calendar-heatmap",
+  "name": "Calendar heatmap",
+  "library": "charts",
+  "std": "Calendar heatmap",
+  "links": [],
+  "line": "Half a year as a lamp board: each day is one small lamp, and the busier the day, the brighter it burns.",
+  "why": "Habits, holidays and busy weeks become visible that no list would ever show.",
+  "meantToBe": [
+    "Five steps of one colour, never a rainbow",
+    "Days without anything are empty slots, not missing",
+    "The arrow keys walk through days and weeks"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Pieces taken out of the kiln",
+      "target": "text"
+    },
+    {
+      "key": "from",
+      "label": "First day",
+      "type": "text",
+      "default": "2026-07-06",
+      "target": "js"
+    },
+    {
+      "key": "values",
+      "label": "One number for each day",
+      "type": "text",
+      "default": "0 3 5 2 0 0 0 4 6 5 3 1 0 0 2 7 8 4 5 2 0 0 5 6 3 4 0 0 1 3 4 9 6 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 4 5 3 0 0 0 5 8 7 6 4 1 0 3 6 9 8 5 2 0 1 7 6 5 9 3 0 0 4 8 7 6 5 2 0 2 6 9 11 7 4 0 0 5 8 10 6 6 3 0 3 9 7 8 5 1 0 1 6 11 9 8 4 0 0 7 10 9 6 5 2 0 4 8 12 10 7 3 0 2 9 11 8 9 4 0 1 6 10 12 9 6 3 0 5 11 13 9 8 5 0 3 12 10 14 11 6 2 2 9 13 11 12 7 1 4 10 8 6 0 0 0",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "What is counted",
+      "type": "text",
+      "default": "pieces",
+      "target": "js"
+    },
+    {
+      "key": "tone",
+      "label": "Colour",
+      "type": "select",
+      "options": [
+        "Yellow",
+        "Green",
+        "Ivory"
+      ],
+      "default": "Yellow",
+      "target": "js"
+    },
+    {
+      "key": "sunday",
+      "label": "Weeks start on Sunday",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-calendar-heatmap__view"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "room": "22px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The lamp board of a night watchman. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

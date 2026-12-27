@@ -1,0 +1,104 @@
+.mt-lift-shaft {
+  --ground: var(--mt-surface, var(--cabin, #0D3C44));
+  --signal: var(--mt-accent, var(--paint, #F3C623));
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.06, (.565 - l) * 100000, 1) 0 0));
+  --cw: 42%;
+  --ch: 100%;
+  --tw: 48px;
+  --bw: 17px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cw) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #070d0f;
+  color: var(--wall-ink, var(--ink));
+  font-family: var(--mt-text, "Science Gothic"), sans-serif;
+  font-weight: var(--mt-text-weight, 400);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.mt-lift-shaft:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none; box-shadow: inset 0 0 0 3px var(--signal), inset 0 0 0 5px rgba(8, 14, 16, .85); }
+
+/* the cabin: sheet steel painted by the script, words on it, keys beside the door post */
+.mt-lift-shaft__cabin { position: relative; z-index: 3; min-width: 0; min-height: 0; overflow: hidden; background: var(--ground); }
+.mt-lift-shaft[data-side="Right"] .mt-lift-shaft__cabin { order: 2; }
+.mt-lift-shaft[data-side="Right"] .mt-lift-shaft__wall { transform: scaleX(-1); }
+.mt-lift-shaft__wall { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mt-lift-shaft__words { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u, 1) * 18px); overflow: hidden; will-change: opacity, transform; }
+.mt-lift-shaft__title {
+  margin: 0;
+  font-family: var(--mt-display, "Science Gothic"), sans-serif;
+  font-weight: var(--mt-display-weight, 720);
+  font-stretch: var(--mt-display-stretch, 170%);
+  letter-spacing: var(--mt-display-spacing, -.012em);
+  text-transform: var(--mt-display-case, none);
+  font-size: var(--tw);
+  line-height: .98;
+  color: var(--wall-ink, var(--ink));
+  text-wrap: balance;
+}
+.mt-lift-shaft__text {
+  margin: 0;
+  max-width: 30em;
+  font-size: var(--bw);
+  font-stretch: 112%;
+  line-height: 1.42;
+  color: var(--wall-ink-soft, var(--ink));
+  overflow-wrap: anywhere;
+}
+.mt-lift-shaft__text.is-short { font-size: 14px; line-height: 1.32; }
+.mt-lift-shaft__keys { position: absolute; z-index: 1; margin: 0; padding: 0; list-style: none; display: none; justify-items: center; }
+.mt-lift-shaft__keys li { margin: 0; padding: 0; display: block; }
+.mt-lift-shaft__key {
+  position: relative; display: block; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; color: #e8eeee;
+  font-family: var(--mt-display, "Science Gothic"), sans-serif; font-weight: 720; font-stretch: 120%; font-size: 17px; line-height: 1;
+}
+.mt-lift-shaft__key canvas { position: absolute; pointer-events: none; }
+.mt-lift-shaft__key span { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; text-shadow: 0 1px 0 rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; }
+.mt-lift-shaft__key.is-lit span { color: var(--key-lit-ink, #161208); text-shadow: 0 1px 0 rgba(255, 255, 255, .25); }
+.mt-lift-shaft__key:focus-visible { outline: 3px solid var(--signal); outline-offset: 5px; }
+
+/* the shaft: one perspective, the eye in the middle; slabs are boxes of three faces */
+.mt-lift-shaft__shaft { position: relative; z-index: 1; min-width: 0; min-height: 0; overflow: hidden; background: #070d0f; perspective: 900px; perspective-origin: 50% 50%; cursor: grab; touch-action: pan-y; }
+.mt-lift-shaft.is-dragging .mt-lift-shaft__shaft { cursor: grabbing; }
+.mt-lift-shaft__world { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.mt-lift-shaft__floor { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.mt-lift-shaft__plane { position: absolute; overflow: hidden; background: #2a2a28; }
+.mt-lift-shaft__plane img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.mt-lift-shaft__plane::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(5, 9, 11, .55), rgba(5, 9, 11, .16) 9%, rgba(5, 9, 11, 0) 19%, rgba(5, 9, 11, 0) 84%, rgba(5, 9, 11, .3)); }
+.mt-lift-shaft__no {
+  position: absolute; margin: 0; pointer-events: none;
+  font-family: var(--mt-display, "Science Gothic"), sans-serif; font-weight: var(--mt-display-weight, 900); font-stretch: 112%;
+  line-height: .8; letter-spacing: -.03em; color: var(--signal); font-variant-numeric: tabular-nums;
+}
+.mt-lift-shaft__slab { position: absolute; height: 0; transform-style: preserve-3d; }
+.mt-lift-shaft__slab > i { position: absolute; left: 0; width: 100%; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-repeat: no-repeat; background-size: 100% 100%; }
+.mt-lift-shaft__cut { background-color: #8e8b84; background-image: var(--tx-cut, none); }
+.mt-lift-shaft__cut::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255, 249, 232, .14), rgba(255, 249, 232, 0) 28%, rgba(8, 12, 14, .0) 60%, rgba(8, 12, 14, .22)); }
+.mt-lift-shaft__under { transform-origin: 50% 0; transform: rotateX(-90deg); background-color: #6b6964; background-image: var(--tx-under, none); }
+.mt-lift-shaft__under::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(6, 10, 12, .56), rgba(6, 10, 12, .24) 50%, rgba(6, 10, 12, .08)); }
+.mt-lift-shaft__top { transform-origin: 50% 100%; transform: rotateX(90deg); background-color: #a5a199; background-image: var(--tx-top, none); }
+.mt-lift-shaft__top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(6, 10, 12, .38), rgba(6, 10, 12, .06) 60%, rgba(255, 249, 232, .0)); }
+.mt-lift-shaft__shade { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to right, rgba(3, 8, 10, .5), rgba(3, 8, 10, .16) 3.5%, rgba(3, 8, 10, 0) 9%), linear-gradient(to bottom, rgba(3, 8, 10, .3), rgba(3, 8, 10, 0) 9%, rgba(3, 8, 10, 0) 91%, rgba(3, 8, 10, .34)); }
+.mt-lift-shaft[data-side="Right"] .mt-lift-shaft__shade { transform: scaleX(-1); }
+.mt-lift-shaft__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* low and wide boxes, tall and narrow boxes, tiny boxes */
+.mt-lift-shaft[data-mode="tall"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) var(--ch); }
+.mt-lift-shaft[data-mode="tall"] .mt-lift-shaft__shaft { order: 1; }
+.mt-lift-shaft[data-mode="tall"] .mt-lift-shaft__cabin { order: 2; }
+.mt-lift-shaft[data-mode="tall"] .mt-lift-shaft__shade { background: linear-gradient(to top, rgba(3, 8, 10, .5), rgba(3, 8, 10, 0) 6%), linear-gradient(to bottom, rgba(3, 8, 10, .3), rgba(3, 8, 10, 0) 9%); }
+.mt-lift-shaft[data-mode="tiny"] { min-height: 0; }
+.mt-lift-shaft[data-mode="tiny"] .mt-lift-shaft__words, .mt-lift-shaft[data-mode="tiny"] .mt-lift-shaft__keys { display: none; }
+.mt-lift-shaft[data-mode="tiny"] .mt-lift-shaft__shaft { cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-lift-shaft__words { transition: none; }
+}

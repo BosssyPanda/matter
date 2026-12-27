@@ -1,0 +1,123 @@
+{
+  "slug": "newsstand",
+  "name": "Newsstand",
+  "library": "sections",
+  "std": "Article list",
+  "role": "articles",
+  "links": [
+    "materials",
+    "interaction",
+    "type"
+  ],
+  "line": "Your articles as magazine covers clipped to a kiosk wall in the rain. Point at one and it swings on its clip; press to open it.",
+  "why": "A list of articles that every visitor wants to touch: each article gets a cover made from its own title and picture, five different cover designs, and a filter that really takes covers down and hangs new ones.",
+  "meantToBe": [
+    "A wall of black-green enamelled steel seen straight on, with fine rain marks, a few drops and one soft long reflection of a street light, and three steel rails with spring clips (a coil, a little rust at the screw)",
+    "Six covers hang in two rows and overlap like roof tiles with at least 62 percent of each in view; every cover faces the front and tilts by less than one degree",
+    "Covers differ: a picture with a headline across it, type only with every line set to the full width, one giant first letter with the picture inside it, a picture over flat colour with a huge number, one object on flat colour; at least three typefaces, set large and tight",
+    "Every cover has a masthead place that carries the topic of its article and its number, never an invented magazine",
+    "Pointing at a cover brings it 40 px forward, swings it 2.5 degrees on its clip twice, grows its shadow and moves the neighbours a little; pressing opens its link",
+    "Choosing a topic on the enamel plates takes the other covers down one after another, 60 ms apart, and hangs new ones from above with one swing each"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0D2A22",
+    "ink": "#FFF9EE"
+  },
+  "settle": 1800,
+  "demoMs": 3400,
+  "fonts": [
+    "Anybody",
+    "Imbue",
+    "Rubik Mono One",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "articles",
+      "label": "Articles, one after another: title / topic / picture / link | title / topic / picture / link. Picture is a name from the picture library or an address. Leave the sample text to show the sample articles",
+      "type": "text",
+      "default": "The Staircase Nobody Climbs / Places / staircase / # | Nobody Reads the Small Print, So We Wrote It Very Small, Twice / Words / folded-cloth / # | 3 Pots, One Stove, No Opinions / Kitchen / enamel-pots / # | The Chair That Wins Arguments / Objects / tube-chair / # | Dahlias Are Not Subtle / Gardens / dahlia / # | How to Read a Dune / Places / dunes / #",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall colour",
+      "type": "color",
+      "default": "#0D2A22"
+    },
+    {
+      "key": "gloss",
+      "label": "Paper gloss, 0 is matt",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": ""
+    },
+    {
+      "key": "overlap",
+      "label": "How much the covers overlap",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "topics",
+      "label": "Topic plates on the lowest rail",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "worn": {},
+  "demo": [
+    {
+      "wait": 300
+    },
+    {
+      "hover": [
+        470,
+        330
+      ]
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "hover": [
+        1000,
+        560
+      ]
+    },
+    {
+      "wait": 1300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: article lists are grids of identical cards. This one gives every article a different cover, hung in the rain from clips, and a filter that physically takes covers down."
+  },
+  "views": {
+    "standout": "Covers are real text and real links, each laid out by measuring its own title, and the filter hangs and drops them one after another.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Read before it stops raining.",
+    "text": "The stand is open late and the news is mostly small. Take one with you.",
+    "action": "Browse the stand"
+  }
+}

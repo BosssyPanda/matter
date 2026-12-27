@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.8,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "The most used control of every app, solid: it opens in the browser's top layer, so nothing cuts it off, and it works fully without a mouse.",
+ "open": [],
+ "day": "2026-12-27"
+}

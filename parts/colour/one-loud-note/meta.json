@@ -1,0 +1,148 @@
+{
+  "slug": "one-loud-note",
+  "name": "One loud note",
+  "library": "colour",
+  "std": "One accent",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A grey concrete wall with exactly one loud colour: a heavy lacquered tile that slides to whatever matters right now.",
+  "why": "How much of a loud colour is enough? Here you can try it: from a sliver to the whole wall, with the share of the page in percent and one word for how it feels.",
+  "meantToBe": [
+    "The wall is cast concrete with pores, panel joints and tie holes, and the words are cast into it, 8 to 12 pixels deep, with real shadows",
+    "There is never more than one loud area, and it is a thick lacquered tile: edges, a mirrored window, a soft shadow away from the sun",
+    "Where the tile lies the words change: quiet on the wall, loud on the tile",
+    "The tile travels like something heavy: it gathers speed, brakes late, lands with a small squash and a little concrete dust falls",
+    "A shaft of sun crosses wall and tile and jumps a little at the tile's edge"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#c4cbcc",
+    "ink": "#15191a"
+  },
+  "settle": 1700,
+  "demoMs": 3000,
+  "fonts": [
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "loud",
+      "label": "The loud colour",
+      "type": "color",
+      "default": "#ff3b1d"
+    },
+    {
+      "key": "amount",
+      "label": "How much of the page is loud",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 36,
+      "target": "js"
+    },
+    {
+      "key": "light",
+      "label": "How light the wall is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 80,
+      "target": "js"
+    },
+    {
+      "key": "lines",
+      "label": "Words on the wall: one | two | three",
+      "type": "text",
+      "default": "hush | quiet | calm | still | soft",
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Words on the tile (empty: the same)",
+      "type": "text",
+      "default": "HEY! | LOUD! | NOW! | LOOK! | MOVE!",
+      "target": "js"
+    },
+    {
+      "key": "sun",
+      "label": "Sunlight",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "target": "js"
+    },
+    {
+      "key": "deep",
+      "label": "How deep the words are cast",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 200
+    },
+    {
+      "hover": ".mt-one-loud-note__lines li:nth-child(4) button"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-one-loud-note__lines li:nth-child(4) button"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "worn": null,
+  "preview": {
+    "interactive": true,
+    "title": "Shout once.",
+    "text": "One colour, one place. It goes to whatever matters right now.",
+    "action": "Move the colour"
+  },
+  "slot": false,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {loud} calc(.18 + {light} * .0072) .010 calc(h + 180))",
+      "--mt-surface": "oklch(from {loud} calc(.13 + {light} * .0070) .012 calc(h + 180))",
+      "--mt-accent": "{loud}",
+      "--mt-on-accent": "oklch(from {loud} clamp(.17, (.60 - l) * 100000, .98) calc(c * .16) h)",
+      "--mt-ink": "oklch(from var(--mt-bg) clamp(.20, (.58 - l) * 100000, .95) .012 h)",
+      "--mt-ink-2": "oklch(from var(--mt-bg) clamp(.32, (.58 - l) * 100000, .86) .012 h)",
+      "--mt-line": "oklch(from var(--mt-bg) calc(l - .16) .012 h)",
+      "--mt-focus": "oklch(from var(--mt-bg) clamp(.20, (.58 - l) * 100000, .95) .012 h)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Grey that leans to the opposite of the accent, and the accent only once. It cannot be missed and it never tires.",
+    "feeling": "A quiet gallery with one thing in it that you walk straight up to.",
+    "fits": "Architects, studios, museums, tools, any page with one button that matters."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Accent colours elsewhere are a swatch; nobody lets you feel how much is too much."
+  },
+  "views": {
+    "standout": "Point at another line, then press it: the tile grows over the whole wall.",
+    "pattern": null
+  }
+}

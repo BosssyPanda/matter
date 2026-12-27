@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "The plan is changed where it is read. Every move snaps to a quarter of an hour, and entries at the same time share the width.",
+ "open": [],
+ "day": "2026-12-27"
+}

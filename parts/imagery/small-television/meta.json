@@ -1,0 +1,56 @@
+{
+  "slug": "small-television",
+  "name": "Small television",
+  "library": "imagery",
+  "std": "Video",
+  "continuous": true,
+  "links": ["interaction", "effects"],
+  "line": "A video player built as a small orange television. Turn the knob: a dot, a line, then the picture, and the tube lights its own room.",
+  "why": "Players are a flat bar under a rectangle. Here the film is the light source of a rendered object: it bulges in the glass, glows on the handle and the wood in the colour of the film, and switches on and off the way tubes did.",
+  "meantToBe": [
+    "A glossy orange portable television from the seventies, seen from the front and a little above: grey-green bulging tube in a thick black rubber mask, chrome handle and trim, a big knob with a white line, two small ones, a slotted loudspeaker",
+    "The film is on and its light falls on the mask's inner edge, the handle, the wood in front and softly on the wall, in the mean colour of the film",
+    "The big knob turns by press, arrow keys or drag; off collapses the picture to a line, a dot and out within a second, on opens dot, line and picture with one short vertical roll",
+    "Play, time bar, time, sound (off at the start) and full screen are named keys under the screen, reachable with Tab; a video from another site that cannot be read still plays inside the mask",
+    "Scan lines and phosphor dots show only when the glass is large enough to carry them; with the tube strength at 0 the film is untouched"
+  ],
+  "fit": "fill",
+  "size": { "w": 9, "h": 7 },
+  "stage": { "bg": "#1a120e", "ink": "#f2e8d8" },
+  "settle": 1800,
+  "demoMs": 4200,
+  "fonts": ["Reddit Sans Condensed"],
+  "deps": {},
+  "controls": [
+    { "key": "video", "label": "Film: address of a video (empty shows the picture instead)", "type": "text", "default": "/assets/parts/small-television/film.webm", "target": "js" },
+    { "key": "image", "label": "Cover picture", "type": "image", "default": { "src": "/assets/pictures/enamel-pots.webp", "alt": "Three enamel pots, green, red and yellow, on deep blue cloth." }, "target": "image" },
+    { "key": "plastic", "label": "Colour of the plastic", "type": "color", "default": "#EB5B17" },
+    { "key": "room", "label": "Brightness of the room", "type": "range", "min": 0, "max": 130, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "tube", "label": "Strength of the tube look (0 is the untouched film)", "type": "range", "min": 0, "max": 100, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "start", "label": "Starts by itself", "type": "select", "options": ["On", "Off"], "default": "On", "target": "js" },
+    { "key": "loop", "label": "Loop the film", "type": "toggle", "default": true, "target": "js", "acts": "motion" }
+  ],
+  "demo": [
+    { "click": ".mt-small-television__knob" },
+    { "wait": 1500 },
+    { "click": ".mt-small-television__knob" },
+    { "wait": 1700 }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": { "video": "" },
+  "preview": {
+    "interactive": true,
+    "title": "Tonight on the small set.",
+    "text": "Turn the knob and wait for the picture. It always arrives.",
+    "action": "Watch now"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: video players are a flat bar under a rectangle. This one is a lit object with a bulging tube, a real switch-on and switch-off, and light that spills on its own room in the colour of the film."
+  },
+  "views": {
+    "standout": "Turn the knob off: the picture folds into a line, a dot, and the glow leaves the handle and the wood with it.",
+    "pattern": null
+  }
+}

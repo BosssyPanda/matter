@@ -1,0 +1,29 @@
+import { drag, parts, run, tell } from 'keys';
+
+const two = (n) => String(n).padStart(2, '0');
+export function mount(root, options = {}) {
+  let o = { value: '14:30', step: 5, twelve: false, ...options }, h = 14, m = 30, typed = '', timer = 0; const boxes = [...root.querySelectorAll('.mt-time-picker__drum')], half = root.querySelector('.mt-time-picker__half'), [am, pm] = half.children, off = new AbortController(), on = { signal: off.signal }, step = () => Math.max(1, Number(o.step) || 1);
+  /** A drum: `pos` is where it stands, counted in numbers. It shows the number in front and two on each side. */
+  function drum(box, i) {
+    const strip = parts('div', { class: 'mt-time-picker__strip', 'aria-hidden': 'true' }), nums = Array.from({ length: 5 }, () => parts('span', { class: 'mt-time-picker__number' })); strip.append(...nums); box.replaceChildren(strip); let pos = 0, stop = () => {}, from = 0, speed = 0, last = 0, wheel = 0;
+    const count = () => (i ? Math.ceil(60 / step()) : o.twelve ? 12 : 24), text = (n) => { const c = count(), v = ((n % c) + c) % c; return two(i ? v * step() : o.twelve ? v || 12 : v); };
+    const draw = () => { const near = Math.round(pos), high = nums[0].offsetHeight || 74; nums.forEach((el, k) => { const n = near + k - 2, d = n - pos, t = text(n); if (el.textContent !== t) el.textContent = t; const a = Math.min(1, Math.abs(d) / 1.7); el.style.transform = `translateY(${(Math.sin(Math.min(1.3, Math.abs(d) * .62)) * Math.sign(d) * high * 1.28).toFixed(2)}px) scale(${(1 - .42 * a).toFixed(3)})`; el.style.opacity = Math.max(0, 1 - .1 * Math.abs(d) - .5 * Math.max(0, Math.abs(d) - .2) ** 1.6).toFixed(3); }); };
+    const go = (to, ms = 260) => { stop(); const was = pos; stop = run(ms, (t) => { pos = was + (to - was) * t; draw(); }, () => { const c = count(); pos = ((to % c) + c) % c; draw(); }); set(i, to); };
+    drag(box, { signal: off.signal, start(e) { stop(); from = pos; speed = 0; last = e.timeStamp; box.focus({ preventScroll: true }); e.preventDefault(); }, move(_x, dy, e) { const now = from - dy / (nums[0].offsetHeight * .8), dt = Math.max(1, e.timeStamp - last); speed = speed * .6 + (now - pos) / dt * .4; pos = now; last = e.timeStamp; draw(); }, end(e) { const moved = Math.abs(pos - from) > .08; if (moved) { go(Math.round(pos + (e.timeStamp - last < 60 ? speed * 180 : 0)), 380); return; } const b = box.getBoundingClientRect(), d = (e.clientY - b.top) / b.height; go(Math.round(pos) + (d < .32 ? -1 : d > .68 ? 1 : 0)); } });
+    box.addEventListener('wheel', (e) => { e.preventDefault(); wheel += e.deltaY; if (Math.abs(wheel) < 30) return; const n = Math.sign(wheel); wheel = 0; go(Math.round(pos) + n, 140); }, { ...on, passive: false });
+    return { draw, go, get at() { return Math.round(pos); }, put(n) { stop(); pos = n; draw(); }, count, stop: () => stop() };
+  }
+  const drums = boxes.map(drum), late = () => h >= 12;
+  function show() { boxes[0].setAttribute('aria-valuemin', o.twelve ? 1 : 0); boxes[0].setAttribute('aria-valuemax', o.twelve ? 12 : 23); boxes[0].setAttribute('aria-valuenow', o.twelve ? h % 12 || 12 : h); boxes[0].setAttribute('aria-valuetext', `${o.twelve ? `${h % 12 || 12} ${late() ? 'pm' : 'am'}` : h}`); boxes[1].setAttribute('aria-valuemin', 0); boxes[1].setAttribute('aria-valuemax', 59); boxes[1].setAttribute('aria-valuenow', m); boxes[1].setAttribute('aria-valuetext', two(m)); half.hidden = !o.twelve; am.setAttribute('aria-pressed', String(!late())); pm.setAttribute('aria-pressed', String(late())); }
+  const told = () => { show(); const v = `${two(h)}:${two(m)}`; if (v !== o.value) { o.value = v; tell(root, v, { value: v }); } };
+  function set(i, n) { const c = drums[i].count(), v = ((n % c) + c) % c; if (i) m = v * step(); else h = o.twelve ? v + (late() ? 12 : 0) : v; told(); }
+  const put = () => { drums[0].put(o.twelve ? h % 12 : h); drums[1].put(Math.round(m / step())); show(); };
+  boxes.forEach((box, i) => box.addEventListener('keydown', (e) => {
+    const at = drums[i].at, to = { ArrowUp: at - 1, ArrowDown: at + 1, PageUp: at - (i ? Math.round(15 / step()) || 1 : 3), PageDown: at + (i ? Math.round(15 / step()) || 1 : 3), Home: 0, End: drums[i].count() - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); drums[i].go(to, 160); return; }
+    if (e.key === 'ArrowRight' && !i) { e.preventDefault(); boxes[1].focus(); return; } if (e.key === 'ArrowLeft' && i) { e.preventDefault(); boxes[0].focus(); return; } if (o.twelve && /^[ap]$/i.test(e.key)) { (e.key.toLowerCase() === 'a' ? am : pm).click(); return; } if (!/^\d$/.test(e.key) || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); clearTimeout(timer); typed += e.key; const v = Number(typed), done = typed.length === 2 || v > (i ? 5 : o.twelve ? 1 : 2), top = i ? 59 : o.twelve ? 12 : 23; if (v <= top) { if (i) drums[1].go(Math.round(v / step())); else drums[0].go(o.twelve ? v % 12 : v); } if (done) { typed = ''; if (!i) boxes[1].focus(); } else timer = setTimeout(() => { typed = ''; }, 1200);
+  }, on));
+  am.addEventListener('click', () => { h %= 12; told(); }, on); pm.addEventListener('click', () => { h = h % 12 + 12; told(); }, on);
+  function start() { const t = /^(\d{1,2}):?(\d{2})\s*(am|pm)?$/i.exec(String(o.value).trim()); h = m = 0; if (t) { h = +t[1] % 24; m = +t[2] % 60; if (/pm/i.test(t[3] ?? '') && h < 12) h += 12; if (/am/i.test(t[3] ?? '') && h === 12) h = 0; } m = Math.min(Math.round(m / step()) * step(), (Math.ceil(60 / step()) - 1) * step()); put(); } start(); const eye = new ResizeObserver(() => drums.forEach((d) => d.draw())); eye.observe(root);
+  return { update(next) { o = { ...o, ...next }; start(); }, destroy() { clearTimeout(timer); eye.disconnect(); drums.forEach((d) => d.stop()); off.abort(); boxes.forEach((b) => b.replaceChildren()); half.hidden = true; } };
+}

@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.4,
+ "comparedWith": [
+  "Stripe Press",
+  "Why Zero",
+  "Lusion",
+  "Rauno Freiberg, Craft",
+  "Bruno Simon"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A hover list where the picture has weight: a braided rope in your hand, a steel hook, a heavy board that lags, overshoots and drops when you point at the next name.",
+ "open": [
+  "Rope colour changes only the rope and one rule",
+  "In low boxes the rope is cut short so that the picture stays whole"
+ ],
+ "day": "2026-12-27"
+}

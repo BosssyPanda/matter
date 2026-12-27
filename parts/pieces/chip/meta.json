@@ -1,0 +1,81 @@
+{
+  "slug": "chip",
+  "name": "Chip",
+  "library": "pieces",
+  "std": "Chip",
+  "links": [],
+  "line": "A small tag like the label on a bunch of keys. A press on its cross takes it off, one word puts it back.",
+  "why": "People see at a glance what is set, and take away one thing without opening anything.",
+  "meantToBe": [
+    "The focus goes on to the next tag, never to nowhere",
+    "What was taken off can be put back",
+    "Every cross says what it takes off"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "chips",
+      "label": "Tags, separated by commas",
+      "type": "text",
+      "default": "Vase, Celadon, Kiln two, Ready on Tuesday",
+      "target": "js"
+    },
+    {
+      "key": "tone",
+      "label": "Colour",
+      "type": "select",
+      "options": [
+        "Ivory",
+        "Yellow",
+        "Grey"
+      ],
+      "default": "Ivory",
+      "target": "js"
+    },
+    {
+      "key": "off",
+      "label": "Can be taken off",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "hole",
+      "label": "With a hole",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-chip__off"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 28,
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The plastic labels on a key board. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

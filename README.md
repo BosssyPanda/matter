@@ -16,6 +16,7 @@ Then go to http://localhost:4401. While you change things, use `npm run dev` (ht
 | `/parts` | All parts at once. `/parts/<kind>` is one kind, `/parts/<part>` one part, `/parts/<part>/open` its settings, `/parts/<part>/code` its code. |
 | `/mix` | The fitting room. A website in the middle; tap a part and the website wears it. "Take the code" gives you the finished page. |
 | `/websites` | Finished websites made of these parts. "Pair it" makes one out of two. Also 21 award winners we studied (links only). |
+| `/everyone` | Parts anybody has added, without an account. `/everyone/add` adds one. Nobody looks through them first: `docs/EVERYONE.md`. |
 | `/connect` | The address an AI tool plugs into, and what to say to it. |
 
 How the site is built and what every screen has to keep: `docs/SITE.md`.
@@ -28,7 +29,7 @@ How the site is built and what every screen has to keep: `docs/SITE.md`.
 
 ## Add a part
 
-Read `docs/PART-CONTRACT.md` and `docs/QUALITY-BAR.md`. Then:
+The quick way needs nothing but a browser: `/everyone/add`. The way into the library itself, where every part is checked, goes through this repository (`CONTRIBUTING.md`). Read `docs/PART-CONTRACT.md` and `docs/QUALITY-BAR.md`. Then:
 
 ```bash
 node scripts/check.mjs <kind>/<name>
@@ -45,6 +46,7 @@ It opens the part at every size and with every setting at its end, and writes pi
 | `content/` | Finished websites, winners, page plans, hints, the twelve kinds. |
 | `app/` | The site itself (Next.js); the lake is in `app/lake/`. |
 | `public/parts/`, `public/wear.js`, `generated/` | Written by `npm run registry`; never edit by hand. |
+| `public/everyone/`, `store/` | The page with the parts from everyone, and the rules of its store. |
 | `studio/` | The Blender scenes behind the pictures and materials. |
 
 ## Prove that it works
@@ -65,7 +67,11 @@ Sample websites, names, prices and boards in the parts are samples and say so. M
 
 ## Publishing
 
-Vercel builds the site from the `main` branch of the private repository on GitHub: every push to `main` goes live. So push only finished, tested work, and only after the founder's yes. The build stops when a part is broken, and the old version stays online.
+Vercel builds the site from the `main` branch of the repository on GitHub: every push to `main` goes live. So push only finished, tested work, and only after the founder's yes. The build stops when a part is broken, and the old version stays online.
 
 - `MATTER_URL` in the Vercel project holds the public address. The connector answers only to that address (more in `mcp/README.md`).
-- The site asks search engines to stay away (`X-Robots-Tag` in `next.config.ts`) until the founder says otherwise.
+- Search engines may find the whole site.
+
+## Licence
+
+MIT, see `LICENSE`: use the parts for anything, also in paid work. The typefaces in `public/fonts/` have their own licence, the SIL Open Font License 1.1. What people add at `/everyone` is given under MIT by whoever added it.

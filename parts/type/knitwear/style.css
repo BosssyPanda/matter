@@ -1,0 +1,93 @@
+.mt-knitwear {
+  --c-cloth: var(--mt-surface, var(--cloth, #1F3463));
+  --c-letters: var(--mt-ink, var(--letters, #E0A21B));
+  --c-band: var(--mt-accent, var(--band, #C8321F));
+  --focus: var(--mt-focus, var(--c-letters));
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c-cloth);
+  color: var(--c-letters);
+  font-family: var(--mt-display, "Tilt Warp"), sans-serif;
+  font-weight: var(--mt-display-weight, 400);
+  container-type: size;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-knitwear__cloth {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* The word stays real text for readers, the search and the clipboard; the wool is what people see. */
+.mt-knitwear__words {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 100px;
+  font-weight: inherit;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.mt-knitwear__key {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: none;
+  pointer-events: none;
+}
+.mt-knitwear:has(.mt-knitwear__key:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 2;
+  border: 3px solid var(--focus);
+  outline: 2px solid color-mix(in oklab, var(--c-cloth) 70%, black);
+  outline-offset: 2px;
+  pointer-events: none;
+}
+/* Without WebGL2 the word stands on plain cloth with the red band above a darker hem. */
+.mt-knitwear[data-flat] {
+  background:
+    linear-gradient(var(--c-band), var(--c-band)) 0 78% / 100% 3.5% no-repeat,
+    linear-gradient(var(--c-band), var(--c-band)) 0 85% / 100% 3.5% no-repeat,
+    linear-gradient(color-mix(in oklab, var(--c-cloth) 78%, black), color-mix(in oklab, var(--c-cloth) 78%, black)) 0 100% / 100% 12% no-repeat,
+    var(--c-cloth);
+}
+.mt-knitwear[data-flat] .mt-knitwear__cloth { display: none; }
+.mt-knitwear[data-flat] .mt-knitwear__words {
+  position: absolute;
+  inset: 0 0 24% 0;
+  width: auto;
+  height: auto;
+  display: grid;
+  place-items: center;
+  clip-path: none;
+  white-space: normal;
+  text-align: center;
+  padding: 6cqmin;
+  font-size: clamp(28px, 18cqmin, 200px);
+  letter-spacing: .04em;
+  color: var(--c-letters);
+}

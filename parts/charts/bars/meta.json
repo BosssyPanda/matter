@@ -1,0 +1,95 @@
+{
+  "slug": "bars",
+  "name": "Bars",
+  "library": "charts",
+  "std": "Bars",
+  "links": [],
+  "line": "Amounts side by side: enamel bars in their own slots, like the level lamps of a mixing desk. One of them may be the yellow one.",
+  "why": "Lengths next to each other are what the eye compares best.",
+  "meantToBe": [
+    "The slot shows how much room is left",
+    "One bar is picked out, the rest stays calm",
+    "They stand, lie or pile up"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Orders this week",
+      "target": "text"
+    },
+    {
+      "key": "values",
+      "label": "Names; line: values; …",
+      "type": "text",
+      "default": "Mon, Tue, Wed, Thu, Fri, Sat, Sun; Orders: 14, 11, 17, 9, 22, 31, 12",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "They",
+      "type": "select",
+      "options": [
+        "Stand",
+        "Lie",
+        "Pile up"
+      ],
+      "default": "Stand",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "The yellow one",
+      "type": "text",
+      "default": "Sat",
+      "target": "js"
+    },
+    {
+      "key": "numbers",
+      "label": "Numbers on them",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-bars__view"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 23,
+    "room": "28px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The faders of a mixing desk. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

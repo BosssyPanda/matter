@@ -1,0 +1,222 @@
+.mt-map-unfold {
+  --i1: var(--ink1, #1F3FA8);
+  --i2: var(--ink2, #E2452B);
+  --n1: oklch(from var(--i1) min(l, .5) c h); --n2: oklch(from var(--i2) min(l, .6) c h); /* names stay dark enough to read when an ink is pale */
+  --paper: #F4F1E6;
+  --plate: #17122a;
+  --fade: clamp(60px, 14cqh, 120px);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  perspective: 1500px;
+  perspective-origin: 50% var(--cy, 50%);
+  font-family: "Saira", sans-serif;
+  color: var(--plate);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-map-unfold__table {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / .04) calc(var(--fade) * .14), rgb(0 0 0 / .15) calc(var(--fade) * .3), rgb(0 0 0 / .36) calc(var(--fade) * .48), rgb(0 0 0 / .64) calc(var(--fade) * .66), rgb(0 0 0 / .87) calc(var(--fade) * .84), #000 var(--fade), #000 calc(100% - var(--fade)), rgb(0 0 0 / .87) calc(100% - var(--fade) * .84), rgb(0 0 0 / .64) calc(100% - var(--fade) * .66), rgb(0 0 0 / .36) calc(100% - var(--fade) * .48), rgb(0 0 0 / .15) calc(100% - var(--fade) * .3), rgb(0 0 0 / .04) calc(100% - var(--fade) * .14), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / .04) calc(var(--fade) * .14), rgb(0 0 0 / .15) calc(var(--fade) * .3), rgb(0 0 0 / .36) calc(var(--fade) * .48), rgb(0 0 0 / .64) calc(var(--fade) * .66), rgb(0 0 0 / .87) calc(var(--fade) * .84), #000 var(--fade), #000 calc(100% - var(--fade)), rgb(0 0 0 / .87) calc(100% - var(--fade) * .84), rgb(0 0 0 / .64) calc(100% - var(--fade) * .66), rgb(0 0 0 / .36) calc(100% - var(--fade) * .48), rgb(0 0 0 / .15) calc(100% - var(--fade) * .3), rgb(0 0 0 / .04) calc(100% - var(--fade) * .14), transparent 100%);
+}
+.mt-map-unfold__table[hidden] { display: none; }
+.mt-map-unfold__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The sheet stands in a stage whose origin is the middle of the sheet; every panel is a plane in it. */
+.mt-map-unfold__stage {
+  position: absolute;
+  left: var(--cx, 50%);
+  top: var(--cy, 50%);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+.mt-map-unfold__live {
+  position: absolute;
+  left: calc(var(--sw, 0px) / -2);
+  top: calc(var(--sh, 0px) / -2);
+  width: var(--sw, 0px);
+  height: var(--sh, 0px);
+  display: grid;
+  background: var(--paper);
+  clip-path: var(--notch, none);
+  -webkit-clip-path: var(--notch, none);
+}
+.mt-map-unfold__live > * { min-width: 0; min-height: 0; }
+.mt-map-unfold__own { display: block; width: 100%; height: 100%; isolation: isolate; }
+.mt-map-unfold[data-state="moving"] .mt-map-unfold__live,
+.mt-map-unfold[data-state="folded"] .mt-map-unfold__live { visibility: hidden; pointer-events: none; }
+
+.mt-map-unfold__pn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--pw, 0px);
+  height: var(--ph, 0px);
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  pointer-events: none;
+}
+.mt-map-unfold[data-state="moving"] .mt-map-unfold__pn,
+.mt-map-unfold[data-state="moving"] .mt-map-unfold__sh { will-change: transform; }
+.mt-map-unfold__ff,
+.mt-map-unfold__bf {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.mt-map-unfold__bf { transform: rotateY(180deg); background: var(--i1); }
+.mt-map-unfold__bf[data-flip] { transform: rotateX(180deg); }
+.mt-map-unfold__bf svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.mt-map-unfold__cp {
+  position: absolute;
+  left: calc(var(--i, 0) * var(--pw, 0px) * -1);
+  top: calc(var(--j, 0) * var(--ph, 0px) * -1);
+  width: var(--sw, 0px);
+  height: var(--sh, 0px);
+  display: grid;
+  background: var(--paper);
+}
+.mt-map-unfold__cp > * { min-width: 0; min-height: 0; }
+.mt-map-unfold[data-state="open"] .mt-map-unfold__cp { background: none; opacity: .004; }
+.mt-map-unfold__gr,
+.mt-map-unfold__cx,
+.mt-map-unfold__wr,
+.mt-map-unfold__dk,
+.mt-map-unfold__lt { position: absolute; inset: 0; display: block; pointer-events: none; }
+.mt-map-unfold__gr { background: var(--grain, none) 0 0 / 192px 192px; opacity: .85; }
+.mt-map-unfold__dk { background: rgb(20 12 38); opacity: 0; }
+.mt-map-unfold__lt { background: rgb(255 251 238); opacity: 0; }
+
+/* Creases that stay: a valley is dark and narrow, a ridge catches the lamp. Strength follows the control. */
+.mt-map-unfold__cx {
+  --v1: linear-gradient(to right, rgb(18 10 34 / .34) 0, rgb(18 10 34 / .13) 5px, rgb(18 10 34 / .04) 15px, transparent 30px), linear-gradient(to right, rgb(18 10 34 / .62) 0 1px, rgb(255 252 240 / .55) 1px 2px, transparent 2px);
+  --v2: linear-gradient(to left, rgb(18 10 34 / .24) 0, rgb(18 10 34 / .09) 5px, rgb(18 10 34 / .03) 15px, transparent 30px);
+  --r1: linear-gradient(to right, rgb(255 252 240 / .34) 0, rgb(255 252 240 / .12) 6px, transparent 22px), linear-gradient(to right, rgb(255 254 248 / .95) 0 1px, rgb(18 10 34 / .22) 1px 2px, transparent 2px);
+  --r2: linear-gradient(to left, rgb(255 252 240 / .28) 0, rgb(255 252 240 / .10) 6px, transparent 20px);
+  --l: none; --r: none; --t: none; --b: none;
+  background-image: var(--l), var(--r), var(--t), var(--b);
+  opacity: calc(var(--folds, 60) / 100);
+}
+.mt-map-unfold__cx[data-l="v"] { --l: var(--v1); }
+.mt-map-unfold__cx[data-l="r"] { --l: var(--r1); }
+.mt-map-unfold__cx[data-r="v"] { --r: var(--v2); }
+.mt-map-unfold__cx[data-r="r"] { --r: var(--r2); }
+.mt-map-unfold__cx[data-t="v"] { --t: linear-gradient(to bottom, rgb(18 10 34 / .34) 0, rgb(18 10 34 / .13) 5px, rgb(18 10 34 / .04) 15px, transparent 30px), linear-gradient(to bottom, rgb(18 10 34 / .62) 0 1px, rgb(255 252 240 / .55) 1px 2px, transparent 2px); }
+.mt-map-unfold__cx[data-t="r"] { --t: linear-gradient(to bottom, rgb(255 252 240 / .34) 0, rgb(255 252 240 / .12) 6px, transparent 22px), linear-gradient(to bottom, rgb(255 254 248 / .95) 0 1px, rgb(18 10 34 / .22) 1px 2px, transparent 2px); }
+.mt-map-unfold__cx[data-b="v"] { --b: linear-gradient(to top, rgb(18 10 34 / .24) 0, rgb(18 10 34 / .09) 5px, rgb(18 10 34 / .03) 15px, transparent 30px); }
+.mt-map-unfold__cx[data-b="r"] { --b: linear-gradient(to top, rgb(255 252 240 / .28) 0, rgb(255 252 240 / .10) 6px, transparent 20px); }
+.mt-map-unfold__wr {
+  --tl: none; --tr: none; --bl: none; --br: none;
+  background-image: var(--tl), var(--tr), var(--bl), var(--br);
+  opacity: calc(var(--folds, 60) / 100);
+}
+.mt-map-unfold__wr[data-tl] { --tl: radial-gradient(circle at 0 0, rgb(255 252 240 / .88) 0, rgb(255 252 240 / .62) 3px, rgb(255 252 240 / .24) 7px, transparent 12px); }
+.mt-map-unfold__wr[data-tr] { --tr: radial-gradient(circle at 100% 0, rgb(255 252 240 / .88) 0, rgb(255 252 240 / .62) 3px, rgb(255 252 240 / .24) 7px, transparent 12px); }
+.mt-map-unfold__wr[data-bl] { --bl: radial-gradient(circle at 0 100%, rgb(255 252 240 / .88) 0, rgb(255 252 240 / .62) 3px, rgb(255 252 240 / .24) 7px, transparent 12px); }
+.mt-map-unfold__wr[data-br] { --br: radial-gradient(circle at 100% 100%, rgb(255 252 240 / .88) 0, rgb(255 252 240 / .62) 3px, rgb(255 252 240 / .24) 7px, transparent 12px); }
+
+/* The shadow on the table: prepared once, only transform and opacity move. */
+.mt-map-unfold__sh {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  transform-origin: 0 0;
+  background: 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+.mt-map-unfold__sh[data-k="t"] { background-image: var(--sht, none); }
+.mt-map-unfold__sh[data-k="s"] { background-image: var(--shs, none); }
+.mt-map-unfold__sh[data-k="f"] { background-image: var(--shf, none); }
+
+/* The lifted corner. */
+.mt-map-unfold__fl {
+  position: absolute;
+  display: block;
+  clip-path: polygon(calc(100% - 1.2px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 1.2px));
+  -webkit-clip-path: polygon(calc(100% - 1.2px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 1.2px));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+.mt-map-unfold__flc { position: absolute; display: grid; background: var(--paper); }
+.mt-map-unfold__flc > * { min-width: 0; min-height: 0; }
+.mt-map-unfold__fs { position: absolute; inset: 0; display: block; background: linear-gradient(135deg, rgb(255 252 240 / .5), rgb(255 252 240 / .12) 55%, rgb(20 12 38 / .1)); }
+
+/* The ink classes of the drawn plan. */
+.mt-map-unfold .f1 { fill: var(--i1); }
+.mt-map-unfold .s1 { fill: none; stroke: var(--i1); stroke-linecap: round; stroke-linejoin: round; }
+.mt-map-unfold .f2 { fill: var(--i2); }
+.mt-map-unfold .s2 { fill: none; stroke: var(--i2); stroke-linecap: round; stroke-linejoin: round; }
+.mt-map-unfold .fp { fill: var(--paper); }
+.mt-map-unfold .sp { fill: none; stroke: var(--paper); stroke-linecap: round; stroke-linejoin: round; }
+.mt-map-unfold .mu { mix-blend-mode: multiply; }
+.mt-map-unfold .tp { fill: var(--n1); font-family: "Saira", sans-serif; font-weight: 600; font-stretch: 84%; letter-spacing: .05em; }
+.mt-map-unfold .tw { fill: var(--n1); font-family: "Piazzolla", serif; font-style: italic; font-weight: 500; letter-spacing: .1em; }
+.mt-map-unfold .th { fill: var(--n1); font-family: "Saira", sans-serif; font-weight: 800; font-stretch: 62%; letter-spacing: .02em; }
+.mt-map-unfold .t2 { fill: var(--n2); font-family: "Saira", sans-serif; font-weight: 700; font-stretch: 84%; letter-spacing: .04em; }
+.mt-map-unfold .hl { stroke: var(--paper); stroke-width: 7; paint-order: stroke; stroke-linejoin: round; }
+.mt-map-unfold .tc { fill: var(--paper); font-family: "Saira", sans-serif; font-weight: 800; font-stretch: 62%; }
+.mt-map-unfold .tn { fill: var(--paper); font-family: "Saira", sans-serif; font-weight: 600; font-stretch: 80%; opacity: .75; }
+
+.mt-map-unfold__go {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  min-width: 40px;
+  margin: 0;
+  padding: 0 15px 0 13px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--plate);
+  font-family: "Saira", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  font-stretch: 88%;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 1px 2px rgb(0 0 0 / .45), 0 6px 10px -4px rgb(0 0 0 / .42);
+  touch-action: manipulation;
+}
+.mt-map-unfold__go svg { color: var(--i1); flex: none; transition: transform .45s cubic-bezier(.3, .6, .2, 1); }
+.mt-map-unfold[data-state="folded"] .mt-map-unfold__go svg { transform: scaleY(-1); }
+.mt-map-unfold__go:active { transform: translateY(1px); box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 1px 1px rgb(0 0 0 / .45); }
+.mt-map-unfold__go:focus-visible { outline: 2px solid var(--plate); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper), 0 1px 2px rgb(0 0 0 / .45); }
+@container (max-height: 200px) { .mt-map-unfold__go span { display: none; } .mt-map-unfold__go { padding: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .mt-map-unfold__go svg { transition: none; } }

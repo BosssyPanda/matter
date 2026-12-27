@@ -1,0 +1,42 @@
+.mt-instant-prints {
+  --ground: var(--mt-accent, var(--table, #D8371F));
+  --focus: var(--mt-focus, #ffffff);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ground);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-instant-prints[data-over] { cursor: grab; }
+.mt-instant-prints[data-grab] { cursor: grabbing; }
+.mt-instant-prints__table { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.mt-instant-prints__set, .mt-instant-prints__src { display: none; }
+
+/* The keyboard's way to drop a print: out of sight until it has focus. */
+.mt-instant-prints__drop {
+  position: absolute; left: 16px; bottom: 16px; z-index: 3; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; border: 0; clip-path: inset(50%); white-space: nowrap;
+  font: 600 15px/1 "Schibsted Grotesk", sans-serif; letter-spacing: .01em; color: #1d1a17; background: #f1ecde; cursor: pointer;
+}
+.mt-instant-prints__drop:focus-visible {
+  width: auto; height: auto; padding: 13px 18px; clip-path: none; outline: none; border-radius: 2px;
+  box-shadow: 0 0 0 3px #1d1a17, 0 0 0 6px var(--focus);
+}
+.mt-instant-prints__live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Without WebGL: four prints lying on the table, flat. */
+.mt-instant-prints__flat { display: none; }
+.mt-instant-prints.is-flat .mt-instant-prints__table { display: none; }
+.mt-instant-prints.is-flat .mt-instant-prints__flat { position: absolute; inset: 0; display: block; margin: 0; padding: 0; list-style: none; }
+.mt-instant-prints__flat li {
+  position: absolute; left: var(--x); top: var(--y); width: 26%; max-width: 300px; aspect-ratio: 88 / 107; box-sizing: border-box; padding: 6.4% 6.4% 0; background: #f1ecde;
+  transform: rotate(var(--r)); box-shadow: 0 1px 1px rgb(40 8 4 / .4), 3px 7px 14px rgb(40 8 4 / .38);
+}
+.mt-instant-prints__flat img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }

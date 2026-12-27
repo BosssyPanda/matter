@@ -1,0 +1,22 @@
+.mt-voice-input { @keys part, panel; width: min(calc(620 * var(--u)), 100%); padding: calc(16 * var(--u)); border-radius: calc(30 * var(--u)); }
+.mt-voice-input__top { display: flex; align-items: center; gap: calc(18 * var(--u)); }
+.mt-voice-input__display { @keys window; position: relative; flex: 1; min-width: 0; height: calc(104 * var(--u)); overflow: hidden; }
+.mt-voice-input:not([data-wide]) .mt-voice-input__display { height: calc(56 * var(--u)); }
+.mt-voice-input:not([data-wide]) .mt-voice-input__wave { opacity: 0; }
+.mt-voice-input__wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-voice-input__state { position: absolute; left: calc(18 * var(--u)); bottom: calc(13 * var(--u)); display: flex; align-items: center; gap: calc(9 * var(--u)); max-width: 76%; color: var(--k-soft, #a3a4a9); font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1.2; }
+.mt-voice-input__state i { @keys lamp; --lamp: #4a4b4f; }
+.mt-voice-input[data-is="listening"] .mt-voice-input__state i { --lamp: #e5452c; }
+.mt-voice-input[data-is="writing"] .mt-voice-input__state i { --lamp: var(--mark); }
+.mt-voice-input[data-is="written"] .mt-voice-input__state i { --lamp: var(--good); }
+.mt-voice-input__time { position: absolute; right: calc(18 * var(--u)); bottom: calc(13 * var(--u)); color: var(--ink); font-size: calc(16 * var(--u)); font-weight: 700; line-height: 1.2; }
+.mt-voice-input__key { @keys key, strong, round; flex: none; width: calc(84 * var(--u)); height: calc(84 * var(--u)); }
+.mt-voice-input__key svg { @keys icon; width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.mt-voice-input[data-is="listening"] .mt-voice-input__key, .mt-voice-input:is([data-is="written"], [data-is="refused"]) .mt-voice-input__key { --face: var(--key); --on: var(--key-ink); }
+.mt-voice-input__words { margin: 0; padding: calc(17 * var(--u)) calc(9 * var(--u)) calc(5 * var(--u)); font-size: calc(20 * var(--u)); font-weight: 600; line-height: 1.42; overflow-wrap: anywhere; }
+.mt-voice-input__words:empty { display: none; }
+.mt-voice-input__words span { color: var(--soft); }
+.mt-voice-input__after { display: none; flex-wrap: wrap; gap: calc(11 * var(--u)); padding: calc(11 * var(--u)) calc(6 * var(--u)) calc(4 * var(--u)); }
+.mt-voice-input[data-is="written"] .mt-voice-input__after { display: flex; }
+.mt-voice-input__use { @keys key, strong, small; }
+.mt-voice-input__drop { @keys key, quiet, small; }

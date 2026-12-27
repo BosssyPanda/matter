@@ -1,0 +1,98 @@
+{
+  "slug": "diagram",
+  "name": "Diagram",
+  "library": "charts",
+  "std": "Diagram",
+  "links": [],
+  "line": "Boxes joined by cables, written as one line of text. Move a box and its cables follow, as on a switchboard.",
+  "why": "How things hang together is understood by moving them, not by reading about them.",
+  "meantToBe": [
+    "Written as text: \"Throw > Dry > Fire\", it finds its own places",
+    "Boxes snap to a fine grid, with the arrow keys as well",
+    "One key puts everything back in order"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "Way: a > b > c; b > d (words on the cable)",
+      "type": "text",
+      "default": "Throw > Dry > First firing > Glaze > Second firing > Pack; First firing > Sand (rough foot) > Glaze; Second firing > Glaze again (too thin) > Second firing",
+      "target": "js"
+    },
+    {
+      "key": "way",
+      "label": "It runs",
+      "type": "select",
+      "options": [
+        "Across",
+        "Down"
+      ],
+      "default": "Across",
+      "target": "js"
+    },
+    {
+      "key": "cable",
+      "label": "Cables",
+      "type": "select",
+      "options": [
+        "Soft",
+        "Square"
+      ],
+      "default": "Soft",
+      "target": "js"
+    },
+    {
+      "key": "yellow",
+      "label": "The yellow box",
+      "type": "text",
+      "default": "Glaze",
+      "target": "js"
+    },
+    {
+      "key": "grid",
+      "label": "Grid",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-diagram__box:nth-of-type(3)",
+        [
+          40,
+          70
+        ]
+      ],
+      "ms": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 19,
+    "room": "0"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The plug board of an old telephone office. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

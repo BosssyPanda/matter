@@ -1,0 +1,19 @@
+.mt-multi-select { @keys part; display: grid; gap: calc(9 * var(--u)); width: min(calc(470 * var(--u)), 100%); }
+@sheet field;
+@sheet options;
+.mt-multi-select .mt-multi-select__well { flex-wrap: wrap; gap: calc(9 * var(--u)); min-height: calc(62 * var(--u)); padding: calc(11 * var(--u)) calc(12 * var(--u)); border-radius: calc(17 * var(--u)); cursor: text; }
+.mt-multi-select__tags { display: contents; list-style: none; }
+.mt-multi-select__tag { display: flex; min-width: 0; max-width: 100%; }
+.mt-multi-select__key { @keys key, small; min-width: 0; min-height: calc(40 * var(--u)); padding: calc(7 * var(--u)) calc(11 * var(--u)) calc(7 * var(--u)) calc(15 * var(--u)); gap: calc(8 * var(--u)); font-size: calc(17 * var(--u)); overflow-wrap: anywhere; }
+.mt-multi-select__key svg { @keys icon; width: calc(15 * var(--u)); height: calc(15 * var(--u)); opacity: .62; stroke-width: 3; }
+.mt-multi-select .mt-multi-select__in { flex: 1 1 calc(120 * var(--u)); width: calc(120 * var(--u)); min-height: calc(40 * var(--u)); padding-left: calc(6 * var(--u)); }
+.mt-multi-select__option { justify-content: flex-start; margin-block: calc(2 * var(--u)); }
+.mt-multi-select__option[aria-selected="true"] { --ink: var(--k-ink, #ebe8df); --soft: var(--k-panel-soft, #c6c5c1); background: none; box-shadow: none; color: var(--ink); }
+.mt-multi-select__option[data-active], .mt-multi-select__option[aria-selected="true"][data-active] { background: rgb(255 255 255 / .13); }
+.mt-multi-select__option[aria-disabled="true"] { color: var(--faint); }
+.mt-multi-select__option small { margin-left: auto; padding-left: calc(20 * var(--u)); font-size: calc(16 * var(--u)); font-weight: 500; color: var(--soft); }
+.mt-multi-select__option[aria-selected="true"] mark { color: var(--mark); text-decoration: none; }
+.mt-multi-select__box { @keys key, quiet; flex: none; width: calc(28 * var(--u)); height: calc(28 * var(--u)); min-height: 0; padding: 0; border-radius: calc(8 * var(--u)); }
+.mt-multi-select__box svg { @keys icon; width: calc(18 * var(--u)); height: calc(18 * var(--u)); stroke-width: 3.4; visibility: hidden; }
+.mt-multi-select__option[aria-selected="true"] > .mt-multi-select__box { --face: var(--key); --on: var(--key-ink); translate: 0 calc(1 * var(--u)); box-shadow: var(--down); }
+.mt-multi-select__option[aria-selected="true"] > .mt-multi-select__box svg { visibility: visible; }

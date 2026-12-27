@@ -1,0 +1,147 @@
+{
+  "slug": "blind-emboss",
+  "name": "Blind emboss",
+  "library": "materials",
+  "std": "Embossed paper",
+  "links": [
+    "type",
+    "interaction"
+  ],
+  "line": "Thick paper with a giant fingerprint pushed into it, no ink. Move the light and it rises; press and it takes a new print.",
+  "why": "No ink means the light does all the talking. Hands want to touch it, and a fingerprint says so without a word.",
+  "meantToBe": [
+    "Shapes seen by light and shade alone, with soft shoulders where the paper stretched",
+    "A fingerprint with real endings and forks, never the same twice",
+    "The mark of the plate all round it",
+    "The light follows the pointer: raised turns flat and back",
+    "A press holds the paper flat and lets a new print stand up"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#061d20",
+    "ink": "#e6efe6"
+  },
+  "settle": 1900,
+  "demoMs": 1500,
+  "fonts": [
+    "BBH Bartle"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Words in the paper",
+      "type": "text",
+      "default": "Feel this",
+      "target": "text"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#14565c"
+    },
+    {
+      "key": "deep",
+      "label": "How far it stands out",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "lamp",
+      "label": "How high the lamp hangs",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 35,
+      "target": "js"
+    },
+    {
+      "key": "print",
+      "label": "Whose print it is",
+      "type": "range",
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "inked",
+      "label": "Ink on the words, for contrast",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 200
+    },
+    {
+      "drag": [
+        [
+          0.78,
+          0.45
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "ms": 60
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "worn": null,
+  "preview": {
+    "interactive": true,
+    "title": "No ink. Still legible.",
+    "text": "The paper says it with light and shade. Bring the lamp closer and it speaks up.",
+    "action": "Touch the paper",
+    "place": "around"
+  },
+  "slot": true,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {paper} calc(l * .56) calc(c * .8) h)",
+      "--mt-surface": "{paper}",
+      "--mt-surface-image": "url(/assets/parts/blind-emboss/face.webp)",
+      "--mt-surface-shadow": "inset 2px 2px 3px rgb(0 0 0 / .42), inset -2px -2px 3px rgb(255 255 255 / .22), 1px 1px 2px rgb(255 255 255 / .14), -1px -1px 2px rgb(0 0 0 / .30)",
+      "--mt-ink": "oklch(from {paper} clamp(.17, (.6 - l) * 100000, .96) .02 h)",
+      "--mt-ink-2": "oklch(from {paper} clamp(.25, (.6 - l) * 100000, .87) .03 h)",
+      "--mt-accent": "oklch(from {paper} clamp(.17, (.6 - l) * 100000, .96) .02 h)",
+      "--mt-on-accent": "oklch(from {paper} clamp(.17, (l - .5) * 100000, .96) .03 h)",
+      "--mt-line": "oklch(from {paper} calc(l + .16) c h)",
+      "--mt-focus": "oklch(from {paper} clamp(.17, (.6 - l) * 100000, .96) .02 h)"
+    },
+    "layer": false,
+    "face": true,
+    "edge": 12
+  },
+  "mix": {
+    "why": "Petrol paper, a warm lamp and cool shade: one colour, told in light.",
+    "feeling": "Quiet and expensive, like an invitation nobody else got.",
+    "fits": "Fashion, watches, architects, a bar without a sign, anything that would rather whisper."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Soft raised buttons became a cliche because their light comes from nowhere. Here it is one lamp, and it moves."
+  },
+  "views": {
+    "standout": "Move the pointer slowly across the fingerprint.",
+    "pattern": null
+  }
+}

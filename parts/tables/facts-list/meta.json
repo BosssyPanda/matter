@@ -1,0 +1,75 @@
+{
+  "slug": "facts-list",
+  "name": "Facts list",
+  "library": "tables",
+  "std": "Facts list",
+  "links": [],
+  "line": "Name on the left, value on the right. Every value can be copied with one press.",
+  "why": "For the details of one thing: an order, a person, a machine. Easy to scan down, and nobody has to select text by hand.",
+  "meantToBe": [
+    "Names are quiet, values are strong",
+    "A copy key comes up at the line that is pointed at",
+    "Values can carry a lamp"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Order 1036",
+      "target": "text"
+    },
+    {
+      "key": "facts",
+      "label": "Facts: \"Name: value\", separated by semicolons",
+      "type": "text",
+      "default": "Piece: Vase with two handles; For: Edda; State: Firing; Clay: White stoneware, 2.4 kg; Glaze: Celadon; Ready: 12 January 2027; Price: $96",
+      "target": "js"
+    },
+    {
+      "key": "lamps",
+      "label": "Lamps: word and colour, separated by commas",
+      "type": "text",
+      "default": "Firing yellow, Packed green, Late red",
+      "target": "js"
+    },
+    {
+      "key": "upright",
+      "label": "Name above the value",
+      "type": "toggle",
+      "default": false,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-facts-list__line:nth-of-type(3)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The description list of the browser. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

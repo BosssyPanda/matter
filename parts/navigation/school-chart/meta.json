@@ -1,0 +1,56 @@
+{
+  "slug": "school-chart",
+  "name": "School chart",
+  "library": "navigation",
+  "std": "Large menu",
+  "links": ["interaction", "materials"],
+  "line": "Press a word in the bar and a big school chart rolls down from it, with numbered pictures and the links in groups, then rolls up again.",
+  "why": "A mega menu that behaves like an object: paper on a rod with weight, a print you can read, and links that light the exact part of the drawing they name.",
+  "meantToBe": [
+    "Closed, it is a calm 64 px bar: the name of the site and a few words. The chart is rolled up behind it and nothing of it shows",
+    "Pressing a word (or pointing at it for 150 ms) rolls a chart of linen-backed paper down in 420 ms; the roll above gets thinner as the lower rod falls, the rod stops hard, swings once, and a ripple runs up the paper",
+    "Pressing another word rolls the chart up a hand's width behind the bar and brings the next one down; Escape, a press outside or the same word rolls it up with a snap",
+    "Each word has its own plate, printed in flat red, blue and ochre with fine black lines, inks overprinting each other and a hair out of register; the numbers on the drawing are the links, in three clear groups, and pointing at a link lights its detail in the drawing and the other way round",
+    "Every link is reachable by keys: arrows move along the words, Down opens the chart and goes in, Escape closes it and returns to the word; the state is announced",
+    "The chart opens over the page without pushing it; the lamp stays top left: lit roll, lit rods, a wall shadow that gets wider and softer toward the foot"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#e9e4d6", "ink": "#111111" },
+  "settle": 2000,
+  "demoMs": 3800,
+  "fonts": ["Young Serif", "Familjen Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Name of the site", "type": "text", "default": "Matter", "target": "text" },
+    { "key": "links", "label": "Words in the bar, three to five, separated by commas", "type": "text", "default": "Botany, Shells, Forces, Sight, Light", "target": "js", "acts": "motion" },
+    { "key": "paper", "label": "Paper", "type": "color", "default": "#C9DDCB" },
+    { "key": "bar", "label": "Bar", "type": "color", "default": "#111111" },
+    { "key": "inks", "label": "Inks", "type": "select", "options": ["Press", "Garden", "Slate"], "default": "Press", "target": "attr" },
+    { "key": "open", "label": "Chart hanging", "type": "toggle", "default": true, "target": "js", "acts": "motion" },
+    { "key": "height", "label": "Height of the bar", "type": "range", "min": 48, "max": 96, "step": 2, "default": 64, "unit": "px" }
+  ],
+  "worn": { "open": false },
+  "demo": [
+    { "click": ".mt-school-chart__word:nth-child(1)", "wait": 400 },
+    { "click": ".mt-school-chart__words li:nth-child(2) .mt-school-chart__word", "wait": 2200 }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: navigation parts are bars, drawers and overlays that fade or slide; none is a large menu built as an object with a rod, a roll and a printed plate, with the links drawn into the picture."
+  },
+  "simplified": "The words in the bar choose among five fixed plates and their link names; the link texts inside the chart cannot be edited, and a sixth word reuses the first plate.",
+  "views": {
+    "standout": "The chart is a real printed plate: four overprinted inks, a roll that thins as the rod falls, and numbers in the drawing that are the links.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Class is in session.",
+    "text": "Press a word and the chart rolls down with its plate and its links. Nobody has been told to sit.",
+    "action": "Take a seat",
+    "height": 650
+  }
+}

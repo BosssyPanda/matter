@@ -1,0 +1,90 @@
+{
+  "slug": "copy-button",
+  "name": "Copy button",
+  "library": "buttons",
+  "std": "Copy button",
+  "links": [],
+  "line": "A line of text with a key beside it. One press copies it, and the key says so for two seconds.",
+  "why": "Links, codes, addresses: people copy them all day. This one also works where the browser forbids copying: it marks the text.",
+  "meantToBe": [
+    "The text lies in a well, the key sits at its end",
+    "After the press the key says \"Copied\" with a check and keeps its width",
+    "A long text runs inside its well and never pushes the key out"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "What gets copied",
+      "type": "text",
+      "default": "https://example.com/orders/1042",
+      "target": "js"
+    },
+    {
+      "key": "label",
+      "label": "Words on the key",
+      "type": "text",
+      "default": "Copy",
+      "target": "js"
+    },
+    {
+      "key": "done",
+      "label": "Words afterwards",
+      "type": "text",
+      "default": "Copied",
+      "target": "js"
+    },
+    {
+      "key": "show",
+      "label": "Show the text",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "done",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-copy-button__key"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 36
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Every app with links and codes needs one. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

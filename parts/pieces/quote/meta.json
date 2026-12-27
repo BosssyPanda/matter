@@ -1,0 +1,97 @@
+{
+  "slug": "quote",
+  "name": "Quote",
+  "library": "pieces",
+  "std": "Quote",
+  "links": [],
+  "line": "What somebody said, large, with who said it. It stands behind a bar of enamel or on its own plate.",
+  "why": "One true sentence from a person says more than a paragraph about them.",
+  "meantToBe": [
+    "It is a real quotation with its source for screen readers",
+    "The marks hang outside, the text keeps its edge",
+    "Long words break, nothing runs out"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "What was said",
+      "type": "text",
+      "default": "A handle should feel as if it had always been there.",
+      "target": "text"
+    },
+    {
+      "key": "who",
+      "label": "Who",
+      "type": "text",
+      "default": "Hana",
+      "target": "text"
+    },
+    {
+      "key": "role",
+      "label": "What they do",
+      "type": "text",
+      "default": "Potter, sample quote",
+      "target": "text"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "Bar",
+        "Plate",
+        "Bare"
+      ],
+      "default": "Bar",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the words",
+      "type": "range",
+      "min": 20,
+      "max": 72,
+      "step": 1,
+      "default": 42
+    },
+    {
+      "key": "marks",
+      "label": "Quotation marks",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-quote"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27,
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The plate with a motto over a workshop door. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "sound-player",
+  "name": "Sound player",
+  "library": "pieces",
+  "std": "Audio player",
+  "links": [],
+  "line": "A song or a voice as a row of bars that shows where it is loud. Press the yellow key, or press into the bars to jump there.",
+  "why": "One sees how long it is and where something happens before listening. Silent until somebody presses.",
+  "meantToBe": [
+    "The bars show where the sound is loud and where it is quiet",
+    "What was played is yellow, what comes is pale",
+    "Back fifteen seconds, faster, and the sound off"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "sound",
+      "label": "Address of the sound",
+      "type": "text",
+      "default": "/assets/parts/sound-player/tune.m4a",
+      "target": "js"
+    },
+    {
+      "key": "heights",
+      "label": "How loud, one digit from 0 to 9 for each moment",
+      "type": "text",
+      "default": "865543332876544433386544534338545443349765464333875545433384543523189655443448644443323876545444395444333377544442221100",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Kiln watch",
+      "target": "text"
+    },
+    {
+      "key": "by",
+      "label": "Line below",
+      "type": "text",
+      "default": "Plucked strings, a sample",
+      "target": "text"
+    },
+    {
+      "key": "bars",
+      "label": "Bars",
+      "type": "range",
+      "min": 30,
+      "max": 120,
+      "step": 6,
+      "default": 72,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "select",
+      "options": [
+        "small",
+        "large"
+      ],
+      "default": "large",
+      "target": "attr"
+    },
+    {
+      "key": "more",
+      "label": "Keys for speed and sound",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-sound-player__play"
+    },
+    {
+      "wait": 2400
+    },
+    {
+      "click": ".mt-sound-player__play"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The slider pattern of the ARIA Authoring Practices, for the place in the sound. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

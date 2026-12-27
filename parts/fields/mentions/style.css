@@ -1,0 +1,13 @@
+.mt-mentions { @keys part; display: grid; gap: calc(9 * var(--u)); width: min(calc(500 * var(--u)), 100%); }
+@sheet field;
+@sheet options;
+.mt-mentions .mt-mentions__well { display: grid; align-items: start; padding: calc(15 * var(--u)) calc(17 * var(--u)); border-radius: calc(15 * var(--u)); }
+.mt-mentions .mt-mentions__in, .mt-mentions__copy { grid-area: 1 / 1; display: block; margin: 0; padding: 0; border: 0; font-family: inherit; font-size: calc(20 * var(--u)); font-weight: 600; line-height: 1.45; letter-spacing: inherit; white-space: pre-wrap; overflow-wrap: break-word; }
+.mt-mentions .mt-mentions__in { resize: none; overflow: hidden; color: transparent; }
+.mt-mentions .mt-mentions__in::selection { background: rgb(255 255 255 / .22); color: transparent; }
+.mt-mentions__copy { pointer-events: none; color: var(--ink); }
+.mt-mentions__copy b { font-weight: inherit; color: var(--mark); }
+.mt-mentions__option { justify-content: flex-start; min-width: calc(230 * var(--u)); }
+.mt-mentions__option small { margin-left: auto; padding-left: calc(20 * var(--u)); font-size: calc(16 * var(--u)); font-weight: 500; color: var(--soft); }
+.mt-mentions__face { display: grid; place-items: center; flex: none; width: calc(32 * var(--u)); height: calc(32 * var(--u)); border-radius: 50%; background: var(--key); color: var(--key-ink); font-size: calc(16 * var(--u)); font-weight: 700; line-height: 1; }
+.mt-mentions__option[data-active] .mt-mentions__face { background: var(--strong); color: var(--strong-ink); }

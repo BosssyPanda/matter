@@ -1,0 +1,52 @@
+{
+  "slug": "beer-mats",
+  "name": "Beer mats",
+  "library": "interaction",
+  "std": "Cards to throw",
+  "links": ["motion", "materials"],
+  "line": "A pile of thick printed card mats on an oiled bar. Flick one: it spins off by where you grabbed it, and right means yes, left means no.",
+  "why": "Swipe cards slide on rails. These are objects with weight: an off-centre grip spins them, they bump the others, and any picture or card can be printed onto them.",
+  "meantToBe": [
+    "From above: dark oiled planks with grain, pores and old wet rings, warm lamps mirrored softly in the oil",
+    "Thick card mats, round and square, each in two flat print colours, with a pale layered edge, worn rims and tight contact shadows",
+    "A flick sends the mat across the wood by where it was grabbed and how fast it was let go; it bumps the others, which turn and slide too",
+    "Right means yes, left means no, spoken in large words at the edges only while dragging, and by arrow keys",
+    "A short press brings the last thrown mat back, spinning",
+    "Anything put inside, or a picture, becomes the face of the mats"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 7 },
+  "stage": { "bg": "#150d08", "ink": "#f4f4f0" },
+  "fonts": ["Rubik Mono One", "Anybody"],
+  "deps": {},
+  "controls": [
+    { "key": "words", "label": "Words on the mats (first = right edge, second = left edge)", "type": "text", "default": "YES, NO, ONE MORE", "target": "js" },
+    { "key": "tomato", "label": "Print colour one", "type": "color", "default": "#D8432B" },
+    { "key": "bottle", "label": "Print colour two", "type": "color", "default": "#0F5B43" },
+    { "key": "wood", "label": "Wood", "type": "select", "options": ["Dark oak", "Black", "Light beech"], "default": "Dark oak", "target": "js" },
+    { "key": "mats", "label": "Number of mats", "type": "range", "min": 3, "max": 9, "step": 1, "default": 7, "target": "js" },
+    { "key": "slip", "label": "How slippery the bar is", "type": "range", "min": 1, "max": 10, "step": 1, "default": 5, "target": "js", "acts": "motion" },
+    { "key": "image", "label": "Picture printed on the mats (the first one is the signs)", "type": "image", "default": "/assets/parts/beer-mats/signs.webp", "target": "image" }
+  ],
+  "demo": [
+    { "drag": [[330, 250], [330, -40]], "ms": 180 },
+    { "wait": 900 }
+  ],
+  "demoMs": 2200,
+  "settle": 1600,
+  "slot": true,
+  "page": null,
+  "worn": { "words": "" },
+  "preview": {
+    "interactive": true,
+    "title": "Right is yes. Left is no.",
+    "text": "Flick the top mat off the pile. A press fetches it back.",
+    "action": "Throw one"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: swipe cards in catalogues glide on rails and have no weight. These lie on a bar with a thick edge, spin by where they were grabbed, bump their neighbours and carry whatever is printed on them."
+  },
+  "views": { "standout": "An off-centre flick spins the mat across the wood and knocks the others round.", "pattern": null },
+  "notes": "Drag a mat and let go while moving. A short press brings the last thrown mat back. Arrow keys right and left throw, space brings one back. A throw is announced as a matter:answer event on the part, with detail { answer: 'yes' or 'no', word, index }."
+}

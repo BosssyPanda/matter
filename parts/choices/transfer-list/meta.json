@@ -1,0 +1,84 @@
+{
+  "slug": "transfer-list",
+  "name": "Transfer list",
+  "library": "choices",
+  "std": "Transfer list",
+  "links": [],
+  "line": "Two windows side by side. Pick lines and send them over with the key between, or press a line twice.",
+  "why": "What is in and what is out stand next to each other, so nothing is forgotten.",
+  "meantToBe": [
+    "Lines glide from one window to the other",
+    "The keys between light up only when there is something to send",
+    "It stands upright when the place gets narrow"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Lines: \"Name / more\", \"(on)\" is on the right already, separated by commas",
+      "type": "text",
+      "default": "Six bowls / 1030 (on), Tall vase / 1036, Fruit plate / 1041, Two mugs / 1044 (on), Teapot / 1045, Butter dish / 1047, Egg cups / 1048, Lamp foot / 1050 (on)",
+      "target": "js"
+    },
+    {
+      "key": "left",
+      "label": "Name of the left window",
+      "type": "text",
+      "default": "On the shelf",
+      "target": "text"
+    },
+    {
+      "key": "right",
+      "label": "Name of the right window",
+      "type": "text",
+      "default": "In the kiln",
+      "target": "text"
+    },
+    {
+      "key": "rows",
+      "label": "Lines in sight",
+      "type": "range",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-transfer-list__row"
+    },
+    {
+      "wait": 300
+    },
+    {
+      "click": ".mt-transfer-list__key"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The rearrangeable listbox of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

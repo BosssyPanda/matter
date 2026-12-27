@@ -1,0 +1,26 @@
+import { calm, drag, parts, say, tell } from 'keys';
+
+/** mt-change says the number of the card in front, from 1. From your own page: { items: [{ src, name, line, alt }] }, or { items: [element, …] } with cards of your own. */
+const read = (t) => (Array.isArray(t) ? t : String(t ?? '').split(';').map((s) => s.trim()).filter(Boolean).slice(0, 40).map((s) => { const m = /^(\S+\.\w{3,5}(?:\?\S*)?)\s*(?:\/\s+)?(.*)$/.exec(s), [name = '', line = ''] = (m ? m[2] : s).split(/\s+\/\s+/); return { src: m?.[1] ?? '', name, line }; }));
+
+export function mount(root, options = {}) {
+  let o = { items: '', show: 2, marks: 'lamps', round: false, at: 1, ...options }, all = [], n = 2, now = 0, wait = 0, from = 0, speed = 0, last = 0; const c = 'mt-carousel__', $ = (s) => root.querySelector(`.${c}${s}`), row = $('row'), marks = $('marks'), off = new AbortController(), on = { signal: off.signal };
+  const step = () => (row.children[1] ? row.children[1].offsetLeft - row.children[0].offsetLeft : row.clientWidth), end = () => Math.max(0, all.length - n), here = () => Math.max(0, Math.min(end(), row.scrollLeft >= row.scrollWidth - row.clientWidth - 2 && all.length > n ? end() : Math.round(row.scrollLeft / step())));
+  function paint() {
+    $('back').disabled = !o.round && now === 0; $('next').disabled = !o.round && now >= end(); root.toggleAttribute('data-after', now < end()); const many = end() + 1; marks.toggleAttribute('data-one', many < 2);
+    if (o.marks === 'numbers') marks.textContent = all.length ? `${now + 1}${n > 1 && all.length > 1 ? `\u2013${Math.min(all.length, now + n)}` : ''} of ${all.length}` : '';
+    else if (o.marks === 'lamps') { if (marks.querySelectorAll('button').length !== many || marks.firstChild?.nodeType === 3) marks.replaceChildren(...Array.from({ length: many }, (_, i) => parts('button', { class: `${c}mark`, type: 'button', 'aria-label': `Card ${i + 1}`, onclick: () => go(i) }, parts('i', { 'aria-hidden': 'true' })))); [...marks.children].forEach((b, i) => { if (i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); } else marks.replaceChildren();
+  }
+  function go(i, quick = false) { const to = o.round ? (i + end() + 1) % (end() + 1) : Math.max(0, Math.min(end(), i)); row.scrollTo({ left: to >= end() && to ? row.scrollWidth : to * step(), behavior: quick || calm() ? 'instant' : 'smooth' }); if (quick) { now = to; paint(); } }
+  const press = (by) => { const to = o.round ? (now + by + end() + 1) % (end() + 1) : now + by; go(to); say(root, all[to]?.name ?? ''); };
+  function fit() { const u = parseFloat(getComputedStyle(root).fontSize) / 17, most = Math.max(1, Math.floor(root.offsetWidth / (210 * u))); n = Math.max(1, Math.min(o.show, most)); root.style.setProperty('--n', n); }
+  function build() {
+    all = read(o.items); fit(); row.replaceChildren(...all.map((x, i) => { const el = parts('div', { class: `${c}card`, role: 'group', 'aria-roledescription': 'card', 'aria-label': `${i + 1} of ${all.length}` }); if (x instanceof Node) el.append(x); else { if (x.src) { const img = parts('img', { src: x.src, alt: x.alt ?? '', draggable: 'false' }); img.addEventListener('error', () => { img.style.visibility = 'hidden'; }, on); el.append(img); } el.append(parts('div', { class: `${c}words` }, parts('strong', { class: `${c}name` }, x.name), x.line && parts('span', { class: `${c}line` }, x.line))); } return el; })); go(Math.min(all.length, o.at) - 1, true);
+  }
+  $('back').addEventListener('click', () => press(-1), on); $('next').addEventListener('click', () => press(1), on);
+  row.addEventListener('scroll', () => { clearTimeout(wait); const i = here(); if (i !== now) { now = i; paint(); } wait = setTimeout(() => { if (o.at !== now + 1 && !row.hasAttribute('data-held')) { o.at = now + 1; tell(root, now + 1, { at: now + 1 }); } }, 140); }, { ...on, passive: true });
+  row.addEventListener('keydown', (e) => { const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (e.target !== row) return; if (by) { e.preventDefault(); press(by); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); go(e.key === 'Home' ? 0 : end()); } }, on);
+  drag(row, { signal: off.signal, start(e) { if (e.pointerType !== 'mouse' || e.target.closest('a, button, input')) return false; e.preventDefault(); row.focus({ focusVisible: false, preventScroll: true }); from = row.scrollLeft; speed = last = 0; row.dataset.held = ''; return true; }, move(dx) { speed = dx - last; last = dx; row.scrollLeft = from - dx; }, end() { const i = Math.round((row.scrollLeft - speed * 7) / step()); go(i); setTimeout(() => row.removeAttribute('data-held'), calm() ? 0 : 420); } });
+  const eye = new ResizeObserver(() => { const was = n; fit(); if (was !== n) go(now, true); else paint(); }); eye.observe(root); build();
+  return { update(next) { const anew = 'items' in next && next.items !== o.items, jump = 'at' in next && next.at !== o.at; o = { ...o, ...next }; if (anew) build(); else { const was = n; fit(); if (jump || was !== n) go(o.at - 1, true); else { now = here(); paint(); } } }, destroy() { off.abort(); eye.disconnect(); clearTimeout(wait); row.replaceChildren(); marks.replaceChildren(); root.removeAttribute('style'); root.removeAttribute('data-after'); } };
+}

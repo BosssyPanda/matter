@@ -1,0 +1,31 @@
+.mt-product-card { @keys part, panel; width: min(calc(350 * var(--u)), 100%); padding: calc(12 * var(--u)) calc(12 * var(--u)) calc(14 * var(--u)); border-radius: calc(26 * var(--u)); }
+.mt-product-card__frame { @keys window; position: relative; aspect-ratio: 5 / 4; border-radius: calc(17 * var(--u)); overflow: hidden; }
+.mt-product-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; transition: transform .55s var(--go); }
+.mt-product-card[data-state="Sold out"] .mt-product-card__img { filter: grayscale(1) brightness(.7); }
+.mt-product-card__stock { position: absolute; left: calc(11 * var(--u)); bottom: calc(11 * var(--u)); display: flex; align-items: center; gap: calc(9 * var(--u)); min-height: calc(32 * var(--u)); padding: calc(4 * var(--u)) calc(13 * var(--u)) calc(4 * var(--u)) calc(10 * var(--u)); border-radius: calc(9 * var(--u)); background: #1b1c1e; color: #f0ede4; font-size: calc(15 * var(--u)); font-weight: 600; }
+.mt-product-card[data-state="Here"] .mt-product-card__stock { display: none; }
+.mt-product-card__stock i { @keys lamp; }
+.mt-product-card[data-state="Sold out"] .mt-product-card__stock i { --lamp: #d8412a; }
+.mt-product-card__keep { @keys key, small, round; position: absolute; top: calc(11 * var(--u)); right: calc(11 * var(--u)); width: calc(42 * var(--u)); height: calc(42 * var(--u)); min-height: 0; }
+.mt-product-card__keep svg { @keys icon; width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.mt-product-card__keep[aria-pressed="true"] { --on: #c8301a; }
+.mt-product-card__top { display: flex; align-items: baseline; justify-content: space-between; gap: calc(14 * var(--u)); padding: calc(16 * var(--u)) calc(8 * var(--u)) 0; }
+.mt-product-card__name { min-width: 0; margin: 0; font-size: calc(21 * var(--u)); font-weight: 700; line-height: 1.2; letter-spacing: -.014em; overflow-wrap: anywhere; }
+.mt-product-card__price { margin: 0; font-size: calc(21 * var(--u)); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.mt-product-card__price s { margin-right: calc(8 * var(--u)); color: var(--soft); font-size: calc(17 * var(--u)); font-weight: 500; }
+.mt-product-card__note { margin: calc(2 * var(--u)) 0 0; padding: 0 calc(8 * var(--u)); color: var(--soft); font-size: calc(16 * var(--u)); overflow-wrap: anywhere; }
+.mt-product-card__glazes { display: flex; flex-wrap: wrap; gap: calc(11 * var(--u)); padding: calc(14 * var(--u)) calc(8 * var(--u)) 0; }
+.mt-product-card__glazes:empty { display: none; }
+.mt-product-card__glaze { @keys disc; --lamp: var(--c); appearance: none; position: relative; width: calc(30 * var(--u)); height: calc(30 * var(--u)); margin: 0; padding: 0; border: 0; cursor: pointer; outline: 0; }
+.mt-product-card__glaze::after { content: ""; position: absolute; inset: calc(-6 * var(--u)); border-radius: 50%; }
+.mt-product-card__glaze[aria-checked="true"]::after { box-shadow: 0 0 0 calc(2.6 * var(--u)) var(--key); inset: calc(-4.6 * var(--u)); }
+.mt-product-card__glaze:focus-visible::after { box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus), 0 0 0 calc(5 * var(--u)) #111; }
+.mt-product-card__foot { padding: calc(17 * var(--u)) calc(4 * var(--u)) 0; }
+.mt-product-card__add { @keys key, strong; width: 100%; padding: 0 calc(12 * var(--u)); }
+.mt-product-card__add[hidden], .mt-product-card__count[hidden] { display: none; }
+.mt-product-card__add svg { @keys icon; }
+.mt-product-card__count { @keys slot; display: grid; grid-template-columns: calc(58 * var(--u)) 1fr calc(58 * var(--u)); align-items: center; min-height: calc(52 * var(--u)); padding: calc(5 * var(--u)); border-radius: var(--r); }
+.mt-product-card :is(.mt-product-card__less, .mt-product-card__more) { @keys key, small; min-height: calc(42 * var(--u)); padding: 0; }
+.mt-product-card :is(.mt-product-card__less, .mt-product-card__more) svg { @keys icon; width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
+.mt-product-card__many { font-weight: 700; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .mt-product-card .mt-product-card__img { transition: none; } }

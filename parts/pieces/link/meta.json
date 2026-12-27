@@ -1,0 +1,82 @@
+{
+  "slug": "link",
+  "name": "Link",
+  "library": "pieces",
+  "std": "Link",
+  "links": [],
+  "line": "Links inside a text: one line below them, an arrow when they lead outside, the size when they load something, a tick when you were there.",
+  "why": "Before pressing, people know whether they stay, leave or load a file.",
+  "meantToBe": [
+    "The line is thicker when you point at it, the letters do not move",
+    "Outside, mail and file are also said in words",
+    "Places you have seen are marked, without telling anybody"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "Text, links as [words](address)",
+      "type": "text",
+      "default": "The vase stands in [kiln two](#kiln-two) until Tuesday. How we fire is written down in [our notes](#notes), the clay comes from [a pit nearby](https://example.com/clay). You can take the [price list (PDF, 240 KB)](prices.pdf) with you or [write to Hana](mailto:hana@example.com).",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "Line",
+        "Marker",
+        "Key"
+      ],
+      "default": "Line",
+      "target": "js"
+    },
+    {
+      "key": "signs",
+      "label": "Signs behind them",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "seen",
+      "label": "Mark seen places",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-link__a"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 29,
+    "room": "44px",
+    "values": {}
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The thread bindings in an old catalogue. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

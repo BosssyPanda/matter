@@ -1,0 +1,93 @@
+{
+  "slug": "progress-bar",
+  "name": "Progress bar",
+  "library": "messages",
+  "std": "Progress bar",
+  "links": [],
+  "line": "How far something is: a bar that fills, the share in figures and one line about what is left.",
+  "why": "Waiting is shorter when people see that it moves and know when it ends.",
+  "meantToBe": [
+    "The bar never goes backwards by itself and never jumps",
+    "When nobody knows how long it takes, a piece runs to and fro and no figure is shown",
+    "Done and stopped look different and say so"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "What is going on",
+      "type": "text",
+      "default": "Sending glaze-notes.pdf",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "How far",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 64,
+      "target": "js"
+    },
+    {
+      "key": "note",
+      "label": "Line below",
+      "type": "text",
+      "default": "2.4 of 3.8 MB, 12 seconds left",
+      "target": "text"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "Running",
+        "Length unknown",
+        "Done",
+        "Stopped"
+      ],
+      "default": "Running",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Key",
+      "type": "text",
+      "default": "Stop",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-progress-bar__key"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 32,
+    "room": "56px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The level in a glass tube. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

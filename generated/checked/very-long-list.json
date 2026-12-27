@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.7,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "Only the rows in the window exist, so the page stays quick however long the list is.",
+ "open": [],
+ "day": "2026-12-27"
+}

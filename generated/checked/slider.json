@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "It can be dragged, pressed anywhere on the groove and moved with the arrow keys, and the number always stands beside it.",
+ "open": [],
+ "day": "2026-12-27"
+}

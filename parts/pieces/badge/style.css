@@ -1,0 +1,17 @@
+.mt-badge { @keys part; display: inline-block; max-width: 100%; padding: calc(16 * var(--u)) calc(16 * var(--u)) 0 0; }
+.mt-badge[data-corner="Top left"] { padding: calc(16 * var(--u)) 0 0 calc(16 * var(--u)); }
+.mt-badge[data-corner="In line"] { padding: 0; }
+.mt-badge__key { @keys key, quiet; max-width: 100%; }
+.mt-badge__sign { display: contents; }
+.mt-badge__sign svg { @keys icon; }
+.mt-badge__word { min-width: 0; overflow-wrap: anywhere; }
+.mt-badge__word:empty { display: none; }
+.mt-badge__mark { --tone: var(--danger); --on: var(--danger-ink); position: absolute; top: calc(-13 * var(--u)); right: calc(-13 * var(--u)); display: grid; place-items: center; min-width: calc(30 * var(--u)); height: calc(30 * var(--u)); padding: 0 calc(8 * var(--u)) calc(.5 * var(--u)); border-radius: calc(15 * var(--u)); background: radial-gradient(120% 130% at 30% 0, color-mix(in oklab, var(--tone) 80%, #fff) 0, var(--tone) 52%, color-mix(in oklab, var(--tone) 90%, #000) 100%); box-shadow: 0 0 0 calc(2 * var(--u)) #0a0a0b, 0 0 0 calc(2.8 * var(--u)) rgb(255 255 255 / .12), calc(1 * var(--u)) calc(3 * var(--u)) calc(6 * var(--u)) rgb(0 0 0 / .45); color: var(--on); font-size: calc(16 * var(--u)); font-weight: 700; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+.mt-badge__mark[data-tone="Yellow"] { --tone: var(--mark); --on: #1b1608; }
+.mt-badge__mark[data-tone="Green"] { --tone: var(--good); --on: #0c1a11; }
+.mt-badge__mark[data-tone="Ivory"] { --tone: var(--key); --on: var(--key-ink); }
+.mt-badge__mark[data-dot] { min-width: 0; width: calc(18 * var(--u)); height: calc(18 * var(--u)); padding: 0; top: calc(-6 * var(--u)); right: calc(-6 * var(--u)); }
+.mt-badge__mark[hidden] { display: none; }
+.mt-badge[data-corner="Top left"] .mt-badge__mark { right: auto; left: calc(-13 * var(--u)); }
+.mt-badge[data-corner="Top left"] .mt-badge__mark[data-dot] { left: calc(-6 * var(--u)); }
+.mt-badge[data-corner="In line"] .mt-badge__mark { position: static; box-shadow: 0 0 0 calc(1.6 * var(--u)) rgb(0 0 0 / .5); }

@@ -1,0 +1,8 @@
+@sheet chart;
+.mt-calendar-heatmap { @keys part, panel; --tall: 264; --lit: var(--mark); width: min(calc(860 * var(--u)), 100%); }
+.mt-calendar-heatmap[data-tone="Green"] { --lit: #52c48a; }
+.mt-calendar-heatmap[data-tone="Ivory"] { --lit: #f1eee6; }
+.mt-calendar-heatmap__svg [data-k="day"] { fill: rgb(0 0 0 / .3); stroke: rgb(255 255 255 / .07); stroke-width: 1; }
+.mt-calendar-heatmap__svg [data-k="day"][data-step] { stroke: none; fill: color-mix(in oklab, var(--lit) var(--p), var(--well)); }
+.mt-calendar-heatmap__svg [data-k="shine"] { fill: #fff; opacity: .4; }
+.mt-calendar-heatmap__svg [data-k="day"][data-on] { stroke: var(--ink); stroke-width: calc(2.6 * var(--u)); }

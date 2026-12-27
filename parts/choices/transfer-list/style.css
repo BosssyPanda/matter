@@ -1,0 +1,18 @@
+.mt-transfer-list { @keys part; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: calc(22 * var(--u)); width: min(calc(780 * var(--u)), 100%); }
+.mt-transfer-list__side { display: grid; gap: calc(12 * var(--u)); min-width: 0; }
+.mt-transfer-list__top { display: flex; align-items: baseline; justify-content: space-between; gap: calc(12 * var(--u)); padding-inline: calc(4 * var(--u)); }
+.mt-transfer-list__name { @keys name; }
+.mt-transfer-list__count { @keys number; color: var(--soft); font-size: calc(17 * var(--u)); white-space: nowrap; }
+.mt-transfer-list__window { @keys window; padding: calc(8 * var(--u)); }
+.mt-transfer-list__window:has(:focus-visible) { box-shadow: var(--sunk), 0 0 0 calc(3 * var(--u)) var(--focus); }
+.mt-transfer-list__list { position: relative; display: grid; align-content: start; gap: calc(5 * var(--u)); height: calc((var(--rows, 5) * 53 + 3) * var(--u)); padding: calc(4 * var(--u)); overflow: auto; outline: 0; border-radius: calc(13 * var(--u)); user-select: none; -webkit-user-select: none; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+.mt-transfer-list__row { @keys row; justify-content: space-between; min-height: calc(48 * var(--u)); padding-inline: calc(16 * var(--u)); font-size: calc(18 * var(--u)); font-weight: 600; line-height: 1.2; }
+.mt-transfer-list__row[aria-selected="true"] { @keys picked; }
+.mt-transfer-list__row small { color: var(--soft); font-size: calc(16 * var(--u)); font-weight: 500; font-variant-numeric: tabular-nums; }
+.mt-transfer-list__list[data-keys]:focus-visible .mt-transfer-list__row[data-active] { outline: calc(2 * var(--u)) solid var(--mark); outline-offset: calc(2 * var(--u)); }
+.mt-transfer-list__keys { display: grid; gap: calc(14 * var(--u)); padding-top: calc(36 * var(--u)); }
+.mt-transfer-list__key { @keys key, strong; width: calc(58 * var(--u)); min-height: calc(58 * var(--u)); padding: 0; }
+.mt-transfer-list__key svg { @keys icon; width: calc(25 * var(--u)); height: calc(25 * var(--u)); }
+.mt-transfer-list[data-upright] { grid-template-columns: minmax(0, 1fr); }
+.mt-transfer-list[data-upright] .mt-transfer-list__keys { grid-auto-flow: column; justify-content: center; padding: 0; }
+.mt-transfer-list[data-upright] .mt-transfer-list__key svg { rotate: 90deg; }

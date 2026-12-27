@@ -1,0 +1,38 @@
+.mt-peel-off {
+  --ground: var(--mt-bg, var(--door, #8FC4AE));
+  --tomato: var(--mt-accent, var(--red, #E23B20));
+  --lemon: var(--yellow, #F6DE3A);
+  --ink: oklch(from var(--ground) clamp(.17, (.6 - l) * 100000, .97) .03 h);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-peel-off.is-held { cursor: grabbing; }
+.mt-peel-off__glass { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+
+/* What lies on the door. The part's own word is printed on its sticker, so here it is only for reading aloud. */
+.mt-peel-off__lies { position: absolute; inset: 0; display: grid; place-items: center; padding: 40px; box-sizing: border-box; pointer-events: none; }
+.mt-peel-off__lies > * { min-width: 0; max-width: 100%; max-height: 100%; pointer-events: auto; }
+.mt-peel-off__title, .mt-peel-off__say { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font: 400 40px/1 "Tilt Warp", sans-serif; }
+
+/* One real button per sticker: it carries the name and the keyboard, and sits over the sticker. */
+.mt-peel-off__stk { position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: 0; padding: 0; border: 0; background: none; border-radius: 6px; opacity: 1; pointer-events: none; transform-origin: 0 0; }
+.mt-peel-off__stk:focus { outline: none; }
+.mt-peel-off__stk:focus-visible { outline: 3px dashed var(--ink); outline-offset: 5px; }
+
+/* Without WebGL2: the word on its sticker, on the plain door. */
+.mt-peel-off.is-flat { cursor: default; }
+.mt-peel-off.is-flat .mt-peel-off__glass, .mt-peel-off.is-flat .mt-peel-off__stk { display: none; }
+.mt-peel-off.is-flat .mt-peel-off__lies { inset: 0; }
+.mt-peel-off.is-flat .mt-peel-off__title { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; text-align: center; font-size: clamp(30px, 14cqw, 120px); line-height: 1; color: #fff; background: var(--tomato); padding: .22em .5em .26em; border-radius: .3em; box-shadow: 0 0 0 7px #F8F5EC, 0 1.6px 0 7px rgb(36 30 20 / .4), 0 14px 14px -8px rgb(10 40 30 / .5); transform: rotate(-3deg); text-shadow: 3px 4px 0 #16130f; }

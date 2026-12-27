@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 9.6,
+ "comparedWith": [
+  "Lando Norris",
+  "ERA Residence",
+  "PP Neue Montreal",
+  "Lama Lama",
+  "Stripe Press"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A page that really bends: it lifts at the corner, curls, throws a soft shadow and falls. The picture runs through the fold, the type lies on the paper, and the ink comes from the picture.",
+ "open": [
+  "The page number greys a little under the gloss of the lifted corner",
+  "On a phone the book lies on its side and turns by a tap only",
+  "A picture from elsewhere without permission is not read for the ink"
+ ],
+ "day": "2026-12-27"
+}

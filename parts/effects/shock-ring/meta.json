@@ -1,0 +1,153 @@
+{
+  "slug": "shock-ring",
+  "name": "Shock ring",
+  "library": "effects",
+  "std": "Shock wave",
+  "links": [
+    "interaction",
+    "motion"
+  ],
+  "line": "A hit sends a heavy ring of glass through the page. Words, pictures and buttons bend as it passes, then lie still again.",
+  "why": "It is not a picture of a ripple laid on top. The script copies the real page, bends the copy like glass would and shows it only where the wave is, so everything keeps working underneath.",
+  "meantToBe": [
+    "The ring starts at the hit and slows as it grows",
+    "What it passes is pushed outwards, then pulled back; the ridge has a bright edge, the trough behind it is darker",
+    "Several rings cross and add up",
+    "At the start two knocks stand still in the page like a photograph; the first touch lets time run on",
+    "It ends as exactly the untouched page: nothing of it was ever changed"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#f7be16",
+    "ink": "#14110a"
+  },
+  "settle": 1700,
+  "demoMs": 2600,
+  "fonts": [
+    "BBH Bogle",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "word",
+      "label": "Big words",
+      "type": "text",
+      "default": "Knock knock",
+      "target": "text"
+    },
+    {
+      "key": "image",
+      "label": "Picture",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/arcade.webp",
+        "alt": "A long white arcade in low evening sun, its arches throwing stripes of light over a tiled square."
+      },
+      "target": "image"
+    },
+    {
+      "key": "power",
+      "label": "How hard the hit is",
+      "type": "range",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 80,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "breadth",
+      "label": "Breadth of the ring",
+      "type": "range",
+      "min": 40,
+      "max": 180,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "shine",
+      "label": "Light on the glass",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 85,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "hold",
+      "label": "First knocks stand still until somebody touches",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "amount",
+      "label": "Amount",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "worn": {
+    "hold": false
+  },
+  "demo": [
+    {
+      "hover": [
+        330,
+        300
+      ]
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": [
+        420,
+        330
+      ]
+    },
+    {
+      "wait": 420
+    },
+    {
+      "click": [
+        760,
+        210
+      ]
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "preview": {
+    "interactive": true,
+    "title": "Anybody home?",
+    "text": "Two knocks, a moment ago. The page noticed before anybody else did.",
+    "action": "Knock again"
+  },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: ripple effects bend one picture. This one runs through a whole live section, words and buttons included, and leaves no trace."
+  },
+  "views": {
+    "standout": "Press anywhere: a heavy ring of glass runs through words and picture, and the page lies still again.",
+    "pattern": null
+  }
+}

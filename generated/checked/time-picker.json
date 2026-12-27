@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9.1,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "Hours and minutes are always in sight with their neighbours, and nothing has to open first.",
+ "open": [],
+ "day": "2026-12-27"
+}

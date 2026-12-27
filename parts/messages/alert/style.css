@@ -1,0 +1,12 @@
+.mt-alert { @keys part, panel; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: calc(18 * var(--u)); width: min(calc(640 * var(--u)), 100%); padding: calc(20 * var(--u)); border-radius: calc(22 * var(--u)); }
+.mt-alert[hidden], .mt-alert__close[hidden] { display: none; }
+.mt-alert__sign { @keys disc; width: calc(46 * var(--u)); height: calc(46 * var(--u)); }
+.mt-alert__words { min-width: 0; padding-top: calc(3 * var(--u)); }
+.mt-alert__title { @keys name; display: block; font-size: calc(22 * var(--u)); overflow-wrap: anywhere; }
+.mt-alert__text { margin: calc(5 * var(--u)) 0 0; color: var(--soft); font-size: calc(18 * var(--u)); line-height: 1.42; overflow-wrap: anywhere; text-wrap: pretty; }
+.mt-alert__keys { display: flex; flex-wrap: wrap; gap: calc(12 * var(--u)); margin-top: calc(18 * var(--u)); }
+.mt-alert__keys:not(:has(> :not(:empty))), .mt-alert :is(.mt-alert__title, .mt-alert__text, .mt-alert__key):empty { display: none; }
+.mt-alert__key { @keys key, small; min-height: calc(44 * var(--u)); }
+.mt-alert__key[data-do="second"] { @keys quiet; }
+.mt-alert__close { @keys key, quiet; width: calc(40 * var(--u)); height: calc(40 * var(--u)); min-height: 0; padding: 0; border-radius: calc(11 * var(--u)); }
+.mt-alert__close svg { @keys icon; width: calc(18 * var(--u)); height: calc(18 * var(--u)); stroke-width: 2.8; }

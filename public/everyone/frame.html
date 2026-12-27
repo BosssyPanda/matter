@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>One part</title>
+<script>
+// A sealed room for a part somebody added. Its rules come with this file (next.config.ts): no network, no reach to the page around it, no storage.
+addEventListener('message', function once(e) {
+  if (e.source !== parent || !e.data || e.data.type !== 'part') return;
+  removeEventListener('message', once);
+  const p = e.data, port = e.ports[0], end = '</scr' + 'ipt>';
+  document.open(); // this also takes off everything that listened before
+  addEventListener('error', (x) => port.postMessage({ type: 'fault', text: String(x.message || '').slice(0, 160) }));
+  for (const k of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'RTCDataChannel', 'WebTransport']) try { Object.defineProperty(window, k, { value: undefined, writable: false, configurable: false }); } catch { /* not there */ } // the one way out that the rules do not cover
+  document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Part</title><style>html,body{height:100%;margin:0}body{box-sizing:border-box;display:grid;place-items:center;place-content:center;padding:24px;background:#f4f2e8;color:#111;font:16px/1.45 "Mona Sans",Helvetica,Arial,sans-serif}</style><style>' + p.css + '</style></head><body>' + p.html + (p.js ? '<script>' + p.js + '\n' + end : '') + '</body></html>');
+  document.close();
+  port.postMessage({ type: 'alive' });
+  setInterval(() => port.postMessage({ type: 'alive' }), 1000);
+});
+parent.postMessage({ type: 'room' }, '*');
+</script>

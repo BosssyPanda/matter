@@ -1,0 +1,94 @@
+{
+  "slug": "light-and-dark",
+  "name": "Light and dark switch",
+  "library": "buttons",
+  "std": "Theme toggle",
+  "links": [],
+  "line": "Day on one side, night on the other. The round key rolls across and brings its own sign: sun or moon.",
+  "why": "One press changes the whole page, and a second key follows the computer. It really sets the page, so your own colours can answer.",
+  "meantToBe": [
+    "The key carries the sign of what is on now",
+    "It sets the page to light or dark for real",
+    "It can follow the computer, and change with it"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 4,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "now",
+      "label": "Now",
+      "type": "select",
+      "options": [
+        "Light",
+        "Dark",
+        "As the computer"
+      ],
+      "default": "Dark",
+      "target": "js"
+    },
+    {
+      "key": "auto",
+      "label": "With \"As the computer\"",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Say it in a word",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "select",
+      "options": [
+        "small",
+        "large"
+      ],
+      "default": "large",
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-light-and-dark__slot"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-light-and-dark__slot"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 50,
+    "room": "56px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The switch pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

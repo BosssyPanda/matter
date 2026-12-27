@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9,
+ "comparedWith": [
+  "Igloo",
+  "Oryzo",
+  "Shopify Renaissance Edition",
+  "Why Zero",
+  "Lusion"
+ ],
+ "closest": "Igloo",
+ "failed": [],
+ "why": "A photograph made of one running text you can really read, with a reading glass that makes the letters themselves swell.",
+ "open": [],
+ "day": "2026-12-26"
+}

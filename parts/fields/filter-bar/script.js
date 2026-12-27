@@ -1,0 +1,13 @@
+import { calm, menu, parts, readMenu, say, tell } from 'keys';
+
+export function mount(root, options = {}) {
+  let o = { filters: '', on: '', open: false, ...options }, all = [], list = null; const add = root.querySelector('.mt-filter-bar__add'), row = root.querySelector('.mt-filter-bar__on'), clear = root.querySelector('.mt-filter-bar__clear'), off = new AbortController(), sig = { signal: off.signal };
+  const lit = () => all.flatMap((k) => k.items.filter((i) => i.on).map((i) => [k, i])), text = () => lit().map(([k, i]) => `${k.name}: ${i.name}`).join(', ');
+  function read() { const on = String(o.on).toLowerCase().split(',').map((s) => s.trim()); all = readMenu(o.filters).filter((k) => k.items).map((k) => ({ ...k, items: k.items.filter((i) => i !== '-').map((i) => ({ name: i.name, on: on.includes(`${k.name}: ${i.name}`.toLowerCase()) })) })); }
+  function draw(fresh) { row.replaceChildren(...lit().map(([k, i]) => { const b = parts('button', { class: 'mt-filter-bar__key', type: 'button', 'aria-label': `Take off ${k.name}: ${i.name}`, onclick: () => { i.on = false; draw(); (row.querySelector('button') ?? add).focus({ preventScroll: true }); told(`${i.name} is off`); } }, parts('small', {}, k.name), i.name, parts('span', { svg: '{{icon:close}}', style: 'display:contents' })); if (fresh === i && !calm()) b.animate([{ transform: 'scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.3,1.5,.5,1)' }); return parts('li', { class: 'mt-filter-bar__one' }, b); })); root.toggleAttribute('data-any', lit().length > 0); }
+  const told = (words) => { o.on = text(); say(root, words); tell(root, lit().map(([k, i]) => [k.name, i.name]), { on: o.on }); };
+  function open(own) { if (list || !all.length) return; add.dataset.down = ''; add.setAttribute('aria-expanded', 'true'); list = menu(root, all, add, { label: 'Filters', own, pick: (i) => { draw(i); told(`${i.name} is ${i.on ? 'on' : 'off'}`); }, closed() { list = null; delete add.dataset.down; add.setAttribute('aria-expanded', 'false'); } }); }
+  add.addEventListener('click', () => (list ? list.close() : open()), sig); add.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open(); } }, sig); clear.addEventListener('click', () => { for (const [, i] of lit()) i.on = false; draw(); add.focus({ preventScroll: true }); told('All filters are off'); }, sig);
+  read(); draw(); if (o.open) open(true);
+  return { update(next) { const was = list; o = { ...o, ...next }; list?.close(); read(); draw(); if ('open' in next ? o.open : was) open(true); }, destroy() { list?.close(); off.abort(); row.replaceChildren(); root.removeAttribute('data-any'); root.querySelector(':scope > [data-say]')?.remove(); } };
+}

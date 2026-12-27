@@ -1,0 +1,78 @@
+{
+  "slug": "list-box",
+  "name": "List box",
+  "library": "choices",
+  "std": "List box",
+  "links": [],
+  "line": "A list that stays open, for picking one line or many. Picked lines are keys that stay down.",
+  "why": "When the list itself is the tool: orders on the left, details on the right.",
+  "meantToBe": [
+    "Picked lines turn into ivory keys",
+    "Shift picks a run, Command or Control adds one",
+    "Typing the first letters jumps to a line"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Orders this week",
+      "target": "text"
+    },
+    {
+      "key": "items",
+      "label": "Lines: \"Name / more (on)\", separated by commas",
+      "type": "text",
+      "default": "Six bowls / 1030, Tall vase / 1036 (on), Fruit plate / 1041 (on), Two mugs / 1044, Teapot / 1045, Butter dish / 1047, Egg cups / 1048, Lamp foot / 1050",
+      "target": "js"
+    },
+    {
+      "key": "many",
+      "label": "Several at once",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "rows",
+      "label": "Lines in sight",
+      "type": "range",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-list-box__row:nth-child(1)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The listbox pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

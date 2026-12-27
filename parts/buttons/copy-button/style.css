@@ -1,0 +1,9 @@
+.mt-copy-button { @keys part, well; width: min(calc(520 * var(--u)), 100%); min-height: calc(62 * var(--u)); padding: calc(5 * var(--u)) calc(6 * var(--u)) calc(5 * var(--u)) calc(18 * var(--u)); border-radius: calc(17 * var(--u)); }
+.mt-copy-button[data-show="false"] { width: auto; padding: 0; background: none; box-shadow: none; }
+.mt-copy-button[data-show="false"] .mt-copy-button__text { @keys hidden; }
+.mt-copy-button__text { @keys input; text-overflow: ellipsis; }
+.mt-copy-button__key { @keys key, strong; display: grid; flex: none; min-height: calc(50 * var(--u)); padding: 0 calc(20 * var(--u)); border-radius: calc(12 * var(--u)); }
+.mt-copy-button__face { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: calc(9 * var(--u)); transition: opacity .12s, transform .24s var(--drop); }
+.mt-copy-button__face svg { @keys icon; width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.mt-copy-button:not([data-state="done"]) .mt-copy-button__face[data-face="done"], .mt-copy-button[data-state="done"] .mt-copy-button__face[data-face="ready"] { opacity: 0; transform: translateY(calc(9 * var(--u))); }
+@media (prefers-reduced-motion: reduce) { .mt-copy-button__face { transition: none; } }

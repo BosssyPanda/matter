@@ -1,0 +1,90 @@
+{
+  "slug": "chat-messages",
+  "name": "Messages",
+  "library": "chat",
+  "std": "Messages",
+  "links": [],
+  "line": "A talk with an assistant: what you said stands on an ivory plate, the answer is simply text, with small keys to copy, repeat and judge it.",
+  "why": "Who is speaking must be clear without reading a name.",
+  "meantToBe": [
+    "The answer has no box around it, it is meant to be read",
+    "It stays at the end while new things come, unless you scrolled up",
+    "Lists, code and links are real ones"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "talk",
+      "label": "Talk: You: … \\n Name: … (\\n\\n is a new paragraph)",
+      "type": "text",
+      "default": "You: Why does my celadon run at the foot?\\nHelper: Most likely it got **too hot at the end**. Celadon starts to run above 1,240 °C.\\n\\nThree things help:\\n- stop the last firing at 1,220 °C\\n- keep the foot free for 4 mm\\n- put it on a layer of sand\\nYou: And if I want it glossy all the same?",
+      "target": "js"
+    },
+    {
+      "key": "actions",
+      "label": "Keys below an answer",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "yours",
+      "label": "Your side",
+      "type": "select",
+      "options": [
+        "Right",
+        "Left"
+      ],
+      "default": "Right",
+      "target": "js"
+    },
+    {
+      "key": "face",
+      "label": "Sign beside the answer",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the text",
+      "type": "range",
+      "min": 15,
+      "max": 24,
+      "step": 1,
+      "default": 18
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-chat-messages__act"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26,
+    "room": "26px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Two sorts of paper in one letter file. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

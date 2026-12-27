@@ -1,0 +1,76 @@
+{
+  "slug": "on-this-page",
+  "name": "On this page",
+  "library": "frames",
+  "std": "On this page",
+  "links": [],
+  "line": "The parts of a long page as a list beside it. A lit mark runs along with the part you are reading.",
+  "why": "People see how long a text is, what comes, and jump to what they came for.",
+  "meantToBe": [
+    "The mark always stands at the part that is read, also at the very end",
+    "A press scrolls there and moves the focus along",
+    "It reads the headings of your own page by itself"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Above the list",
+      "type": "text",
+      "default": "On this page",
+      "target": "text"
+    },
+    {
+      "key": "parts",
+      "label": "Parts: Name: text; next part",
+      "type": "text",
+      "default": "The clay: Stoneware with a little sand in it. It stands up to 1,280 °C and forgives a thick foot.; On the wheel: Two pieces, body and neck. They are joined when both are leather hard.; Drying: Two days under a cloth, one day in the open. The handles are the last to dry.; First firing: Slowly up to 950 °C. Leave the lid open a hand wide for the first hour.; Glaze: Celadon, two thin coats, sprayed. Wipe the foot clean.; Last firing: Up to 1,240 °C, then eleven hours to cool down. Do not open it early.",
+      "target": "js"
+    },
+    {
+      "key": "side",
+      "label": "The list stands",
+      "type": "select",
+      "options": [
+        "Right",
+        "Left"
+      ],
+      "default": "Right",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-on-this-page__list li:nth-child(4) a"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 22,
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The register at the edge of a dictionary. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

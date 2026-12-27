@@ -1,0 +1,101 @@
+{
+  "slug": "field-with-add-ons",
+  "name": "Field with add-ons",
+  "library": "fields",
+  "std": "Field with add-ons",
+  "links": [],
+  "line": "A field with something fixed beside the text: a sign, the unit, or a key that does something with it.",
+  "why": "People type only what is theirs. The currency, the unit and the start of an address are already there.",
+  "meantToBe": [
+    "What is fixed stands quieter than what is typed",
+    "The key sits inside the well at its end",
+    "A press anywhere in the well lands in the text"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Price for one",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "What it says",
+      "type": "text",
+      "default": "48.00",
+      "target": "js"
+    },
+    {
+      "key": "before",
+      "label": "Before it",
+      "type": "text",
+      "default": "$",
+      "target": "js"
+    },
+    {
+      "key": "after",
+      "label": "After it",
+      "type": "text",
+      "default": "a piece",
+      "target": "js"
+    },
+    {
+      "key": "sign",
+      "label": "Sign",
+      "type": "select",
+      "options": [
+        "none",
+        "tag",
+        "mail",
+        "link",
+        "user",
+        "pin",
+        "calendar"
+      ],
+      "default": "tag",
+      "target": "js"
+    },
+    {
+      "key": "key",
+      "label": "Key inside, empty for none",
+      "type": "text",
+      "default": "Set price",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-field-with-add-ons__in"
+    },
+    {
+      "type": "5"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 36
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The browsers have no such field of their own. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

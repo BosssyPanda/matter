@@ -1,0 +1,105 @@
+{
+  "slug": "watermark",
+  "name": "Watermark",
+  "library": "pieces",
+  "std": "Watermark",
+  "links": [],
+  "line": "A word printed across a picture or a page, light enough to see through and firm enough to stay. Taken away, it comes back.",
+  "why": "A draft or a sample stays recognizable, also on a screenshot.",
+  "meantToBe": [
+    "It never stands in the way of the pointer",
+    "Light on dark and dark on light: it is seen on both",
+    "It returns when somebody deletes it from the page"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "word",
+      "label": "Word",
+      "type": "text",
+      "default": "Sample",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "Picture below",
+      "type": "image",
+      "default": "/assets/pictures/folded-cloth.webp",
+      "target": "image"
+    },
+    {
+      "key": "strength",
+      "label": "How strong",
+      "type": "range",
+      "min": 5,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "default": 34,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "range",
+      "min": 14,
+      "max": 90,
+      "step": 1,
+      "default": 40,
+      "target": "js"
+    },
+    {
+      "key": "turn",
+      "label": "Angle",
+      "type": "range",
+      "min": -60,
+      "max": 60,
+      "step": 1,
+      "unit": "°",
+      "default": -24,
+      "target": "js"
+    },
+    {
+      "key": "apart",
+      "label": "How far apart",
+      "type": "range",
+      "min": 100,
+      "max": 300,
+      "step": 5,
+      "unit": "%",
+      "default": 150,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-watermark"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The word \"Specimen\" across a banknote. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

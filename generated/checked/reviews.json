@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "The bad ones are read first, so they have to be easy to find.",
+ "open": [],
+ "day": "2026-12-27"
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "carousel",
+  "name": "Carousel",
+  "library": "pieces",
+  "std": "Carousel",
+  "links": [],
+  "line": "Cards in a row to leaf through: with the keys, with a finger, with the mouse held down or with the arrow keys.",
+  "why": "It shows that there is more without filling the page. It never moves by itself, so nobody loses the card they were reading.",
+  "meantToBe": [
+    "Each card comes to rest exactly in its place",
+    "The next one looks in at the edge, so one sees that there is more",
+    "The keys are switched off at the two ends"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Cards: \"picture / name / line\", separated by semicolons",
+      "type": "text",
+      "default": "/assets/pictures/bottles-800.webp / Three bottles / Blown in March; /assets/pictures/enamel-pots-800.webp / Enamel pots / Fired twice; /assets/pictures/pocket-radio-800.webp / Pocket radio / For the workshop; /assets/pictures/desk-lamp-800.webp / Desk lamp / Foot by Edda; /assets/pictures/citrus-800.webp / Two lemons / For the glaze test; /assets/pictures/dahlia-800.webp / Dahlia / From the yard",
+      "target": "js"
+    },
+    {
+      "key": "show",
+      "label": "At once",
+      "type": "range",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "target": "js"
+    },
+    {
+      "key": "marks",
+      "label": "Below",
+      "type": "select",
+      "options": [
+        "lamps",
+        "numbers",
+        "nothing"
+      ],
+      "default": "lamps",
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Words",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "round",
+      "label": "Round and round",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "at",
+      "label": "Starts at",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-carousel__next"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-carousel__next"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 22
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The carousel pattern of the ARIA Authoring Practices, without its own movement. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

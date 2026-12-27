@@ -1,0 +1,21 @@
+import { calm, cellText, parts, readTable, tell } from 'keys';
+
+export function mount(root, options = {}) {
+  let o = { columns: '', rows: '', first: '', wide: 'first', ...options }, cols = [], top = null; const table = root.querySelector('table'), off = new AbortController(), on = { signal: off.signal }, of = new Map();
+  function read() {
+    cols = readTable(o.columns, '').columns; top = { kids: [], deep: -1 };
+    for (const line of String(o.rows).split(';').map((s) => s.trim()).filter(Boolean).slice(0, 1000)) { const [way, ...c] = line.split(',').map((s) => s.trim()); let at = top; for (const name of way.split('>').map((s) => s.trim()).filter(Boolean)) { let k = at.kids.find((x) => x.name === name); if (!k) at.kids.push(k = { name, kids: [], up: at, deep: at.deep + 1, cells: null }); at = k; } at.cells = cols.map((k, i) => (k.kind === 'text' || k.kind === 'state' ? c[i] ?? '' : Number(String(c[i] ?? '').replace(/[^\d.-]/g, '')) || 0)); }
+    const sum = (n) => { n.kids.forEach(sum); if (n.kids.length) n.cells = cols.map((k, i) => (k.kind === 'text' || k.kind === 'state' ? '' : n.kids.reduce((s, x) => s + (x.cells?.[i] ?? 0), 0))); }; top.kids.forEach(sum); top.kids.forEach((n, i) => { const open = (x) => { x.wide = o.wide === 'all' || (o.wide === 'first' && x.deep === 0 && i === 0); x.kids.forEach(open); }; open(n); });
+  }
+  const shown = (l = top.kids) => l.flatMap((n) => [n, ...(n.wide ? shown(n.kids) : [])]), rows = () => [...table.tBodies[0].rows];
+  function draw(fresh) {
+    const list = shown(), body = parts('tbody'); of.clear();
+    for (const n of list) { const kids = n.kids.length > 0, tr = parts('tr', { role: 'row', tabindex: -1, 'aria-level': n.deep + 1, 'aria-expanded': kids ? String(n.wide) : null }, parts('td', { role: 'gridcell' }, parts('span', { class: 'mt-tree-table__name' }, kids ? parts('button', { class: 'mt-tree-table__fold', type: 'button', tabindex: -1, 'aria-label': `${n.wide ? 'Shut' : 'Open'} ${n.name}`, svg: '{{icon:right}}' }) : parts('span', { class: 'mt-tree-table__gap' }), n.name)), cols.map((c, i) => parts('td', { role: 'gridcell', 'data-side': c.kind === 'text' ? null : 'end' }, cellText(n.cells?.[i], c.kind)))); tr.querySelector('.mt-tree-table__name').style.setProperty('--deep', n.deep); of.set(tr, n); n.el = tr; body.append(tr); if (fresh && !calm() && isIn(n, fresh)) tr.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' }); }
+    table.replaceChildren(parts('thead', {}, parts('tr', { role: 'row' }, parts('th', { scope: 'col' }, o.first), cols.map((c) => parts('th', { scope: 'col', 'data-side': c.kind === 'text' ? null : 'end' }, c.name)))), body); if (body.rows[0]) body.rows[0].tabIndex = 0;
+  }
+  const isIn = (n, up) => { for (let x = n.up; x; x = x.up) if (x === up) return true; return false; }, go = (n) => { if (!n?.el) return; for (const r of rows()) r.tabIndex = -1; n.el.tabIndex = 0; n.el.focus({ preventScroll: true }); n.el.scrollIntoView({ block: 'nearest' }); };
+  function fold(n, to = !n.wide) { if (!n.kids.length || n.wide === to) return; n.wide = to; const held = table.contains(document.activeElement); draw(to ? n : null); if (held) go(n); tell(root, { name: n.name, open: to }); }
+  table.addEventListener('click', (e) => { const tr = e.target.closest('tbody tr'); if (!tr) return; const n = of.get(tr); if (n.kids.length) fold(n); go(n); }, on);
+  table.addEventListener('keydown', (e) => { const tr = e.target.closest('tbody tr'), n = tr && of.get(tr), list = shown(), i = list.indexOf(n), k = e.key; if (!n) return; if (k === 'ArrowDown') go(list[i + 1]); else if (k === 'ArrowUp') go(list[i - 1]); else if (k === 'Home') go(list[0]); else if (k === 'End') go(list.at(-1)); else if (k === 'ArrowRight') { if (n.kids.length && !n.wide) fold(n, true); else if (n.kids.length) go(list[i + 1]); } else if (k === 'ArrowLeft') { if (n.kids.length && n.wide) fold(n, false); else if (n.up !== top) go(n.up); } else if (k === 'Enter' || k === ' ') fold(n); else return; e.preventDefault(); }, on);
+  read(); draw(); return { update(next) { o = { ...o, ...next }; read(); draw(); }, destroy() { off.abort(); table.replaceChildren(); } };
+}

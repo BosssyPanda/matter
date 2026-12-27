@@ -1,0 +1,124 @@
+{
+  "slug": "postage-stamp",
+  "name": "Postage stamp",
+  "library": "motion",
+  "std": "Growing card",
+  "links": [
+    "imagery",
+    "materials"
+  ],
+  "line": "A block of engraved stamps on black card. Press one: it tears free and grows until its teeth run along the box and you stand in its picture.",
+  "why": "A card that grows into a page is everywhere; here the very same engraved thing grows, its line work is drawn finer on the way, and its words come up on its own paper margin.",
+  "meantToBe": [
+    "Cream paper with true perforation, a thin tight shadow under every tooth, torn fibres on the tip of the stamp that was torn off",
+    "The picture is made of engraved lines whose width follows the photograph and that bend with its shape",
+    "Press a stamp: its teeth part one after another, it flies to the middle and grows until its teeth run along the box",
+    "The engraving is redrawn finer while it grows and stays sharp, the words come up only after it has landed",
+    "Escape, a press or the back button shrinks it back into its hole, teeth between teeth"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 11,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#131313",
+    "ink": "#efe6d0"
+  },
+  "settle": 1800,
+  "demoMs": 3600,
+  "fonts": [
+    "Big Shoulders",
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture of the first stamp",
+      "type": "image",
+      "default": "/assets/pictures/ammonite.webp",
+      "target": "image"
+    },
+    {
+      "key": "stamps",
+      "label": "Stamps, separated by ; each: value | title | sentence | link words (the first one carries your picture, the last one is torn off, 4 to 9)",
+      "type": "text",
+      "default": "5 | Sample post | A sample stamp. Swap the picture and it is engraved again. | Read on; 10 | Peaks | Six ridges of mist, and only one of them lit. | Read on; 20 | Stairs | Terracotta folded round a tower, noon on every side. | Read on; 35 | Gears | Small teeth, slow turning, a little oil. | Read on; 50 | Chair | Chrome tube and a leather sling, nothing spare. | Read on; 80 | Arcade | Round arches, long shadows and the sea behind. | Read on; 100 | Dunes | The wind wrote the ripples, the sun reads them aloud. | Read on",
+      "target": "js"
+    },
+    {
+      "key": "inkone",
+      "label": "First stamp: ink",
+      "type": "color",
+      "default": "#94191f"
+    },
+    {
+      "key": "inktwo",
+      "label": "First stamp: second ink (darks, frame)",
+      "type": "color",
+      "default": "#2a1316"
+    },
+    {
+      "key": "album",
+      "label": "Colour of the album page",
+      "type": "color",
+      "default": "#131313"
+    },
+    {
+      "key": "fine",
+      "label": "How fine the engraving is",
+      "type": "range",
+      "min": 70,
+      "max": 130,
+      "step": 1,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "postmark",
+      "label": "Postmark over two stamps",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 250
+    },
+    {
+      "click": ".mt-postage-stamp__stamp[data-i=\"1\"]"
+    },
+    {
+      "wait": 1900
+    },
+    {
+      "click": ".mt-postage-stamp__close"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "worn": {
+    "stamps": "5 | {title} | {text} | {action}; 10 | {title} | {text} | {action}; 20 | {title} | {text} | {action}; 35 | {title} | {text} | {action}"
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Tear one off.",
+    "text": "Six stamps still hold hands by their teeth. Press one and it lets go, comes to you and fills the page.",
+    "action": "Press a stamp",
+    "place": "around"
+  },
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Growing cards are usually a rounded rectangle that scales. Here the card is a perforated, engraved stamp whose teeth really part and whose line work is redrawn finer as it grows."
+  },
+  "views": {
+    "standout": "Press a stamp and watch the lines of its picture split as it grows.",
+    "pattern": null
+  }
+}

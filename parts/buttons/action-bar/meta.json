@@ -1,0 +1,79 @@
+{
+  "slug": "action-bar",
+  "name": "Action bar",
+  "library": "buttons",
+  "std": "Action bar",
+  "links": [],
+  "line": "Tick a few lines and a bar comes up from below with what can be done to all of them at once.",
+  "why": "The actions only take up room when they are needed. The bar says how many are chosen, and one press lets go of all.",
+  "meantToBe": [
+    "No line chosen, no bar",
+    "The bar rises from below, solid and in front",
+    "It says how many are chosen and clears them with one press"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "rows",
+      "label": "Lines, separated by commas",
+      "type": "text",
+      "default": "1042 Tall vase, 1041 Six bowls, 1040 Teapot, 1039 Forty tiles",
+      "target": "js"
+    },
+    {
+      "key": "chosen",
+      "label": "Chosen at the start: numbers of the lines",
+      "type": "text",
+      "default": "1, 3",
+      "target": "js"
+    },
+    {
+      "key": "actions",
+      "label": "Actions, the first is the main one, \"!\" for red",
+      "type": "text",
+      "default": "Mark as packed, Print, Delete!",
+      "target": "js"
+    },
+    {
+      "key": "word",
+      "label": "Word after the number",
+      "type": "text",
+      "default": "chosen",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-action-bar__row:nth-child(2)"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 29,
+    "room": "44px 56px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Every list with many entries needs it. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

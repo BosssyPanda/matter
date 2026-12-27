@@ -1,0 +1,85 @@
+.mt-chalk-dust {
+  --own-board: var(--slate, #1c3630);
+  --own-chalk: var(--chalk2, #f2c230);
+  --board: var(--mt-surface, var(--own-board));
+  --focus: var(--mt-focus, #f4f1e6);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--own-board);
+  color: #f4f1e6;
+  font-family: "Tilt Warp", sans-serif;
+  font-weight: 400;
+  container-type: size;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-chalk-dust[data-over="wiper"] { cursor: grab; }
+.mt-chalk-dust[data-grab] { cursor: grabbing; }
+.mt-chalk-dust__board {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* The words stay real text for readers, the search and the clipboard; the chalk on the board is what people see. */
+.mt-chalk-dust__words {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font: inherit;
+  font-size: 100px;
+  line-height: 1;
+}
+.mt-chalk-dust__key {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: none;
+  pointer-events: none;
+}
+.mt-chalk-dust:has(.mt-chalk-dust__key:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 2;
+  border: 2px solid var(--focus);
+  outline: 2px solid color-mix(in oklab, var(--own-board) 70%, black);
+  outline-offset: 2px;
+  pointer-events: none;
+}
+/* Without WebGL the words stay readable, plainly written on a flat board. */
+.mt-chalk-dust__flat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 8cqmin;
+  text-align: center;
+  font-size: clamp(28px, 17cqmin, 200px);
+  line-height: .95;
+  color: #f4f1e6;
+  background: var(--board);
+  pointer-events: none;
+}
+.mt-chalk-dust__flat b { font-weight: 400; color: var(--own-chalk); }

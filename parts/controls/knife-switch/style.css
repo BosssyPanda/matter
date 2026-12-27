@@ -135,7 +135,7 @@
 .mt-knife-switch__word { flex: 1 1 50%; min-width: 0; display: block; box-sizing: border-box; line-height: calc(var(--du) * 53); text-align: center; padding: 0 .1em; overflow: hidden; white-space: nowrap; }
 .mt-knife-switch__word--on { border-left: calc(var(--du) * 3.5) solid var(--print); }
 .mt-knife-switch[data-state="on"] .mt-knife-switch__word--on, .mt-knife-switch[data-state="off"] .mt-knife-switch__word--off { background: var(--print); color: var(--glaze); }
-@container (max-width: 900px) {
+@container (max-width: 980px) {
   .mt-knife-switch__word { display: none; }
   .mt-knife-switch[data-state="off"] .mt-knife-switch__word--off, .mt-knife-switch[data-state="on"] .mt-knife-switch__word--on { display: block; }
   .mt-knife-switch__word--on { border-left: 0; }

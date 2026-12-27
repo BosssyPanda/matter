@@ -1,0 +1,54 @@
+{
+  "slug": "map-unfold",
+  "name": "Map unfold",
+  "library": "motion",
+  "std": "Folding panel",
+  "links": ["layout", "interaction"],
+  "line": "A big plan printed in two inks lies open on an oak table. Press it: columns fold like an accordion, then the rows. Press again and it opens.",
+  "why": "Panels that fold are usually a card flipping. Here every panel turns on the crease it shares with its neighbour, catches the lamp by its angle, shows its printed back, and puts its shadow on the table. What is inside is live again as soon as it lies open.",
+  "meantToBe": [
+    "Heavy white paper printed in two inks that overprint to dark plum where they cross; a plan drawn with three line weights",
+    "Four by two panels lit and shaded by about six per cent in turn, with creases that stay: fine bright ridge, fine dark valley, a worn white spot where folds cross",
+    "One outer corner stands up 14 px and throws a soft shadow; one lamp at the upper left",
+    "Press: the four columns fold as a zigzag, then the two rows fold together; the printed back shows; what is left is a slim folded map whose cover lies a little crooked and settles once",
+    "Press again, also half way: it goes exactly back; the shadow on the oak follows the outline all the way",
+    "Anything put in the slot is cut into the same panels while it moves and is live again when it lies open"
+  ],
+  "fit": "fill",
+  "size": { "w": 8, "h": 7 },
+  "stage": { "bg": "#1b1612", "ink": "#f4f1e6" },
+  "settle": 1800,
+  "demoMs": 3200,
+  "fonts": ["Saira", "Piazzolla"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Title (on the cover and in the corner of the plan)", "type": "text", "default": "Harbour Park", "target": "text" },
+    { "key": "ink1", "label": "First ink (water, lines, the cover)", "type": "color", "default": "#1F3FA8" },
+    { "key": "ink2", "label": "Second ink (buildings, pier, the red dot)", "type": "color", "default": "#E2452B" },
+    { "key": "table", "label": "Table", "type": "select", "options": ["Oak dark", "Oak light", "None"], "default": "Oak dark", "target": "js" },
+    { "key": "folds", "label": "How strongly the creases show", "type": "range", "min": 0, "max": 100, "step": 1, "default": 60, "unit": "" },
+    { "key": "start", "label": "Lies", "type": "select", "options": ["Open", "Folded"], "default": "Open", "target": "js", "acts": "motion" }
+  ],
+  "demo": [
+    { "wait": 300 },
+    { "click": ".mt-map-unfold__go" },
+    { "wait": 1700 },
+    { "click": ".mt-map-unfold__go" },
+    { "wait": 1000 }
+  ],
+  "worn": { "title": "{title}" },
+  "preview": {
+    "interactive": true,
+    "title": "Fold it back the way it came.",
+    "text": "Every map is a puzzle you did not ask for. Press the plan and it creases up into something that fits a pocket.",
+    "action": "Fold the plan",
+    "place": "around"
+  },
+  "slot": true,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in motion: reveals are fades and slides. This one is printed paper that folds on its own creases in the order a road map does, with both sides printed and the table shadow following the outline."
+  },
+  "views": { "standout": "Press the plan: the columns zigzag, the rows close over them, and the cover lands a little crooked.", "pattern": null }
+}

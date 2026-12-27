@@ -137,5 +137,5 @@
 .mt-heavy-tilt__demo span { position: absolute; margin-left: calc(var(--fs) * 2); max-width: 12ch; font-size: clamp(16px, calc(var(--fs) * .13), 38px); font-weight: 700; line-height: 1.1; }
 @container (max-aspect-ratio: 5 / 4) {
   .mt-heavy-tilt__demo strong { margin-block: 0; }
-  .mt-heavy-tilt__demo span { position: relative; margin-left: 0; max-width: 18ch; font-size: clamp(18px, 8cqi, 38px); }
+  .mt-heavy-tilt__demo span { position: relative; margin-left: 0; margin-top: .45em; max-width: 18ch; font-size: clamp(18px, 8cqi, 38px); }
 }

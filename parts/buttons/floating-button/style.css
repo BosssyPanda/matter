@@ -1,0 +1,20 @@
+.mt-floating-button { @keys part; display: inline-block; }
+.mt-floating-button[data-corner="right corner"], .mt-floating-button[data-corner="left corner"] { position: fixed; z-index: 20; bottom: calc(26 * var(--u)); }
+.mt-floating-button[data-corner="right corner"] { right: calc(26 * var(--u)); }
+.mt-floating-button[data-corner="left corner"] { left: calc(26 * var(--u)); }
+.mt-floating-button__key { @keys key, round; width: calc(70 * var(--u)); height: calc(70 * var(--u)); }
+.mt-floating-button[data-kind="main"] .mt-floating-button__key { @keys strong; }
+.mt-floating-button__key svg { @keys icon; width: calc(30 * var(--u)); height: calc(30 * var(--u)); transition: rotate .26s var(--drop); }
+.mt-floating-button__key[aria-expanded="true"] svg { rotate: 135deg; }
+.mt-floating-button__more { padding: 0; border: 0; overflow: visible; background: none; color: var(--ink); }
+.mt-floating-button__more:popover-open { display: grid; gap: calc(14 * var(--u)); }
+.mt-floating-button__line { display: flex; flex-direction: row-reverse; align-items: center; gap: calc(14 * var(--u)); padding-right: calc(11 * var(--u)); cursor: pointer; animation: mt-floating-button-rise .3s var(--drop) backwards; }
+.mt-floating-button__more[data-turned] .mt-floating-button__line { flex-direction: row; padding: 0 0 0 calc(11 * var(--u)); }
+.mt-floating-button__line:nth-last-child(2) { animation-delay: .04s; }
+.mt-floating-button__line:nth-last-child(3) { animation-delay: .08s; }
+.mt-floating-button__line:nth-last-child(n + 4) { animation-delay: .12s; }
+@keyframes mt-floating-button-rise { from { opacity: 0; transform: translateY(calc(34 * var(--u))) scale(.7); } }
+.mt-floating-button__small { @keys key, round; flex: none; }
+.mt-floating-button__small svg { @keys icon; }
+.mt-floating-button__name { @keys pop; padding: calc(9 * var(--u)) calc(14 * var(--u)); border-radius: calc(10 * var(--u)); font-weight: 600; line-height: 1.15; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .mt-floating-button__line { animation: none; } .mt-floating-button__key svg { transition: none; } }

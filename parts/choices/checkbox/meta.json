@@ -1,0 +1,87 @@
+{
+  "slug": "checkbox",
+  "name": "Checkbox",
+  "library": "choices",
+  "std": "Checkbox",
+  "links": [],
+  "line": "Small keys that stay down when they are ticked. The one on top ticks all of them, and shows a bar while only some are on.",
+  "why": "Real checkboxes of the browser under real keys, so forms, keyboards and screen readers know them.",
+  "meantToBe": [
+    "A ticked box is an ivory key that stays down, with a black tick",
+    "The one on top shows a bar while only some are ticked",
+    "With Shift held, everything between two presses is ticked"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Into the kiln on Friday",
+      "target": "text"
+    },
+    {
+      "key": "all",
+      "label": "Words for all, empty for none",
+      "type": "text",
+      "default": "All pieces",
+      "target": "js"
+    },
+    {
+      "key": "items",
+      "label": "Choices: \"Name / more (on)\", separated by commas",
+      "type": "text",
+      "default": "Six bowls / 1030 (on), Tall vase / 1036 (on), Fruit plate / 1041, Two mugs / 1044",
+      "target": "js"
+    },
+    {
+      "key": "help",
+      "label": "Words under it",
+      "type": "text",
+      "default": "",
+      "target": "text"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "wrong",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-checkbox__list label:nth-child(3)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 29
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The checkbox of the browser. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

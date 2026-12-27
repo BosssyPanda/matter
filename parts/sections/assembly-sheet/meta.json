@@ -1,0 +1,131 @@
+{
+  "slug": "assembly-sheet",
+  "name": "Assembly sheet",
+  "library": "sections",
+  "std": "How it works",
+  "role": "how",
+  "links": [
+    "motion",
+    "interaction",
+    "colour"
+  ],
+  "line": "A flat-pack instruction sheet: a giant step number, a drawn house in true isometric, and the next board that flies in along its arrow.",
+  "why": "How it works told the way furniture is: one picture per step, only the new part drawn heavy, parts counted in a list, and the mistake crossed out in red. Steps come from the page's own words.",
+  "meantToBe": [
+    "One sheet of strong yellow paper (#FFD21F) with fine grain, printed in warm black; a giant step number (46 percent of the height, Atkinson Hyperlegible Next extra bold) with its short title below, and a large true isometric drawing of a bird house taking at least 60 percent of the height",
+    "Everything drawn from real 3D boards projected in JavaScript, hidden lines solved back to front: outline 4 px, inner edges 1.8 px, the new board 7 px and filled white, holes as real ellipses, dowels as cylinders, screws with a real thread",
+    "The parts list along the right edge counts the parts of this step with small drawings and counts such as 4x; one red element only, the crossed-out drawing of the mistake with a real red cross",
+    "Next step: the new board flies in exactly along its arrow, dowels first, stops hard, two screws turn in the right number of turns, its lines go thin and the number changes; the last step turns the finished house once round and a bird looks out of the hole",
+    "Keys, pointer, scroll and buttons with words reach the same steps; on a stranger's page the steps and words are theirs, the paper takes their strong colour and the ink stays readable; low wide, tall and 90 px boxes keep number and house readable"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#FFD21F",
+    "ink": "#14110A"
+  },
+  "settle": 1800,
+  "demoMs": 9000,
+  "fonts": [
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "Titles of the steps, separated by commas (3 to 6)",
+      "type": "text",
+      "default": "Lay the floor, Stand the back, Slide in the sides, Close the front, Set the roof, Meet the bird",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Name of the thing",
+      "type": "text",
+      "default": "Bird house",
+      "target": "js"
+    },
+    {
+      "key": "step",
+      "label": "Step",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "sheet",
+      "label": "Paper",
+      "type": "color",
+      "default": "#FFD21F",
+      "target": "js"
+    },
+    {
+      "key": "ink",
+      "label": "Ink",
+      "type": "color",
+      "default": "#14110A",
+      "target": "js"
+    },
+    {
+      "key": "list",
+      "label": "Parts list",
+      "type": "select",
+      "options": [
+        "Names and counts",
+        "Counts only",
+        "Off"
+      ],
+      "default": "Names and counts",
+      "target": "js"
+    },
+    {
+      "key": "mistake",
+      "label": "Show the mistake",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-assembly-sheet__next",
+      "wait": 3200
+    },
+    {
+      "click": ".mt-assembly-sheet__next",
+      "wait": 4800
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "acts": "motion",
+  "worn": {
+    "text": "",
+    "list": "Counts only",
+    "step": 4
+  },
+  "source": {
+    "kind": "original",
+    "observation": "How-it-works sections are three icons in a row. A flat-pack sheet explains by showing only what changes, so the part is a real drawn object that assembles itself step by step."
+  },
+  "views": {
+    "standout": "A true isometric drawing built from real 3D boards: the new board flies in along its arrow, dowels first, and two screws turn in.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Assembly takes an afternoon.",
+    "text": "A picture for every step, and a red cross for the mistake.",
+    "action": "See the sheet"
+  }
+}

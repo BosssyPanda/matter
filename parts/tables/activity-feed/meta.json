@@ -1,0 +1,75 @@
+{
+  "slug": "activity-feed",
+  "name": "Activity feed",
+  "library": "tables",
+  "std": "Activity feed",
+  "links": [],
+  "line": "What happened, one line under the other, with the words people wrote in between. A field at the end adds one more.",
+  "why": "It answers the question \"who changed this, and when\" without a meeting.",
+  "meantToBe": [
+    "Events are quiet lines with a small sign",
+    "What somebody wrote stands on its own plate",
+    "A new comment comes in at the end, where the eye already is"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Lines: \"who / what / when / sign\", words in quotes are a comment, separated by semicolons",
+      "type": "text",
+      "default": "Cleo / lit the kiln for the first firing / 08:10 / fire; Edda / \"Please keep the top shelf free for the lamp foot.\" / 08:42; Bo / moved 1036 to Firing / 09:15 / arrow; Dan / added three pictures / 10:30 / image; Cleo / \"Top shelf is yours. The kiln is at 640 °C now.\" / 11:05",
+      "target": "js"
+    },
+    {
+      "key": "when",
+      "label": "With times",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "write",
+      "label": "With a field to write",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-activity-feed__in"
+    },
+    {
+      "type": "Thank you."
+    },
+    {
+      "key": "Enter"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "24px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The logbooks of kilns and ships. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

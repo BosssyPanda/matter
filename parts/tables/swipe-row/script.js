@@ -1,0 +1,26 @@
+import { calm, drag, flip, menu, parts, run, say, tell } from 'keys';
+
+const read = (t) => String(t ?? '').split(';').map((s) => s.split(' / ').map((x) => x.trim())).filter(([n]) => n).slice(0, 200).map(([name, more = '']) => ({ name, more, done: false }));
+
+export function mount(root, options = {}) {
+  let o = { items: '', left: '', right: '', open: 'no', ...options }, all = [], gone = null, timer = 0, stop = () => {}, list = null; const box = root.querySelector('ul'), back = root.querySelector('.mt-swipe-row__back'), off = new AbortController();
+  const told = () => { o.items = all.map((r) => (r.more ? `${r.name} / ${r.more}` : r.name)).join('; '); tell(root, all.map((r) => ({ name: r.name, done: r.done })), { items: o.items }); }, wide = (r) => r.el.offsetWidth, key = (r) => r.el.querySelector('.mt-swipe-row__act').offsetWidth + 10 * wide(r) / 500;
+  function put(r, x) { r.x = x; r.face.style.transform = x ? `translateX(${x}px)` : ''; r.face.children[1].style.transform = x < 0 ? `translateX(${Math.min(-x, key(r))}px)` : ''; const way = x > 1 ? 'right' : x < -1 ? 'left' : ''; if (way) r.el.dataset.way = way; else r.el.removeAttribute('data-way'); }
+  const slide = (r, to, ms = 240, then) => { const from = r.x; stop(); stop = run(ms, (t) => put(r, from + (to - from) * t), then); }, shut = (but) => { for (const r of all) if (r !== but && r.x) slide(r, 0); };
+  function act(r, way) {
+    if (way === 'right') { r.done = !r.done; r.el.toggleAttribute('data-done', r.done); slide(r, 0); say(root, `${r.name}: ${o.right}${r.done ? '' : ', taken back'}`); told(); return; }
+    const at = all.indexOf(r), away = () => { const go = flip(all.filter((x) => x !== r).map((x) => x.el), 260); r.el.remove(); r.el.removeAttribute('data-far'); all.splice(at, 1); go(); gone = [r, at]; back.hidden = false; back.firstElementChild.textContent = `${r.name}: ${o.left}`; clearTimeout(timer); timer = setTimeout(() => { back.hidden = true; gone = null; }, 8000); say(root, `${r.name} removed. Undo brings it back.`); told(); if (!root.contains(document.activeElement)) back.lastElementChild.focus({ preventScroll: true }); };
+    if (calm()) away(); else slide(r, -wide(r) * 1.12, 200, away);
+  }
+  function row(r) {
+    const more = parts('button', { class: 'mt-swipe-row__more', type: 'button', 'aria-label': `What to do with ${r.name}`, 'aria-haspopup': 'menu', 'aria-expanded': 'false', svg: '{{icon:more}}' }); r.x = 0; r.face = parts('div', { class: 'mt-swipe-row__face' }, parts('i', { class: 'mt-swipe-row__done', 'aria-hidden': 'true' }), parts('span', { class: 'mt-swipe-row__text' }, parts('strong', {}, r.name), r.more && parts('small', {}, r.more)), more);
+    r.el = parts('li', { class: 'mt-swipe-row__row', 'data-done': r.done }, ['right', 'left'].map((way) => o[way] && parts('button', { class: 'mt-swipe-row__act', type: 'button', 'data-way': way, onclick: () => act(r, way) }, o[way])), r.face);
+    more.addEventListener('click', () => { if (list) { list.close(); return; } shut(); more.dataset.down = ''; more.setAttribute('aria-expanded', 'true'); list = menu(root, [o.right && { name: o.right, on: r.done, way: 'right' }, o.left && { name: o.left, danger: true, way: 'left' }].filter(Boolean), more, { align: 'end', label: r.name, pick: (i) => act(r, i.way), closed: () => { list = null; more.removeAttribute('data-down'); more.setAttribute('aria-expanded', 'false'); } }); });
+    let from = 0, k = 1; drag(r.face, { signal: off.signal, start(e) { if (e.target.closest('button')) return false; stop(); shut(r); from = r.x; k = r.el.offsetWidth / r.el.getBoundingClientRect().width || 1; }, move(dx) { let x = from + dx * k; if ((x > 0 && !o.right) || (x < 0 && !o.left)) x *= .12; put(r, x); r.el.toggleAttribute('data-far', Math.abs(x) > wide(r) * .52); }, end() { const x = r.x, way = x > 0 ? 'right' : 'left'; if (r.el.hasAttribute('data-far')) { act(r, way); if (way === 'right') r.el.removeAttribute('data-far'); } else if (o[way] && Math.abs(x) > key(r) * .45 && Math.abs(x) >= Math.abs(from) * .8) slide(r, Math.sign(x) * key(r)); else slide(r, 0); } });
+    return r.el;
+  }
+  function draw() { clearTimeout(timer); back.hidden = true; gone = null; all = read(o.items); box.replaceChildren(...all.map(row)); const both = o.open === 'both', aside = (r, way) => { if (r && o[way] && (both || o.open === way)) put(r, (way === 'left' ? -1 : 1) * key(r)); }; aside(all[1], 'left'); aside(all[both ? 2 : 1], 'right'); }
+  back.lastElementChild.addEventListener('click', () => { if (!gone) return; const [r, at] = gone, go = flip(all.map((x) => x.el), 260); gone = null; clearTimeout(timer); back.hidden = true; all.splice(at, 0, r); box.insertBefore(row(r), box.children[at] ?? null); go(); if (!calm()) { put(r, -wide(r)); slide(r, 0, 280); } r.el.querySelector('.mt-swipe-row__more').focus({ preventScroll: true }); say(root, `${r.name} is back`); told(); }, { signal: off.signal });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); }, { signal: off.signal }); draw();
+  return { update(next) { o = { ...o, ...next }; list?.close(); draw(); }, destroy() { list?.close(); clearTimeout(timer); stop(); off.abort(); box.replaceChildren(); back.hidden = true; back.firstElementChild.textContent = ''; root.querySelector(':scope > [data-say]')?.remove(); } };
+}

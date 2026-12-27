@@ -1,0 +1,147 @@
+{
+  "slug": "shunt",
+  "name": "Shunt",
+  "library": "motion",
+  "std": "Slider with weight",
+  "links": [
+    "interaction",
+    "imagery"
+  ],
+  "line": "A train of heavy enamel panels on a steel rail: push one and the shock runs down the line, buffers pressing, chains pulling tight.",
+  "why": "Sliders glide on nothing. Here every panel is a heavy wagon: it starts only when the one behind reaches it, buffers give, slack opens, and the whole line rolls out and stops exactly in place.",
+  "meantToBe": [
+    "Seen exactly from the side: three and a half enamel panels (tomato, cobalt, leaf, butter, bone) with rolled edges, domed rivets and a big picture set in, each on a dark steel beam with spoked wheels on one polished rail",
+    "One low sun from the upper left: glossy enamel sheen on the plates, a bright rim glint, soft long shadows on the pale ice wall, contact shadow on the rail",
+    "Between two panels a pair of sprung buffers with polished heads that touch, and a chain of three real links hanging in its slack",
+    "Pushing one panel makes each next panel start only when the one behind reaches it (about 40 ms apart); pulled the other way the slack opens, the chains go tight and panel after panel starts; wheels turn exactly with the way",
+    "It always stops with one panel exactly at the left margin; at rest no frame runs; names are real links lying on the plates; keys, buttons and drag all work"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#C7D8DA",
+    "ink": "#16222A"
+  },
+  "settle": 1800,
+  "demoMs": 7600,
+  "fonts": [
+    "Saira"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "list",
+      "label": "The panels: Name / small word / picture / link, separated by commas (2 to 9)",
+      "type": "text",
+      "default": "Enamel pots / Enamel / / #enamel-pots, Citrus / Peel / citrus / #citrus, Pocket radio / Bakelite / pocket-radio / #pocket-radio, Tube chair / Chrome / tube-chair / #tube-chair, Staircase / Plaster / staircase / #staircase, Leaf shadow / Sun / leaf-shadow / #leaf-shadow",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "Picture of the first panel",
+      "type": "image",
+      "default": "/assets/pictures/enamel-pots.webp",
+      "target": "image"
+    },
+    {
+      "key": "colours",
+      "label": "Enamel colours, up to five, separated by commas",
+      "type": "text",
+      "default": "#D63B22, #1F49C8, #2C7A48, #F0BC3E, #EDE6D6",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall colour",
+      "type": "color",
+      "default": "#C7D8DA"
+    },
+    {
+      "key": "slack",
+      "label": "Slack in the couplings",
+      "type": "range",
+      "min": 0,
+      "max": 44,
+      "step": 1,
+      "default": 22,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "weight",
+      "label": "How heavy the panels are",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 55,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the panels",
+      "type": "range",
+      "min": 55,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 500
+    },
+    {
+      "drag": [
+        ".mt-shunt__panel[data-i=\"2\"]",
+        [
+          -470,
+          0
+        ]
+      ],
+      "ms": 260
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "drag": [
+        ".mt-shunt__panel[data-i=\"1\"]",
+        [
+          520,
+          0
+        ]
+      ],
+      "ms": 240
+    },
+    {
+      "wait": 2400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Sliders and carousels glide on nothing. This one is a coupled train of heavy panels with buffers, slack and chains, so a push passes down the line by contact."
+  },
+  "views": {
+    "standout": "A shove runs down a line of enamel wagons, buffer to buffer.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Shove one. All answer.",
+    "text": "Shove one panel. Each wagon behind it answers in turn.",
+    "action": "See the line",
+    "place": "around"
+  },
+  "worn": {
+    "list": "{links}"
+  },
+  "simplified": "Buffers and couplings are a one-dimensional chain of springs and slack, not a full body simulation. Wheels, links and rail are shaded once and reused; panels never tilt or bounce vertically."
+}

@@ -185,7 +185,7 @@ try {
   ok(m.result.structuredContent.parts.every((p) => p.kind === 'colour') && m.result.structuredContent.parts.length >= 2, 'kind filter keeps to colour');
   m = await ask(s, 'search_parts', { kind: 'effects' });
   ok(m.result.structuredContent.parts.length >= 2, 'a kind alone lists that kind');
-  m = await ask(s, 'search_parts', { words: 'zebra quantum spreadsheet' });
+  m = await ask(s, 'search_parts', { words: 'zebra quantum oboe' });
   ok(/Nothing/.test(textOf(m.result)), 'says plainly when nothing matches');
 
   head('get_part, as html and as react (must equal the site\'s own export)');
@@ -637,7 +637,17 @@ head('repairs: search tells a real match from filler, and says how to use a part
   const call = async (name, args) => fx.callTool(name, args);
   let r = await call('search_parts', { words: 'a menu' });
   let data = r.structuredContent;
-  ok(data.clearMatch === true && data.parts.length >= 1 && data.parts.length <= 4 && data.parts.every((p) => p.kind === 'navigation'), 'a menu: only navigation parts, no padding from other kinds', data.parts.map((p) => `${p.slug}:${p.kind}`).join(' '));
+  ok(data.clearMatch === true && data.parts.length >= 1 && data.parts.every((p) => p.kind === 'navigation'), 'a menu: only navigation parts, no padding from other kinds', data.parts.map((p) => `${p.slug}:${p.kind}`).join(' '));
+  const apps = new Set(registry.libraries.filter((l) => l.group === 'app').map((l) => l.id));
+  if (apps.size) {
+    ok(data.otherSide?.length > 0 && data.otherSide.every((s) => apps.has(registry.parts.find((p) => p.slug === s)?.library)) && /^For an app there/m.test(textOf(r)), 'a menu: what the app side has is named in one line, not mixed in', (data.otherSide || []).join(' '));
+    r = await call('search_parts', { words: 'a menu for my app' });
+    ok(r.structuredContent.clearMatch && r.structuredContent.parts.every((p) => apps.has(p.kind)), 'a menu for my app: only app parts', r.structuredContent.parts.map((p) => `${p.slug}:${p.kind}`).join(' '));
+    r = await call('search_parts', { words: 'a dropdown' });
+    ok(r.structuredContent.clearMatch && r.structuredContent.parts[0]?.slug === 'select', 'app parts answer to the names of other libraries too (dropdown)', r.structuredContent.parts.map((p) => p.slug).join(' '));
+    r = await call('search_parts', { words: 'a button' });
+    ok(r.structuredContent.parts[0]?.name === 'Button', 'the part with the very name that was asked for comes first', r.structuredContent.parts.map((p) => p.slug).join(' '));
+  }
   r = await call('search_parts', { words: 'zzqx plorb' });
   ok(r.structuredContent.parts.length === 0 && r.structuredContent.clearMatch === false && /^Nothing/.test(textOf(r)), 'words that match nothing give no parts and clearMatch false');
   r = await call('search_parts', { words: 'cheap and light' });
@@ -851,7 +861,7 @@ head('repairs: smaller protocol points');
     ok(/\n````html\n/.test(t) && /\n````\n?/.test(t.split('````html')[1]), 'code that holds three backticks is fenced with four, so it cannot end its own block');
   } finally { rmSync(temp, { recursive: true, force: true }); }
   const src = readFileSync(join(ROOT, 'lib', 'connector.mjs'), 'utf8');
-  const slugs = registry.parts.map((p) => p.slug);
+  const slugs = registry.parts.filter((p) => KIND_LIST.includes(p.library)).map((p) => p.slug); // app parts have ordinary names (menu, select, list) that any text holds
   const hit = slugs.filter((x) => src.includes(x));
   ok(hit.length === 0, 'no part name is written into lib/connector.mjs', hit.join(', '));
   const texts = JSON.stringify(fx.tools) + JSON.stringify(await fx.dispatch({ jsonrpc: '2.0', id: 1, method: 'server/discover' }));

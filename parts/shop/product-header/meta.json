@@ -1,0 +1,112 @@
+{
+  "slug": "product-header",
+  "name": "Product header",
+  "library": "shop",
+  "std": "Product header",
+  "links": [],
+  "line": "The top of a product page: a large picture with its others below, glaze and size as keys, how many, and one yellow key with the sum on it.",
+  "why": "Everything somebody needs to decide stands in one place, nothing opens over the picture.",
+  "meantToBe": [
+    "The price on the key is what you will pay",
+    "A size that is sold out stays readable and cannot be pressed",
+    "Pictures change with the arrow keys and with a swipe"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "one",
+      "label": "First picture",
+      "type": "image",
+      "default": "/assets/pictures/enamel-pots.webp",
+      "target": "image"
+    },
+    {
+      "key": "two",
+      "label": "Second picture",
+      "type": "image",
+      "default": "/assets/parts/product-header/pot-red.webp",
+      "target": "image"
+    },
+    {
+      "key": "three",
+      "label": "Third picture",
+      "type": "image",
+      "default": "/assets/parts/product-header/pot-butter.webp",
+      "target": "image"
+    },
+    {
+      "key": "name",
+      "label": "Name",
+      "type": "text",
+      "default": "Enamel pot",
+      "target": "js"
+    },
+    {
+      "key": "text",
+      "label": "Words",
+      "type": "text",
+      "default": "Steel with three coats of enamel. Goes from the stove to the table and into the dishwasher.",
+      "target": "js"
+    },
+    {
+      "key": "sizes",
+      "label": "Sizes: name price, …",
+      "type": "text",
+      "default": "Small 28, Medium 38, Large 54 (sold out)",
+      "target": "js"
+    },
+    {
+      "key": "glazes",
+      "label": "Colours: name #colour picture, …",
+      "type": "text",
+      "default": "Tomato #d8432c 2, Leaf #3fa03c 1, Butter #ecc57c 3",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-product-header__glaze:nth-child(3)"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-product-header__size"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-product-header__add"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 17,
+    "room": "26px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The front of a coffee machine. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

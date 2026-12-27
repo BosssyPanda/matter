@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 8.8,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "The sign-up form is a paper plane that somebody opened flat, with all its creases. Send it, and the sheet really folds itself, turns red, takes off over the whole page and leaves its thank-you where it lay.",
+ "open": [],
+ "day": "2026-12-26"
+}

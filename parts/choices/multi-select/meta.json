@@ -1,0 +1,96 @@
+{
+  "slug": "multi-select",
+  "name": "Multi-select",
+  "library": "choices",
+  "std": "Multi-select",
+  "links": [],
+  "line": "Pick several from one list. Every picked one stands in the field as a small key and leaves with one press.",
+  "why": "The list stays open while people pick, and the field always shows what is in, never just a number.",
+  "meantToBe": [
+    "The list stays open until you are done",
+    "Picked ones stand in the field as small ivory keys",
+    "Backspace takes the last one out, typing narrows the list"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Who works on it?",
+      "target": "text"
+    },
+    {
+      "key": "items",
+      "label": "Choices: \"Name / more (on)\", separated by commas",
+      "type": "text",
+      "default": "Ada / wheel (on), Bo / glazes (on), Cleo / kiln, Dan / packing, Edda / wheel (on), Finn / clay, Gus / deliveries, Hana / shop",
+      "target": "js"
+    },
+    {
+      "key": "hint",
+      "label": "Where one can type",
+      "type": "text",
+      "default": "Add somebody",
+      "target": "js"
+    },
+    {
+      "key": "most",
+      "label": "At most",
+      "type": "range",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 5,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-multi-select__in"
+    },
+    {
+      "wait": 300
+    },
+    {
+      "click": ".mt-multi-select__option:nth-child(3)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "at": "start center",
+    "room": "36px 50px 20px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The combobox pattern of the ARIA Authoring Practices, with several picks. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

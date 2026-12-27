@@ -1,0 +1,11 @@
+.mt-toggle-button { @keys part, key; gap: calc(13 * var(--u)); max-width: 100%; padding-block: calc(12 * var(--u)); padding-left: calc(20 * var(--u)); }
+.mt-toggle-button[data-kind="quiet"] { @keys quiet; }
+.mt-toggle-button[data-size="small"] { @keys small; padding-block: calc(8 * var(--u)); }
+.mt-toggle-button[data-size="large"] { @keys large; }
+.mt-toggle-button[aria-pressed="true"]:not(:disabled) { --face: color-mix(in oklab, var(--key) 91%, #000); }
+.mt-toggle-button[data-kind="quiet"][aria-pressed="true"]:not(:disabled) { --face: color-mix(in oklab, var(--quiet) 80%, #000); }
+.mt-toggle-button__lamp { @keys lamp; --lamp: #4c4d51; width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.mt-toggle-button[aria-pressed="true"] .mt-toggle-button__lamp { --lamp: var(--mark); }
+.mt-toggle-button__sign svg { @keys icon; display: block; width: 1.3em; height: 1.3em; }
+.mt-toggle-button__sign:empty, .mt-toggle-button__word:empty { display: none; }
+.mt-toggle-button__word { min-width: 0; overflow-wrap: anywhere; }

@@ -424,6 +424,7 @@ export function mount(root, options = {}) {
   }
   function setup() {
     gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false, alpha: false, powerPreference: 'high-performance' });
+    if (gl) canvas.style.visibility = 'hidden'; // an opaque canvas is black until its first drawing
     if (!gl) return false;
     pSheet = program(SHEET); pComp = program(COMP);
     fbo = gl.createFramebuffer();
@@ -541,7 +542,7 @@ export function mount(root, options = {}) {
     const R = clamp(Math.min(W, H) * 0.19, 38, 130);
     const ang = 0.78 - clamp(lens.vx * 0.00018, -0.3, 0.3) + clamp(lens.vy * 0.00006, -0.1, 0.1);
     gl.uniform3f(uC.lens, lens.x, lens.y, R); gl.uniform4f(uC.lensS, o.zoom, lens.lift, lens.press, lens.on ? lens.vis : 0); gl.uniform2f(uC.hdir, Math.cos(ang), Math.sin(ang));
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); if (canvas.style.visibility) canvas.style.visibility = '';
   }
   function physics(dt) {
     let moving = false;

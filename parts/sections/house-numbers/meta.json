@@ -1,0 +1,123 @@
+{
+  "slug": "house-numbers",
+  "name": "House numbers",
+  "library": "sections",
+  "std": "Number section",
+  "role": "numbers",
+  "links": [
+    "materials",
+    "interaction",
+    "colour"
+  ],
+  "line": "Up to three numbers as enamel house plates on a sunlit wall. Press one and it swings aside to show its sentence painted behind.",
+  "why": "A number section that is not a row of statistics: three plates of very different size, screwed on over the years, with real enamel, real plaster and a story painted where the sun never reached.",
+  "meantToBe": [
+    "Three enamel plates of very different size and shape on one ochre wall, at different heights: one huge with a figure at least 60 % of the section height, one middle, one small",
+    "Low evening sun from the right: raking light shows the trowel strokes and one hairline crack in the plaster; every plate throws a hard warm-dark shadow to the left",
+    "Plates are thick, slightly domed enamel with a bright rim, one long sky reflection cut off by a hard edge, chips that show black iron with a thin rust ring, and domed brass screws",
+    "Press a plate or press Enter: one screw gives way, the plate swings down round the other like a heavy pendulum and stays hanging; its name and sentence are painted by hand on the paler plaster behind. Press again and it swings back up and the screw catches",
+    "In the still the middle plate already hangs aside; names of the others stand small on their plates; any number of 1 to 9 signs fits its plate; leaf shadows drift a few pixels, and stand still for reduced motion"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#d2902a",
+    "ink": "#1b1208"
+  },
+  "settle": 900,
+  "demoMs": 5200,
+  "continuous": true,
+  "fonts": [
+    "Big Shoulders",
+    "Bodoni Moda"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "first",
+      "label": "Huge plate: number | name | sentence",
+      "type": "text",
+      "default": "4 | Sample number one | Say here what this number counts. One sentence, no drumroll.",
+      "target": "js"
+    },
+    {
+      "key": "second",
+      "label": "Middle plate: number | name | sentence",
+      "type": "text",
+      "default": "120 | Sample number two | A second sample. Plain words, one sentence, and true.",
+      "target": "js"
+    },
+    {
+      "key": "third",
+      "label": "Small plate: number | name | sentence",
+      "type": "text",
+      "default": "98.6 % | Sample number three | A third sample. The plate is small, so keep the number short.",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Plaster",
+      "type": "color",
+      "default": "#D2902A"
+    },
+    {
+      "key": "enamel",
+      "label": "Enamel",
+      "type": "color",
+      "default": "#10307A"
+    },
+    {
+      "key": "sun",
+      "label": "Height of the sun, 0 is grazing",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "target": "js"
+    },
+    {
+      "key": "leaves",
+      "label": "Leaf shadows, 0 is none",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-house-numbers__hit[data-i=\"0\"]"
+    },
+    {
+      "wait": 2600
+    },
+    {
+      "click": ".mt-house-numbers__hit[data-i=\"1\"]"
+    },
+    {
+      "wait": 2200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Find us by the door.",
+    "text": "Look for the blue plate with the big number. If it hangs crooked, you have the right house.",
+    "action": "Get directions"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: a number section that is three physical objects on a wall instead of a row of statistics, with the sentence behind each number revealed by moving the plate."
+  },
+  "views": {
+    "standout": "A plate gives way on one screw, swings like a pendulum and leaves its sentence painted on the paler wall behind it.",
+    "pattern": null
+  }
+}

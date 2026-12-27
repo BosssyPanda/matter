@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.4,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A counter from an engine cover in red crackle paint: heavy wheels behind glass, each one carried on by its neighbour, and every wheel can be flicked by hand.",
+ "open": [
+  "On phones a tap spins a wheel, no dragging",
+  "Shows whole numbers and up to two places after the point"
+ ],
+ "day": "2026-12-27"
+}

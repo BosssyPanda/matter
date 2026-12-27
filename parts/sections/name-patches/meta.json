@@ -1,0 +1,135 @@
+{
+  "slug": "name-patches",
+  "name": "Name patches",
+  "library": "sections",
+  "role": "team",
+  "std": "Team",
+  "links": [
+    "materials",
+    "imagery",
+    "interaction"
+  ],
+  "line": "The team as embroidered patches on a work jacket. Every name is sewn thread by thread, and a person can have a sewn sign too.",
+  "why": "A team section that is one still photograph of real embroidery: satin letters whose shine follows the thread, corded borders that stand up and throw a shadow. Press a patch and the needle sews it again.",
+  "meantToBe": [
+    "The front of an indigo cotton twill work jacket with its true diagonal weave, two flat-felled seams with double ochre topstitching and a chest pocket with a flap and one brass snap; no wearer",
+    "Four to six patches in different shapes (oval, round, shield, long bar with cut corners), each with a thick corded border that stands up and throws a soft shadow to the lower right",
+    "Names in satin stitch: single threads side by side across every stroke, each shining along its own direction, edges slightly uneven; jobs below in small capitals, never under 14 px",
+    "A person may have a sewn sign (citrus slice, gear, leaf, flame, drop, star) in two or three thread colours, its threads running out from the centre or away from the vein",
+    "Pressing a patch runs a needle along its letters and sews them again in 1.2 s with the shine running along; pointing at a patch lifts a corner and pulls one loose thread that springs back",
+    "One lamp at the upper left lights everything; the names also stand as real text for screen readers, search and selection"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#1B2747",
+    "ink": "#F1E6C8"
+  },
+  "settle": 1800,
+  "demoMs": 2200,
+  "fonts": [
+    "Tilt Warp",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "people",
+      "label": "People, 1 to 8: Name: Job: sign (sign: citrus, gear, leaf, flame, drop, star)",
+      "type": "text",
+      "default": "Your name: Your job: citrus | Second name: Their job | Third name: Another job: gear | Fourth name: A short job | Fifth name: One more job: leaf | Sixth name: Last job",
+      "target": "js"
+    },
+    {
+      "key": "cloth",
+      "label": "Cloth",
+      "type": "color",
+      "default": "#1B2747"
+    },
+    {
+      "key": "threads",
+      "label": "Thread colours",
+      "type": "select",
+      "options": [
+        "Workwear",
+        "Harbour",
+        "Sorbet"
+      ],
+      "default": "Workwear",
+      "target": "js"
+    },
+    {
+      "key": "shape",
+      "label": "Patch shapes",
+      "type": "select",
+      "options": [
+        "Mixed",
+        "Ovals",
+        "Rounds",
+        "Shields",
+        "Bars"
+      ],
+      "default": "Mixed",
+      "target": "js"
+    },
+    {
+      "key": "thickness",
+      "label": "Thread thickness",
+      "type": "range",
+      "min": 1.1,
+      "max": 3.2,
+      "step": 0.1,
+      "default": 1.4,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Patch size",
+      "type": "range",
+      "min": 70,
+      "max": 125,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-name-patches__who:nth-child(2) button"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-name-patches__who:nth-child(2) button"
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "people": "{name}: {kicker} | {caption}: {action}"
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Meet the hands behind it.",
+    "text": "A small team with a long list of jobs. The kettle is nobody's job and everybody's.",
+    "action": "Say hello"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: team pages are rows of round photographs. This one is a work jacket with real satin stitching, where a name is something that was sewn."
+  },
+  "views": {
+    "standout": "A needle runs along the letters and sews the name again thread by thread while the shine runs with it.",
+    "pattern": null
+  },
+  "simplified": "Pictures from the picture library are left out: a person has a sewn sign made of clean shapes instead (citrus, gear, leaf, flame, drop, star). Threads are baked as round-ended capsules, not twisted plies."
+}

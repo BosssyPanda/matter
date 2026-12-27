@@ -1,0 +1,102 @@
+{
+  "slug": "model-picker",
+  "name": "Model picker",
+  "library": "chat",
+  "std": "Model picker",
+  "links": [],
+  "line": "A key that says who answers. Press it: every assistant with one plain sentence and lamps for how fast and how thorough it is.",
+  "why": "A name says nothing. What somebody is good at does.",
+  "meantToBe": [
+    "One sentence each, no numbers nobody understands",
+    "How long it may think stands in the same place",
+    "It opens upwards when there is no room below"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "models",
+      "label": "Name / what for / fast 1 to 4 / thorough 1 to 4; …",
+      "type": "text",
+      "default": "Quick / Short answers, at once. / 4 / 1; Steady / For almost every question. / 3 / 3; Patient / Hard questions, takes its time. / 1 / 4",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Who answers",
+      "type": "range",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "target": "js"
+    },
+    {
+      "key": "depths",
+      "label": "How long it thinks, …",
+      "type": "text",
+      "default": "Short, Normal, Long",
+      "target": "js"
+    },
+    {
+      "key": "lamps",
+      "label": "Lamps",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Shown open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-model-picker__key"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "wait": 300
+    },
+    {
+      "key": "Enter"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 25,
+    "at": "start center",
+    "room": "24px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The wave switch of an old radio. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "lines-and-areas",
+  "name": "Lines and areas",
+  "library": "charts",
+  "std": "Lines and areas",
+  "links": [],
+  "line": "Values over time on a display let into the housing: one lamp key for each line, a goal across it, and every hour can be read.",
+  "why": "Whether something rises or falls is seen in a second, the exact number in two.",
+  "meantToBe": [
+    "Switch a line off and the axis moves to what is left",
+    "Soft lines never swing past their own values",
+    "One key shows the same numbers as a table"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Firing on 12 January",
+      "target": "text"
+    },
+    {
+      "key": "values",
+      "label": "Names; line: values; …",
+      "type": "text",
+      "default": "6:00, 8:00, 10:00, 12:00, 14:00, 16:00, 18:00, 20:00, 22:00; Kiln one: 20, 160, 390, 640, 860, 1060, 1190, 1240, 1080; Kiln two: 20, 110, 250, 430, 600, 740, 880, 960, 990",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "°C",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "Drawn as",
+      "type": "select",
+      "options": [
+        "Lines",
+        "Areas",
+        "Stacked"
+      ],
+      "default": "Areas",
+      "target": "js"
+    },
+    {
+      "key": "round",
+      "label": "Soft lines",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "goal",
+      "label": "Goal: number and name",
+      "type": "text",
+      "default": "1220 Glaze melts",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-lines-and-areas__view"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 21,
+    "room": "26px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The curve of a kiln on its control box. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

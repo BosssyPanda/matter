@@ -1,0 +1,106 @@
+{
+  "slug": "number-card",
+  "name": "Number card",
+  "library": "pieces",
+  "std": "Number card",
+  "links": [],
+  "line": "One number that counts, how it changed and a small line of the last days. Point at the line and it tells you each day.",
+  "why": "The state of things is read in one second, and the line shows whether it is chance.",
+  "meantToBe": [
+    "The change has a sign and words, not only a colour",
+    "The line starts at its own lowest value and says so",
+    "With the arrow keys you can walk along the line"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 4,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "What it is",
+      "type": "text",
+      "default": "Orders this week",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "Number",
+      "type": "text",
+      "default": "48",
+      "target": "text"
+    },
+    {
+      "key": "change",
+      "label": "Change",
+      "type": "text",
+      "default": "+12 %",
+      "target": "text"
+    },
+    {
+      "key": "note",
+      "label": "Compared with",
+      "type": "text",
+      "default": "against last week",
+      "target": "text"
+    },
+    {
+      "key": "good",
+      "label": "That is",
+      "type": "select",
+      "options": [
+        "Good",
+        "Bad",
+        "Neither"
+      ],
+      "default": "Good",
+      "target": "js"
+    },
+    {
+      "key": "values",
+      "label": "Last days",
+      "type": "text",
+      "default": "31, 34, 29, 36, 38, 35, 41, 40, 44, 43, 46, 48",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "Shown as",
+      "type": "select",
+      "options": [
+        "Line",
+        "Bars"
+      ],
+      "default": "Line",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-number-card__view"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 31,
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The dial of a meter. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,10 @@
+.mt-icon-button { @keys part, key; width: calc(52 * var(--u)); padding: 0; }
+.mt-icon-button[data-kind="main"] { @keys strong; }
+.mt-icon-button[data-kind="quiet"] { @keys quiet; }
+.mt-icon-button[data-size="small"] { width: calc(40 * var(--u)); min-height: calc(40 * var(--u)); border-radius: calc(10 * var(--u)); }
+.mt-icon-button[data-size="large"] { width: calc(66 * var(--u)); min-height: calc(66 * var(--u)); font-size: calc(21 * var(--u)); }
+.mt-icon-button[data-shape="round"]:not(:disabled) { background: var(--glint) center / 100% 100% no-repeat, linear-gradient(145deg, color-mix(in oklab, var(--face) calc(90% - var(--lift, 0%)), #fff) 0, color-mix(in oklab, var(--face) calc(100% - var(--lift, 0%)), #fff) 42%, color-mix(in oklab, var(--face) 95%, #000) 100%); }
+.mt-icon-button[data-shape="round"] { border-radius: 50%; }
+.mt-icon-button__sign svg { @keys icon; display: block; width: 1.4em; height: 1.4em; }
+.mt-icon-button__count { position: absolute; top: calc(-5 * var(--u)); right: calc(-5 * var(--u)); display: grid; place-items: center; min-width: calc(23 * var(--u)); height: calc(23 * var(--u)); padding: 0 calc(6 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--mark); box-shadow: 0 0 0 calc(2.2 * var(--u)) #0a0a0b; color: #1b1c1e; font-size: calc(13.5 * var(--u)); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.mt-icon-button__count:empty { display: none; }

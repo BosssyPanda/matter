@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.5,
+ "comparedWith": [
+  "Why Zero",
+  "Igloo",
+  "Daylight",
+  "Aether 1",
+  "100 Years Without Monet"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "The inside of an open grand piano: ninety round strings, the low ones wound in copper, over red lacquer and a cast frame. Run the pointer across and every string you cross swings, blurs and comes to rest as a real one does.",
+ "open": [
+  "On phones only one arm of the frame shows",
+  "A very pale lacquer gets a deep shade on the left so that words stay readable"
+ ],
+ "day": "2026-12-27"
+}

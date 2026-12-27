@@ -1,0 +1,39 @@
+<section class="mt-last-biscuit" role="dialog" aria-modal="false" aria-labelledby="{{uid}}-q" aria-describedby="{{uid}}-s" data-state="ask" data-side="Left" data-light="Lamp">
+  <div class="mt-last-biscuit__stage" aria-hidden="true">
+    <img class="mt-last-biscuit__table" src="/assets/parts/last-biscuit/table.webp" alt="" crossorigin="anonymous" draggable="false" width="1800" height="1150">
+    <div class="mt-last-biscuit__plate">
+      <img class="mt-last-biscuit__plateimg" src="/assets/parts/last-biscuit/plate.webp" alt="" crossorigin="anonymous" draggable="false">
+      <div class="mt-last-biscuit__bis">
+        <div class="mt-last-biscuit__shadows"></div>
+        <img class="mt-last-biscuit__whole" src="/assets/parts/last-biscuit/whole.webp" alt="" crossorigin="anonymous" draggable="false">
+        <canvas class="mt-last-biscuit__bite" hidden></canvas>
+        <div class="mt-last-biscuit__pieces"></div>
+      </div>
+      <div class="mt-last-biscuit__crumbs"></div>
+    </div>
+  </div>
+  <div class="mt-last-biscuit__tint" aria-hidden="true"></div>
+  <div class="mt-last-biscuit__tint mt-last-biscuit__tint--lift" aria-hidden="true"></div>
+  <div class="mt-last-biscuit__words">
+    <div class="mt-last-biscuit__ask">
+      <h2 class="mt-last-biscuit__q" id="{{uid}}-q" data-text="question">Have a cookie?</h2>
+      <p class="mt-last-biscuit__s" id="{{uid}}-s" data-text="sentence">Some cookies keep this site working. The others you can refuse.</p>
+      <div class="mt-last-biscuit__btns">
+        <button type="button" class="mt-last-biscuit__btn" data-act="take"><span class="mt-last-biscuit__bl">Take it</span><span class="mt-last-biscuit__bm">Accept all</span></button>
+        <button type="button" class="mt-last-biscuit__btn" data-act="leave"><span class="mt-last-biscuit__bl">Leave it</span><span class="mt-last-biscuit__bm">Refuse all</span></button>
+        <button type="button" class="mt-last-biscuit__btn mt-last-biscuit__btn--quiet" data-act="break"><span class="mt-last-biscuit__bl">Break it</span><span class="mt-last-biscuit__bm">Choose yourself</span></button>
+      </div>
+    </div>
+    <div class="mt-last-biscuit__pick">
+      <h3 class="mt-last-biscuit__ph">Pick what stays.</h3>
+      <ul class="mt-last-biscuit__rows"></ul>
+      <p class="mt-last-biscuit__why"></p>
+      <button type="button" class="mt-last-biscuit__btn mt-last-biscuit__done" data-act="done"><span class="mt-last-biscuit__bl">Done</span></button>
+    </div>
+    <div class="mt-last-biscuit__out">
+      <p class="mt-last-biscuit__line"></p>
+      <button type="button" class="mt-last-biscuit__again" data-act="again">Change it</button>
+    </div>
+  </div>
+  <p class="mt-last-biscuit__status" role="status" aria-live="polite"></p>
+</section>

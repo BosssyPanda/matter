@@ -1,5 +1,5 @@
 // The pictures that stand in the water, in public/lake/. The site shows them until the real thing runs, and the water mirrors them.
-//   <part>.webp       the part at work in its sample website, 800 x 500
+//   <part>.webp       the part at work in its sample website, 800 x 500; an app part is taken from nearer, so that it is seen when it stands small in the water
 //   <part>-big.webp   the same, 1440 x 900
 //   <part>-worn.webp  a calm website that wears the part, 1440 x 900: what "Wear it" shows at once
 //   site-…, start-…   the finished websites and the three beginnings in the fitting room, small and big
@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 import { pack, pair, starter, wear } from '../lib/outfit.mjs';
+import { APP } from '../lib/keys/kinds.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url)), OUT = join(ROOT, 'public', 'lake');
 const read = (f) => JSON.parse(readFileSync(join(ROOT, f), 'utf8'));
@@ -34,11 +35,20 @@ const changed = async (a, b) => {
   return (n / (x.length / 3)) * 100;
 };
 
+/** The piece of the window that holds the part and what it has opened, 16 by 10, with a little air. In the page. */
+const nearer = (slug) => {
+  const W = innerWidth, H = innerHeight, boxes = [document.querySelector(`.mt-${slug}`), ...document.querySelectorAll('[popover]:popover-open, dialog[open]')].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
+  const x = Math.min(...boxes.map((r) => r.left)), y = Math.min(...boxes.map((r) => r.top)), r = Math.max(...boxes.map((b) => b.right)), b = Math.max(...boxes.map((q) => q.bottom));
+  const width = Math.min(Math.max(470, (r - x) * 1.15, (b - y) * 1.84), W, H * 1.6), height = width / 1.6;
+  return { x: Math.max(0, Math.min(W - width, (x + r - width) / 2)), y: Math.max(0, Math.min(H - height, (y + b - height) / 2)), width, height };
+};
+
 /** Everything that needs a camera: its name, its address, and how it is saved. */
 const jobs = [
   ...parts.flatMap((p) => [
-    { name: p.slug, src: p.view.site.src, small: true, slug: p.slug },
-    { name: `${p.slug}-worn`, src: `/wear.html#${pack(wear(dressed('launch', 'elbow-room', 'enamel-chart'), p.library, { part: p.slug }, find))}`, slug: p.slug },
+    { name: p.slug, src: p.view.site.src, small: true, slug: p.slug, near: APP.includes(p.library) },
+    // a website wears no app part
+    ...(APP.includes(p.library) ? [] : [{ name: `${p.slug}-worn`, src: `/wear.html#${pack(wear(dressed('launch', 'elbow-room', 'enamel-chart'), p.library, { part: p.slug }, find))}`, slug: p.slug }]),
   ]),
   ...websites.map((w) => ({ name: `site-${w.slug}`, src: `/wear.html#${pack(w)}`, small: true, slug: w.slug })),
   ...[['launch', 'elbow-room', 'enamel-chart', 'annotated-object'], ['shop', 'wood-type', 'neighbours', 'scale-basket'], ['portfolio', 'chiselled', 'raked-sand', 'depth-photograph']]
@@ -69,7 +79,8 @@ if (todo.length) {
         let png = await page.screenshot();
         for (let i = 0; i < 8; i++) { await page.waitForTimeout(500); const next = await page.screenshot(), moved = await changed(png, next); png = next; if (moved < 0.05) break; }
         if (j.small) {
-          await sharp(png).resize(800, 500, { kernel: 'lanczos3' }).webp({ quality: 82 }).toFile(file(j.name));
+          const small = j.near ? await page.screenshot({ clip: await page.evaluate(nearer, j.slug) }) : png;
+          await sharp(small).resize(800, 500, { kernel: 'lanczos3' }).webp({ quality: 82 }).toFile(file(j.name));
           await sharp(png).webp({ quality: 88 }).toFile(file(`${j.name}-big`));
         } else await sharp(png).webp({ quality: 84 }).toFile(file(j.name));
         say(`made ${files(j).join(', ')}`);
@@ -86,9 +97,10 @@ const W = 256, H = 160, COLS = 8;
 /** The pages that rise in the entrance, nearest first. The page that stays in the end is the last one. */
 const NEAR = ['torn-collage', 'last-domino', 'window-light', 'raked-sand', 'liquid-metal', 'cast-weights', 'two-inks', 'block-field', 'letter-windows', 'reeded-glass', 'gilded-shopfront', 'depth-photograph', 'poured-terrazzo'], HOME = 'pool-floor', RISING = 51;
 const has = (slug) => parts.some((p) => p.slug === slug) && existsSync(file(slug));
-const first = NEAR.filter(has);
-for (let i = 0; i < parts.length && first.length < RISING - 1; i++) {
-  const { slug } = parts[(i * 23) % parts.length];
+const first = NEAR.filter(has), web = parts.filter((p) => !APP.includes(p.library)); // app parts are dark and would hardly be seen on the black water
+let leap = 23; while (web.length % leap === 0) leap += 6; // a prime that does not divide their number: every part has its turn
+for (let i = 0; i < web.length && first.length < RISING - 1; i++) {
+  const { slug } = web[(i * leap) % web.length];
   if (!first.includes(slug) && slug !== HOME && has(slug)) first.push(slug);
 }
 if (has(HOME)) first.push(HOME);

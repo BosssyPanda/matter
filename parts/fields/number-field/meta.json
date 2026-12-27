@@ -1,0 +1,94 @@
+{
+  "slug": "number-field",
+  "name": "Number field",
+  "library": "fields",
+  "std": "Number field",
+  "links": [],
+  "line": "A big number between two round keys. Press, hold, type or use the arrow keys.",
+  "why": "Small steps with a press, big ones by holding, exact ones by typing. It never leaves its limits.",
+  "meantToBe": [
+    "Two solid round keys, the number large between them",
+    "Holding a key counts on, faster and faster",
+    "At the limit the key lies flat"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 4,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "How many?",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "Number",
+      "type": "range",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "default": 12,
+      "target": "js"
+    },
+    {
+      "key": "min",
+      "label": "At least",
+      "type": "range",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "max",
+      "label": "At most",
+      "type": "range",
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit, empty for none",
+      "type": "text",
+      "default": "pieces",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-number-field__key[data-by=\"1\"]"
+    },
+    {
+      "wait": 200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 48
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The spinbutton pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

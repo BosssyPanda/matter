@@ -1,0 +1,18 @@
+.mt-progress-bar { @keys part; display: grid; gap: calc(12 * var(--u)); width: min(calc(560 * var(--u)), 100%); }
+.mt-progress-bar__top { display: flex; align-items: baseline; justify-content: space-between; gap: calc(18 * var(--u)); }
+.mt-progress-bar__label { @keys name; min-width: 0; overflow-wrap: anywhere; }
+.mt-progress-bar__value { @keys number; flex: none; font-size: calc(24 * var(--u)); letter-spacing: -.02em; }
+.mt-progress-bar__value svg { @keys icon; display: block; width: calc(26 * var(--u)); height: calc(26 * var(--u)); color: var(--good); stroke-width: 3; }
+.mt-progress-bar__rail { @keys slot; position: relative; height: calc(26 * var(--u)); padding: calc(5 * var(--u)); overflow: hidden; border-radius: calc(11 * var(--u)); }
+.mt-progress-bar__fill { --fill: var(--mark); display: block; width: 100%; height: 100%; background: linear-gradient(180deg, color-mix(in oklab, var(--fill) 76%, #fff) 0, var(--fill) 34%, color-mix(in oklab, var(--fill) 88%, #000) 100%); clip-path: inset(0 calc(100% - var(--far, 64%)) 0 0 round calc(6.5 * var(--u))); transition: clip-path .42s var(--go); }
+.mt-progress-bar[data-state="run"] .mt-progress-bar__fill[data-none] { opacity: 0; }
+.mt-progress-bar[data-state="good"] .mt-progress-bar__fill { --fill: var(--good); }
+.mt-progress-bar[data-state="wrong"] .mt-progress-bar__fill { --fill: var(--danger); }
+.mt-progress-bar[data-state="open"] .mt-progress-bar__fill { width: 30%; clip-path: inset(0 round calc(6.5 * var(--u))); transition: none; animation: mt-progress-bar-run 1.25s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes mt-progress-bar-run { to { transform: translateX(233.4%); } }
+.mt-progress-bar__foot { display: flex; align-items: center; justify-content: space-between; gap: calc(18 * var(--u)); min-height: calc(40 * var(--u)); }
+.mt-progress-bar__note { min-width: 0; color: var(--soft); font-size: calc(17 * var(--u)); line-height: 1.35; overflow-wrap: anywhere; }
+.mt-progress-bar[data-state="wrong"] .mt-progress-bar__note { color: var(--bad); font-weight: 600; }
+.mt-progress-bar__key { @keys key, quiet, small; }
+.mt-progress-bar :is(.mt-progress-bar__key, .mt-progress-bar__value, .mt-progress-bar__label):empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .mt-progress-bar__fill { transition: none; } .mt-progress-bar[data-state="open"] .mt-progress-bar__fill { width: 100%; opacity: .45; animation: none; } }

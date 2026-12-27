@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": "Oryzo",
+ "failed": [],
+ "why": "A real front page: the headline fills the width, the picture is cut by the fold, and one pull lifts the paper and makes the picture whole.",
+ "open": [],
+ "day": "2026-12-26"
+}

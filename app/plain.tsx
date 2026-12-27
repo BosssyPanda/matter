@@ -33,7 +33,7 @@ export const List = ({ parts }: { parts: Part[] }) => (
 export const Kinds = ({ app = false }: { app?: boolean }) => (
   <>
     {kinds.filter((k) => isApp(k.id) === app).map((k) => <section key={k.id}><h2><a href={`/parts/${k.id}`}>{k.name}</a></h2><List parts={partsOf(k.id)} /></section>)}
-    {sideOf(!app).length > 0 && <p><a href={app ? '/parts' : '/parts/app'}>{counted(!app)}</a></p>}
+    {sideOf(!app).length > 0 && <p><a href={app ? '/parts' : '/parts/app'}>{counted(!app)}</a>, <a href="/everyone">parts from everyone</a></p>}
   </>
 );
 /** Why somebody sees this page, on the pages that need the lake to work. */

@@ -1,0 +1,90 @@
+{
+  "slug": "date-range",
+  "name": "Date range",
+  "library": "dates",
+  "std": "Date range",
+  "links": [],
+  "line": "Press the first day, then the last one. The days between fill up on the way, over two months side by side.",
+  "why": "Two months at once, because most stays and most plans cross the end of a month. Common spans are one press.",
+  "meantToBe": [
+    "The band grows with the pointer until the second press",
+    "The key says the span in words and counts the days",
+    "This week, next week and this month are one press away"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Kiln is booked",
+      "target": "text"
+    },
+    {
+      "key": "from",
+      "label": "First day",
+      "type": "text",
+      "default": "2027-01-12",
+      "target": "js"
+    },
+    {
+      "key": "to",
+      "label": "Last day",
+      "type": "text",
+      "default": "2027-01-21",
+      "target": "js"
+    },
+    {
+      "key": "quick",
+      "label": "Common spans",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-date-range__key"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 22,
+    "at": "start center",
+    "room": "28px 50px 20px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The date picker pattern of the ARIA Authoring Practices, for two days. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

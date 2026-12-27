@@ -1,0 +1,18 @@
+.mt-gauge { @keys part, panel; position: relative; display: block; width: min(calc(420 * var(--u)), 100%); margin: 0; padding: calc(16 * var(--u)); border-radius: calc(36 * var(--u)); container-type: inline-size; }
+.mt-gauge__dial { @keys window; position: relative; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 36% 26%, #38383a 0, #272728 46%, #1c1c1d 100%); box-shadow: inset calc(3 * var(--u)) calc(6 * var(--u)) calc(14 * var(--u)) rgb(0 0 0 / .55), 0 0 0 calc(2 * var(--u)) #0a0a0b, 0 0 0 calc(9 * var(--u)) #56565a, 0 0 0 calc(10.5 * var(--u)) #131314, inset 0 0 0 1px rgb(255 255 255 / .1); margin: calc(11 * var(--u)); }
+.mt-gauge__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-gauge__svg text { fill: var(--ink); font-size: 19px; font-weight: 700; text-anchor: middle; }
+.mt-gauge__svg [data-k="fine"] { stroke: rgb(255 255 255 / .38); stroke-width: 2; }
+.mt-gauge__svg [data-k="full"] { stroke: var(--ink); stroke-width: 4; }
+.mt-gauge__svg [data-k="hot"] { fill: none; stroke: #d8412a; stroke-width: 17; }
+.mt-gauge__svg [data-k="hatch"] { fill: none; stroke: #131314; stroke-width: 17.4; stroke-dasharray: 3 8; }
+.mt-gauge__svg [data-k="goal"] { fill: var(--strong); stroke: #0a0a0b; stroke-width: 2; stroke-linejoin: round; }
+.mt-gauge__svg [data-k="shadow"] { fill: rgb(0 0 0 / .42); }
+.mt-gauge__svg [data-k="needle"] { fill: var(--key); }
+.mt-gauge__svg [data-k="tip"] { fill: var(--c4, #e8603a); }
+.mt-gauge__svg [data-k="crease"] { fill: rgb(0 0 0 / .16); }
+.mt-gauge__svg [data-k="hub"] { fill: #48484c; stroke: #0a0a0b; stroke-width: 2.4; }
+.mt-gauge__svg [data-k="cap"] { fill: #77777c; }
+.mt-gauge__words { position: absolute; left: 50%; bottom: 10.4%; display: grid; justify-items: center; width: 41%; translate: -50% 0; text-align: center; }
+.mt-gauge__value { font-size: min(calc(35 * var(--u)), 8.9cqw); font-weight: 700; line-height: 1; letter-spacing: -.025em; max-width: 100%; overflow-wrap: anywhere; }
+.mt-gauge__title { max-width: 100%; margin-top: calc(4 * var(--u)); color: var(--soft); font-size: min(calc(16 * var(--u)), 4.2cqw); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }

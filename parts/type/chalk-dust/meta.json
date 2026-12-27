@@ -1,0 +1,166 @@
+{
+  "slug": "chalk-dust",
+  "name": "Chalk dust",
+  "library": "type",
+  "std": "Text that leaves by itself",
+  "links": [
+    "interaction",
+    "motion"
+  ],
+  "line": "Your headline in fat chalk on a school board. Wipe it and it crumbles into dust that heaps on the ledge, then it is written again.",
+  "why": "Text that leaves usually fades. Here the chalk sits on the tooth of real slate, the wiper takes it off as thousands of grains, and an unseen hand writes it back stroke by stroke.",
+  "meantToBe": [
+    "Chalk catches the tooth of the slate: grainy where the pressure was light, solid where the hand pressed, dense at the ends, crumbly at the edges, letters bold and readable",
+    "The board is a calm green-black slate lit from the upper left, with one or two soft wipe marks and the faintest ghost of an older word",
+    "Taking the wiper over the words, or pressing the board, makes the letters crumble into thousands of grains that fall with drag, drift, and pile up as a heap on the beech ledge",
+    "A grey ghost of the wiped words stays on the slate; 1.2 s after the wiper lets go the words are written again from the left, with small dust falling from the tip",
+    "Nothing moves before somebody touches it; with reduced motion the words only fade",
+    "Any one to six words fill the board, one of them can be yellow, and the real text stays in the page for readers"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "settle": 1900,
+  "demoMs": 5600,
+  "fonts": [
+    "Tilt Warp"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Words (1 to 6, *word* turns yellow)",
+      "type": "text",
+      "default": "Say it *again*",
+      "target": "text"
+    },
+    {
+      "key": "board",
+      "label": "Board",
+      "type": "select",
+      "options": [
+        "Green slate",
+        "Black slate",
+        "Blue slate"
+      ],
+      "default": "Green slate",
+      "target": "js",
+      "sets": {
+        "Green slate": {
+          "slate": "#1C3630"
+        },
+        "Black slate": {
+          "slate": "#17191A"
+        },
+        "Blue slate": {
+          "slate": "#1E2C40"
+        }
+      }
+    },
+    {
+      "key": "slate",
+      "label": "Own board colour",
+      "type": "color",
+      "default": "#1C3630"
+    },
+    {
+      "key": "chalk2",
+      "label": "Second chalk",
+      "type": "color",
+      "default": "#F2C230"
+    },
+    {
+      "key": "fresh",
+      "label": "Chalk (dusty to fresh)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 70,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "wiper",
+      "label": "Size of the wiper",
+      "type": "range",
+      "min": 60,
+      "max": 160,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "leaves",
+      "label": "How it leaves",
+      "type": "select",
+      "options": [
+        "Wiped",
+        "Blown away",
+        "Falling",
+        "Wiped for good"
+      ],
+      "default": "Wiped",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        420,
+        200
+      ]
+    },
+    {
+      "wait": 200
+    },
+    {
+      "click": [
+        420,
+        200
+      ]
+    },
+    {
+      "wait": 5000
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Tilt Warp\"",
+      "--mt-display-weight": "400",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "0.01em",
+      "--mt-display-case": "none"
+    },
+    "layer": false
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Wiped, then written again.",
+    "text": "Chalk is the one ink that expects to be erased. Take the wiper, or press the board, and watch where the dust goes.",
+    "action": "Wipe the board"
+  },
+  "mix": {
+    "why": "Deep slate green carries about 75 percent of the picture, chalk white about 15, beech about 8, and a single word in warm yellow about 2. The yellow is the only warm colour on the green, so the eye lands on it first.",
+    "feeling": "A classroom after the bell: quiet, dusty and a little proud of itself.",
+    "fits": "Schools, workshops, cafes with a menu, bakeries, events and anything that is said out loud before it is written down."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: chalkboard type on the web is a chalk-looking font on a green rectangle. This one is chalk on the tooth of a slate, and its words leave as real dust that heaps up and is written again."
+  },
+  "views": {
+    "standout": "The wiped letters become twelve thousand grains that fall, drift and pile up on the ledge, and the words are written back stroke by stroke.",
+    "pattern": null
+  },
+  "stage": {
+    "bg": "#1C3630",
+    "ink": "#F4F1E6"
+  },
+  "simplified": "The hand writes the words letter by letter, each with a diagonal sweep and a firmer second pass, not along the true pen strokes of each glyph, because the typeface carries no stroke order."
+}

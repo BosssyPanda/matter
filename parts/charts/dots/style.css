@@ -1,0 +1,8 @@
+@sheet chart;
+.mt-dots { @keys part, panel; --tall: 380; width: min(calc(660 * var(--u)), 100%); }
+.mt-dots__svg [data-k="lamp"] { fill: var(--c); stroke: var(--well); stroke-width: calc(2 * var(--u)); }
+.mt-dots__svg [data-k="glint"] { fill: #fff; opacity: .5; }
+.mt-dots__svg [data-k="ring"] { fill: none; stroke: var(--ink); stroke-width: calc(2.4 * var(--u)); opacity: 0; }
+.mt-dots__svg [data-k="ring"][data-on] { opacity: 1; }
+.mt-dots__svg [data-k="fit"] { stroke: var(--c); stroke-width: calc(2.6 * var(--u)); opacity: .55; }
+.mt-dots__svg [data-k="axis"] { fill: var(--ink); font-weight: 600; }

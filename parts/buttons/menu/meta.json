@@ -1,0 +1,99 @@
+{
+  "slug": "menu",
+  "name": "Menu",
+  "library": "buttons",
+  "std": "Menu",
+  "links": [],
+  "line": "A key that opens a list of actions, with shortcuts, ticks and a second level.",
+  "why": "Everything the keyboard should do is done: arrows, first letters, Escape one level back, and a pointer that may cut the corner.",
+  "meantToBe": [
+    "The list opens at its key and turns to the other side when there is no room",
+    "What cannot be undone is red",
+    "The second level opens beside its line and does not close on the way there"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Words on the key",
+      "type": "text",
+      "default": "Order 1042",
+      "target": "text"
+    },
+    {
+      "key": "items",
+      "label": "Lines: \"=\" a shortcut, \":\" a second level with \"/\", \"-\" a line, \"(on)\" a tick, \"!\" red",
+      "type": "text",
+      "default": "Open =Enter, Duplicate =D, Move to: Kiln one / Kiln two / Shelf three, Gift wrap (on), -, Delete! =Del",
+      "target": "js"
+    },
+    {
+      "key": "kind",
+      "label": "Kind of key",
+      "type": "select",
+      "options": [
+        "plain",
+        "main",
+        "quiet"
+      ],
+      "default": "plain",
+      "target": "attr"
+    },
+    {
+      "key": "side",
+      "label": "Side",
+      "type": "select",
+      "options": [
+        "left",
+        "right"
+      ],
+      "default": "left",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-menu__key"
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 30,
+    "at": "start center",
+    "room": "64px 56px 40px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The menu button pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

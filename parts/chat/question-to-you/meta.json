@@ -1,0 +1,85 @@
+{
+  "slug": "question-to-you",
+  "name": "Question to you",
+  "library": "chat",
+  "std": "Question to you",
+  "links": [],
+  "line": "The assistant asks back, and the answers are keys: one press, or the number on the keyboard, or your own words.",
+  "why": "Pressing is easier than explaining, and the answer is clear at once.",
+  "meantToBe": [
+    "One question at a time, and you see how many there are",
+    "Every answer says what it means",
+    "What you chose stays readable and can be changed"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "asks",
+      "label": "Question: answer = what it means, …; …",
+      "type": "text",
+      "default": "Which kiln should it be?: Kiln one = free from Monday\\, larger, Kiln two = free today\\, smaller, You choose = whichever is done first; How many pieces are there?: Up to six, Seven to twenty, More than that",
+      "target": "js"
+    },
+    {
+      "key": "several",
+      "label": "More than one answer",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "own",
+      "label": "Own words",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "numbers",
+      "label": "Numbers",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-question-to-you__key"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-question-to-you__key"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The answer keys of a quiz machine. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

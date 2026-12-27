@@ -1,0 +1,91 @@
+{
+  "slug": "approval-card",
+  "name": "Approval card",
+  "library": "chat",
+  "std": "Approval card",
+  "links": [],
+  "line": "Before the assistant does something, it shows exactly what, and waits for your key. What cannot be undone has to be held.",
+  "why": "A person decides, and has seen what about.",
+  "meantToBe": [
+    "What will happen stands there word for word",
+    "Refusing is as easy as allowing",
+    "Afterwards one line remains that says what was decided"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "What it wants to do (sign)",
+      "type": "text",
+      "default": "Send this e-mail? (mail)",
+      "target": "js"
+    },
+    {
+      "key": "facts",
+      "label": "Facts: name = value; …",
+      "type": "text",
+      "default": "To = ada@example.com; Subject = Your bottles are ready; Text = Hello Ada, all twelve are out of the kiln. You can pick them up on Friday from ten.",
+      "target": "js"
+    },
+    {
+      "key": "risk",
+      "label": "Cannot be undone",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "always",
+      "label": "Offer \"always allow\"",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "Asks",
+        "Allowed",
+        "Refused"
+      ],
+      "default": "Asks",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-approval-card__yes"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The covered switch of a control desk. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

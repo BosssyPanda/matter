@@ -12,10 +12,11 @@
     "test:parts": "node scripts/moving.mjs",
     "test:pages": "node scripts/smoke.mjs",
     "test:mix": "node scripts/test-outfit.mjs",
+    "test:everyone": "node scripts/test-everyone.mjs",
     "test:connector": "node scripts/test-connector.mjs",
     "test:copies": "node scripts/test-copies.mjs",
     "test:hostile": "node scripts/test-hostile.mjs",
-    "test": "npm run typecheck && npm run test:hostile && npm run test:pages && npm run test:connector && npm run test:mix && npm run test:parts"
+    "test": "npm run typecheck && npm run test:hostile && npm run test:pages && npm run test:everyone && npm run test:connector && npm run test:mix && npm run test:parts"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",

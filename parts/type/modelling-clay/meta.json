@@ -1,0 +1,65 @@
+{
+  "slug": "modelling-clay",
+  "name": "Modelling clay",
+  "library": "type",
+  "std": "Text that becomes other text",
+  "links": ["materials", "interaction", "motion"],
+  "line": "A word of fat brick-red modelling clay. Press it and it is squashed into a lump, kneaded once, and the next word swells out of it.",
+  "why": "Text changes are fades and blurs. This one is a lump of real clay animated on twos: thumb prints, a seam where strokes were pressed together, and the same amount of clay in every word.",
+  "meantToBe": [
+    "The word is modelling clay seen from above: letters as fat as fingers, a hand-wobbled outline, thickness that changes, tops flattened by thumbs, a pressed seam where strokes join",
+    "Fingerprints are real: oval patches of fine curved ridges (spacing about 1/40 of the letter height) pressed in at different angles, each with a soft dent; between them the clay is smooth with a wide dull sheen, no plastic highlight",
+    "One lamp at the top left: a tight dark contact shadow, then a soft one to the lower right; grooves darker and cooler, thin edges warmer",
+    "The mat is calm: very fine lines every centimetre in a slightly lighter tone, a few old knife cuts. The word is the loudest thing by far",
+    "Press, Enter or the button squashes the word in twelve steps a second for about 1.5 s: a flat thumb dent, one irregular lump that is kneaded once, the next word swells out, overshoots and settles. Never a cross-fade or a blur",
+    "Dragging over the resting word presses small dents with new prints that stay (12 at most, then the oldest closes). At rest nothing moves"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 5 },
+  "stage": { "bg": "#9FB0BA", "ink": "#101C24" },
+  "settle": 1800,
+  "demoMs": 2600,
+  "fonts": ["Bagel Fat One", "Atkinson Hyperlegible Next"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "First word", "type": "text", "default": "Clay", "target": "text" },
+    { "key": "words", "label": "Words that follow it, with commas (up to 7, 12 letters each)", "type": "text", "default": "Squash, Knead, Roll", "target": "js", "acts": "motion" },
+    { "key": "clay", "label": "Clay colour", "type": "color", "default": "#CF3A20" },
+    { "key": "mat", "label": "Mat colour", "type": "color", "default": "#9FB0BA" },
+    { "key": "prints", "label": "Fingerprints", "type": "range", "min": 0, "max": 60, "step": 1, "default": 24, "unit": "", "target": "js" }
+  ],
+  "demo": [
+    { "wait": 300 },
+    { "click": [700, 320] },
+    { "wait": 2100 }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Bagel Fat One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "0em",
+      "--mt-display-case": "none",
+      "--mt-text": "\"Atkinson Hyperlegible Next\"",
+      "--mt-text-weight": "500"
+    },
+    "layer": false
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Say it, squash it, say again.",
+    "text": "A word is only a shape until somebody puts a thumb on it. Press it and the next one comes out.",
+    "action": "Squash it"
+  },
+  "mix": {
+    "why": "Brick red takes about a fifth of the picture and sits on a blue-grey mat that takes most of the rest: opposites, but the mat is dull and the clay is saturated, so the clay is the only loud thing. The shadows are a cool dark red, the thin edges a warm orange.",
+    "feeling": "A workbench in the afternoon: patient, a bit messy, made by hand.",
+    "fits": "Children's brands, bakeries, studios, toy shops and anything that wants to feel made by hand."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: text that changes is a fade or a blur on the web. This one is real clay animated on twos: the word is squashed to one lump, kneaded, and the next word swells out of it."
+  },
+  "views": { "standout": "The word is a modelled lump with real fingerprints, and it changes in stop-motion steps through one lump of clay.", "pattern": null }
+}

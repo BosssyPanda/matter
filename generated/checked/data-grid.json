@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "It works like the table programs people know, with the arrow keys from cell to cell, and stays one plain table underneath.",
+ "open": [],
+ "day": "2026-12-27"
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "pop-up-book",
+  "name": "Pop-up",
+  "library": "motion",
+  "std": "Arrive on scroll",
+  "links": ["materials", "type"],
+  "line": "As you reach them, the pieces of the page stand up from a vermilion double page, like the cut cards of a pop-up book.",
+  "why": "Most entrances fade or slide. This one folds: every piece swings up on its own hinge, slips a little past upright and settles, while its shadow slides out from its foot. Whatever you put in the slot stands up.",
+  "meantToBe": [
+    "A double page in card with a fold down the middle, seen a little from above; every piece on it is real cut card, 2 to 3 px thick, with a lighter cut edge, a fold line and a flat tab at its foot",
+    "On arriving, each piece swings up round its lower edge from flat to upright, slips past it by the set angle and settles back; layers follow each other by the set delay",
+    "Each shadow is joined to the foot of its piece, falls to the right on the page, gets softer away from the foot and shortens as the piece rises",
+    "Scrolling away folds the pieces down again; pressing the page (or Enter) raises them once more",
+    "When it is over nothing is transformed: all text is sharp and flat, and with reduced motion the pieces only fade in"
+  ],
+  "fit": "fill",
+  "simplified": "The little paper tabs that pull one layer after another are drawn as the flat glue tab under every piece; there are no separate pull-tabs between the layers.",
+  "size": { "w": 10, "h": 7 },
+  "settle": 1800,
+  "stage": { "bg": "#F4F1EA", "ink": "#17140F" },
+  "demoMs": 2800,
+  "fonts": ["Big Shoulders", "Schibsted Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "card", "label": "Colour of the page", "type": "color", "default": "#D93A1E" },
+    { "key": "pieces", "label": "Colour of the sky, the near waves and the text card", "type": "color", "default": "#8CC9E8" },
+    { "key": "word", "label": "Word (up to 12 letters, shrinks to fit)", "type": "text", "default": "Pop", "target": "text" },
+    { "key": "text", "label": "Words on the card (about 120 characters fit)", "type": "text", "default": "Cut from one sheet, scored once and folded, so it stands when the book opens.", "target": "text" },
+    { "key": "follow", "label": "Delay before the next piece", "type": "range", "min": 20, "max": 200, "step": 10, "default": 70, "unit": "ms", "target": "js", "acts": "motion" },
+    { "key": "slip", "label": "How far it slips past upright", "type": "range", "min": 0, "max": 20, "step": 1, "default": 8, "unit": "°", "target": "js", "acts": "motion" },
+    { "key": "shadow", "label": "Shadow length", "type": "range", "min": 0, "max": 160, "step": 10, "default": 100, "unit": "%", "target": "js" }
+  ],
+  "demo": [{ "click": ".mt-pop-up-book", "ms": 2400 }],
+  "slot": true,
+  "page": null,
+  "preview": {
+    "interactive": false,
+    "title": "Every page has a hinge.",
+    "text": "Cards cut from one sheet and folded at the foot. Scroll past, scroll back, and watch them lie down again.",
+    "action": "Open the book"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: entrances in catalogues fade, slide or scale. This one is paper engineering: pieces with thickness hinge up from flat, slip past upright and settle, and their shadows slide out from the fold."
+  },
+  "views": { "standout": "The five sheets of the lighthouse picture swinging up one after the other, shadows sliding out from their feet.", "pattern": null }
+}

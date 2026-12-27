@@ -1,0 +1,87 @@
+{
+  "slug": "plan-over-time",
+  "name": "Plan over time",
+  "library": "tables",
+  "std": "Plan over time",
+  "links": [],
+  "line": "Work as bars on a time line. Move one, and everything that waits for it moves along.",
+  "why": "It shows at once what depends on what, and what a delay of one day costs at the end.",
+  "meantToBe": [
+    "Bars move by whole days, their ends can be pulled",
+    "Lines show what waits for what, and push it along",
+    "Weekends are darker, today is a yellow line"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Order 1030, six bowls",
+      "target": "text"
+    },
+    {
+      "key": "tasks",
+      "label": "Work: \"Name day to day / who / colour\", \">\" waits for the line above, separated by semicolons",
+      "type": "text",
+      "default": "Throw 2027-01-04 to 2027-01-06 / Ada; > Dry 2027-01-07 to 2027-01-10 / / grey; > First firing 2027-01-11 to 2027-01-12 / Cleo / yellow; > Glaze 2027-01-13 to 2027-01-14 / Bo; > Second firing 2027-01-15 to 2027-01-16 / Cleo / yellow; Photos 2027-01-13 to 2027-01-13 / Dan; Pack and send 2027-01-18 to 2027-01-19 / Gus",
+      "target": "js"
+    },
+    {
+      "key": "today",
+      "label": "Today, empty for the real day",
+      "type": "text",
+      "default": "2027-01-12",
+      "target": "js"
+    },
+    {
+      "key": "wide",
+      "label": "Room for one day",
+      "type": "range",
+      "min": 18,
+      "max": 70,
+      "step": 1,
+      "unit": "px",
+      "default": 34,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-plan-over-time__bar",
+        [
+          80,
+          0
+        ]
+      ],
+      "ms": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 21,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Henry Gantt, charts for shipyards, about 1910. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "instant-prints",
+  "name": "Instant prints",
+  "library": "imagery",
+  "std": "Picture trail",
+  "links": ["interaction", "effects"],
+  "line": "Move over a red table and instant prints fall from your hand, land, slide and stop. Each one comes up grey, then in colour.",
+  "why": "A picture gallery you scatter yourself. Every print has weight, a curl and a real shadow, and develops in front of you, so a trail of pictures is something to watch, not a grid to scroll.",
+  "meantToBe": [
+    "From straight above: tomato red linoleum with a very fine fleck, satin, lit once by a soft window from the upper left that fades across the table, new and without scratches",
+    "Six big prints lie loosely over each other, one alone at the left and a cluster right of the middle, each with a thick warm-white matt rim, wider at the bottom, and a glossy picture sunk by a hair",
+    "Each print is curved a little, so a soft mirrored window lies differently on each; two corners lift, so the shadow is tight where it lies and wide and soft where it lifts",
+    "One of the six is half developed, green-grey and milky with the first warm colours, and waits as it is until somebody touches the table",
+    "About every 240 px of pointer way a print falls large from high above, turns, touches with one corner, claps flat, slides a few centimetres and stops, nudging what it touches; then it develops in seconds: dark shapes, warm colours, cold colours, full contrast",
+    "At most twenty lie there: the oldest are swept off to the side in one wipe. A press drops one exactly there, a drag pushes a print, a real button drops one for the keyboard"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 7 },
+  "settle": 1700,
+  "demoMs": 4200,
+  "stage": { "bg": "#D8371F", "ink": "#F1ECDE" },
+  "fonts": ["Schibsted Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "image", "label": "Picture on the first print (the others come from ours)", "type": "image", "default": "/assets/pictures/peaks.webp", "target": "image" },
+    { "key": "table", "label": "Table colour", "type": "color", "default": "#D8371F" },
+    { "key": "size", "label": "Size of the prints", "type": "range", "min": 60, "max": 130, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "gap", "label": "Way between two prints", "type": "range", "min": 120, "max": 480, "step": 20, "default": 240, "unit": "px", "target": "js", "acts": "motion" },
+    { "key": "develop", "label": "Time to develop", "type": "range", "min": 2, "max": 12, "step": 0.5, "default": 6, "unit": "s", "target": "js" },
+    { "key": "bend", "label": "How much the prints curl", "type": "range", "min": 0, "max": 200, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "words", "label": "Words on one rim (up to 30 signs)", "type": "text", "default": "Left on the table", "target": "js" }
+  ],
+  "demo": [
+    { "wait": 300 },
+    { "hover": [180, 150] },
+    { "hover": [560, 330] },
+    { "hover": [760, 190] },
+    { "hover": [1000, 380] },
+    { "wait": 1500 }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": { "words": "" },
+  "preview": {
+    "interactive": true,
+    "title": "Nobody shakes them any more.",
+    "text": "Run your hand across the table and the pictures fall out grey. Give each one six seconds.",
+    "action": "Order prints",
+    "place": "around"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: picture galleries in the library are walls and grids. This is a table you scatter yourself, with prints that have weight, curl and shadow and come up in front of you."
+  },
+  "views": { "standout": "A print falls large from above, claps down on one corner and slides, then comes up from grey-green to full colour.", "pattern": null },
+  "notes": "Move over the table (a print about every 240 px), press for one exactly there, drag a print to push it, or tab to the Drop a print button. Older prints beyond twenty are swept off to the side."
+}

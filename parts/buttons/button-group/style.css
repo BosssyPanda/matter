@@ -1,0 +1,14 @@
+.mt-button-group { @keys part; display: inline-flex; gap: calc(3 * var(--u)); max-width: 100%; }
+.mt-button-group__key { @keys key; border-radius: calc(4 * var(--u)); min-width: 0; padding-block: calc(10 * var(--u)); }
+.mt-button-group[data-kind="main"] .mt-button-group__key { @keys strong; }
+.mt-button-group[data-kind="quiet"] .mt-button-group__key { @keys quiet; }
+.mt-button-group__key[data-more] { width: calc(54 * var(--u)); flex: none; padding: 0; }
+.mt-button-group__key svg { @keys icon; }
+.mt-button-group[data-way="across"] .mt-button-group__key:first-of-type { border-start-start-radius: var(--r); border-end-start-radius: var(--r); }
+.mt-button-group[data-way="across"] .mt-button-group__key:last-of-type { border-start-end-radius: var(--r); border-end-end-radius: var(--r); }
+.mt-button-group[data-way="down"] { flex-direction: column; }
+.mt-button-group[data-way="down"] .mt-button-group__key { width: 100%; }
+.mt-button-group[data-way="down"] .mt-button-group__key:first-of-type { border-start-start-radius: var(--r); border-start-end-radius: var(--r); }
+.mt-button-group[data-way="down"] .mt-button-group__key:last-of-type { border-end-start-radius: var(--r); border-end-end-radius: var(--r); }
+.mt-button-group .mt-button-group__key:focus-visible { z-index: 1; }
+@sheet menu;

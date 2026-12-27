@@ -1,0 +1,174 @@
+.mt-shunt {
+  --ground: var(--mt-surface, var(--wall, #C7D8DA));
+  --focus: var(--mt-focus, #16222A);
+  --u: .4;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  overflow: clip;
+  container-type: inline-size;
+  isolation: isolate;
+  background: var(--mt-surface-image, none) var(--ground);
+  font-family: "Saira", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-shunt::before { /* sun and shade on the wall, gone at the top and bottom edge so the page's own ground meets the part */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 120% at 4% -14%, color-mix(in oklab, var(--ground) 78%, white) 0%, transparent 64%),
+    radial-gradient(ellipse 95% 70% at 104% 118%, color-mix(in oklab, var(--ground) 80%, #1b2a33) 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%);
+}
+.mt-shunt__back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.mt-shunt__train {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  touch-action: pan-y;
+}
+.mt-shunt__panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--u) * 358px);
+  height: calc(var(--u) * 330px);
+  margin: 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  will-change: transform;
+}
+.mt-shunt[data-grab] .mt-shunt__panel { cursor: grabbing; }
+.mt-shunt__panel::before { /* the first coat, until the real enamel is drawn */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--u) * 20px);
+  background: var(--c, #D63B22);
+}
+.mt-shunt__panel[data-ready]::before { display: none; }
+.mt-shunt__face, .mt-shunt__head {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.mt-shunt__face {
+  left: calc(var(--u) * -24px);
+  top: calc(var(--u) * -8px);
+  width: calc(var(--u) * 406px);
+  height: calc(var(--u) * 374px);
+}
+.mt-shunt__head {
+  top: calc(var(--u) * 320px);
+  width: calc(var(--u) * 22px);
+  height: calc(var(--u) * 32px);
+}
+.mt-shunt__head[data-s="l"] { left: calc(var(--u) * -33px); }
+.mt-shunt__head[data-s="r"] { left: calc(var(--u) * 369px); }
+.mt-shunt__link {
+  position: absolute;
+  left: calc(var(--u) * 38px);
+  top: calc(var(--u) * 236px);
+  width: calc(var(--u) * 282px);
+  height: calc(var(--u) * 72px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--u) * 12px);
+  color: var(--ink, #F3EDDD);
+  text-decoration: none;
+  -webkit-user-drag: none;
+  transition: opacity .22s cubic-bezier(.2, .8, .2, 1);
+}
+.mt-shunt__panel[data-cut] .mt-shunt__link { opacity: 0; }
+.mt-shunt__link::before { /* the whole plate is the link */
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * -38px);
+  top: calc(var(--u) * -236px);
+  width: calc(var(--u) * 358px);
+  height: calc(var(--u) * 330px);
+  border-radius: calc(var(--u) * 20px);
+}
+.mt-shunt__link:focus { outline: none; }
+.mt-shunt__link:focus-visible { outline: 3px solid var(--ink, #F4EEDE); outline-offset: 6px; }
+.mt-shunt__link:focus-visible::before { outline: 3px solid var(--focus); outline-offset: 4px; }
+.mt-shunt__name {
+  position: relative;
+  min-width: 0;
+  font-weight: 800;
+  font-size: calc(var(--fs, 40) * var(--u) * 1px);
+  line-height: .92;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: calc(var(--u) * 3px);
+}
+.mt-shunt[data-wrap] .mt-shunt__name { white-space: normal; text-overflow: clip; max-height: 2.1em; line-height: .94; text-wrap: balance; }
+@supports (align-items: last baseline) {
+  .mt-shunt__link { align-items: last baseline; }
+  .mt-shunt__name, .mt-shunt__tag { padding-bottom: 0; }
+}
+.mt-shunt__tag {
+  position: relative;
+  flex: none;
+  font-weight: 600;
+  font-size: calc(var(--u) * 17px);
+  line-height: 1;
+  white-space: nowrap;
+  opacity: .86;
+  padding-bottom: calc(var(--u) * 5px);
+}
+.mt-shunt__ctl { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.mt-shunt__btn {
+  position: absolute;
+  top: calc(var(--by, 450) * 1px);
+  width: calc(var(--bs, 52) * 1px);
+  height: calc(var(--bs, 52) * 1px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bink, #F3EDDD);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform .12s cubic-bezier(.2, .8, .2, 1);
+}
+.mt-shunt__btn[data-dir="-1"] { right: calc(var(--bx, 72) * 1px + var(--bs, 52) * 1px + 12px); }
+.mt-shunt__btn[data-dir="1"] { right: calc(var(--bx, 72) * 1px); }
+.mt-shunt__btn canvas { position: absolute; left: -7.7%; top: -7.7%; width: 115.4%; height: 115.4%; display: block; }
+.mt-shunt__btn svg { position: absolute; inset: 22%; width: 56%; height: 56%; fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: square; stroke-linejoin: miter; }
+.mt-shunt__btn:active { transform: translateY(2px) scale(.97); }
+.mt-shunt__btn[aria-disabled="true"] { opacity: .5; }
+.mt-shunt__btn:focus { outline: none; }
+.mt-shunt__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+.mt-shunt__live, .mt-shunt__src { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; white-space: nowrap; }
+.mt-shunt__probe { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; color: var(--ground); }
+/* no WebGL: flat enamel and a bar for the rail, still the same list */
+.mt-shunt[data-gl="0"] .mt-shunt__panel::before { display: block; box-shadow: inset 0 0 0 calc(var(--u) * 9px) rgb(0 0 0 / .16); border-radius: calc(var(--u) * 20px); }
+.mt-shunt[data-gl="0"] .mt-shunt__train::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--rail, 430) * 1px); height: calc(var(--u) * 20px); background: #8e979c; }
+.mt-shunt[data-gl="0"] .mt-shunt__btn { background: var(--c0, #D63B22); border-radius: 6px; }
+.mt-shunt[data-gl="0"] .mt-shunt__btn canvas { display: none; }
+@media (prefers-reduced-motion: reduce) { .mt-shunt__btn, .mt-shunt__link { transition: none; } }

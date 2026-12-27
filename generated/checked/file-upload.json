@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.9,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "Each file has its own line: a bar that fills, a green lamp when it is there, and words when it is not.",
+ "open": [],
+ "day": "2026-12-27"
+}

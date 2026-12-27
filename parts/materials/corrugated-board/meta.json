@@ -1,0 +1,142 @@
+{
+  "slug": "corrugated-board",
+  "name": "Corrugated board",
+  "library": "materials",
+  "std": "Cardboard",
+  "links": [
+    "interaction",
+    "type"
+  ],
+  "line": "Packing cardboard with bold print, the wave showing at its cut edge, and a strip to tear off. Something is written under it.",
+  "why": "Everybody has opened a parcel. A strip that says pull is an order nobody refuses, and what lies under it is read by everyone who tore it.",
+  "meantToBe": [
+    "Brown board whose ridges show through the face, lit from the left",
+    "Print like on a real box: harder on the ridges, a dark rim, a few gaps",
+    "A strip that rolls up as it tears: rough pale back, glue lines, one red tape",
+    "Under it the bare wave with deep shade, printed in one strong colour",
+    "A torn strip stays torn until somebody puts a new one on"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#14110d",
+    "ink": "#f3e9d6"
+  },
+  "settle": 1900,
+  "demoMs": 2200,
+  "fonts": [
+    "BBH Hegarty"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Print on the box",
+      "type": "text",
+      "default": "Do not open",
+      "target": "text"
+    },
+    {
+      "key": "inside",
+      "label": "Words under the strip",
+      "type": "text",
+      "default": "Knew it.",
+      "target": "text"
+    },
+    {
+      "key": "board",
+      "label": "Board",
+      "type": "color",
+      "default": "#b98a56"
+    },
+    {
+      "key": "print",
+      "label": "Printing ink",
+      "type": "color",
+      "default": "#1b1714"
+    },
+    {
+      "key": "inner",
+      "label": "Colour under the strip",
+      "type": "color",
+      "default": "#1f49d8"
+    },
+    {
+      "key": "open",
+      "label": "How far it is torn already",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 36,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "signs",
+      "label": "Handling signs",
+      "type": "select",
+      "options": [
+        "All three",
+        "This way up only",
+        "None"
+      ],
+      "default": "All three",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 200
+    },
+    {
+      "click": ".mt-corrugated-board__strip"
+    },
+    {
+      "wait": 1700
+    }
+  ],
+  "worn": null,
+  "preview": {
+    "interactive": true,
+    "title": "Everybody opens it.",
+    "text": "It says do not open. The strip is right there. We give it four seconds.",
+    "action": "Open it anyway",
+    "place": "around"
+  },
+  "slot": true,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {board} calc(l + .13) calc(c * .60) h)",
+      "--mt-surface": "{board}",
+      "--mt-surface-image": "url(/assets/parts/corrugated-board/edge.webp), url(/assets/parts/corrugated-board/face.webp)",
+      "--mt-surface-shadow": "inset 0 -1px 0 rgb(0 0 0 / .28), inset 1px 0 0 rgb(255 255 255 / .16), 3px 4px 5px -1px rgb(42 24 6 / .42), 10px 16px 26px -10px rgb(42 24 6 / .46)",
+      "--mt-ink": "oklch(from {board} clamp(.17, (.6 - l) * 100000, .96) .02 h)",
+      "--mt-ink-2": "oklch(from {board} clamp(.26, (.6 - l) * 100000, .88) .03 h)",
+      "--mt-accent": "{print}",
+      "--mt-on-accent": "oklch(from {print} clamp(.17, (.6 - l) * 100000, .95) .03 80)",
+      "--mt-line": "oklch(from {board} calc(l - .16) c h)",
+      "--mt-focus": "oklch(from {board} clamp(.17, (.6 - l) * 100000, .96) .02 h)"
+    },
+    "layer": false,
+    "face": true,
+    "edge": 0
+  },
+  "mix": {
+    "why": "Brown board, black print, one strong colour hidden inside.",
+    "feeling": "The parcel you have been waiting for.",
+    "fits": "Shops that ship, a record label, a food box, anything with an unboxing in it."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Cardboard on the web is a brown photo. Here it has ridges, a cut edge and a strip that really tears."
+  },
+  "views": {
+    "standout": "Grab the paper roll and pull it to the right.",
+    "pattern": null
+  }
+}

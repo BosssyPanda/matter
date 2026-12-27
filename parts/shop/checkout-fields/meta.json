@@ -1,0 +1,96 @@
+{
+  "slug": "checkout-fields",
+  "name": "Checkout fields",
+  "library": "shop",
+  "std": "Checkout fields",
+  "links": [],
+  "line": "Where it goes, how it gets there, how it is paid. Each field says what is missing, and the card fills in as you type.",
+  "why": "Most orders are lost here, over a field nobody understood.",
+  "meantToBe": [
+    "The browser fills in what it knows",
+    "A mistake is said beside its field, after you leave it",
+    "Card numbers never leave the page through this part"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "ways",
+      "label": "Delivery: name = when = price; …",
+      "type": "text",
+      "default": "Parcel = two to three days = 8; By bicycle = tomorrow, in the city = 12; Pick it up = Friday from ten = 0",
+      "target": "js"
+    },
+    {
+      "key": "lands",
+      "label": "Countries, …",
+      "type": "text",
+      "default": "Germany, Austria, Switzerland, Netherlands, Denmark",
+      "target": "js"
+    },
+    {
+      "key": "card",
+      "label": "Picture of the card",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "pay",
+      "label": "Payment to be seen",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "On the key",
+      "type": "text",
+      "default": "Pay {sum}",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-checkout-fields__way:nth-of-type(2)"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": "[data-f=\"number\"]"
+    },
+    {
+      "type": "4242424242424242"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 14,
+    "room": "20px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The front of a ticket machine. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

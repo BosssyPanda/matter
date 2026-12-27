@@ -1,0 +1,126 @@
+{
+  "slug": "wax-seals",
+  "name": "Wax seals",
+  "library": "sections",
+  "std": "Logo wall",
+  "role": "names",
+  "links": [
+    "materials",
+    "interaction",
+    "motion",
+    "colour"
+  ],
+  "line": "Who you work with, as signs pressed into drops of sealing wax on dark paper. Press a seal and the stamp comes down again.",
+  "why": "A logo wall with real material in it. Each name gets its own drop of wax, its own mark and a stamp that takes a second and a half to do its work.",
+  "meantToBe": [
+    "Six drops of sealing wax lie on dark aubergine paper with a visible tooth, in clearly different sizes and colours, laid out like something somebody sealed: not a grid, not a row; the largest fills more than a third of the height",
+    "The wax is thick and glossy with an uneven rim, two or three tongues and one stray droplet; it is deeper in colour where thick and glows where thin; the stamp left a flat matt floor with a steep clean wall, and the sign stands on it as high as a coin",
+    "One lamp from the top left: a broad soft reflection along the upper left of each rim, one small sharp one, a coloured shadow to the lower right",
+    "Every sign is a different designed mark built from the first letter of its name; the names are real text under the seals in one pale hand",
+    "Pressing a seal, or Enter, softens it like honey, a brass stamp with a knurled edge comes down from above, presses, sticks, tears loose and leaves a sharper sign that dulls as it cools, in about 1.6 seconds; another seal can be pressed meanwhile",
+    "Four, six and eight names each have their own arrangement that fills the box; a narrow box gets two columns"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#251028",
+    "ink": "#f3e9f0"
+  },
+  "settle": 1900,
+  "demoMs": 4800,
+  "fonts": [
+    "Gloock",
+    "Newsreader",
+    "Pinyon Script",
+    "Bodoni Moda"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading, a few words",
+      "type": "text",
+      "default": "Who we work with",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Short text under the heading",
+      "type": "text",
+      "default": "These names are samples. Press a seal to stamp it again.",
+      "target": "text"
+    },
+    {
+      "key": "names",
+      "label": "Four to eight names, separated by commas (the sign is made from the first letter)",
+      "type": "text",
+      "default": "Anchor, Birch, Cedar, Dune, Ember, Fennel",
+      "target": "js"
+    },
+    {
+      "key": "wax",
+      "label": "Wax",
+      "type": "select",
+      "options": [
+        "Mixed",
+        "Vermilion",
+        "Ochre",
+        "Bottle green",
+        "Ultramarine",
+        "Black",
+        "Bone"
+      ],
+      "default": "Mixed",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#251028"
+    },
+    {
+      "key": "image",
+      "label": "Your own sign for the first seal, black on white or clear (the sample key keeps the letter)",
+      "type": "image",
+      "default": {
+        "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23000' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='34' r='19'/%3E%3Cpath d='M45 47 L84 86 M70 72 L80 62 M58 60 L66 52'/%3E%3C/g%3E%3C/svg%3E",
+        "alt": "A sample sign: a black key on a clear ground."
+      },
+      "target": "image"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-wax-seals__item:nth-child(1) .mt-wax-seals__seal"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-wax-seals__item:nth-child(4) .mt-wax-seals__seal"
+    },
+    {
+      "wait": 2300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Anything official goes under wax.",
+    "text": "Post that carries wax gets opened first.",
+    "action": "Order the wax"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: a logo wall is usually a grey row of company marks. Here every name is pressed into its own drop of sealing wax, drawn live with real height, gloss and one lamp."
+  },
+  "views": {
+    "standout": "A brass stamp comes down on a softened seal, sticks, tears loose and leaves a sharper sign that dulls as the wax cools.",
+    "pattern": null
+  }
+}

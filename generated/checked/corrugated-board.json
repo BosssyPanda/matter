@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.6,
+ "comparedWith": [
+  "Oryzo",
+  "Oryzo",
+  "Igloo",
+  "Stripe Press",
+  "Teenage Engineering"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A box that says do not open, and a strip you cannot leave alone: the paper rolls up, the bare wave shines in cobalt, and under it somebody wrote: Knew it.",
+ "open": [
+  "Print is always in capitals",
+  "Under the strip fit about 40 letters"
+ ],
+ "day": "2026-12-27"
+}

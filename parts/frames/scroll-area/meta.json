@@ -1,0 +1,95 @@
+{
+  "slug": "scroll-area",
+  "name": "Scroll area",
+  "library": "frames",
+  "std": "Scroll area",
+  "links": [],
+  "line": "A window with its own rail: a ridged runner shows where you are, and the edges go dark where there is more.",
+  "why": "On many computers the usual bars are hidden. Here everybody sees that there is more, and how much.",
+  "meantToBe": [
+    "Wheel, fingers and keys work as everywhere: it is a real scroll box",
+    "The runner is as long as what you see of the whole",
+    "A press on the rail goes on by one window"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Lines, separated by \";\" (name, small text)",
+      "type": "text",
+      "default": "1030 Milk jug, Ada; 1031 Plates, set of four, Bo; 1032 Bowl with a lid, Cleo; 1033 Vase, narrow neck, Dan; 1034 Cups, set of two, Edda; 1035 Lamp foot, Finn; 1036 Vase with two handles, Edda; 1037 Bowls, set of six, Ada; 1038 Teapot, matt black, Bo; 1039 Plates, set of four, Gus; 1040 Lamp foot, tall, Hana; 1041 Butter dish, Cleo; 1042 Mugs, set of eight, Dan; 1043 Salt pot, Finn",
+      "target": "js"
+    },
+    {
+      "key": "tall",
+      "label": "Height in lines",
+      "type": "range",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 7,
+      "target": "js"
+    },
+    {
+      "key": "shade",
+      "label": "Dark edges",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 70,
+      "target": "js"
+    },
+    {
+      "key": "runner",
+      "label": "Colour of the runner",
+      "type": "select",
+      "options": [
+        "Ivory",
+        "Yellow",
+        "Grey"
+      ],
+      "default": "Ivory",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-scroll-area__runner",
+        [
+          0,
+          130
+        ]
+      ],
+      "ms": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 27,
+    "room": "30px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The runner of a slide projector. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

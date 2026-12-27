@@ -1,0 +1,19 @@
+import { parts, say, tell } from 'keys';
+
+/** Sends one file: give your own as `send(file, far)`, call far(0 to 1) on the way, and throw or reject when it fails. This one only counts, nothing leaves the page. */
+const sample = (file, far) => new Promise((done) => { let n = 0; const id = setInterval(() => { n = Math.min(1, n + .04 + Math.random() * .1); far(n); if (n >= 1) { clearInterval(id); done(); } }, 130); });
+const size = (mb) => (mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : mb >= 1 ? `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB` : `${Math.max(1, Math.round(mb * 1000))} KB`);
+
+export function mount(root, options = {}) {
+  let o = { files: '', most: 20, send: sample, ...options }, gone = false; const well = root.querySelector('.mt-file-upload__well'), el = root.querySelector('input'), list = root.querySelector('.mt-file-upload__files'), off = new AbortController(), on = { signal: off.signal };
+  function line(name, mb) {
+    const more = parts('span', { class: 'mt-file-upload__more' }), fill = parts('i'), bar = parts('span', { class: 'mt-file-upload__bar', role: 'progressbar', 'aria-label': name, 'aria-valuemin': 0, 'aria-valuemax': 100 }, fill), row = parts('li', { class: 'mt-file-upload__file' }, parts('i', { class: 'mt-file-upload__lamp', 'aria-hidden': 'true' }), parts('span', { class: 'mt-file-upload__name' }, name), more, parts('button', { class: 'mt-file-upload__away', type: 'button', 'aria-label': `Take away ${name}`, svg: '{{icon:close}}', onclick: () => { row.remove(); say(root, `${name} is away`); (list.querySelector('button') ?? el).focus(); told(); } }), bar);
+    const it = { row, far(n) { row.dataset.at = 'going'; fill.style.transform = `scaleX(${n})`; bar.setAttribute('aria-valuenow', Math.round(n * 100)); more.textContent = `${Math.round(n * 100)} %`; }, done() { row.dataset.at = 'done'; more.textContent = size(mb); }, bad(why) { row.dataset.at = 'bad'; more.textContent = why; } }; list.append(row); return it;
+  }
+  const told = () => tell(root, [...list.querySelectorAll('[data-at="done"] .mt-file-upload__name')].map((x) => x.textContent));
+  async function take(files) { for (const f of files) { const mb = f.size / 1e6, it = line(f.name, mb), kind = el.accept.split(',').some((a) => (a.endsWith('/*') ? f.type.startsWith(a.slice(0, -1)) : f.type === a)); if (!kind) { it.bad('Not this kind'); continue; } if (mb > o.most) { it.bad(`Too big, ${size(mb)}`); continue; } it.far(0); (async () => { try { await o.send(f, (n) => { if (!gone) it.far(n); }); if (gone || !it.row.isConnected) return; it.done(); say(root, `${f.name} is there`); told(); } catch { if (!gone) it.bad('Did not arrive'); } })(); } }
+  function show() { list.replaceChildren(); for (const s of String(o.files).split(';').map((x) => x.trim()).filter(Boolean).slice(0, 12)) { const [name, mb = 1, far = 100] = s.split(',').map((x) => x.trim()), it = line(name, Number(mb) || 1); if (Number(mb) > o.most) it.bad(`Too big, ${size(Number(mb))}`); else if (Number(far) >= 100) it.done(); else it.far((Number(far) || 0) / 100); } }
+  el.addEventListener('change', () => { take(el.files); el.value = ''; }, on); let over = 0; const has = (e) => e.dataTransfer?.types.includes('Files');
+  well.addEventListener('dragenter', (e) => { if (has(e)) { e.preventDefault(); over += 1; well.dataset.over = ''; } }, on); well.addEventListener('dragover', (e) => { if (has(e)) e.preventDefault(); }, on); well.addEventListener('dragleave', () => { over = Math.max(0, over - 1); if (!over) delete well.dataset.over; }, on); well.addEventListener('drop', (e) => { if (!has(e)) return; e.preventDefault(); over = 0; delete well.dataset.over; take(e.dataTransfer.files); }, on);
+  show(); return { update(next) { o = { ...o, ...next }; if ('files' in next || 'most' in next) show(); }, destroy() { gone = true; off.abort(); list.replaceChildren(); root.querySelector(':scope > [data-say]')?.remove(); } };
+}

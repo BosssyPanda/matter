@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.2,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": "Site",
+ "failed": [],
+ "why": "A slider with weight: enamel panels ride on wagons along a steel rail. Shove one, the buffers knock, the chains pull tight, and the push runs through the whole train.",
+ "open": [
+  "On a phone a wall bracket can stand next to the arrows",
+  "Names of more than two words get small"
+ ],
+ "day": "2026-12-27"
+}

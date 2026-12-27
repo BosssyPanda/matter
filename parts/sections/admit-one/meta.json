@@ -1,0 +1,147 @@
+{
+  "slug": "admit-one",
+  "name": "Admit one",
+  "library": "sections",
+  "role": "events",
+  "std": "Events",
+  "links": [
+    "materials",
+    "type",
+    "interaction"
+  ],
+  "line": "Your dates as big tickets on a roll. Pull one down and it tears off hole by hole, lands in the corner as yours, and links to the event.",
+  "why": "A real events section: day, month, title, place and time on every ticket, as a list for readers too. The strip hangs from a fat roll, the roll turns and gets thinner, and a torn ticket can be put back.",
+  "meantToBe": [
+    "A strip of large tickets in salmon, mint and yellow runs from a fat roll at the left over the right edge of a dark blue painted wall, lit from the upper left, hanging in one slight sag",
+    "Each ticket is coarse card with fibres and specks, ink that does not quite cover, a lighter 2 px edge, a real row of holes between tickets with fibres at their rims and half-round notches above and below",
+    "Pulling a ticket down tears it hole by hole with a small jerk each, leaves torn fibres, turns a little round the last hole, comes free and lands in the lower corner as yours with its link",
+    "The roll turns, gets one layer thinner and pushes the next tickets along; a press on the torn ticket, or Escape, puts it back",
+    "Day, month, title, place and time are readable at a glance and exist as a real list with time elements; arrows walk along the tickets, Enter tears"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#101b3b",
+    "ink": "#f7f1e3"
+  },
+  "settle": 1800,
+  "demoMs": 4200,
+  "fonts": [
+    "Anybody",
+    "Chivo Mono",
+    "Dela Gothic One",
+    "Special Gothic Expanded One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "events",
+      "label": "Events: date / title / place / time, rows split by ;  (2 to 8)",
+      "type": "text",
+      "default": "2027-03-06 / Sample evening / Hall One / 19:30; 2027-03-13 / Sample screening / Room Two / 20:00; 2027-03-21 / Sample concert / The courtyard / 18:30; 2027-04-02 / Sample talk / Hall One / 19:00; 2027-04-11 / Sample market / Main square / 10:00; 2027-04-24 / Sample supper / Long table / 19:00",
+      "target": "js"
+    },
+    {
+      "key": "card",
+      "label": "Card colours",
+      "type": "select",
+      "options": [
+        "Fairground",
+        "Garden",
+        "Harbour"
+      ],
+      "default": "Fairground",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#101b3b"
+    },
+    {
+      "key": "face",
+      "label": "Number typeface",
+      "type": "select",
+      "options": [
+        "Anybody",
+        "Dela Gothic One",
+        "Special Gothic Expanded One"
+      ],
+      "default": "Anybody",
+      "target": "js"
+    },
+    {
+      "key": "roll",
+      "label": "Fat roll",
+      "type": "range",
+      "min": 60,
+      "max": 120,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "sag",
+      "label": "Sag of the strip",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "yours",
+      "label": "Word on the torn ticket",
+      "type": "text",
+      "default": "Yours",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 1900
+    },
+    {
+      "drag": [
+        ".mt-admit-one__hit",
+        [
+          4,
+          170
+        ]
+      ],
+      "ms": 500
+    },
+    {
+      "wait": 2300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "events": "01 / {title} / {kicker}; 02 / {text} / {kicker}; 03 / {action} / {kicker}",
+    "yours": "{action}"
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Doors at half past seven",
+    "text": "These dates are samples, so nobody has to cancel anything.",
+    "action": "See all dates"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: an events list where each date is a physical ticket that you tear from a roll, instead of a row in a table."
+  },
+  "views": {
+    "standout": "A ticket tears off the strip one hole at a time and lands in the corner, while the roll behind it turns and gets thinner.",
+    "pattern": null
+  },
+  "simplified": "The last layer of the roll does not lift off; a ticket pulled only part of the way springs back clean; blanks print only a serial and a rule; the torn ticket has no stamp, the word shows only in the link beside it."
+}

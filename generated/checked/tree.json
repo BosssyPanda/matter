@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.7,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "For files, places and groups with many levels. Typing the first letters jumps straight to a name.",
+ "open": [],
+ "day": "2026-12-27"
+}

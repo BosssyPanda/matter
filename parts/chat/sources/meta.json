@@ -1,0 +1,85 @@
+{
+  "slug": "sources",
+  "name": "Sources",
+  "library": "chat",
+  "std": "Sources",
+  "links": [],
+  "line": "Where the answer comes from: small numbered keys in the text, and the same sources as a row of cards below it.",
+  "why": "An answer with its source can be checked, one without can only be believed.",
+  "meantToBe": [
+    "Pointing at a number shows the source without leaving the line",
+    "A number and its card light up together",
+    "Every card is a real link"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "Text, a source as [1]",
+      "type": "text",
+      "default": "Celadon starts to run above 1,240 °C [1]. A foot kept free for 4 mm is enough on most shelves [2][3], and a layer of sand catches the rest [3].",
+      "target": "js"
+    },
+    {
+      "key": "sources",
+      "label": "Sources: title / site / a line; …",
+      "type": "text",
+      "default": "Celadon and heat / example.com/glazes / Pale celadon runs as soon as the last cone bends.; Care for kiln shelves / example.org/shelves / Leave the foot bare for about 4 mm.; Sand below the pot / example.net/firing / A thin layer of alumina sand keeps pots from sticking.",
+      "target": "js"
+    },
+    {
+      "key": "view",
+      "label": "To be seen",
+      "type": "select",
+      "options": [
+        "Both",
+        "In the text",
+        "Below"
+      ],
+      "default": "Both",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Words above the cards",
+      "type": "text",
+      "default": "Three sources",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-sources__mark"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 26,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The footnotes of a good reference book. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

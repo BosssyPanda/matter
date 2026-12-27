@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "Avatars and headers in the right shape before they are sent, on the device, without a server.",
+ "open": [],
+ "day": "2026-12-27"
+}

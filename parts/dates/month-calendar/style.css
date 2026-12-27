@@ -1,0 +1,14 @@
+.mt-month-calendar { @keys part, panel; --cell: 54; width: min(calc(500 * var(--u)), 100%); padding: calc(20 * var(--u)); border-radius: calc(26 * var(--u)); }
+@sheet month;
+.mt-month-calendar__month { font-size: calc(25 * var(--u)); letter-spacing: -.02em; }
+.mt-month-calendar__day span { translate: 0 calc(-4 * var(--u)); }
+.mt-month-calendar__day::after { display: none; }
+.mt-month-calendar__day[data-now]:not([aria-selected="true"]) { box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--mark); }
+.mt-month-calendar__lamps { position: absolute; left: 0; right: 0; bottom: calc(8 * var(--u)); display: flex; justify-content: center; gap: calc(3.5 * var(--u)); }
+.mt-month-calendar__lamps i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: var(--lamp); }
+.mt-month-calendar__day[aria-selected="true"] i { background: var(--strong-ink); }
+.mt-month-calendar__list { display: grid; gap: calc(4 * var(--u)); margin-top: calc(16 * var(--u)); padding: calc(14 * var(--u)) calc(18 * var(--u)); border-radius: calc(15 * var(--u)); background: var(--well); box-shadow: var(--sunk); --soft: var(--k-soft, #a3a4a9); }
+.mt-month-calendar__list[hidden] { display: none; }
+.mt-month-calendar__entry { display: flex; align-items: center; gap: calc(13 * var(--u)); min-height: calc(34 * var(--u)); font-size: calc(18 * var(--u)); font-weight: 600; }
+.mt-month-calendar__entry i { @keys lamp; }
+.mt-month-calendar__none { color: var(--soft); font-size: calc(18 * var(--u)); line-height: calc(34 * var(--u)); }

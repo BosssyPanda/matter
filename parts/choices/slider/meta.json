@@ -1,0 +1,105 @@
+{
+  "slug": "slider",
+  "name": "Slider",
+  "library": "choices",
+  "std": "Slider",
+  "links": [],
+  "line": "One value or a span between two. The grips are heavy keys in a groove, with a scale engraved under it.",
+  "why": "It can be dragged, pressed anywhere on the groove and moved with the arrow keys, and the number always stands beside it.",
+  "meantToBe": [
+    "A ridged grip runs in a sunken groove",
+    "The part that counts is filled in yellow",
+    "With two grips it picks a span, and they never pass each other"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Kiln temperature",
+      "target": "text"
+    },
+    {
+      "key": "span",
+      "label": "Two grips",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "low",
+      "label": "From",
+      "type": "range",
+      "min": 0,
+      "max": 1300,
+      "step": 10,
+      "default": 900,
+      "target": "js"
+    },
+    {
+      "key": "high",
+      "label": "To",
+      "type": "range",
+      "min": 0,
+      "max": 1300,
+      "step": 10,
+      "default": 1220,
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "°C",
+      "target": "js"
+    },
+    {
+      "key": "marks",
+      "label": "Lines on the scale",
+      "type": "range",
+      "min": 0,
+      "max": 14,
+      "step": 1,
+      "default": 14,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-slider__grip",
+        [
+          70,
+          0
+        ]
+      ],
+      "ms": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 29
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The slider pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

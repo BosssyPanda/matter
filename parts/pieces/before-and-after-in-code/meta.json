@@ -1,0 +1,91 @@
+{
+  "slug": "before-and-after-in-code",
+  "name": "Before and after in code",
+  "library": "pieces",
+  "std": "Before and after in code",
+  "links": [],
+  "line": "What changed in a file: lines that went are red, new ones green, and the changed words in them stand out. Quiet stretches fold up.",
+  "why": "A change can be checked in seconds when only the change is loud.",
+  "meantToBe": [
+    "Minus and plus stand in front, never colour alone",
+    "It compares by itself: give it both texts",
+    "Below 620 px it puts both under each other"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "name",
+      "label": "File",
+      "type": "text",
+      "default": "ready.js",
+      "target": "text"
+    },
+    {
+      "key": "before",
+      "label": "Before (new line: \\n)",
+      "type": "text",
+      "default": "import { kiln } from './kiln.js';\\n\\nexport function ready(order) {\\n  const heat = kiln.now(order.kiln);\\n  if (heat > 120) return false;\\n  return order.glazed;\\n}\\n\\nexport const least = 2;",
+      "target": "js"
+    },
+    {
+      "key": "after",
+      "label": "After (new line: \\n)",
+      "type": "text",
+      "default": "import { kiln } from './kiln.js';\\n\\nexport function ready(order) {\\n  const heat = kiln.now(order.kiln);\\n  if (heat > 80) return false;\\n  return order.glazed && order.paid;\\n}\\n\\n// Two shelves are always kept free.\\nexport const least = 2;",
+      "target": "js"
+    },
+    {
+      "key": "view",
+      "label": "It stands",
+      "type": "select",
+      "options": [
+        "Below each other",
+        "Side by side"
+      ],
+      "default": "Below each other",
+      "target": "js"
+    },
+    {
+      "key": "around",
+      "label": "Same lines around a change",
+      "type": "range",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 2,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-before-and-after-in-code__fold"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The corrections on a printer’s proof. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

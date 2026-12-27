@@ -1,0 +1,39 @@
+.mt-round-the-edge {
+  --frame: var(--mt-accent, var(--band, #1437c8));
+  --letters: var(--mt-on-accent, var(--print, #ffffff));
+  --w: 100px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  border-radius: calc(var(--w) * .42);
+  background: var(--frame);
+  color: var(--letters);
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-round-the-edge__inside { position: absolute; inset: calc(var(--w) - 2px); margin: 0; overflow: hidden; border-radius: calc(var(--w) * .3); background: #0b0d12; }
+.mt-round-the-edge__inside img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mt-round-the-edge > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+
+/* The sentence is real text for readers; what you see is the same sentence, enamelled round the frame. */
+.mt-round-the-edge__say { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.mt-round-the-edge__run { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: pan-y; clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--w) var(--w), calc(100% - var(--w)) var(--w), calc(100% - var(--w)) calc(100% - var(--w)), var(--w) calc(100% - var(--w)), var(--w) var(--w)); }
+.mt-round-the-edge__run.is-held { cursor: grabbing; }
+.mt-round-the-edge__run:focus-visible { outline: none; }
+.mt-round-the-edge:has(.mt-round-the-edge__run:focus-visible)::after { content: ""; position: absolute; inset: calc(var(--w) - 5px); border: 4px solid var(--letters); border-radius: calc(var(--w) * .34); pointer-events: none; }
+
+/* The action is a second plate of enamel, let into the inner corner of the frame. */
+.mt-round-the-edge__go { position: absolute; right: calc(var(--w) - 2px); bottom: calc(var(--w) - 2px); display: inline-flex; align-items: center; gap: 18px; box-sizing: border-box; max-width: calc(100% - var(--w) * 2 + 4px); min-height: 48px; padding: clamp(14px, 1.7cqw, 26px) clamp(18px, 2.2cqw, 34px); border-radius: calc(var(--w) * .3) 0 calc(var(--w) * .3) 0; background: var(--letters); color: var(--frame); font: 400 clamp(14px, 1.35cqw, 20px)/1.15 "Krona One", sans-serif; letter-spacing: -.02em; text-decoration: none; box-shadow: inset 2px 2px 0 color-mix(in oklab, #fff 70%, transparent), inset -2px -2px 0 color-mix(in oklab, var(--frame) 22%, transparent), -3px -3px 8px rgb(4 8 30 / .34); }
+.mt-round-the-edge__go span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mt-round-the-edge__go svg { flex: none; transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
+.mt-round-the-edge__go:hover svg { transform: translateX(6px); }
+.mt-round-the-edge__go:active { box-shadow: inset 3px 3px 5px rgb(4 8 30 / .3); }
+.mt-round-the-edge__go:focus-visible { outline: 4px solid var(--frame); outline-offset: -9px; }
+
+/* Without WebGL the sentence stands on the upper edge. */
+.mt-round-the-edge.is-flat .mt-round-the-edge__say { width: auto; height: auto; inset: 0 24px auto; clip-path: none; font: 400 clamp(13px, 1.9cqw, 30px)/var(--w) "Krona One", sans-serif; white-space: nowrap; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce) { .mt-round-the-edge__go svg { transition: none; } }

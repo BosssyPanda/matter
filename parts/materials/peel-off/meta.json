@@ -1,0 +1,77 @@
+{
+  "slug": "peel-off",
+  "name": "Peel and stick",
+  "library": "materials",
+  "std": "Sticker",
+  "links": ["interaction", "imagery"],
+  "line": "Thick vinyl stickers with a white cut edge on a locker door. Take a corner and pull: the curl follows your hand, and it sticks down again.",
+  "why": "A sticker is the one material everybody has peeled. The curl, the white back and the soft shadow under it say vinyl before any label does.",
+  "meantToBe": [
+    "Seen straight on, a mint enamel locker door: pressed steel, a rolled edge, three rows of louvre vents, a lock, one window light in the paint",
+    "Five thick vinyl stickers with a white cut edge that follows each outline, in tomato, lemon, black, white and one blue",
+    "The word sticker is half peeled: a real rolled curl with a bright rim, a white silky back and a shadow that opens under it",
+    "Pulled slowly the peel follows the hand; pulled fast it snaps off and hangs from the pointer",
+    "Let go and it lands: a small wave of air runs out and it lies flat and a little crooked"
+  ],
+  "fit": "fill",
+  "size": { "w": 8, "h": 6 },
+  "stage": { "bg": "#0b0f0e", "ink": "#efe9dc" },
+  "settle": 1800,
+  "demoMs": 2400,
+  "fonts": ["Tilt Warp"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Word on the sticker", "type": "text", "default": "Peel me", "target": "text" },
+    { "key": "door", "label": "Door", "type": "color", "default": "#8FC4AE" },
+    { "key": "red", "label": "Sticker red", "type": "color", "default": "#E23B20" },
+    { "key": "yellow", "label": "Sticker yellow", "type": "color", "default": "#F6DE3A" },
+    { "key": "shine", "label": "Shine", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
+    { "key": "edge", "label": "White cut edge", "type": "range", "min": 0, "max": 14, "step": 1, "default": 7, "unit": "px", "target": "js" },
+    { "key": "peel", "label": "How far the word is peeled", "type": "range", "min": 0, "max": 80, "step": 5, "default": 46, "unit": "%", "target": "js" }
+  ],
+  "demo": [
+    { "wait": 300 },
+    { "drag": [[0.64, 0.6], [0.5, 0.78]], "ms": 900 },
+    { "wait": 400 }
+  ],
+  "worn": { "title": "{name}" },
+  "preview": {
+    "interactive": true,
+    "title": "Please do not peel.",
+    "text": "Half the word is already off the door. The rest wants to follow.",
+    "action": "Peel it",
+    "place": "around"
+  },
+  "slot": true,
+  "own": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{door}",
+      "--mt-surface": "{yellow}",
+      "--mt-surface-image": "linear-gradient(158deg, rgb(255 255 255 / .26) 0%, rgb(255 255 255 / 0) 46%, rgb(0 0 0 / .05) 100%), url(/assets/parts/peel-off/face.webp)",
+      "--mt-surface-shadow": "0 0 0 {edge} #F8F5EC, 0 1.6px 0 {edge} rgb(36 30 20 / .42), inset 0 1px 0 rgb(255 255 255 / .55), 0 9px 12px -7px rgb(10 40 30 / .5)",
+      "--mt-ink": "oklch(from {yellow} clamp(.17, (.6 - l) * 100000, .97) .02 h)",
+      "--mt-ink-2": "oklch(from {yellow} clamp(.26, (.6 - l) * 100000, .88) .03 h)",
+      "--mt-accent": "{red}",
+      "--mt-on-accent": "oklch(from {red} clamp(.16, (.6 - l) * 100000, .97) .03 h)",
+      "--mt-line": "oklch(from {yellow} calc(l - .24) c h)",
+      "--mt-focus": "oklch(from {yellow} clamp(.17, (.6 - l) * 100000, .97) .02 h)"
+    },
+    "layer": false,
+    "face": true,
+    "edge": 0
+  },
+  "mix": {
+    "why": "Mint enamel is the quiet 70. Tomato and lemon are the loud 20 and 8, black outlines and one blue are the last 2: signs made to be seen across a corridor.",
+    "feeling": "A school corridor at break, loud little decisions stuck on something grey-green and patient.",
+    "fits": "Streetwear, zines, music, kids' things, anything that is meant to be handled."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: stickers elsewhere are flat images with a drop shadow; this one has thickness, a real curl and weight when it comes off."
+  },
+  "views": {
+    "standout": "Take the half-peeled word by its curl and pull it all the way off the door.",
+    "pattern": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.8,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "The two most used actions need one movement, and every row stays free of buttons. A small key opens the same actions for everyone who does not swipe.",
+ "open": [],
+ "day": "2026-12-27"
+}

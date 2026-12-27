@@ -1,7 +1,7 @@
 // Settings and the address. Whatever comes from the address is checked against the part's own settings before it is used:
 // numbers are put back between the ends and onto the steps, colours must be six hex digits, a choice must be one of the options,
 // a picture must be one the site has, text is cut to a sane length and loses its control characters.
-export const MAX_TEXT = 160;
+import { roomOf } from '../../lib/text-room.mjs';
 
 export const defaultsOf = (controls) => Object.fromEntries(controls.map((c) => [c.key, c.default]));
 /** The file of a picture setting: some parts keep it as a text, some as { src }. */
@@ -21,7 +21,7 @@ const clean = (c, raw, pictures) => {
   if (c.type === 'toggle') return /^(1|true)$/i.test(s) ? true : /^(0|false)$/i.test(s) ? false : undefined;
   if (c.type === 'select') return (c.options || []).map(String).includes(s) ? s : undefined;
   if (c.type === 'image') return pictures.find((p) => p.slug === s || p.file === s)?.file;
-  if (c.type === 'text') return s.replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, MAX_TEXT);
+  if (c.type === 'text') return s.replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, roomOf(c));
   return undefined;
 };
 const same = (c, a, b) => (c.type === 'image' ? srcOf(a) === srcOf(b) : String(a).toLowerCase() === String(b).toLowerCase() && (c.type === 'color' || String(a) === String(b)));

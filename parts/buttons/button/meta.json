@@ -1,0 +1,118 @@
+{
+  "slug": "button",
+  "name": "Button",
+  "library": "buttons",
+  "std": "Button",
+  "links": [],
+  "line": "The key of an app: main, plain, quiet, or for what cannot be undone. It knows how to wait and how to be switched off.",
+  "why": "One button for every place, with all its states done: hover, press, focus, waiting, switched off, long words.",
+  "meantToBe": [
+    "A solid key that goes down under the finger",
+    "While it waits, it stays down, keeps its width and shows three running lamps",
+    "Switched off it lies flush with the housing: nothing to press"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 4,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Words",
+      "type": "text",
+      "default": "Fire the kiln",
+      "target": "text"
+    },
+    {
+      "key": "kind",
+      "label": "Kind",
+      "type": "select",
+      "options": [
+        "main",
+        "plain",
+        "quiet",
+        "danger"
+      ],
+      "default": "main",
+      "target": "attr"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "select",
+      "options": [
+        "small",
+        "middle",
+        "large"
+      ],
+      "default": "middle",
+      "target": "attr"
+    },
+    {
+      "key": "sign",
+      "label": "Sign",
+      "type": "select",
+      "options": [
+        "none",
+        "fire",
+        "plus",
+        "check",
+        "arrow-right",
+        "download",
+        "send",
+        "trash"
+      ],
+      "default": "fire",
+      "target": "js"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "busy",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    },
+    {
+      "key": "wide",
+      "label": "As wide as its place",
+      "type": "toggle",
+      "default": false,
+      "target": "attr"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-button"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 66
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The button pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

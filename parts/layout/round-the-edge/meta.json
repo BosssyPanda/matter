@@ -1,0 +1,127 @@
+{
+  "slug": "round-the-edge",
+  "name": "Round the edge",
+  "library": "layout",
+  "std": "Text round a frame",
+  "links": [
+    "type",
+    "motion"
+  ],
+  "line": "One sentence runs all the way round the page on glossy enamel, bends round the four corners and comes home.",
+  "why": "The edge is the one place of a page nobody uses. Here it carries the words, and the whole middle is free for one picture.",
+  "meantToBe": [
+    "The sentence fills the way round exactly: its end meets its beginning at a star in the corner",
+    "The letters really bend round the corners, wide outside and narrow inside",
+    "Fired enamel with a round shoulder, a window in its upper left corner and a long lamp along its edges",
+    "Pull it and it runs like a heavy belt; it always comes to rest at the start of a word. It never moves by itself",
+    "A new sentence or size fits again at once; readers hear the sentence once"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 9
+  },
+  "settle": 1700,
+  "demoMs": 3000,
+  "fonts": [
+    "Krona One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Sentence (20 to 160 letters)",
+      "type": "text",
+      "default": "The middle belongs to the picture. The words walk round it and come home",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Button (24 letters)",
+      "type": "text",
+      "default": "Step inside",
+      "target": "text"
+    },
+    {
+      "key": "image",
+      "label": "Picture",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/dahlia.webp",
+        "alt": "A coral red dahlia from above"
+      },
+      "target": "image"
+    },
+    {
+      "key": "band",
+      "label": "Colour of the frame",
+      "type": "color",
+      "default": "#1437c8"
+    },
+    {
+      "key": "print",
+      "label": "Colour of the letters",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "width",
+      "label": "Width of the frame",
+      "type": "range",
+      "min": 6,
+      "max": 22,
+      "step": 1,
+      "default": 13,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "start",
+      "label": "Corner where the sentence begins",
+      "type": "select",
+      "options": [
+        "Upper left",
+        "Upper right",
+        "Lower right",
+        "Lower left"
+      ],
+      "default": "Upper left",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": [
+        500,
+        50
+      ]
+    },
+    {
+      "wait": 2700
+    }
+  ],
+  "worn": {
+    "title": "{text}",
+    "action": "{action}"
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Go round once more.",
+    "text": "Four corners, one sentence, and all the room in the middle.",
+    "action": "Step inside"
+  },
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: text on a frame exists as a trick with four rotated lines. Here it is one band that keeps its size, its spacing and its letters all the way round."
+  },
+  "views": {
+    "standout": "Pull the frame: the whole sentence runs, and every letter bends as it takes the corner.",
+    "pattern": null
+  },
+  "stage": {
+    "bg": "#0c0e14",
+    "ink": "#f3f2ee"
+  }
+}

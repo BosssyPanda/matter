@@ -1,0 +1,79 @@
+{
+  "slug": "emoji-picker",
+  "name": "Emoji picker",
+  "library": "choices",
+  "std": "Emoji picker",
+  "links": [],
+  "line": "Answer with one small key, or open the box with all of them, sorted, with a field to search by word.",
+  "why": "The quick answers stay in sight and count, and the box finds the rest by plain words like \"kiln\" or \"happy\".",
+  "meantToBe": [
+    "Answers are small keys that count and stay down when they are yours",
+    "The box opens at the plus key, with groups and a search",
+    "Arrow keys run through the grid"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "given",
+      "label": "Answers there: \"sign number\", separated by commas",
+      "type": "text",
+      "default": "👍 3, 🔥 2, 🏺 1",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Start open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "wide",
+      "label": "Signs in one row",
+      "type": "range",
+      "min": 5,
+      "max": 10,
+      "step": 1,
+      "default": 8,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-emoji-picker__more"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "at": "start center",
+    "room": "44px 50px 24px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The grid pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,17 @@
+.mt-tooltip { @keys part; display: inline-flex; }
+.mt-tooltip__keys { display: inline-flex; flex-wrap: wrap; gap: calc(12 * var(--u)); }
+.mt-tooltip__key { @keys key, quiet; width: calc(56 * var(--u)); min-height: calc(56 * var(--u)); padding: 0; }
+.mt-tooltip__key svg { @keys icon; width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+.mt-tooltip__box { @keys pop; --panel: var(--key); display: inline-flex; align-items: center; gap: calc(11 * var(--u)); max-width: min(calc(300 * var(--u)), 92%); padding: calc(8 * var(--u)) calc(14 * var(--u)) calc(9 * var(--u)); border: 0; border-radius: calc(11 * var(--u)); overflow: visible; background: var(--key); color: var(--key-ink); font-size: calc(17 * var(--u)); line-height: 1.25; box-shadow: inset calc(1.2 * var(--u)) calc(1.4 * var(--u)) calc(1.6 * var(--u)) rgb(255 255 255 / .5), 0 0 0 calc(1.5 * var(--u)) #060607, calc(4 * var(--u)) calc(8 * var(--u)) calc(14 * var(--u)) rgb(0 0 0 / .5); }
+.mt-tooltip__box:not(:popover-open) { display: none; }
+.mt-tooltip__box b { font-weight: 700; overflow-wrap: anywhere; }
+.mt-tooltip__box kbd { font: inherit; font-weight: 500; opacity: .72; }
+.mt-tooltip__box kbd:empty { display: none; }
+.mt-tooltip__arrow { position: absolute; width: calc(13 * var(--u)); height: calc(13 * var(--u)); background: var(--key); box-shadow: calc(-1.5 * var(--u)) calc(-1.5 * var(--u)) #060607; clip-path: polygon(-30% -30%, 130% -30%, -30% 130%); }
+.mt-tooltip__box[data-side="bottom"] .mt-tooltip__arrow { top: calc(-6 * var(--u)); left: calc(var(--from-x) - 6.5 * var(--u)); rotate: 45deg; }
+.mt-tooltip__box[data-side="top"] .mt-tooltip__arrow { bottom: calc(-6 * var(--u)); left: calc(var(--from-x) - 6.5 * var(--u)); rotate: 225deg; }
+.mt-tooltip__box[data-side="right"] .mt-tooltip__arrow { left: calc(-6 * var(--u)); top: calc(var(--from-y) - 6.5 * var(--u)); rotate: -45deg; }
+.mt-tooltip__box[data-side="left"] .mt-tooltip__arrow { right: calc(-6 * var(--u)); top: calc(var(--from-y) - 6.5 * var(--u)); rotate: 135deg; }
+.mt-tooltip__box[data-in] { animation: mt-tooltip-in .13s var(--go); }
+@keyframes mt-tooltip-in { from { opacity: 0; transform: translateY(calc(4 * var(--u))); } }
+@media (prefers-reduced-motion: reduce) { .mt-tooltip__box[data-in] { animation: none; } }

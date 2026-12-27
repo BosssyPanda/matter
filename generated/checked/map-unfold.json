@@ -1,0 +1,19 @@
+{
+ "passed": true,
+ "score": 9.3,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": "Lusion",
+ "failed": [],
+ "why": "A plan printed in two inks folds up the way a real map does: the columns like an accordion, then the rows, and a blue cover lands a little crooked on the oak. It opens again from any moment.",
+ "open": [
+  "In a pale first ink the thin lines of the plan are faint, the names stay dark",
+  "On phones it opens as a tall plan of two columns"
+ ],
+ "day": "2026-12-27"
+}

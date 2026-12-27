@@ -1,0 +1,17 @@
+.mt-rating { @keys part; min-width: 0; max-width: 100%; margin: 0; padding: 0; border: 0; }
+.mt-rating__label { @keys label; padding: 0; margin-bottom: calc(12 * var(--u)); font-size: calc(17 * var(--u)); }
+.mt-rating__label:empty { display: none; }
+.mt-rating__line { display: flex; flex-wrap: wrap; align-items: center; gap: calc(12 * var(--u)) calc(20 * var(--u)); }
+.mt-rating__keys { display: flex; gap: calc(7 * var(--u)); }
+.mt-rating__key { @keys key, quiet; width: calc(58 * var(--u)); min-height: calc(58 * var(--u)); padding: 0; font-size: calc(21 * var(--u)); }
+.mt-rating__key svg { @keys icon; width: calc(28 * var(--u)); height: calc(28 * var(--u)); fill: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.mt-rating__key[data-lit] { --face: var(--strong); --on: var(--strong-ink); translate: 0 calc(1.5 * var(--u)); box-shadow: var(--down); }
+.mt-rating__key[data-near] { --lift: 20%; }
+.mt-rating__key:has(:focus-visible) { outline: calc(3 * var(--u)) solid var(--focus); outline-offset: calc(4 * var(--u)); }
+.mt-rating__radio { @keys hidden; }
+.mt-rating__word { min-width: 6em; color: var(--ink); font-size: calc(20 * var(--u)); font-weight: 700; }
+.mt-rating__word:empty { display: none; }
+.mt-rating__star { position: relative; width: calc(36 * var(--u)); height: calc(36 * var(--u)); color: rgb(255 255 255 / .2); }
+.mt-rating__star svg { @keys icon; position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.mt-rating__star span { position: absolute; inset: 0; width: calc(var(--part, 0) * 100%); overflow: hidden; color: var(--mark); }
+.mt-rating__star span svg { width: calc(36 * var(--u)); }

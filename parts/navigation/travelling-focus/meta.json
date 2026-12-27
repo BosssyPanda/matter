@@ -1,0 +1,33 @@
+{
+  "slug": "travelling-focus", "name": "Travelling focus", "library": "navigation", "std": "Focus ring",
+  "links": ["controls", "motion"],
+  "line": "A keyboard frame like a camera's: it flies to the next thing in a fifth of a second, and everything else goes out of focus.",
+  "why": "Focus rings are thin, blue and easy to lose. A camera has solved it long ago: four thick corners, and the rest gets soft.",
+  "meantToBe": [
+    "Four thick corners hold one field, and all the other fields are out of focus like in a photograph",
+    "Three pale frames show the way it came",
+    "A second dark line beside the orange one: on white, black, a picture or its own orange, one of the two is always seen",
+    "When Send is pressed too early, the corners close to a full frame and say the reason",
+    "It never shows for the mouse, and it works for the whole page it stands in"
+  ],
+  "fit": "fill", "size": { "w": 12, "h": 6 }, "at": "end",
+  "stage": { "bg": "#0a0a0a", "ink": "#ffffff" },
+  "settle": 1500, "demoMs": 2900,
+  "fonts": ["Hubot Sans"], "deps": {},
+  "controls": [
+    { "key": "action", "label": "Button", "type": "text", "default": "Send it", "target": "text" },
+    { "key": "image", "label": "Picture", "type": "image", "default": { "src": "/assets/pictures/peaks-800.webp", "alt": "" }, "target": "image" },
+    { "key": "frame", "label": "Frame and button", "type": "color", "default": "#ff4a1c" },
+    { "key": "thick", "label": "Thickness of the frame", "type": "range", "min": 4, "max": 16, "step": 1, "default": 9 },
+    { "key": "blur", "label": "How far the rest goes out of focus", "type": "range", "min": 0, "max": 100, "step": 5, "default": 55, "target": "js" },
+    { "key": "trail", "label": "Pale frames on the way", "type": "select", "options": ["Stays", "Fades", "None"], "default": "Stays", "target": "js" },
+    { "key": "time", "label": "Time for one flight, thousandths of a second", "type": "range", "min": 80, "max": 500, "step": 10, "default": 170, "target": "js", "acts": "motion" }
+  ],
+  "demo": [{ "focus": ".mt-travelling-focus select" }, { "key": "Tab" }, { "wait": 520 }, { "key": "Tab" }, { "wait": 520 }, { "key": "Tab" }, { "wait": 520 }, { "key": "Enter" }, { "wait": 900 }],
+  "worn": { "action": "{action}", "image": "{image}" },
+  "preview": { "interactive": true, "place": "around", "title": "You are here.", "text": "Press Tab. The frame flies to the next thing and waits for you there.", "action": "Try the keyboard" },
+  "slot": false, "own": true, "page": null,
+  "mix": { "why": "Whoever uses the keyboard always knows where they are, and everybody else gets a form with the biggest letters on the page.", "feeling": "Looking through a camera that finds its subject by itself.", "fits": "Bookings, contact pages, shops, every page that wants to be usable without a mouse." },
+  "source": { "kind": "original", "observation": "Most websites hide the keyboard focus because the usual ring looks bad." },
+  "views": { "standout": "Press Tab a few times, then Enter on the button without a name.", "pattern": null }
+}

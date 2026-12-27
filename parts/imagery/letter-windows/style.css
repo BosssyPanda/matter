@@ -63,7 +63,7 @@
   font-size: clamp(14px, .95cqi, 17px);
   line-height: 1.32;
   letter-spacing: .005em;
-  color: var(--caption, var(--ink));
+  color: var(--caption, oklch(from var(--ground) clamp(.14, (.565 - l) * 100000, .98) .02 h)); /* the words stand on the board, whatever ink the page has */
   pointer-events: none;
 }
 .mt-letter-windows::after {

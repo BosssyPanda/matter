@@ -1,0 +1,99 @@
+{
+  "slug": "toast",
+  "name": "Toast",
+  "library": "messages",
+  "std": "Toast",
+  "links": [],
+  "line": "A short message at the edge of the screen. It says what happened, offers one way back and leaves by itself.",
+  "why": "People learn that it worked without being stopped, and can still undo it.",
+  "meantToBe": [
+    "Its time stops while the pointer or the focus is on it",
+    "What went wrong stays until somebody closes it",
+    "It can be pushed away to the side",
+    "Three are seen at once, never more"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "messages",
+      "label": "Messages: text = key (good, wait or wrong), separated by semicolons",
+      "type": "text",
+      "default": "Order 1036 saved = Undo (good); Kiln two has started (wait); The label printer is out of paper = Try again (wrong)",
+      "target": "js"
+    },
+    {
+      "key": "place",
+      "label": "Where they stand",
+      "type": "select",
+      "options": [
+        "Bottom",
+        "Bottom right",
+        "Top",
+        "Top right"
+      ],
+      "default": "Bottom",
+      "target": "js"
+    },
+    {
+      "key": "button",
+      "label": "Key that shows the next one",
+      "type": "text",
+      "default": "Save order",
+      "target": "text"
+    },
+    {
+      "key": "open",
+      "label": "All shown",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-toast__key"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-toast__key"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-toast__key"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 29,
+    "at": "start center",
+    "room": "66px 60px 40px",
+    "values": {
+      "open": true
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The bread that pops up when it is done. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

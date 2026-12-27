@@ -1,0 +1,125 @@
+{
+  "slug": "conveyor",
+  "name": "Conveyor belt",
+  "library": "motion",
+  "std": "Endless band",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "Words ride past on a heavy rubber belt that never ends. Scroll or drag to push it, point at a crate to stop it and read its tag.",
+  "why": "A photographed machine instead of a ticker: the belt has weight, crates lag a push and slide on at a stop, and every word sits on a real crate that is lit by one window.",
+  "meantToBe": [
+    "A clean, well used belt conveyor seen from the side and a little from above: black ribbed rubber with grey dust in its ribs and a lighter worn track, a folded steel frame in safety yellow with scratches to grey primer, hexagon bolts, one black and yellow warning edge, and steel rollers in the frame",
+    "Five different crates stand on it, none floating, each with a contact shadow: planed wood with dovetailed corners, cobalt moulded plastic with vents and a handle hole, cardboard with brown paper tape and a crushed corner, a white metal case, a red fibre case with rivets; each carries one stencilled, sprayed or labelled word",
+    "At rest it moves slowly and for ever: crates that leave on the right come back on the left without a seam, the ribs and the paint marks on the rollers move exactly with the belt",
+    "Scrolling, dragging, the wheel or the arrow keys push the belt: slow to start, long to stop; crates lag a sudden push by up to 14 px, lean 1 to 2 degrees and jolt a pixel or two at every roller",
+    "Pointing at a crate stops the belt with a jolt, the crate rocks once and a paper tag swings out and names it (a link when the word has an address); a pause button holds the belt still"
+  ],
+  "fit": "fill",
+  "continuous": true,
+  "size": {
+    "w": 12,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#3E4B45",
+    "ink": "#e9ece7"
+  },
+  "settle": 1800,
+  "demoMs": 3600,
+  "fonts": [
+    "Big Shoulders Stencil",
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "links",
+      "label": "Words on the crates: 3 to 12, separated by commas. Put |address after a word to make it a link",
+      "type": "text",
+      "default": "Fragile, This way up, Keep dry, Heavy, Handle with care, Glass, Do not stack",
+      "target": "js"
+    },
+    {
+      "key": "speed",
+      "label": "Speed at rest, 0 holds it still",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "frame",
+      "label": "Paint of the frame",
+      "type": "color",
+      "default": "#F2B70F"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#3E4B45"
+    },
+    {
+      "key": "order",
+      "label": "Order of the crates",
+      "type": "select",
+      "options": [
+        "Wood first",
+        "Plastic first",
+        "Cardboard first",
+        "Metal first",
+        "Fibre first",
+        "Reversed"
+      ],
+      "default": "Wood first",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          900,
+          330
+        ],
+        [
+          500,
+          0
+        ]
+      ],
+      "ms": 600
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "hover": ".mt-conveyor__crate"
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "place": "around",
+    "title": "Everything arrives, eventually.",
+    "text": "Parcels, pallets and the odd sofa ride past the loading bay. Stand in the way and the whole line waits for you.",
+    "action": "Track a parcel"
+  },
+  "simplified": "Arbitrary page content cannot ride on the belt as a slot: only words ride, each on a rendered crate, because a rendered crate cannot hold live markup.",
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: marquees and tickers are flat strips of text that slide at one speed; none is a real machine with weight, rollers and a belt that answers to a hand and to scroll."
+  },
+  "views": {
+    "standout": "A rendered belt, frame and five real crates under one window, with a belt that has weight.",
+    "pattern": null
+  }
+}

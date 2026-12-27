@@ -1,0 +1,13 @@
+.mt-keyboard-key { @keys part; --cap: calc(var(--size, 62) * var(--u)); display: flex; flex-wrap: wrap; align-items: center; justify-content: var(--side, center); gap: calc(14 * var(--u)) calc(var(--cap) * .4); width: 100%; margin: 0; }
+.mt-keyboard-key__keys { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(var(--cap) * .16); }
+.mt-keyboard-key__then { padding: 0 calc(6 * var(--u)); color: var(--soft); font-size: max(calc(14 * var(--u)), calc(var(--cap) * .27)); }
+.mt-keyboard-key kbd { --face: var(--key); --on: var(--key-ink); position: relative; display: inline-grid; place-items: center; min-width: var(--cap); height: var(--cap); padding: 0 calc(var(--cap) * .28) calc(var(--cap) * .08); border-radius: calc(var(--cap) * .2); background: linear-gradient(180deg, color-mix(in oklab, var(--face) 84%, #000), color-mix(in oklab, var(--face) 70%, #000)); box-shadow: 0 0 0 calc(1.6 * var(--u)) #050506, 0 0 0 calc(2.3 * var(--u)) rgb(255 255 255 / .1), calc(var(--cap) * .05) calc(var(--cap) * .1) calc(var(--cap) * .15) rgb(0 0 0 / .45); color: var(--on); font: inherit; font-size: calc(var(--cap) * .36); font-weight: 700; line-height: 1; white-space: nowrap; isolation: isolate; transition: translate .06s linear; }
+.mt-keyboard-key[data-tone="Grey"] kbd { --face: var(--quiet); --on: var(--quiet-ink); }
+.mt-keyboard-key[data-last] kbd[data-last] { --face: var(--strong); --on: var(--strong-ink); }
+.mt-keyboard-key kbd::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--cap) * .035) calc(var(--cap) * .08) calc(var(--cap) * .15); border-radius: calc(var(--cap) * .15); background: linear-gradient(150deg, color-mix(in oklab, var(--face) 90%, #fff), var(--face) 46%, color-mix(in oklab, var(--face) 96%, #000)); box-shadow: inset 0 1px rgb(255 255 255 / .5), 0 calc(var(--cap) * .02) calc(var(--cap) * .04) rgb(0 0 0 / .28); }
+.mt-keyboard-key[data-tone="Grey"] kbd:not([data-last])::before { box-shadow: inset 0 1px rgb(255 255 255 / .2), 0 calc(var(--cap) * .02) calc(var(--cap) * .04) rgb(0 0 0 / .4); }
+.mt-keyboard-key kbd[data-down] { translate: 0 calc(var(--cap) * .06); box-shadow: 0 0 0 calc(1.6 * var(--u)) #050506, 0 0 0 calc(2.3 * var(--u)) rgb(255 255 255 / .1), 0 0 0 calc(5 * var(--u)) rgb(242 180 36 / .85); }
+.mt-keyboard-key kbd svg { @keys icon; width: 1.15em; height: 1.15em; stroke-width: 2.6; }
+.mt-keyboard-key__text { min-width: 0; font-size: max(calc(16 * var(--u)), calc(var(--cap) * .34)); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.mt-keyboard-key__text:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .mt-keyboard-key kbd { transition: none; } }

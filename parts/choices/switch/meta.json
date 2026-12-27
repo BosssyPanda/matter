@@ -1,0 +1,105 @@
+{
+  "slug": "switch",
+  "name": "Switch",
+  "library": "choices",
+  "std": "Switch",
+  "links": [],
+  "line": "One thing, on or off, at once. The ridged grip slides over and uncovers yellow; press it, pull it, or use the space bar.",
+  "why": "For settings that count the moment they are changed, without a Save key. You see how it stands without reading and without the colour.",
+  "meantToBe": [
+    "The grip lies on the other side, so on and off differ without the colour too",
+    "It can be pressed anywhere on its line, and pulled",
+    "While it is being saved it waits, and it goes back when that fails"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 5,
+    "h": 2
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "label",
+      "label": "Name",
+      "type": "text",
+      "default": "Kiln alarm",
+      "target": "text"
+    },
+    {
+      "key": "help",
+      "label": "Line below, may be empty",
+      "type": "text",
+      "default": "Rings when a firing is done",
+      "target": "text"
+    },
+    {
+      "key": "on",
+      "label": "On",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size",
+      "type": "select",
+      "options": [
+        "small",
+        "large"
+      ],
+      "default": "large",
+      "target": "attr"
+    },
+    {
+      "key": "side",
+      "label": "Stands",
+      "type": "select",
+      "options": [
+        "at the end",
+        "in front"
+      ],
+      "default": "at the end",
+      "target": "attr"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "ready",
+        "busy",
+        "off"
+      ],
+      "default": "ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-switch__row"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 44
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The switch pattern of the ARIA Authoring Practices, on a real checkbox. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

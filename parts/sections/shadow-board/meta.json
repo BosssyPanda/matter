@@ -1,0 +1,116 @@
+{
+  "slug": "shadow-board",
+  "name": "Shadow board",
+  "library": "sections",
+  "role": "details",
+  "std": "Feature section",
+  "links": [
+    "materials",
+    "interaction",
+    "imagery"
+  ],
+  "line": "Up to six points as tools on a painted workshop wall. Take one down and its name and sentence stand where it hung.",
+  "why": "A feature section a stranger understands at once: each point is a real tool on its own outline, and choosing one shows what it is for.",
+  "meantToBe": [
+    "A photographed-looking workshop wall in safety blue with six real rendered tools (forged steel, oiled wood, brass, one red lacquered handle), each on a cream outline a finger's width larger than it, hanging on steel pegs",
+    "One lamp at the top left; every tool throws a true shadow on the wall that shows how far it stands off, and the wall is lit by the same lamp",
+    "Choosing a tool (click, Enter, arrow keys) lifts it off its hooks towards you with weight, its shadow lets go and slides away, the empty outline and the two pegs stay, and its name and sentence stand large beside the place it left",
+    "Choosing another hangs the first back with a small settle on the hook; every name is readable from the start as a small painted word",
+    "Three to six points from one text control; with three the three largest tools are drawn larger so the wall looks as full as with six"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#1E4E8C",
+    "ink": "#EFE6CC"
+  },
+  "settle": 1600,
+  "demoMs": 3200,
+  "fonts": [
+    "Big Shoulders",
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading (up to five words)",
+      "type": "text",
+      "default": "Everything in its place",
+      "target": "text"
+    },
+    {
+      "key": "points",
+      "label": "Points, 3 to 6: Name: sentence | Name: sentence (names up to 12 letters, sentences up to 90 characters)",
+      "type": "text",
+      "default": "Parts: Real pieces of a website, made one at a time and lit by hand. | Words: Type your own words in and the part keeps its shape around them. | Sizes: Checked from a phone to a wide screen, so it fits wherever it lands. | Surfaces: Steel, wood and paint are rendered, not faked, and catch one lamp. | Edges: Every edge is cut to the pixel, so nothing is cropped by accident. | Colours: Hand it your page colours and the whole part tightens to them.",
+      "target": "js"
+    },
+    {
+      "key": "taken",
+      "label": "Tool already taken down",
+      "type": "select",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "none"
+      ],
+      "default": "2",
+      "target": "js"
+    },
+    {
+      "key": "lift",
+      "label": "How far a tool lifts",
+      "type": "range",
+      "min": 50,
+      "max": 140,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "board",
+      "label": "Board paint",
+      "type": "color",
+      "default": "#1E4E8C"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-shadow-board__item:nth-child(4) .mt-shadow-board__pick"
+    },
+    {
+      "wait": 1100
+    },
+    {
+      "click": ".mt-shadow-board__item:nth-child(1) .mt-shadow-board__pick"
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Before the doors open.",
+    "text": "A shop is ready when every tool is back where it belongs. Count them twice, then unlock.",
+    "action": "See the list"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: a feature section that is a real object, a shadow board of rendered tools whose empty outlines carry the point you took down."
+  },
+  "views": {
+    "standout": "The tool lifts off its pegs with weight, its shadow lets go and slides away, and its name stands in the outline it left.",
+    "pattern": null
+  }
+}

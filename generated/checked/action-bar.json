@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.7,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "The actions only take up room when they are needed. The bar says how many are chosen, and one press lets go of all.",
+ "open": [],
+ "day": "2026-12-27"
+}

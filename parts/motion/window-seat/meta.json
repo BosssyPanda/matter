@@ -1,0 +1,138 @@
+{
+  "slug": "window-seat",
+  "name": "Window seat",
+  "library": "motion",
+  "std": "Depth on scroll",
+  "links": [
+    "backgrounds",
+    "interaction"
+  ],
+  "line": "A train window at dusk. Scroll, drag or press an arrow key: poles smear, fields turn, hills hardly move.",
+  "why": "Real parallax from one scene drawn flat like a silkscreen print: nine depths each with its own speed, motion blur from the speed, a train with weight, and a cup of tea on a pendulum.",
+  "meantToBe": [
+    "Straight on a wide train window in a dark green painted frame with a rubber seal, small slotted screws, a chrome handle, one thin lamp reflection and a few rain traces; below it a narrow wooden table with a glass of black tea in a metal holder, half in the low sun, with its real shadow",
+    "Outside, an evening land of flat, exact, printed shapes: low sun, flat long clouds, folded far mountains, wooded hills, a lake that mirrors the sun and the hills, ploughed fields in perspective, single trees, farmhouses with one lit window, poles with sagging wires, grass at the track that is always a soft blur",
+    "Scrolling, dragging or the arrow keys gather speed with weight: near things smear, poles rush past, fields turn about a far point, hills hardly move, the sun stands still; stopped, it rolls out softly and the tea trembles and tilts on a small pendulum",
+    "Now and then something happens: lights in a village, a girder bridge passing close, a second track swinging in and out, a tunnel in which the glass mirrors the compartment and the cup is lit by the lamp",
+    "The light slowly turns from gold to blue with the distance travelled and more windows come on; at rest nothing is drawn and the page always keeps its scroll"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#12372b",
+    "ink": "#f4e7c8"
+  },
+  "settle": 1800,
+  "demoMs": 3800,
+  "fonts": [
+    "Stack Sans Notch"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Words in the sky",
+      "type": "text",
+      "default": "",
+      "target": "text"
+    },
+    {
+      "key": "time",
+      "label": "Time of day",
+      "type": "select",
+      "options": [
+        "Dawn",
+        "Evening",
+        "Night"
+      ],
+      "default": "Evening",
+      "target": "js"
+    },
+    {
+      "key": "frame",
+      "label": "Window frame",
+      "type": "color",
+      "default": "#12372B",
+      "target": "js"
+    },
+    {
+      "key": "drive",
+      "label": "How hard a scroll drives the train",
+      "type": "range",
+      "min": 30,
+      "max": 200,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "depth",
+      "label": "Depth: near against far",
+      "type": "range",
+      "min": 0,
+      "max": 130,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "haze",
+      "label": "Haze over the land",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "tea",
+      "label": "Tea on the table",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-window-seat",
+        [
+          -520,
+          0
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 1800
+    }
+  ],
+  "slot": true,
+  "opening": 0.4,
+  "page": null,
+  "worn": {},
+  "preview": {
+    "interactive": true,
+    "title": "Sit back. The land works.",
+    "text": "Scroll and the train picks up speed with some effort. Poles rush past, the hills barely notice. Mind the tea.",
+    "action": "Book a seat"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: parallax on the web is flat layers sliding at made-up speeds. This is one scene with true distances, motion blur from the speed, events and a train with weight."
+  },
+  "views": {
+    "standout": "The land goes past by its true distance, and the tea in the foreground trembles when the train gathers speed.",
+    "pattern": null
+  },
+  "simplified": "Land layers are cached in strip pictures and only shifted; the fastest smear uses at most 10 blur samples per layer, so it is slightly grainy. The day-to-night slide moves in 32 steps. The lake is a thin band near the horizon."
+}

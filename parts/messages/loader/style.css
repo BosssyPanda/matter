@@ -1,0 +1,20 @@
+.mt-loader { --s: calc(var(--size, 96) * var(--u)); @keys part; display: inline-grid; justify-items: center; align-items: center; gap: calc(22 * var(--u)); }
+.mt-loader[data-side="Beside"] { grid-auto-flow: column; gap: calc(18 * var(--u)); }
+.mt-loader__sign { position: relative; display: block; }
+.mt-loader__text { @keys name; overflow-wrap: anywhere; text-align: center; }
+.mt-loader__text:empty { display: none; }
+.mt-loader__sign i { display: block; }
+.mt-loader[data-shape="Ring of lamps"] .mt-loader__sign { width: var(--s); height: var(--s); }
+.mt-loader[data-shape="Ring of lamps"] i { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * .135); height: calc(var(--s) * .135); margin: calc(var(--s) * -.0675); border-radius: 50%; transform: rotate(calc(var(--at) * 30deg)) translateY(calc(var(--s) * -.43)); }
+.mt-loader[data-shape="Three lamps"] .mt-loader__sign { display: flex; gap: calc(var(--s) * .16); }
+.mt-loader[data-shape="Three lamps"] i { position: relative; width: calc(var(--s) * .3); height: calc(var(--s) * .3); border-radius: 50%; }
+.mt-loader:not([data-shape="Row of keys"]) i { background: color-mix(in oklab, var(--well) 88%, #000); box-shadow: 0 0 0 1px rgb(255 255 255 / .1), inset calc(.5 * var(--u)) calc(1 * var(--u)) calc(2 * var(--u)) rgb(0 0 0 / .7); }
+.mt-loader:not([data-shape="Row of keys"]) i::after { content: ""; position: absolute; inset: 7%; border-radius: 50%; background: radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--mark) 45%, #fff) 0, var(--mark) 44%, color-mix(in oklab, var(--mark) 74%, #000) 100%); opacity: 0; animation: mt-loader-lamp 1.2s linear infinite; animation-delay: calc(var(--at) * .1s - 1.2s); }
+.mt-loader[data-shape="Three lamps"] i::after { animation-delay: calc(var(--at) * .2s - 1.2s); }
+@keyframes mt-loader-lamp { 0% { opacity: 0; } 5% { opacity: 1; } 62%, 100% { opacity: 0; } }
+.mt-loader[data-shape="Row of keys"] .mt-loader__sign { display: flex; gap: calc(var(--s) * .07); }
+.mt-loader[data-shape="Row of keys"] i { position: relative; width: calc(var(--s) * .26); height: calc(var(--s) * .46); border-radius: calc(var(--s) * .07); background: linear-gradient(135deg, color-mix(in oklab, var(--key) 95%, #fff), var(--key) 40%, color-mix(in oklab, var(--key) 96%, #000)); box-shadow: var(--up); animation: mt-loader-key 1.2s cubic-bezier(.3, 0, .3, 1) infinite; animation-delay: calc(var(--at) * .15s - 1.2s); }
+.mt-loader[data-shape="Row of keys"] i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--strong); box-shadow: var(--down); opacity: 0; animation: mt-loader-lit 1.2s linear infinite; animation-delay: inherit; }
+@keyframes mt-loader-key { 0%, 34%, 100% { transform: none; } 8%, 20% { transform: translateY(calc(var(--s) * .035)); } }
+@keyframes mt-loader-lit { 0%, 38%, 100% { opacity: 0; } 8%, 20% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mt-loader .mt-loader__sign i { animation: none; } .mt-loader .mt-loader__sign i::after { animation: none; opacity: calc(1 - var(--at) * .3); } }

@@ -48,7 +48,7 @@
     "layer": true
   },
   "preview": {
-    "interactive": true,
+    "place": "stand", "interactive": true,
     "title": "Raked at first light.",
     "text": "The stones stay put and everything else is up for negotiation. Run the pointer across and the garden is yours to ruin.",
     "action": "Book the garden"

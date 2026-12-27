@@ -1,0 +1,31 @@
+/* The treatment: a picture on the screen of an old pocket game. Four shades, fat square dots, and every dot throws its shadow on the silver behind it. The figure below is only a sample of what can sit inside. */
+.mt-four-greens {
+  --light: var(--mt-surface, #b4c23f);
+  --dark: var(--mt-ink, #0f2a12);
+  --third: var(--mt-accent, #7a9a33);
+  --focus: var(--mt-focus, #b4c23f);
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-four-greens > * { min-width: 0; min-height: 0; }
+
+/* The screen is drawn by the script and lies exactly over the picture. */
+.mt-four-greens__screen { position: absolute; display: block; pointer-events: none; }
+.mt-four-greens__glass { position: absolute; inset: 0; z-index: 6; pointer-events: none; outline: none; }
+.mt-four-greens__glass:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
+
+/* Without WebGL the picture keeps its place, in one green. */
+.mt-four-greens[data-nogl] :is(img, video) { filter: grayscale(1) contrast(1.4) sepia(1) hue-rotate(35deg) saturate(1.8); }
+
+.mt-four-greens__demo { position: relative; min-height: 340px; margin: 0; background: #7a9a33; }
+.mt-four-greens__photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }

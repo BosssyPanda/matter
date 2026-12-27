@@ -1,0 +1,100 @@
+{
+  "slug": "film-player",
+  "name": "Film player",
+  "library": "pieces",
+  "std": "Video player",
+  "links": [],
+  "line": "A film in a sunken window with real keys below: play, a line to pull along, sound, speed and the whole screen.",
+  "why": "The keys lie under the picture, never on it, so nothing covers the film. Everything works from the keyboard too.",
+  "meantToBe": [
+    "The first picture waits with one large yellow key",
+    "One pulls the line and the picture follows at once",
+    "When the film cannot be loaded it says so"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture before it starts",
+      "type": "image",
+      "default": "/assets/pictures/enamel-pots.webp",
+      "target": "image"
+    },
+    {
+      "key": "film",
+      "label": "Address of the film",
+      "type": "text",
+      "default": "/assets/parts/small-television/film.mp4",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "title",
+      "label": "Title, may be empty",
+      "type": "text",
+      "default": "Pots, stairs, peaks (sample film)",
+      "target": "text"
+    },
+    {
+      "key": "shape",
+      "label": "Shape",
+      "type": "select",
+      "options": [
+        "16:9",
+        "4:3",
+        "1:1"
+      ],
+      "default": "16:9",
+      "target": "attr"
+    },
+    {
+      "key": "speed",
+      "label": "Key for the speed",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "loop",
+      "label": "Again and again",
+      "type": "toggle",
+      "default": false,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-film-player__big"
+    },
+    {
+      "wait": 2200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "room": "26px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The players of the browsers, and the slider pattern of the ARIA Authoring Practices. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

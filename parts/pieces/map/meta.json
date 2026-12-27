@@ -1,0 +1,89 @@
+{
+  "slug": "map",
+  "name": "Map",
+  "library": "pieces",
+  "std": "Map",
+  "links": [],
+  "line": "A place on a map you can push, bring closer and read. Pins say what is there. The sample town is drawn; your own tiles fit in too.",
+  "why": "Where something is becomes clear in one look, and how to get there in two.",
+  "meantToBe": [
+    "No service is asked until you give it one",
+    "Arrow keys move it, plus and minus bring it closer",
+    "The wheel only zooms with Cmd or Ctrl, so the page still scrolls"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pins",
+      "label": "Pins: name, across, down: words; … (in percent)",
+      "type": "text",
+      "default": "Workshop, 47, 40: Beside the mill park. Open until six; Clay yard, 71, 62: Pick-up on Fridays; Landing, 23, 78: The boat leaves at nine",
+      "target": "js"
+    },
+    {
+      "key": "shown",
+      "label": "Open pin",
+      "type": "range",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "zoom",
+      "label": "Closer",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 0.25,
+      "default": 1.5,
+      "target": "js"
+    },
+    {
+      "key": "tone",
+      "label": "Colours",
+      "type": "select",
+      "options": [
+        "Night",
+        "Paper"
+      ],
+      "default": "Night",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-map__pin:nth-of-type(2)"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 23,
+    "room": "0"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The town map under glass at a station. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

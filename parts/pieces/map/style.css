@@ -1,0 +1,25 @@
+.mt-map { @keys part; --water: #1d3438; --ground: #2b2c2e; --house: #37383b; --road: #56575c; --way: #44454a; --park: #2e3c31; --name: #b9b8b3; position: relative; width: 100%; height: 100%; min-height: calc(320 * var(--u)); overflow: hidden; background: var(--ground); isolation: isolate; }
+.mt-map[data-tone="Paper"] { --water: #a9c6c7; --ground: #ece7da; --house: #dcd5c4; --road: #ffffff; --way: #f8f4ea; --park: #c5d2ae; --name: #55534c; }
+.mt-map__view { position: absolute; inset: 0; overflow: hidden; outline: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mt-map__view[data-held] { cursor: grabbing; }
+.mt-map__view:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 4; box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--focus); pointer-events: none; }
+.mt-map__sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.mt-map__sheet svg { display: block; width: 100%; height: 100%; }
+.mt-map__sheet img { position: absolute; width: 256px; height: 256px; max-width: none; pointer-events: none; }
+.mt-map__name { position: absolute; left: 0; top: 0; color: var(--name); font-size: calc(16 * var(--u)); font-weight: 600; line-height: 1; white-space: nowrap; pointer-events: none; text-shadow: 0 1px 2px var(--under), 1px 0 2px var(--under), -1px 0 2px var(--under), 0 -1px 2px var(--under); --under: var(--ground); }
+.mt-map__pins { position: absolute; left: 0; top: 0; }
+.mt-map__pin { appearance: none; position: absolute; left: 0; top: 0; z-index: 1; width: calc(34 * var(--u)); height: calc(46 * var(--u)); margin: calc(-45 * var(--u)) 0 0 calc(-17 * var(--u)); padding: 0; border: 0; background: none; color: var(--key); cursor: pointer; outline: 0; }
+.mt-map__pin svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 calc(3 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / .45)); transition: scale .16s var(--drop); transform-origin: 50% 100%; }
+.mt-map__pin:hover svg { scale: 1.1; }
+.mt-map__pin[aria-expanded="true"] { z-index: 2; color: var(--strong); }
+.mt-map__pin:focus-visible svg { outline: calc(3 * var(--u)) solid var(--focus); outline-offset: calc(3 * var(--u)); border-radius: calc(17 * var(--u)); }
+.mt-map__note { @keys pop; position: absolute; left: 0; top: 0; z-index: 3; width: max-content; max-width: calc(250 * var(--u)); padding: calc(13 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u)); color: var(--ink); pointer-events: none; }
+.mt-map__note strong { display: block; font-size: calc(19 * var(--u)); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.mt-map__note span { display: block; margin-top: calc(3 * var(--u)); color: var(--soft); font-size: calc(16 * var(--u)); line-height: 1.35; overflow-wrap: anywhere; }
+.mt-map__note span:empty { display: none; }
+.mt-map__keys { position: absolute; right: calc(18 * var(--u)); bottom: calc(18 * var(--u)); z-index: 2; display: grid; gap: calc(10 * var(--u)); }
+.mt-map__key { @keys key, quiet; width: calc(48 * var(--u)); min-height: calc(48 * var(--u)); padding: 0; }
+.mt-map__key svg { @keys icon; }
+.mt-map__by { position: absolute; left: calc(12 * var(--u)); bottom: calc(9 * var(--u)); color: var(--name); font-size: calc(14 * var(--u)); font-weight: 600; }
+.mt-map__by:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .mt-map__pin svg { transition: none; } }
