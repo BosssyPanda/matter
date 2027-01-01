@@ -2,7 +2,7 @@
 import * as O from '../../lib/outfit.mjs';
 import { TALL, W0, H0 } from './view.js';
 import { full, F, LOW, CX, spot, page, pages, tw, at, now, ring, out, glide, turnTab, state } from './lake.js';
-import { WEB as KINDS, of, kindAt, find, want, has, small, pic, smallTex } from './site.js';
+import { WORN as KINDS, slotOf, of, kindAt, find, want, has, small, pic, smallTex } from './site.js';
 import { $, title, esc, said, retitle, press, hang } from './words.js';
 import { go, settle } from './address.js';
 import { Run, foot, tame } from './live.js';
@@ -41,7 +41,7 @@ const asked = () => {
   if (h.startsWith('o=') && (!mine || !was.name)) keep(unpacked(h.slice(2)) ?? mine ?? base());
   try { mine ??= unpacked(localStorage.getItem(STORE) || ''); } catch { /* a private window */ }
   const p = h.startsWith('wear=') ? of.get(decodeURIComponent(h.slice(5))) : null;
-  return KINDS[p?.kind] ? p : null; // a website wears no app parts
+  return p && KINDS[slotOf(p)] ? p : null; // a website wears no app parts
 };
 
 /** The frame it runs in, its page in the lake, and the picture that page shows until the frame is ready. */
@@ -137,12 +137,12 @@ export const start = () => {
 // ---- your website and the parts of one kind ----
 /** The whole kind stands in front, the website a step further back. */
 let spread = false;
-const marked = (e) => (wornOf(mine, KINDS[e.part.kind].id).includes(e.part.slug) ? 'red' : '');
+const marked = (e) => (wornOf(mine, KINDS[slotOf(e.part)].id).includes(e.part.slug) ? 'red' : '');
 const looks = (open) => kindTabs(open, (k) => (k.k === open ? 'on' : wornOf(mine, k.id).length ? 'worn' : 'shut'));
 /** id: the kind that is open. */
 export const room = (id) => {
   if (id && !KINDS[kindAt(id)]) return lost();
-  const part = asked(), k = part ? KINDS[part.kind] : KINDS[Math.max(0, kindAt(id))], here = was.name === 'room';
+  const part = asked(), k = part ? KINDS[slotOf(part)] : KINDS[Math.max(0, kindAt(id))], here = was.name === 'room';
   if (!mine && !part) return start();
   if (part) {
     if (!mine) {
@@ -193,7 +193,7 @@ export const room = (id) => {
 };
 /** Tap it, wear it. */
 const tap = (p) => {
-  const kind = KINDS[p.kind].id, on = wornOf(mine, kind).includes(p.slug), next = on ? O.takeOff(mine, kind, p.slug) : wear(mine, p.slug), g = page(`r:${p.slug}`), turn = ++g.turn;
+  const kind = KINDS[slotOf(p)].id, on = wornOf(mine, kind).includes(p.slug), next = on ? O.takeOff(mine, kind, p.slug) : wear(mine, p.slug), g = page(`r:${p.slug}`), turn = ++g.turn;
   row.spare(p.slug, 1500);
   field.spare(g.id, 1500);
   g.sinking = true;

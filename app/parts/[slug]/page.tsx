@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PartPage({ params }: Props) {
-  const { slug } = await params, part = partBy(slug), kind = kinds.find((k) => k.id === (part?.library ?? slug));
+  const { slug } = await params, part = partBy(slug), kind = kinds.find((k) => k.id === (part?.shelf ?? part?.library ?? slug));
   if (slug === 'app') return <Plain title={`${counted(true)}.`}><Kinds app /></Plain>;
   if (!kind) notFound();
   if (!part) return <Plain title={kind.name}><List parts={partsOf(kind.id)} /></Plain>;

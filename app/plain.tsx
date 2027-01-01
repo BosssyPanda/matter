@@ -22,7 +22,7 @@ export const kinds = registry.libraries;
 export const isApp = (kind: string) => kinds.find((k) => k.id === kind)?.group === 'app';
 export const sideOf = (app: boolean) => registry.parts.filter((p) => isApp(p.library) === app);
 export const counted = (app = false) => `${sideOf(app).length} ${app ? 'app' : 'website'} parts`;
-export const partsOf = (id: string) => registry.parts.filter((p) => p.library === id);
+export const partsOf = (id: string) => registry.parts.filter((p) => (p.shelf ?? p.library) === id);
 export const partBy = (slug: string) => registry.parts.find((p) => p.slug === slug);
 
 /** A list of parts with what each one is. */

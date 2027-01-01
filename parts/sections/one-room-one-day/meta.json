@@ -1,7 +1,7 @@
 {
   "slug": "one-room-one-day",
   "name": "One room, one day",
-  "library": "sections",
+  "library": "sections", "shelf": "stories",
   "role": "story",
   "links": ["imagery", "motion", "colour", "interaction"],
   "line": "One table by one window, lit six times from dawn to night. Pull the tape of hours and the light crosses the room while the story moves on.",

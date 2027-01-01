@@ -4,7 +4,7 @@ import WINNERS from '../../content/awards.json';
 import * as O from '../../lib/outfit.mjs';
 import { TALL } from './view.js';
 import { full as fill, spot, page, tw, at, glide, turnTab, tabs as ribbons, ring, state, tex } from './lake.js';
-import { WEB as KINDS, of, kindAt, want, has, large, pic } from './site.js';
+import { WORN as KINDS, of, kindAt, want, has, large, pic } from './site.js';
 import { $, title, esc, said, hang } from './words.js';
 import { go, settle } from './address.js';
 import { Run, foot, tame } from './live.js';

@@ -1,7 +1,7 @@
 {
   "slug": "picture-with-states",
   "name": "Picture with states",
-  "library": "pieces",
+  "library": "media",
   "std": "Picture with states",
   "links": [],
   "line": "A picture that knows how it stands: it comes in calmly, says so when it is missing, tries again on one press, and opens large.",

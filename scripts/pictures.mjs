@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 import { pack, pair, starter, wear } from '../lib/outfit.mjs';
-import { APP } from '../lib/keys/kinds.mjs';
+import { APP, shelfOf } from '../lib/keys/kinds.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url)), OUT = join(ROOT, 'public', 'lake');
 const read = (f) => JSON.parse(readFileSync(join(ROOT, f), 'utf8'));
@@ -104,7 +104,7 @@ for (let i = 0; i < web.length && first.length < RISING - 1; i++) {
   if (!first.includes(slug) && slug !== HOME && has(slug)) first.push(slug);
 }
 if (has(HOME)) first.push(HOME);
-const sheets = { first, ...Object.fromEntries(libraries.map((l) => [l.id, parts.filter((p) => p.library === l.id && has(p.slug)).map((p) => p.slug)])) };
+const sheets = { first, ...Object.fromEntries(libraries.map((l) => [l.id, parts.filter((p) => shelfOf(p) === l.id && has(p.slug)).map((p) => p.slug)])) };
 let bytes = 0;
 for (const [name, slugs] of Object.entries(sheets)) {
   if (!slugs.length) continue;

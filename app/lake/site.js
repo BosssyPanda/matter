@@ -4,11 +4,15 @@ import { tex, untex } from './lake.js';
 
 /** Every part in the order of the kinds: { slug, name, kind (number), role, own, i (its number), site (the page that runs it) } */
 export const PARTS = data.parts.map((p, i) => ({ ...p, i, site: `/parts/${p.slug}-site.html` }));
+/** The kind a part has on a website. */
+export const slotOf = (p) => p.slot ?? p.kind;
 /** The kinds: k is their number, n their place on their own side of the library. */
 export const KINDS = data.kinds.map((k, i) => ({ ...k, k: i, parts: PARTS.filter((p) => p.kind === i) }));
 /** The two sides of the library: the twelve kinds of a website, which the fitting room wears, and the kinds of an app. */
 export const WEB = KINDS.filter((k) => !k.app), APP = KINDS.filter((k) => k.app);
-for (const side of [WEB, APP]) side.forEach((k, n) => { k.n = n; });
+/** The twelve kinds a website wears. Sections from the shelves Openings and Stories count as sections there. */
+export const WORN = WEB.filter((k) => !k.shelf).map((k) => ({ ...k, parts: PARTS.filter((p) => slotOf(p) === k.k) }));
+for (const side of [WEB, APP, WORN]) side.forEach((k, n) => { k.n = n; });
 export const sideOf = (k) => (KINDS[k]?.app ? APP : WEB);
 export const partsOf = (side) => side.flatMap((k) => k.parts);
 export const of = new Map(PARTS.map((p) => [p.slug, p]));
@@ -17,7 +21,7 @@ export const kindAt = (id) => KINDS.findIndex((k) => k.id === id);
 /** What the engine of the websites must know of a part: its kind and, for sections, its role. */
 export const find = (slug) => {
   const p = of.get(slug);
-  return p ? { library: KINDS[p.kind].id, role: p.role, own: !!p.own } : null;
+  return p ? { library: KINDS[slotOf(p)].id, role: p.role, own: !!p.own } : null;
 };
 
 // ---- pictures ----

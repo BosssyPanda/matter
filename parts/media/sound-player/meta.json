@@ -1,7 +1,7 @@
 {
   "slug": "sound-player",
   "name": "Sound player",
-  "library": "pieces",
+  "library": "media",
   "std": "Audio player",
   "links": [],
   "line": "A song or a voice as a row of bars that shows where it is loud. Press the yellow key, or press into the bars to jump there.",

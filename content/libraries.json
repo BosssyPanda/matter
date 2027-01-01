@@ -18,7 +18,7 @@
   {
    "id": "app",
    "name": "App",
-   "line": "Twelve that make an app."
+   "line": "Fourteen that make an app."
   }
  ],
  "libraries": [
@@ -155,6 +155,22 @@
    "fits": "Connect input to a component, scene, effect or motion. Preserve the goal across relevant input methods."
   },
   {
+   "id": "openings",
+   "name": "Openings",
+   "group": "life",
+   "shelf": "sections",
+   "question": "What do people see first?",
+   "definition": "The first screen of a page: one thing that fills it, one sentence and one key."
+  },
+  {
+   "id": "stories",
+   "name": "Stories",
+   "group": "life",
+   "shelf": "sections",
+   "question": "What happens while you scroll?",
+   "definition": "Sections that play with the scroll: a thing opens, turns, comes apart or draws itself while the page moves."
+  },
+  {
    "id": "fields",
    "name": "Fields",
    "group": "app",
@@ -237,6 +253,20 @@
    "group": "app",
    "question": "How does someone buy?",
    "definition": "Baskets, product choices, payment steps and orders, one part at a time."
+  },
+  {
+   "id": "people",
+   "name": "People",
+   "group": "app",
+   "question": "Who is there?",
+   "definition": "Faces, profiles, posts, comments and the people who work on the same page."
+  },
+  {
+   "id": "media",
+   "name": "Media",
+   "group": "app",
+   "question": "How do sound, film and pictures play?",
+   "definition": "Players, pictures, clips, voice messages and calls."
   }
  ]
 }

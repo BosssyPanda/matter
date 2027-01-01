@@ -1,7 +1,7 @@
 {
   "slug": "activity-feed",
   "name": "Activity feed",
-  "library": "tables",
+  "library": "people",
   "std": "Activity feed",
   "links": [],
   "line": "What happened, one line under the other, with the words people wrote in between. A field at the end adds one more.",

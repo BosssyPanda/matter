@@ -1,7 +1,7 @@
 {
   "slug": "film-player",
   "name": "Film player",
-  "library": "pieces",
+  "library": "media",
   "std": "Video player",
   "links": [],
   "line": "A film in a sunken window with real keys below: play, a line to pull along, sound, speed and the whole screen.",

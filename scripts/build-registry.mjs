@@ -12,6 +12,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { APP, LIBRARIES, ROOT, lint, listParts, loadPart } from '../lib/parts.mjs';
+import { SHELVES, shelfOf } from '../lib/keys/kinds.mjs';
 import { build } from 'esbuild';
 import { exportPreview } from '../lib/export.mjs';
 import { SAMPLE_VIEW, sampleDoc } from '../lib/sample.mjs';
@@ -60,7 +61,7 @@ const pictures = existsSync(pictureDir) ? readdirSync(pictureDir).filter((f) => 
 if (pictures.length) put(join(pictureDir, 'index.json'), JSON.stringify(pictures, null, 1));
 const finishes = readJson(join(ROOT, 'public', 'assets', 'finishes', 'index.json'), []);
 // A kind of app parts is there as soon as it has a part.
-const here = (id) => !APP.includes(id) || parts.some((p) => p.library === id), HERE = LIBRARIES.filter(here), libraries = readJson(join(ROOT, 'content', 'libraries.json'), { libraries: [] }).libraries.filter((l) => here(l.id));
+const here = (id) => !(APP.includes(id) || SHELVES.includes(id)) || parts.some((p) => shelfOf(p) === id), HERE = [...LIBRARIES.filter((l) => !APP.includes(l)), ...SHELVES, ...APP].filter(here), libraries = readJson(join(ROOT, 'content', 'libraries.json'), { libraries: [] }).libraries.filter((l) => here(l.id));
 const mashups = readJson(join(ROOT, 'content', 'mashups.json'), []);
 const known = new Set(parts.map((p) => p.slug));
 const usable = mashups.filter((m) => [...(m.state.page || []), ...m.state.items.flatMap((i) => [i, ...(i.wrap || [])])].every((x) => known.has(x.part)));
@@ -68,14 +69,14 @@ const order = readJson(join(ROOT, 'content', 'order.json'), []);
 const place = (s) => { const i = order.indexOf(s); return i < 0 ? 999 : i; };
 // best first: the lead's score, then the planned order. A part that has not passed yet stands last in its kind.
 const rank = (p) => (p.checked?.passed ? p.checked.score : 0);
-parts.sort((a, b) => LIBRARIES.indexOf(a.library) - LIBRARIES.indexOf(b.library) || rank(b) - rank(a) || place(a.slug) - place(b.slug) || a.name.localeCompare(b.name));
+parts.sort((a, b) => HERE.indexOf(shelfOf(a)) - HERE.indexOf(shelfOf(b)) || rank(b) - rank(a) || place(a.slug) - place(b.slug) || a.name.localeCompare(b.name));
 put(join(ROOT, 'generated', 'registry.json'), JSON.stringify({ parts, libraries, pictures, finishes, mashups: usable }));
 
 // What the site itself needs to know, and nothing more: every visitor loads this list. The rest of a part comes from public/parts/<slug>.json when it is opened.
-const tiles = readJson(join(ROOT, 'public', 'lake', 'tiles.json'), {}); const index = new Map(parts.map((p, i) => [p.slug, i])); const kinds = HERE.map((id) => ({ id, name: libraries.find((l) => l.id === id)?.name ?? id, ...(APP.includes(id) ? { app: true } : {}) }));
+const tiles = readJson(join(ROOT, 'public', 'lake', 'tiles.json'), {}); const index = new Map(parts.map((p, i) => [p.slug, i])); const kinds = HERE.map((id) => ({ id, name: libraries.find((l) => l.id === id)?.name ?? id, ...(APP.includes(id) ? { app: true } : {}), ...(SHELVES.includes(id) ? { shelf: true } : {}) }));
 for (const p of parts) for (const f of [`${p.slug}.webp`, `${p.slug}-big.webp`]) if (!existsSync(join(ROOT, 'public', 'lake', f))) { broken.push({ id: p.slug, errors: [`no picture public/lake/${f}: run node scripts/pictures.mjs`] }); break; }
 put(join(ROOT, 'generated', 'lake.json'), JSON.stringify({
-  kinds, parts: parts.map((p) => ({ slug: p.slug, name: p.name, kind: HERE.indexOf(p.library), ...(p.role ? { role: p.role } : {}), ...((p.library === 'interaction' || p.library === 'motion') && !p.slot ? { own: true } : {}) })),
+  kinds, parts: parts.map((p) => ({ slug: p.slug, name: p.name, kind: HERE.indexOf(shelfOf(p)), ...(p.shelf ? { slot: HERE.indexOf(p.library) } : {}), ...(p.role ? { role: p.role } : {}), ...((p.library === 'interaction' || p.library === 'motion') && !p.slot ? { own: true } : {}) })),
   tiles: Object.fromEntries(Object.entries(tiles).map(([k, l]) => [k, l.map((s) => index.get(s) ?? -1)])),
 }));
 put(join(ROOT, 'generated', 'lines.json'), JSON.stringify({ lines: Object.fromEntries(parts.map((p) => [p.slug, p.line])), pictures: pictures.map(({ slug, file, small, title }) => ({ slug, file, small, title })) }));
@@ -88,7 +89,7 @@ put(join(ROOT, 'lib', 'page-scripts.mjs'), `// Written by scripts/build-registry
 const wear = await build({ entryPoints: [join(ROOT, 'lib', 'wear.js')], bundle: true, write: false, format: 'esm', target: 'es2022', minify: true, legalComments: 'none', logLevel: 'silent' });
 put(join(ROOT, 'public', 'wear.js'), wear.outputFiles[0].text);
 
-const count = HERE.map((l) => `${l} ${parts.filter((p) => p.library === l).length}`).join(', ');
+const count = HERE.map((l) => `${l} ${parts.filter((p) => shelfOf(p) === l).length}`).join(', ');
 process.stdout.write(`${parts.length} parts ready (${count}). ${pictures.length} pictures, ${finishes.length} finishes, ${usable.length} mashups.\n`);
 if (waiting.length) process.stdout.write(`Not judged yet, left out: ${waiting.join(', ')}\n`);
 for (const b of broken) process.stdout.write(`Left out ${b.id}: ${b.errors.slice(0, 3).join(' · ')}${b.errors.length > 3 ? ` · and ${b.errors.length - 3} more` : ''}\n`);

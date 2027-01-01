@@ -1,7 +1,7 @@
 // The screens. Each one is a list of pages and where they stand, a few words, and the bookmarks that can be pulled. Going from one to the next is always one move.
 import { CALM, TALL, W0, H0, sized } from './view.js';
 import { F, CX, LOW, spot, cam, pages, page, put, drop, setTabs, turnTab, tw, at, io, state } from './lake.js';
-import { KINDS, WEB, APP, of, sideOf, partsOf, want, sheet, small, large, partTex, smallTex } from './site.js';
+import { KINDS, WEB, WORN, APP, of, sideOf, partsOf, want, sheet, small, large, partTex, smallTex } from './site.js';
 import { $, $$, title, words, said, retitle, press, unpress, marksFor } from './words.js';
 import { go } from './address.js';
 import * as row from './row.js';
@@ -96,7 +96,7 @@ export const tabAt = (n, all = 12, across = 4) => {
  * The bookmarks of one side of the library. open: the number of the kind that is open, -1 for none.
  * The two pale ones at the end lead to the other side and to the parts anybody can add (/everyone, a page of its own). Screens that give every bookmark a `look` of their own stay with the kinds of a website and do without it, and so do phones, where "All parts" has a word for it.
  */
-export const kindTabs = (open, look, side = sideOf(open)) => {
+export const kindTabs = (open, look, side = look ? WORN : sideOf(open)) => {
   const pale = APP.length && !look && !TALL, all = side.length + (pale ? 2 : 0);
   const l = side.map((k) => ({ id: `k:${k.id}`, name: k.name, ...tabAt(k.n, all), look: look?.(k) ?? (k.k === open ? 'on' : 'shut'), tall: k.k === open }));
   if (pale) l.push({ id: side === APP ? 'to:web' : 'to:app', name: side === APP ? 'Website' : 'App', say: side === APP ? 'Website parts' : 'App parts', ...tabAt(side.length, all), look: 'away' }, { id: 'to:everyone', name: 'Everyone', say: 'Parts from everyone', ...tabAt(side.length + 1, all), look: 'away' });
