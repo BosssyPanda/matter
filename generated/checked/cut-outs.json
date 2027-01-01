@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 9.5,
+ "score": 9.3,
  "comparedWith": [
   "Oryzo",
   "PP Neue Montreal",
@@ -10,7 +10,7 @@
  ],
  "closest": null,
  "failed": [],
- "why": "One set of painted paper pieces is cut anew for every sentence: the cat becomes a window, a whale, a bird and a tree.",
+ "why": "Paper cut by hand: torn edges, a bowl of newsprint, scraps left on the table. A small story in few words.",
  "open": [],
  "day": "2027-01-02"
 }

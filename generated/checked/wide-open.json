@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 9.2,
+ "score": 9.3,
  "comparedWith": [
   "Oryzo",
   "PP Neue Montreal",
@@ -10,7 +10,7 @@
  ],
  "closest": null,
  "failed": [],
- "why": "The headline is the door to the picture: cut through the middle in two flat colours, opened by scroll, hand or key.",
+ "why": "One big movement that belongs to the picture, not to the page.",
  "open": [],
  "day": "2027-01-02"
 }

@@ -1,20 +1,10 @@
 {
  "passed": true,
- "score": 9.1,
- "comparedWith": [
-  "Lusion",
-  "Oryzo",
-  "Stripe Press",
-  "Aether 1",
-  "SAKAZUKI"
- ],
- "closest": "Site",
+ "score": 9.5,
+ "comparedWith": [],
+ "closest": null,
  "failed": [],
- "why": "A train window as one printed poster: thirteen layers of land pass at their own speed, the train is heavy, and the tea answers.",
- "open": [
-  "Fastest smear slightly grainy",
-  "Tunnel and lake the plainest scenes",
-  "Day to night in 32 steps"
- ],
- "day": "2026-12-27"
+ "why": "Four sliders that change the weather you look at as well as the one you hear.",
+ "open": [],
+ "day": "2027-01-02"
 }

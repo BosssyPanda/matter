@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 9.3,
+ "score": 9.4,
  "comparedWith": [
   "ERA Residence",
   "PP Neue Montreal",
@@ -10,7 +10,7 @@
  ],
  "closest": null,
  "failed": [],
- "why": "True parallel stripes reach from the letters to the edge of the wall; the word shapes the whole picture.",
+ "why": "Each coat lies a little off, as on a real screen print, and a line of small type runs along one.",
  "open": [],
  "day": "2027-01-02"
 }
