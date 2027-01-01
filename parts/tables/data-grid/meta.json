@@ -29,28 +29,28 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Orders",
+      "default": "Trips",
       "target": "text"
     },
     {
       "key": "columns",
       "label": "Columns: # a number, $ money, * a lamp",
       "type": "text",
-      "default": "Order, Piece, Who, Pieces #, State *, Price $",
+      "default": "Trip, Route, Who, Seats #, State *, Price $",
       "target": "js"
     },
     {
       "key": "rows",
       "label": "Rows: cells by commas, rows by semicolons",
       "type": "text",
-      "default": "1030, Six bowls, Ada, 6, Firing, 288; 1031, Small vase, Bo, 1, Packed, 42; 1036, Vase with two handles, Edda, 1, Drying, 96; 1041, Fruit plate, Ada, 2, Glazing, 104; 1044, Two mugs, Finn, 2, Late, 36; 1045, Teapot, Cleo, 1, Drying, 120; 1047, Butter dish, Bo, 3, Packed, 87; 1050, Lamp foot, Edda, 1, Glazing, 140",
+      "default": "1030, Oslo to Bergen, Kai, 6, Boarding, 288; 1031, Bergen to Voss, Lou, 1, Arrived, 42; 1036, Voss to Flåm and back, Inés, 1, Waiting, 96; 1041, Oslo to Hamar, Kai, 2, Ticketed, 104; 1044, Hamar to Oslo, Finn, 2, Late, 36; 1045, Oslo to Malmö, Sam, 1, Waiting, 120; 1047, Bergen to Oslo, Lou, 3, Arrived, 87; 1050, Oslo to Narvik, Inés, 1, Ticketed, 140",
       "target": "js"
     },
     {
       "key": "lamps",
       "label": "Lamps: word and colour, separated by commas",
       "type": "text",
-      "default": "Firing yellow, Packed green, Late red, Drying grey, Glazing white",
+      "default": "Boarding yellow, Arrived green, Late red, Waiting grey, Ticketed white",
       "target": "js"
     },
     {

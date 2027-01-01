@@ -44,7 +44,7 @@
       "key": "title",
       "label": "Title, may be empty",
       "type": "text",
-      "default": "Pots, stairs, peaks (sample film)",
+      "default": "Pots, stairs, peaks",
       "target": "text"
     },
     {

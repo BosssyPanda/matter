@@ -30,14 +30,14 @@
       "key": "text",
       "label": "Text, a source as [1]",
       "type": "text",
-      "default": "Celadon starts to run above 1,240 °C [1]. A foot kept free for 4 mm is enough on most shelves [2][3], and a layer of sand catches the rest [3].",
+      "default": "Bread needs at least 230 °C in the first ten minutes [1]. One cut of 1 cm is enough for most loaves [2][3], and a pan of water keeps the crust open [3].",
       "target": "js"
     },
     {
       "key": "sources",
       "label": "Sources: title / site / a line; …",
       "type": "text",
-      "default": "Celadon and heat / example.com/glazes / Pale celadon runs as soon as the last cone bends.; Care for kiln shelves / example.org/shelves / Leave the foot bare for about 4 mm.; Sand below the pot / example.net/firing / A thin layer of alumina sand keeps pots from sticking.",
+      "default": "Heat and crust / example.com/bread / A cool oven lets the loaf spread before it rises.; How to cut a loaf / example.org/cuts / One cut, about 1 cm deep, held flat.; Steam in the oven / example.net/steam / A pan of hot water keeps the crust soft for ten minutes.",
       "target": "js"
     },
     {

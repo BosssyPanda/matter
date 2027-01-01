@@ -1,6 +1,6 @@
 import { chart, figure, scale } from 'keys';
 
-/** From your own page: { points: [{ name: 'Celadon', dots: [{ x: 1180, y: 22, size: 1, name: 'Vase 3' }] }] }. At most three groups stay easy to tell apart on a board like this. */
+/** From your own page: { points: [{ name: 'Day', dots: [{ x: 1180, y: 22, size: 1, name: 'Third ride' }] }] }. At most three groups stay easy to tell apart on a board like this. */
 export function mount(root, options = {}) {
   let o = { points: '', across: '', up: '', fit: true, size: 9, ...options }, g = [], all = [], sx = scale(0, 1), sy = scale(0, 1), X = (n) => n, Y = (n) => n; const C = (i) => `var(--c${Math.min(i, 6) + 1})`, seen = () => all.filter((p) => !c.gone(p.g));
   function read() { if (Array.isArray(o.points)) return o.points.map((l) => ({ name: String(l.name ?? ''), dots: (l.dots ?? []).map((p) => ({ x: Number(p.x), y: Number(p.y), size: Number(p.size) || 0, name: String(p.name ?? '') })).filter((p) => Number.isFinite(p.x + p.y)) })); return String(o.points).split(';').map((s) => /^\s*([^:]*?)\s*:\s*([\s\S]+)$/.exec(s)).filter(Boolean).map((m) => ({ name: m[1], dots: m[2].split(',').map((p) => /^\s*(-?[\d.]+)\s+(-?[\d.]+)(?:\s+([\d.]+))?(?:\s+(.*\S))?\s*$/.exec(p)).filter(Boolean).map((p) => ({ x: parseFloat(p[1]), y: parseFloat(p[2]), size: parseFloat(p[3]) || 0, name: p[4] ?? '' })) })); }

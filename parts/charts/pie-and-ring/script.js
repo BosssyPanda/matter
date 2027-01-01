@@ -1,6 +1,6 @@
 import { calm, figure, parts, rove, run, tell } from 'keys';
 
-/** From your own page: { pieces: [{ name: 'Vases', value: 42 }, …] }. */
+/** From your own page: { pieces: [{ name: 'Rain', value: 42 }, …] }. */
 export function mount(root, options = {}) {
   let o = { pieces: '', unit: '', kind: 'Ring', say: 'Share', picked: 0, ...options }, all = [], total = 0, now = [], out = [], over = 0, stop = () => {}, glide = () => {}, G = []; const c = 'mt-pie-and-ring__', $ = (s) => root.querySelector(`.${c}${s}`), svg = $('svg'), list = $('list'), [big, small] = $('mid').children, NS = 'http://www.w3.org/2000/svg', off = new AbortController(), on = { signal: off.signal }, C = (i) => `var(--c${all[i]?.rest ? 7 : i + 1})`;
   const pen = (tag, set, to = svg) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(set)) el.setAttribute(k, v); to.append(el); return el; };

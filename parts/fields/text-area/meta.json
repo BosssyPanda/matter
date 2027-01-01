@@ -29,14 +29,14 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Note for the workshop",
+      "default": "Note for the driver",
       "target": "text"
     },
     {
       "key": "value",
       "label": "What it says",
       "type": "text",
-      "default": "Please leave the foot of the vase without glaze. It is a present for my mother, so pack it well.",
+      "default": "Please do not ring, the baby sleeps until three. Leave the parcel with the neighbours on the left, they are in all day.",
       "target": "js"
     },
     {
@@ -63,7 +63,7 @@
       "key": "help",
       "label": "Help under it",
       "type": "text",
-      "default": "Everybody at the wheel can read this.",
+      "default": "The driver reads this at the door.",
       "target": "text"
     },
     {

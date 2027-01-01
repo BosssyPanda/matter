@@ -29,14 +29,14 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Orders this week",
+      "default": "Your place on the train",
       "target": "text"
     },
     {
       "key": "items",
       "label": "Lines: \"Name / more (on)\", separated by commas",
       "type": "text",
-      "default": "Six bowls / 1030, Tall vase / 1036 (on), Fruit plate / 1041 (on), Two mugs / 1044, Teapot / 1045, Butter dish / 1047, Egg cups / 1048, Lamp foot / 1050",
+      "default": "Seat by the window / 1030, Seat in the aisle / 1036 (on), Table for two / 1041 (on), Table for four / 1044, Bike place / 1045, Quiet coach / 1047, Dog beside me / 1048, Ramp at the door / 1050",
       "target": "js"
     },
     {

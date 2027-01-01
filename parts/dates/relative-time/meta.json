@@ -39,7 +39,7 @@
       "key": "before",
       "label": "Words before it",
       "type": "text",
-      "default": "Fired",
+      "default": "Watered",
       "target": "text"
     },
     {

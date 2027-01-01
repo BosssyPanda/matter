@@ -50,7 +50,7 @@
       "key": "help",
       "label": "Help under it",
       "type": "text",
-      "default": "The workshop is closed at the weekend.",
+      "default": "The office is closed at the weekend.",
       "target": "text"
     },
     {

@@ -1,7 +1,7 @@
 import { days, month, parts, tell } from 'keys';
 
 const TINT = { yellow: 'var(--mark)', green: 'var(--good)', red: '#d8412a', white: '#e3e0d8' };
-/** "2027-01-12 Glaze day / yellow" */
+/** "2027-01-12 Choir / yellow" */
 const read = (t) => String(t ?? '').split(',').map((s) => /^\s*(\d{4}-\d{2}-\d{2})\s+([^/]+?)\s*(?:\/\s*(\w+))?\s*$/.exec(s)).filter(Boolean).map(([, day, name, tint]) => ({ day, name, tint: TINT[tint] ?? TINT.yellow }));
 
 export function mount(root, options = {}) {

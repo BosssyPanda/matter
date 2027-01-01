@@ -29,7 +29,7 @@
       "key": "items",
       "label": "Lines as ways: \"Folder > Folder > Name\", separated by commas",
       "type": "text",
-      "default": "Glazes > Celadon.txt, Glazes > Cobalt.txt, Glazes > Tests > January.jpg, Glazes > Tests > December.jpg, Orders > 1030 Six bowls.pdf, Orders > 1036 Tall vase.pdf, Orders > Old > 2025.zip, Kiln log.txt",
+      "default": "Lyrics > Harbour.txt, Lyrics > Night bus.txt, Lyrics > Ideas > January.jpg, Lyrics > Ideas > December.jpg, Mixes > Harbour 3.wav, Mixes > Night bus 7.wav, Mixes > Old > 2025.zip, Set list.txt",
       "target": "js"
     },
     {

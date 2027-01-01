@@ -32,7 +32,7 @@
         </div>
       </header>
       <div class="mt-conversations__window mt-conversations__scroll" tabindex="0" role="region" aria-label="Messages"><ol class="mt-conversations__thread"></ol></div>
-      <form class="mt-conversations__reply">
+      <form method="post" class="mt-conversations__reply">
         <label class="mt-conversations__hide" for="{{uid}}-reply">Your reply</label>
         <textarea class="mt-conversations__text" id="{{uid}}-reply" rows="2" placeholder="Write a reply"></textarea>
         <button class="mt-conversations__send" type="submit" aria-disabled="true">Send</button>

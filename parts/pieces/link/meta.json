@@ -29,7 +29,7 @@
       "key": "text",
       "label": "Text, links as [words](address)",
       "type": "text",
-      "default": "The vase stands in [kiln two](#kiln-two) until Tuesday. How we fire is written down in [our notes](#notes), the clay comes from [a pit nearby](https://example.com/clay). You can take the [price list (PDF, 240 KB)](prices.pdf) with you or [write to Hana](mailto:hana@example.com).",
+      "default": "The boat leaves from [berth two](#berth-two) until Tuesday. What happens in a storm is written down in [our rules](#rules), the tides come from [the harbour office](https://example.com/tides). You can take the [timetable (PDF, 240 KB)](timetable.pdf) with you or [write to Hana](mailto:hana@example.com).",
       "target": "js"
     },
     {

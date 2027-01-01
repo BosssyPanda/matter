@@ -12,28 +12,97 @@
     "Closed days cannot be picked and the field says why"
   ],
   "fit": "hug",
-  "size": { "w": 8, "h": 8 },
-  "stage": { "bg": "#222326", "ink": "#ebe8df" },
-  "fonts": ["Schibsted Grotesk"],
+  "size": {
+    "w": 8,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
   "deps": {},
   "controls": [
-    { "key": "label", "label": "Label", "type": "text", "default": "Kiln door opens", "target": "text" },
-    { "key": "value", "label": "Day and time, written 2027-01-12 14:30", "type": "text", "default": "2027-01-12 14:30", "target": "js" },
-    { "key": "step", "label": "Minutes in steps of", "type": "select", "options": ["1", "5", "10", "15", "30"], "default": "5", "target": "js" },
-    { "key": "twelve", "label": "Twelve hours with am and pm", "type": "toggle", "default": false, "target": "js" },
-    { "key": "closed", "label": "Closed: names of days or dates, separated by commas", "type": "text", "default": "Sat, Sun, 2027-01-01", "target": "js" },
-    { "key": "action", "label": "Yellow key", "type": "text", "default": "Set time", "target": "text" }
+    {
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Haircut",
+      "target": "text"
+    },
+    {
+      "key": "value",
+      "label": "Day and time, written 2027-01-12 14:30",
+      "type": "text",
+      "default": "2027-01-12 14:30",
+      "target": "js"
+    },
+    {
+      "key": "step",
+      "label": "Minutes in steps of",
+      "type": "select",
+      "options": [
+        "1",
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "default": "5",
+      "target": "js"
+    },
+    {
+      "key": "twelve",
+      "label": "Twelve hours with am and pm",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "closed",
+      "label": "Closed: names of days or dates, separated by commas",
+      "type": "text",
+      "default": "Sat, Sun, 2027-01-01",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Yellow key",
+      "type": "text",
+      "default": "Set time",
+      "target": "text"
+    }
   ],
   "demo": [
-    { "drag": [".mt-date-and-time__drum", [0, -70]], "ms": 400 },
-    { "wait": 300 }
+    {
+      "drag": [
+        ".mt-date-and-time__drum",
+        [
+          0,
+          -70
+        ]
+      ],
+      "ms": 400
+    },
+    {
+      "wait": 300
+    }
   ],
   "slot": false,
   "page": null,
-  "preview": { "size": 21, "at": "start center", "room": "30px 50px 20px" },
+  "preview": {
+    "size": 21,
+    "at": "start center",
+    "room": "30px 50px 20px"
+  },
   "source": {
     "kind": "original",
     "observation": "The date picker and spinbutton patterns of the ARIA Authoring Practices: the grid of days with arrow keys, and each drum as a spinbutton. Made for MATTER in the Keys look."
   },
-  "views": { "standout": null, "pattern": null }
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
 }

@@ -1,6 +1,6 @@
 import { float, leave, parts, tell, typed, unit } from 'keys';
 
-/** "Tableware > Bowls > Small (on)" lines into levels: { name, on, kids, up } */
+/** "Novels > Crime > Short (on)" lines into levels: { name, on, kids, up } */
 function read(text) { const top = { kids: [] }; for (const s of String(text ?? '').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 400)) { let at = top; for (const name of s.replace(/\s*\(on\)/g, '').split('>').map((x) => x.trim()).filter(Boolean)) { let k = at.kids.find((x) => x.name === name); if (!k) at.kids.push(k = { name, kids: [], up: at, on: false, wide: false }); at = k; } if (/\(on\)/.test(s)) at.on = true; } return top; }
 
 export function mount(root, options = {}) {

@@ -36,7 +36,7 @@
       "key": "menu",
       "label": "The menu it skips, separated by commas",
       "type": "text",
-      "default": "Orders, Kilns, Glazes, Shelves, Customers",
+      "default": "Sailings, Prices, Timetable, Harbours, Contact",
       "target": "js"
     },
     {

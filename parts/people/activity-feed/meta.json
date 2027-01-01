@@ -29,7 +29,7 @@
       "key": "items",
       "label": "Lines: \"who / what / when / sign\", words in quotes are a comment, separated by semicolons",
       "type": "text",
-      "default": "Cleo / lit the kiln for the first firing / 08:10 / fire; Edda / \"Please keep the top shelf free for the lamp foot.\" / 08:42; Bo / moved 1036 to Firing / 09:15 / arrow; Dan / added three pictures / 10:30 / image; Cleo / \"Top shelf is yours. The kiln is at 640 °C now.\" / 11:05",
+      "default": "Cleo / opened the gates for the first bus / 08:10 / fire; Inés / \"Please keep bay 4 free for the school trip.\" / 08:42; Bo / moved line 36 to bay 2 / 09:15 / arrow; Dan / added three pictures / 10:30 / image; Cleo / \"Bay 4 is yours. The coach is on the bridge now.\" / 11:05",
       "target": "js"
     },
     {
@@ -66,7 +66,7 @@
   },
   "source": {
     "kind": "original",
-    "observation": "The logbooks of kilns and ships. Made for MATTER in the Keys look."
+    "observation": "The logbooks of ships. Made for MATTER in the Keys look."
   },
   "views": {
     "standout": null,

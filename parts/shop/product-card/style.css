@@ -14,12 +14,12 @@
 .mt-product-card__price { margin: 0; font-size: calc(21 * var(--u)); font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .mt-product-card__price s { margin-right: calc(8 * var(--u)); color: var(--soft); font-size: calc(17 * var(--u)); font-weight: 500; }
 .mt-product-card__note { margin: calc(2 * var(--u)) 0 0; padding: 0 calc(8 * var(--u)); color: var(--soft); font-size: calc(16 * var(--u)); overflow-wrap: anywhere; }
-.mt-product-card__glazes { display: flex; flex-wrap: wrap; gap: calc(11 * var(--u)); padding: calc(14 * var(--u)) calc(8 * var(--u)) 0; }
-.mt-product-card__glazes:empty { display: none; }
-.mt-product-card__glaze { @keys disc; --lamp: var(--c); appearance: none; position: relative; width: calc(30 * var(--u)); height: calc(30 * var(--u)); margin: 0; padding: 0; border: 0; cursor: pointer; outline: 0; }
-.mt-product-card__glaze::after { content: ""; position: absolute; inset: calc(-6 * var(--u)); border-radius: 50%; }
-.mt-product-card__glaze[aria-checked="true"]::after { box-shadow: 0 0 0 calc(2.6 * var(--u)) var(--key); inset: calc(-4.6 * var(--u)); }
-.mt-product-card__glaze:focus-visible::after { box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus), 0 0 0 calc(5 * var(--u)) #111; }
+.mt-product-card__colours { display: flex; flex-wrap: wrap; gap: calc(11 * var(--u)); padding: calc(14 * var(--u)) calc(8 * var(--u)) 0; }
+.mt-product-card__colours:empty { display: none; }
+.mt-product-card__colour { @keys disc; --lamp: var(--c); appearance: none; position: relative; width: calc(30 * var(--u)); height: calc(30 * var(--u)); margin: 0; padding: 0; border: 0; cursor: pointer; outline: 0; }
+.mt-product-card__colour::after { content: ""; position: absolute; inset: calc(-6 * var(--u)); border-radius: 50%; }
+.mt-product-card__colour[aria-checked="true"]::after { box-shadow: 0 0 0 calc(2.6 * var(--u)) var(--key); inset: calc(-4.6 * var(--u)); }
+.mt-product-card__colour:focus-visible::after { box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus), 0 0 0 calc(5 * var(--u)) #111; }
 .mt-product-card__foot { padding: calc(17 * var(--u)) calc(4 * var(--u)) 0; }
 .mt-product-card__add { @keys key, strong; width: 100%; padding: 0 calc(12 * var(--u)); }
 .mt-product-card__add[hidden], .mt-product-card__count[hidden] { display: none; }

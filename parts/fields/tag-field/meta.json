@@ -5,7 +5,7 @@
   "std": "Tag field",
   "links": [],
   "line": "Type a word and press Enter: it becomes a small key inside the field. A press on it takes it out again.",
-  "why": "For glazes, names, places: many short words in one field, quick with the keyboard and with the pointer.",
+  "why": "For names, places, instruments: many short words in one field, quick with the keyboard and with the pointer.",
   "meantToBe": [
     "Every word is a small ivory key inside the well",
     "The field grows with its words and never scrolls sideways",
@@ -29,21 +29,21 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Glazes we need",
+      "default": "Instruments we need",
       "target": "text"
     },
     {
       "key": "tags",
       "label": "Words in it, separated by commas",
       "type": "text",
-      "default": "Celadon, Cobalt, Oxblood, Ash green",
+      "default": "Cello, Trumpet, Drums, Double bass",
       "target": "js"
     },
     {
       "key": "hint",
       "label": "Where one can type",
       "type": "text",
-      "default": "Type a glaze",
+      "default": "Type an instrument",
       "target": "js"
     },
     {
@@ -80,7 +80,7 @@
       "click": ".mt-tag-field__in"
     },
     {
-      "type": "Shino"
+      "type": "Harp"
     },
     {
       "key": "Enter"

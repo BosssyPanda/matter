@@ -43,7 +43,7 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Glaze",
+      "default": "Colour of the door",
       "target": "text"
     },
     {

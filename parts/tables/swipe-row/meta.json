@@ -29,7 +29,7 @@
       "key": "items",
       "label": "Rows: \"Name / text\", separated by semicolons",
       "type": "text",
-      "default": "Six bowls / 1030, for Ada; Small vase / 1031, for Bo; Two mugs / 1044, for Finn; Teapot / 1045, for Cleo",
+      "default": "Dentist, 15:40 / Bring the card; Post the keys / Before Friday; Call the school / About the trip; Water the plants / Second floor",
       "target": "js"
     },
     {

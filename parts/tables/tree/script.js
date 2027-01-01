@@ -1,7 +1,7 @@
 import { calm, parts, tell, typed } from 'keys';
 
 const SIGN = (n, dir) => (dir ? '{{icon:folder}}' : /\.(jpe?g|png|webp|gif|svg)$/i.test(n) ? '{{icon:image}}' : '{{icon:file}}');
-/** "Glazes > Tests > January.jpg" into levels: { name, kids, up } */
+/** "Lyrics > Ideas > January.jpg" into levels: { name, kids, up } */
 function read(text) { const top = { kids: [] }; for (const s of String(text ?? '').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 2000)) { let at = top; for (const name of s.split('>').map((x) => x.trim()).filter(Boolean)) { let k = at.kids.find((x) => x.name === name); if (!k) at.kids.push(k = { name, kids: [], up: at }); at = k; } } return top; }
 
 export function mount(root, options = {}) {

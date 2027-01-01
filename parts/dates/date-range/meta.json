@@ -29,7 +29,7 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Kiln is booked",
+      "default": "The flat is yours",
       "target": "text"
     },
     {

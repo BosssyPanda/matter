@@ -1,9 +1,9 @@
 import { leave, parts, places, tell } from 'keys';
 
 /** Your own page goes into the element with the class "__content". `rows` are only the sample: place → "name, who, how it stands (good, wait, wrong); next row". `to` gives a place its address. */
-const ROWS = { Orders: '1036 Vase with two handles, Edda, Firing (wait); 1037 Bowls, set of six, Ada, Packed (good); 1038 Teapot, matt black, Bo, Glazing (wait); 1039 Plates, set of four, Gus, Late (wrong); 1040 Lamp foot, tall, Hana, Packed (good)', Kilns: 'Kiln one, 1060 °C, Firing (wait); Kiln two, 180 °C, Cooling (good)', Glazes: 'Celadon, 14 kg, Enough (good); Matt black, 2 kg, Low (wrong); Butter, 9 kg, Enough (good)' };
+const ROWS = { Sailings: '09:40 To the island, berth 2, Boarding (wait); 11:10 To the island, berth 1, On time (good); 12:25 Harbour round, berth 3, Cleaning (wait); 14:00 To the mainland, berth 2, Late (wrong); 16:30 To the island, berth 1, On time (good)', Alarms: 'Car deck, 07:12, Looked at (wait); Galley, 06:50, Closed (good)', Fuel: 'Tank one, 14 t, Enough (good); Tank two, 2 t, Low (wrong); Reserve, 9 t, Enough (good)' };
 export function mount(root, options = {}) {
-  let o = { groups: '', now: 'Orders', side: 'Left', find: '', rows: ROWS, to: (p) => `#${p.id}`, ...options }, quit = null; const c = 'mt-app-frame__', $ = (s) => root.querySelector(`.${c}${s}`), grid = $('grid'), side = $('side'), key = $('menu'), box = $('places'), field = $('in'), list = $('rows'), off = new AbortController(), on = { signal: off.signal };
+  let o = { groups: '', now: 'Sailings', side: 'Left', find: '', rows: ROWS, to: (p) => `#${p.id}`, ...options }, quit = null; const c = 'mt-app-frame__', $ = (s) => root.querySelector(`.${c}${s}`), grid = $('grid'), side = $('side'), key = $('menu'), box = $('places'), field = $('in'), list = $('rows'), off = new AbortController(), on = { signal: off.signal };
   const shut = (back) => { quit?.(); quit = null; grid.removeAttribute('data-open'); key.setAttribute('aria-expanded', 'false'); if (back) key.focus({ preventScroll: true }); };
   const open = () => { grid.dataset.open = ''; key.setAttribute('aria-expanded', 'true'); (box.querySelector('[aria-current]') ?? box.querySelector('a'))?.focus({ preventScroll: true }); quit = leave([side, key], (why) => shut(why === 'escape')); };
   /** From the end, so that a name may contain commas. */

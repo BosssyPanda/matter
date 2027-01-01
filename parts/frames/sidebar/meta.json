@@ -29,7 +29,7 @@
       "key": "groups",
       "label": "Places: Group: Name =number (sign), …; next group",
       "type": "text",
-      "default": "Workshop: Orders =12 (cart), Kilns (fire), Glazes (drop), Shelves (grid); People: Customers (users), Messages =3 (chat); Office: Bills (file), Numbers (chart)",
+      "default": "Farm: Orders =12 (cart), Stoves (fire), Water (drop), Fields (grid); People: Customers (users), Messages =3 (chat); Office: Bills (file), Numbers (chart)",
       "target": "js"
     },
     {
@@ -50,7 +50,7 @@
       "key": "title",
       "label": "Name of the app",
       "type": "text",
-      "default": "Workshop",
+      "default": "Farm",
       "target": "text"
     },
     {

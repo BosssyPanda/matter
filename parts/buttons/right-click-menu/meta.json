@@ -29,7 +29,7 @@
       "key": "rows",
       "label": "Things, separated by commas",
       "type": "text",
-      "default": "Tall vase / blue, Six bowls / white, Teapot / celadon",
+      "default": "Harbour / 4 min, Night bus / 6 min, Second verse / 3 min",
       "target": "js"
     },
     {

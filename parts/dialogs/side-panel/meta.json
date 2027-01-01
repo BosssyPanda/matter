@@ -29,21 +29,21 @@
       "key": "key",
       "label": "Key that opens it",
       "type": "text",
-      "default": "Open order 1036",
+      "default": "Open room 12",
       "target": "text"
     },
     {
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Order 1036",
+      "default": "Room 12",
       "target": "text"
     },
     {
       "key": "facts",
       "label": "Facts: \"Name: value\", separated by semicolons",
       "type": "text",
-      "default": "Piece: Vase with two handles; For: Edda; Glaze: Celadon; Ready: 12 January; Price: $96",
+      "default": "Room: Under the roof, two beds; For: Inés; Key: At the desk; Ready: 12 January; Price: $96",
       "target": "js"
     },
     {

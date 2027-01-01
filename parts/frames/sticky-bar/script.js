@@ -1,7 +1,7 @@
 import { parts, tell } from 'keys';
 
 /** `leave: true`: it leaves on the way down and comes back at the first move up. `rows` is only the sample: "name: what; next row". Your own page goes in place of the list. */
-const ROWS = 'Piece: Vase with two handles; For: Edda; Height: 34 cm; Clay: Stoneware, fine; Glaze: Celadon, two coats; Kiln: Two; Last firing: 1,240 °C; Ready: 12 January 2027; Price: $180; Paid: By card, on pickup; Note: Wrap the handles twice';
+const ROWS = 'Trip: Oslo to Narvik; For: Inés; Seats: Two, by the window; Coach: 14, quiet; Beds: Upper and lower; Platform: Two; Change: In Boden, 40 minutes; Leaves: 12 January 2027; Price: $180; Paid: By card, on the train; Note: One dog, medium';
 export function mount(root, options = {}) {
   let o = { edge: 'On top', leave: false, rows: ROWS, ...options }, last = 0, frame = 0; const view = root.querySelector('.mt-sticky-bar__view'), bar = root.querySelector('.mt-sticky-bar__bar'), list = root.querySelector('dl'), off = new AbortController(), on = { signal: off.signal };
   function show() { frame = 0; const y = view.scrollTop, rest = view.scrollHeight - view.clientHeight - y, low = o.edge === 'At the bottom'; root.toggleAttribute('data-under', low ? rest > 3 : y > 3); if (Math.abs(y - last) > 4 || y < 4) { root.toggleAttribute('data-gone', !!o.leave && y > last && y > 40 && !bar.contains(document.activeElement)); last = y; } }

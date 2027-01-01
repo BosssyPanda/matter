@@ -29,7 +29,7 @@
       "key": "items",
       "label": "Lines, separated by \";\" (name, small text)",
       "type": "text",
-      "default": "1030 Milk jug, Ada; 1031 Plates, set of four, Bo; 1032 Bowl with a lid, Cleo; 1033 Vase, narrow neck, Dan; 1034 Cups, set of two, Edda; 1035 Lamp foot, Finn; 1036 Vase with two handles, Edda; 1037 Bowls, set of six, Ada; 1038 Teapot, matt black, Bo; 1039 Plates, set of four, Gus; 1040 Lamp foot, tall, Hana; 1041 Butter dish, Cleo; 1042 Mugs, set of eight, Dan; 1043 Salt pot, Finn",
+      "default": "1030 The long way home, Ada; 1031 Salt, Bo; 1032 A house with a lid, Cleo; 1033 Narrow streets, Dan; 1034 Two of everything, Inés; 1035 Lamplight, Finn; 1036 Letters from the coast, Inés; 1037 Six winters, Ada; 1038 The black dog, Bo; 1039 Four brothers, Gus; 1040 Tall grass, Hana; 1041 Butter and guns, Cleo; 1042 Eight rooms, Dan; 1043 Low tide, Finn",
       "target": "js"
     },
     {

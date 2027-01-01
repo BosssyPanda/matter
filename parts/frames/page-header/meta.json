@@ -29,28 +29,28 @@
       "key": "path",
       "label": "Way here, separated by \" / \"",
       "type": "text",
-      "default": "Workshop / Orders",
+      "default": "Flats / Mill Street",
       "target": "js"
     },
     {
       "key": "title",
       "label": "Name",
       "type": "text",
-      "default": "Order 1036",
+      "default": "Flat 14",
       "target": "text"
     },
     {
       "key": "state",
       "label": "How it stands (good, wait or wrong)",
       "type": "text",
-      "default": "In kiln two (wait)",
+      "default": "In repair (wait)",
       "target": "js"
     },
     {
       "key": "note",
       "label": "Line below",
       "type": "text",
-      "default": "Vase with two handles for Edda. Ready on 12 January.",
+      "default": "New boiler for the third floor. Ready on 12 January.",
       "target": "text"
     },
     {

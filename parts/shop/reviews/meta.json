@@ -29,7 +29,7 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Sample reviews",
+      "default": "Reviews",
       "target": "js"
     },
     {
@@ -43,7 +43,7 @@
       "key": "list",
       "label": "Reviews: name stars date: words; …",
       "type": "text",
-      "default": "Ada 5 2027-01-12: The glaze is even deeper than in the picture. I ordered two more the same evening.; Bo 4 2027-01-09: Heavy, and that is exactly right. One star off because the lid sits a little loose.; Cleo 5 2027-01-05: Three months in daily use and not a scratch.; Dan 2 2026-12-28: Beautiful, but smaller than I thought. Look at the size before you order.; Edda 3 2026-12-20: Good pot, slow post.",
+      "default": "Ada 5 2027-01-12: Dry after four hours of rain. I ordered two more the same evening.; Bo 4 2027-01-09: Heavy, and that is exactly right. One star off because the zip sticks a little.; Cleo 5 2027-01-05: Three months in daily use and not a scratch.; Dan 2 2026-12-28: Warm, but smaller than I thought. Look at the size before you order.; Inés 3 2026-12-20: Good jacket, slow post.",
       "target": "js"
     },
     {

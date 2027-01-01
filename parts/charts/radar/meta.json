@@ -29,14 +29,14 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Two clays",
+      "default": "Train or ferry",
       "target": "text"
     },
     {
       "key": "values",
       "label": "Scales; thing: values; …",
       "type": "text",
-      "default": "Strength, Weight, Whiteness, Price, Ease, Heat; Stoneware: 9, 7, 3, 8, 8, 6; Porcelain: 6, 4, 10, 4, 3, 9",
+      "default": "Speed, Weight, Comfort, Price, Range, Noise; Train: 9, 7, 3, 8, 8, 6; Ferry: 6, 4, 10, 4, 3, 9",
       "target": "js"
     },
     {

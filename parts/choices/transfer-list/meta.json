@@ -29,7 +29,7 @@
       "key": "items",
       "label": "Lines: \"Name / more\", \"(on)\" is on the right already, separated by commas",
       "type": "text",
-      "default": "Six bowls / 1030 (on), Tall vase / 1036, Fruit plate / 1041, Two mugs / 1044 (on), Teapot / 1045, Butter dish / 1047, Egg cups / 1048, Lamp foot / 1050 (on)",
+      "default": "Passport / 1 (on), Swimming things / 2, Charger / 1, Warm socks / 4 (on), Book / 1, Sun hat / 1, Toothbrush / 2, Headphones / 1 (on)",
       "target": "js"
     },
     {
@@ -43,7 +43,7 @@
       "key": "right",
       "label": "Name of the right window",
       "type": "text",
-      "default": "In the kiln",
+      "default": "In the suitcase",
       "target": "text"
     },
     {

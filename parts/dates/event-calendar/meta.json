@@ -48,7 +48,7 @@
       "key": "entries",
       "label": "Entries: \"day from-to words / who / colour\", separated by commas",
       "type": "text",
-      "default": "2027-01-11 08:00-10:00 Clay arrives / Dan / grey, 2027-01-11 13:00-16:00 Bowls 1030 / Ada, 2027-01-12 09:00-12:00 Glaze day / Bo / yellow, 2027-01-12 13:00-15:00 Vase 1036 / Edda, 2027-01-13 08:00-13:00 First firing / Cleo / yellow, 2027-01-13 10:00-12:00 Pack 1041 / Dan / grey, 2027-01-14 09:00-11:30 Mugs 1044 / Ada, 2027-01-14 14:00-16:30 Open wheel / Hana / grey, 2027-01-15 08:00-14:00 Second firing / Cleo / yellow, 2027-01-15 14:30-16:00 Orders leave / Gus, 2027-01-19 09:00-11:00 Glaze day / Bo / yellow, 2027-01-21 10:00-12:00 Teapot 1045 / Edda, 2027-01-26 17:00-18:00 Open evening / Hana",
+      "default": "2027-01-11 08:00-10:00 Scales / Dan / grey, 2027-01-11 13:00-16:00 Choir, hall / Ada, 2027-01-12 09:00-12:00 Lights / Bo / yellow, 2027-01-12 13:00-15:00 Act one / Inés, 2027-01-13 08:00-13:00 Full run / Cleo / yellow, 2027-01-13 10:00-12:00 Costumes / Dan / grey, 2027-01-14 09:00-11:30 Act two / Ada, 2027-01-14 14:00-16:30 Posters / Hana / grey, 2027-01-15 08:00-14:00 Dress run / Cleo / yellow, 2027-01-15 14:30-16:00 Van leaves / Gus, 2027-01-19 09:00-11:00 Lights / Bo / yellow, 2027-01-21 10:00-12:00 Act one / Inés, 2027-01-26 17:00-18:00 First night / Hana",
       "target": "js"
     },
     {

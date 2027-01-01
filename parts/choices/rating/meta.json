@@ -29,7 +29,7 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "How did the glaze turn out?",
+      "default": "How was the film?",
       "target": "text"
     },
     {

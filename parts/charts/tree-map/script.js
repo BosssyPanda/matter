@@ -1,6 +1,6 @@
 import { calm, figure, parts, rove, say, tell } from 'keys';
 
-/** From your own page: { sizes: [{ name: 'Vases', inside: [{ name: 'Jugs', value: 14 }] }, { name: 'Bells', value: 7 }] }, as deep as you like. */
+/** From your own page: { sizes: [{ name: 'Home', inside: [{ name: 'Power', value: 14 }] }, { name: 'Gifts', value: 7 }] }, as deep as you like. */
 export function mount(root, options = {}) {
   let o = { title: '', sizes: '', unit: '', yellow: '', gap: 7, ...options }, tree = [], way = [], last = null; const c = 'mt-tree-map__', $ = (s) => root.querySelector(`.${c}${s}`), view = $('view'), back = $('back'), off = new AbortController(), ring = rove(view, 'button', { signal: off.signal }), num = (n) => [figure(n), o.unit].filter(Boolean).join(' ');
   const sum = (n) => (n.inside?.length ? n.inside.reduce((t, k) => t + sum(k), 0) : Math.max(0, Number(n.value) || 0)), one = (s) => { const m = /^\s*(.+?)\s+([\d.]+)\s*$/.exec(s); return m && { name: m[1], value: parseFloat(m[2]) }; };

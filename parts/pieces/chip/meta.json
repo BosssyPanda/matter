@@ -29,7 +29,7 @@
       "key": "chips",
       "label": "Tags, separated by commas",
       "type": "text",
-      "default": "Vase, Celadon, Kiln two, Ready on Tuesday",
+      "default": "Top floor, Quiet, Two rooms, Free on Tuesday",
       "target": "js"
     },
     {

@@ -29,21 +29,21 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "What was ordered",
+      "default": "A hundred days of weather",
       "target": "text"
     },
     {
       "key": "pieces",
       "label": "Pieces: name and amount, …",
       "type": "text",
-      "default": "Vases 42, Bowls 27, Cups 18, Plates 9, Bells 4",
+      "default": "Rain 42, Cloud 27, Sun 18, Snow 9, Fog 4",
       "target": "js"
     },
     {
       "key": "unit",
       "label": "Unit",
       "type": "text",
-      "default": "pieces",
+      "default": "days",
       "target": "js"
     },
     {

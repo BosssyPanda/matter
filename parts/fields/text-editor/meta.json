@@ -29,14 +29,14 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "How to care for it",
+      "default": "Note for the crew",
       "target": "text"
     },
     {
       "key": "text",
       "label": "Text: \"/\" a new line, \"#\" a heading, \"-\" a list, \"*word*\" bold",
       "type": "text",
-      "default": "# Care for your bowls / Wash them *by hand*, warm, not hot. / - No microwave / - No sudden cold / They get better with the years.",
+      "default": "# Before you sail / Check the weather *twice*, once in the harbour. / - Life jackets on / - Engine off at the buoy / The tide turns at ten past four.",
       "target": "js"
     },
     {

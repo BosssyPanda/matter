@@ -29,7 +29,7 @@
       "key": "path",
       "label": "Places, separated by \" / \"",
       "type": "text",
-      "default": "Workshop / Orders / January / Vases / Order 1036",
+      "default": "Library / Second floor / Maps / Norway / Sheet 1036",
       "target": "js"
     },
     {

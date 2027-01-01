@@ -29,7 +29,7 @@
       "key": "lines",
       "label": "Lines: name (sign) price x count; …",
       "type": "text",
-      "default": "Tall bottle (vase) 38 x 2; Soup bowl (bowl) 19 x 1; Enamel pot (cup) 24 x 1",
+      "default": "Two tickets, row F (tag) 38 x 2; Cloakroom (key) 19 x 1; Programme (file) 24 x 1",
       "target": "js"
     },
     {

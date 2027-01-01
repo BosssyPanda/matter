@@ -29,7 +29,7 @@
       "key": "columns",
       "label": "Columns: \"Name: card / text / who, card …\", columns separated by semicolons",
       "type": "text",
-      "default": "To make: Teapot / 1045 / Cleo, Lamp foot / 1050 / Edda, Butter dish / 1047 / Bo; Drying: Vase with two handles / 1036 / Edda, Two mugs / 1044 / Finn; Firing: Six bowls / 1030 / Ada / yellow; Ready: Small vase / 1031 / Bo / grey, Fruit plate / 1041 / Ada / grey",
+      "default": "To paint: Kitchen / 1045 / Sam, Hall / 1050 / Inés, Bathroom / 1047 / Ola; Drying: Big bedroom / 1036 / Inés, Stairs / 1044 / Finn; Second coat: Living room / 1030 / Mara / yellow; Ready: Front door / 1031 / Ola / grey, Cellar / 1041 / Mara / grey",
       "target": "js"
     },
     {

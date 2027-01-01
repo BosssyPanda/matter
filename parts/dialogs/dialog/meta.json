@@ -43,7 +43,7 @@
       "key": "text",
       "label": "Line below, may be empty",
       "type": "text",
-      "default": "It goes to the wheel on Monday.",
+      "default": "You can change it until the evening before.",
       "target": "text"
     },
     {

@@ -1,6 +1,6 @@
 {
-  "slug": "window-seat",
-  "name": "Window seat",
+  "slug": "rain-outside",
+  "name": "Rain outside",
   "library": "sounds",
   "std": "Background noise mixer",
   "links": [
@@ -89,13 +89,13 @@
   ],
   "demo": [
     {
-      "click": ".mt-window-seat__play"
+      "click": ".mt-rain-outside__play"
     },
     {
       "wait": 900
     },
     {
-      "click": ".mt-window-seat__play"
+      "click": ".mt-rain-outside__play"
     }
   ],
   "slot": false,

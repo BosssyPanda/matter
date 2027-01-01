@@ -29,14 +29,14 @@
       "key": "label",
       "label": "Name",
       "type": "text",
-      "default": "Kiln alarm",
+      "default": "Ring when the bus is near",
       "target": "text"
     },
     {
       "key": "help",
       "label": "Line below, may be empty",
       "type": "text",
-      "default": "Rings when a firing is done",
+      "default": "Two stops before yours",
       "target": "text"
     },
     {

@@ -29,7 +29,7 @@
       "key": "asks",
       "label": "Questions; … (a sign in brackets)",
       "type": "text",
-      "default": "Why does my celadon run? (drop); What is in kiln two right now? (fire); Which orders leave today? (truck); How do I pack a floor vase? (box)",
+      "default": "Why does my bread fall? (fire); What is the tide right now? (drop); Which trains leave today? (truck); How do I pack a mirror? (box)",
       "target": "js"
     },
     {

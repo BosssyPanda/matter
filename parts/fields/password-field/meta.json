@@ -76,7 +76,7 @@
       "click": ".mt-password-field__in"
     },
     {
-      "type": "blue vase"
+      "type": "wet umbrella"
     },
     {
       "click": ".mt-password-field__eye"
@@ -87,7 +87,7 @@
   "preview": {
     "size": 40,
     "values": {
-      "value": "seven blue bowls",
+      "value": "seven wet umbrellas",
       "open": true
     }
   },

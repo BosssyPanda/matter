@@ -30,14 +30,14 @@
       "key": "title",
       "label": "Name",
       "type": "text",
-      "default": "Kiln two",
+      "default": "Backup",
       "target": "text"
     },
     {
       "key": "lines",
       "label": "Lines, a new one: \\n ($ command, + good, ! wrong)",
       "type": "text",
-      "default": "$ kiln open --shelf 3\\nChecking the heat … 64 °C\\n+ Shelf 3 is open\\n$ kiln orders --ready\\n1036  Vase with two handles   Edda\\n1040  Lamp foot, tall         Hana\\n! 1039 is still too hot to touch",
+      "default": "$ backup open --disk 3\\nChecking the disk … 64 %\\n+ Disk 3 is open\\n$ backup list --ready\\n1036  Photos, summer        Inés\\n1040  Letters, all          Hana\\n! 1039 is still being copied",
       "target": "js"
     },
     {

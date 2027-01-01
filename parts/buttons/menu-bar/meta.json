@@ -29,14 +29,14 @@
       "key": "menus",
       "label": "Menus: \"File: New =N / Open / - / Print\", separated by commas",
       "type": "text",
-      "default": "File: New order =N / Open =O / - / Print labels =P, Edit: Undo =Z / Redo / - / Find =F, View: Small rows (-) / Prices (on) / Glaze colours (on), Kiln: Start / Hold / - / Open the door!",
+      "default": "File: New score =N / Open =O / - / Print the parts =P, Edit: Undo =Z / Redo / - / Find =F, View: Small notes (-) / Bar numbers (on) / Note names (on), Play: Start / Hold / - / Skip to the end!",
       "target": "js"
     },
     {
       "key": "name",
       "label": "Name at the start, empty for none",
       "type": "text",
-      "default": "Workshop",
+      "default": "Score",
       "target": "text"
     },
     {

@@ -29,21 +29,21 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Kiln one",
+      "default": "Pizza oven",
       "target": "text"
     },
     {
       "key": "value",
       "label": "Large number",
       "type": "text",
-      "default": "1,060 °C",
+      "default": "412 °C",
       "target": "text"
     },
     {
       "key": "line",
       "label": "Line, numbers separated by commas",
       "type": "text",
-      "default": "20, 90, 180, 300, 430, 560, 640, 760, 880, 980, 1040, 1060, 1060",
+      "default": "20, 60, 95, 140, 190, 240, 280, 320, 355, 390, 405, 412, 412",
       "target": "js"
     },
     {

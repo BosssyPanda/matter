@@ -1,7 +1,7 @@
 import { float, leave, tell, typed, parts, unit } from 'keys';
 
 const CHECK = '{{icon:check}}';
-/** "Celadon #9cc5b0, Cobalt" → [{ name, colour }] */
+/** "Cherry #a3201f, Vanilla" → [{ name, colour }] */
 const read = (raw) => String(raw ?? '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 60).map((s) => { const m = /^(.*?)\s*(#[0-9a-f]{6}|#[0-9a-f]{3})$/i.exec(s); return m && m[1] ? { name: m[1], colour: m[2] } : { name: s }; });
 
 export function mount(root, options = {}) {

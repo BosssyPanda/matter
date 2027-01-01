@@ -36,7 +36,7 @@
       "key": "fields",
       "label": "Fields: \"*\" has to be filled, \"(mail)\" \"(1-50)\" what is allowed",
       "type": "text",
-      "default": "What *, Pieces * (1-50), E-mail * (mail)",
+      "default": "What *, Seats * (1-50), E-mail * (mail)",
       "target": "js"
     },
     {

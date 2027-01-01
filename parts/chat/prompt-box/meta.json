@@ -29,7 +29,7 @@
       "key": "hint",
       "label": "Words while it is empty",
       "type": "text",
-      "default": "Ask about a glaze, a kiln or an order",
+      "default": "Ask about a recipe, a train or a bill",
       "target": "js"
     },
     {
@@ -43,7 +43,7 @@
       "key": "tools",
       "label": "Switches: name (on), …",
       "type": "text",
-      "default": "Glaze book (on), Search the web",
+      "default": "My notes (on), Search the web",
       "target": "js"
     },
     {
@@ -66,7 +66,7 @@
       "click": ".mt-prompt-box__in"
     },
     {
-      "type": " It was fired on Friday, in kiln two."
+      "type": " It was rye, baked for forty minutes."
     },
     {
       "wait": 700
@@ -81,7 +81,7 @@
     "size": 27,
     "room": "30px",
     "values": {
-      "text": "Why does my celadon run at the foot?"
+      "text": "Why does my bread fall in the oven?"
     }
   },
   "source": {

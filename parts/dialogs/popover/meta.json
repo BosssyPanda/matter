@@ -36,14 +36,14 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Share order 1036",
+      "default": "Share the plan",
       "target": "text"
     },
     {
       "key": "link",
       "label": "Address that is shared",
       "type": "text",
-      "default": "example.com/orders/1036",
+      "default": "example.com/plans/1036",
       "target": "js"
     },
     {

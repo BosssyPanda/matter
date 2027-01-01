@@ -50,7 +50,7 @@
       "key": "files",
       "label": "Files: name size (62 %), …",
       "type": "text",
-      "default": "Glaze test.pdf 240 KB, Kiln log.csv 18 KB (62 %), Old orders.zip 4 MB (wrong)",
+      "default": "Floor plan.pdf 240 KB, Water bill.csv 18 KB (62 %), Old photos.zip 4 MB (wrong)",
       "target": "js"
     },
     {
@@ -87,7 +87,7 @@
     "size": 17,
     "room": "24px",
     "values": {
-      "files": "Glaze test.pdf 240 KB, Kiln log.csv 18 KB (62 %)"
+      "files": "Floor plan.pdf 240 KB, Water bill.csv 18 KB (62 %)"
     }
   },
   "source": {

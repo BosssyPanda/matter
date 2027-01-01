@@ -8,7 +8,7 @@
   "why": "People who work in an app all day stop looking for things. They type three letters.",
   "meantToBe": [
     "Cmd K or Ctrl K opens it everywhere",
-    "Letters may be left out: \"kt\" finds \"Kiln two\"",
+    "Letters may be left out: \"st\" finds \"Start a timer\"",
     "The focus stays in the field, arrows choose, Enter does it, Escape goes back"
   ],
   "fit": "hug",
@@ -29,7 +29,7 @@
       "key": "items",
       "label": "What is in it: Group: Name =keys (sign), …; next group",
       "type": "text",
-      "default": "Do: New order =N (plus), Print labels =P (file), Start a firing (fire); Go to: Orders =G O (cart), Kiln one (fire), Kiln two (fire), Glazes (drop), Customers (users); Orders: 1036 Vase with two handles (vase), 1037 Bowls for Ada (bowl)",
+      "default": "Do: New note =N (plus), Print the page =P (file), Start a timer (fire); Go to: Basket =G O (cart), Warnings (fire), Streaks (fire), Water (drop), Friends (users); Notes: 1036 Things to ask the vet (file), 1037 Songs for the drive (sound)",
       "target": "js"
     },
     {

@@ -50,7 +50,7 @@
       "key": "after",
       "label": "After it",
       "type": "text",
-      "default": "a piece",
+      "default": "a night",
       "target": "js"
     },
     {

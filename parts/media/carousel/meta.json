@@ -29,7 +29,7 @@
       "key": "items",
       "label": "Cards: \"picture / name / line\", separated by semicolons",
       "type": "text",
-      "default": "/assets/pictures/bottles-800.webp / Three bottles / Blown in March; /assets/pictures/enamel-pots-800.webp / Enamel pots / Fired twice; /assets/pictures/pocket-radio-800.webp / Pocket radio / For the workshop; /assets/pictures/desk-lamp-800.webp / Desk lamp / Foot by Edda; /assets/pictures/citrus-800.webp / Two lemons / For the glaze test; /assets/pictures/dahlia-800.webp / Dahlia / From the yard",
+      "default": "/assets/pictures/bottles-800.webp / Three bottles / Blown glass, 0.7 l; /assets/pictures/enamel-pots-800.webp / Enamel pots / Set of three; /assets/pictures/pocket-radio-800.webp / Pocket radio / With strap; /assets/pictures/desk-lamp-800.webp / Desk lamp / 60 cm; /assets/pictures/citrus-800.webp / Two lemons / From Amalfi; /assets/pictures/dahlia-800.webp / Dahlia / From the yard",
       "target": "js"
     },
     {

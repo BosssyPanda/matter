@@ -30,7 +30,7 @@
       "key": "talk",
       "label": "Talk: You: … \\n Name: … (\\n\\n is a new paragraph)",
       "type": "text",
-      "default": "You: Why does my celadon run at the foot?\\nHelper: Most likely it got **too hot at the end**. Celadon starts to run above 1,240 °C.\\n\\nThree things help:\\n- stop the last firing at 1,220 °C\\n- keep the foot free for 4 mm\\n- put it on a layer of sand\\nYou: And if I want it glossy all the same?",
+      "default": "You: Why does my bread fall in the oven?\\nHelper: Most likely the oven was **not hot enough at the start**. Bread needs 230 °C in the first ten minutes.\\n\\nThree things help:\\n- heat the oven for forty minutes\\n- cut the top once\\n- put a pan of water below it\\nYou: And if I want the crust soft all the same?",
       "target": "js"
     },
     {

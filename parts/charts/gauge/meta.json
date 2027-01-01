@@ -29,7 +29,7 @@
       "key": "title",
       "label": "What it shows",
       "type": "text",
-      "default": "Kiln one",
+      "default": "Boiler",
       "target": "text"
     },
     {
@@ -93,7 +93,7 @@
   },
   "source": {
     "kind": "original",
-    "observation": "The temperature gauge on the door of a kiln. Made for MATTER in the Keys look."
+    "observation": "The temperature gauge on the door of a boiler. Made for MATTER in the Keys look."
   },
   "views": {
     "standout": null,

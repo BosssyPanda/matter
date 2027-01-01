@@ -29,7 +29,7 @@
       "key": "items",
       "label": "Rows: \"Name / text / value / sign or picture address\", separated by semicolons",
       "type": "text",
-      "default": "Tall vase / 1036, for Edda / $96 / vase; Six bowls / 1030, for Ada / $288 / bowl; Two mugs / 1044, for Finn / $36 / cup; White clay / 42 kg on the shelf / $58 / box",
+      "default": "Two scarves / 1036, found on the 9:40 / $2 / tag; Six umbrellas / 1030, upper deck / $2 each / box; One glove, left / 1044, by the kiosk / free / gift; A violin / 1051, under seat 12 / $5 / bell",
       "target": "js"
     },
     {

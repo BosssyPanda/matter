@@ -29,7 +29,7 @@
       "key": "steps",
       "label": "Steps: Name: small line; next step",
       "type": "text",
-      "default": "Shape: on the wheel; Dry: two days; First firing: 950 °C; Glaze: two coats; Last firing: 1,240 °C",
+      "default": "Pick: two sizes; Address: where to; Pay: card or bill; Pack: one day; On its way: two days",
       "target": "js"
     },
     {

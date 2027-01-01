@@ -1,9 +1,9 @@
 import { parts, say } from 'keys';
 
 /** Put your own content into the element with the class "__real" and set `loading` to false when it is there. */
-const ROWS = [['Ada', 'Bowls, set of six', '$148'], ['Bo', 'Teapot, matt black', '$72'], ['Edda', 'Vase with two handles', '$96'], ['Gus', 'Plates, set of four', '$110'], ['Hana', 'Lamp foot, tall', '$84'], ['Cleo', 'Cups, set of eight', '$126'], ['Finn', 'Butter dish', '$38'], ['Dan', 'Planter, large', '$64']];
+const ROWS = [['Ada', 'Night train, two beds', '$148'], ['Bo', 'Window seat, one way', '$72'], ['Inés', 'Two bikes, one dog', '$96'], ['Gus', 'Group of four, return', '$110'], ['Hana', 'Ferry, car and cabin', '$84'], ['Cleo', 'School trip, morning', '$126'], ['Finn', 'Bus, ten rides', '$38'], ['Dan', 'Lost ticket, fee', '$64']];
 export function mount(root, options = {}) {
-  let o = { shape: 'Rows', loading: true, count: 4, image: '/assets/pictures/raw-stack-800.webp', title: 'Order 1036', text: 'Vase with two handles, celadon. Ready on 12 January.', ...options }, was = null; const real = root.querySelector('.mt-placeholder__real'), bones = root.querySelector('.mt-placeholder__bones'), c = 'mt-placeholder__';
+  let o = { shape: 'Rows', loading: true, count: 4, image: '/assets/pictures/raw-stack-800.webp', title: 'Order 1036', text: 'Night train to Oslo, two beds. Leaves on 12 January.', ...options }, was = null; const real = root.querySelector('.mt-placeholder__real'), bones = root.querySelector('.mt-placeholder__bones'), c = 'mt-placeholder__';
   const bone = (width, as) => parts('span', { class: `${c}bone`, 'data-as': as, style: width ? `width: ${width}%` : null }), line = (width, tall) => parts('span', { class: `${c}line`, 'data-tall': tall }, bone(width)), words = (...x) => parts('div', { class: `${c}words` }, ...x);
   function draw() {
     const n = Math.max(1, Math.min(8, Math.round(o.count))); root.dataset.shape = o.shape; root.setAttribute('aria-busy', String(!!o.loading));

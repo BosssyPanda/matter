@@ -29,7 +29,7 @@
       "key": "asks",
       "label": "Question: answer = what it means, …; …",
       "type": "text",
-      "default": "Which kiln should it be?: Kiln one = free from Monday\\, larger, Kiln two = free today\\, smaller, You choose = whichever is done first; How many pieces are there?: Up to six, Seven to twenty, More than that",
+      "default": "Which hall should it be?: Large hall = free from Monday\\, 200 seats, Small hall = free today\\, 40 seats, You choose = whichever is free first; How many people come?: Up to six, Seven to twenty, More than that",
       "target": "js"
     },
     {

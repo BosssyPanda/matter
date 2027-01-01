@@ -29,7 +29,7 @@
       "key": "rows",
       "label": "Lines, separated by commas",
       "type": "text",
-      "default": "1042 Tall vase, 1041 Six bowls, 1040 Teapot, 1039 Forty tiles",
+      "default": "1042 Walking in, 1041 The cake, 1040 Dog on the stairs, 1039 Everybody at once",
       "target": "js"
     },
     {

@@ -29,14 +29,14 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Clay",
+      "default": "Bread",
       "target": "text"
     },
     {
       "key": "items",
       "label": "Choices: \"Name / more\", separated by commas",
       "type": "text",
-      "default": "White stoneware / 42 kg, Speckled stoneware / 18 kg, Porcelain / 6 kg, Terracotta / 30 kg, Black clay / 12 kg, Sand clay / 25 kg, Recycled clay / 9 kg",
+      "default": "Rye, dark / 42 left, Sourdough / 18 left, Baguette / 6 left, Walnut bread / 30 left, Corn bread / 12 left, Flat bread / 25 left, Milk rolls / 9 left",
       "target": "js"
     },
     {
@@ -50,7 +50,7 @@
       "key": "hint",
       "label": "While it is empty",
       "type": "text",
-      "default": "Which clay?",
+      "default": "Which bread?",
       "target": "js"
     },
     {
@@ -86,7 +86,7 @@
     "at": "start center",
     "room": "54px 50px 24px",
     "values": {
-      "value": "stone",
+      "value": "br",
       "open": true
     }
   },

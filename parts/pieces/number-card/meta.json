@@ -29,7 +29,7 @@
       "key": "title",
       "label": "What it is",
       "type": "text",
-      "default": "Orders this week",
+      "default": "Books lent this week",
       "target": "text"
     },
     {

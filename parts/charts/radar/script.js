@@ -1,6 +1,6 @@
 import { chart, figure, readRows } from 'keys';
 
-/** From your own page: { values: { names: ['Strength', …], lines: [{ name: 'Stoneware', values: [9, …] }] } }. */
+/** From your own page: { values: { names: ['Speed', …], lines: [{ name: 'Train', values: [9, …] }] } }. */
 export function mount(root, options = {}) {
   let o = { values: '', most: 10, net: 'Straight', filled: true, ...options }, d = { names: [], lines: [] }, N = 0, mid = [0, 0], R = 1; const C = (i) => `var(--c${Math.min(i, 6) + 1})`, on = () => d.lines.map((_, i) => i).filter((i) => !c.gone(i)), turn = (k) => -Math.PI / 2 + (k / Math.max(1, N)) * Math.PI * 2, P = (k, part) => [mid[0] + Math.cos(turn(k)) * R * part, mid[1] + Math.sin(turn(k)) * R * part], poly = (part) => `M${Array.from({ length: N }, (_, k) => P(k, part(k)).map((n) => n.toFixed(1)).join(' ')).join('L')}Z`;
   const c = chart(root, 'mt-radar__', {

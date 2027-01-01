@@ -42,21 +42,21 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Kiln two is too hot",
+      "default": "Water in the cellar",
       "target": "text"
     },
     {
       "key": "text",
       "label": "Text",
       "type": "text",
-      "default": "1,262 °C, 22 more than planned. The firing goes on, but open the damper a little.",
+      "default": "4 cm and rising since 06:20. The pump is on, but close the main tap if you can.",
       "target": "text"
     },
     {
       "key": "action",
       "label": "Key",
       "type": "text",
-      "default": "Open kiln two",
+      "default": "Open the camera",
       "target": "text"
     },
     {

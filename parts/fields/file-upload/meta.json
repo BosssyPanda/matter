@@ -43,7 +43,7 @@
       "key": "files",
       "label": "Files there: \"name, size in MB, how far in %\" separated by \";\"",
       "type": "text",
-      "default": "vase-front.jpg, 2.4, 100; vase-foot.jpg, 3.1, 64; workshop-film.mov, 900, 0",
+      "default": "kitchen-plan.pdf, 2.4, 100; north-wall.jpg, 3.1, 64; walk-through.mov, 900, 0",
       "target": "js"
     },
     {

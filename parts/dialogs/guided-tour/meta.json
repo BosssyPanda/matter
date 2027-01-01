@@ -29,7 +29,7 @@
       "key": "steps",
       "label": "Steps: \"Name: what it is for\", separated by semicolons",
       "type": "text",
-      "default": "New order: One press starts a new order with a number of its own.; Search: Finds orders by number, piece or person.; Late: Shows what should have left already.; Settings: Kilns, glazes and prices live here.",
+      "default": "New order: One press starts a new order with a number of its own.; Search: Finds orders by number, street or person.; Late: Shows what should have left already.; Settings: Vans, drivers and prices live here.",
       "target": "js"
     },
     {

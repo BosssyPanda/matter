@@ -4,7 +4,7 @@
   "library": "pieces",
   "std": "QR code",
   "links": [],
-  "line": "An address as a code for the camera of a phone, on an enamel plate. It is made in the page, no service is asked, and one key saves it.",
+  "line": "An address as a code for the camera of a phone. It is made in the page, no service is asked, and one key saves it.",
   "why": "What is on the screen goes to the phone without typing.",
   "meantToBe": [
     "It is computed in the page: nobody else sees the address",
@@ -29,14 +29,14 @@
       "key": "text",
       "label": "Address or text",
       "type": "text",
-      "default": "https://example.com/orders/1036",
+      "default": "https://example.com/boats/1036",
       "target": "js"
     },
     {
       "key": "words",
       "label": "Below the code",
       "type": "text",
-      "default": "Order 1036",
+      "default": "Boat 1036",
       "target": "text"
     },
     {

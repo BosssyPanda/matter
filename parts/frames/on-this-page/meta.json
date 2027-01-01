@@ -36,7 +36,7 @@
       "key": "parts",
       "label": "Parts: Name: text; next part",
       "type": "text",
-      "default": "The clay: Stoneware with a little sand in it. It stands up to 1,280 °C and forgives a thick foot.; On the wheel: Two pieces, body and neck. They are joined when both are leather hard.; Drying: Two days under a cloth, one day in the open. The handles are the last to dry.; First firing: Slowly up to 950 °C. Leave the lid open a hand wide for the first hour.; Glaze: Celadon, two thin coats, sprayed. Wipe the foot clean.; Last firing: Up to 1,240 °C, then eleven hours to cool down. Do not open it early.",
+      "default": "What you need: Two planks, eight screws and an hour. Pine is light and forgives a crooked saw.; Sawing: Cut both planks in one go. They stay the same length that way.; Sanding: First rough, then fine, always along the grain. The ends are the last to do.; Screwing: Drill every hole first. Leave the screws a hand loose until all of them sit.; Oil: Two thin coats, rubbed in with a cloth. Wipe the edges dry.; Hanging: Into a beam, never into plaster. Put nothing on it before the next morning.",
       "target": "js"
     },
     {

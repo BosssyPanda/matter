@@ -1,6 +1,6 @@
 import { carry, parts, say, tell } from 'keys';
 
-/** "To make: Teapot / 1045 / Cleo, Lamp foot / 1050 / Edda / yellow; Drying: …" */
+/** "To paint: Kitchen / 1045 / Sam, Hall / 1050 / Inés / yellow; Drying: …" */
 const read = (t) => String(t ?? '').split(';').map((s) => /^\s*([^:]+):?\s*([\s\S]*)$/.exec(s)).filter(Boolean).slice(0, 12).map(([, name, cards]) => ({ name: name.trim(), cards: cards.split(',').map((c) => c.split(' / ').map((x) => x.trim())).filter(([n]) => n).slice(0, 200).map(([n, more = '', who = '', tint = '']) => ({ name: n, more, who, tint })) }));
 const write = (cols) => cols.map((c) => `${c.name}: ${c.cards.map((k) => [k.name, k.more, k.who, k.tint].map((x) => x.replace(/[,;/]/g, ' ')).join(' / ').replace(/(?: \/ ?)+$/, '')).join(', ')}`).join('; ');
 

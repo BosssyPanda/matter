@@ -29,28 +29,28 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Everything on the shelves",
+      "default": "Where the money goes",
       "target": "js"
     },
     {
       "key": "sizes",
       "label": "Group: thing size, …; …",
       "type": "text",
-      "default": "Vases: Floor vases 38, Bud vases 21, Jugs 14, Moon jars 9; Bowls: Soup bowls 26, Rice bowls 18, Serving bowls 11; Cups: Mugs 24, Espresso cups 13, Beakers 8; Plates: Dinner plates 17, Side plates 10; Bells 7; Tiles 5",
+      "default": "Home: Rent 38, Heating 21, Power 14, Repairs 9; Food: Market 26, Bakery 18, Eating out 11; Travel: Train 24, Petrol 13, Bike 8; Children: School 17, Shoes 10; Gifts 7; Post 5",
       "target": "js"
     },
     {
       "key": "unit",
       "label": "Unit",
       "type": "text",
-      "default": "pieces",
+      "default": "dollars",
       "target": "js"
     },
     {
       "key": "yellow",
       "label": "The yellow key",
       "type": "text",
-      "default": "Vases",
+      "default": "Home",
       "target": "js"
     },
     {

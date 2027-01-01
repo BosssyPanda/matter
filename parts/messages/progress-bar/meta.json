@@ -29,7 +29,7 @@
       "key": "label",
       "label": "What is going on",
       "type": "text",
-      "default": "Sending glaze-notes.pdf",
+      "default": "Sending passport-scan.pdf",
       "target": "text"
     },
     {

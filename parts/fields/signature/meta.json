@@ -55,7 +55,7 @@
     },
     {
       "key": "sample",
-      "label": "Show a sample",
+      "label": "Show a signature",
       "type": "toggle",
       "default": false,
       "target": "js"

@@ -29,7 +29,7 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Kiln starts at",
+      "default": "Wake me at",
       "target": "text"
     },
     {

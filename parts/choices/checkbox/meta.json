@@ -29,21 +29,21 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Into the kiln on Friday",
+      "default": "Bring on Friday",
       "target": "text"
     },
     {
       "key": "all",
       "label": "Words for all, empty for none",
       "type": "text",
-      "default": "All pieces",
+      "default": "Everything",
       "target": "js"
     },
     {
       "key": "items",
       "label": "Choices: \"Name / more (on)\", separated by commas",
       "type": "text",
-      "default": "Six bowls / 1030 (on), Tall vase / 1036 (on), Fruit plate / 1041, Two mugs / 1044",
+      "default": "Sleeping bag / 1.1 kg (on), Torch / 0.2 kg (on), Rain jacket / 0.4 kg, Cooking gas / 0.5 kg",
       "target": "js"
     },
     {

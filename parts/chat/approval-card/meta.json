@@ -36,7 +36,7 @@
       "key": "facts",
       "label": "Facts: name = value; …",
       "type": "text",
-      "default": "To = ada@example.com; Subject = Your bottles are ready; Text = Hello Ada, all twelve are out of the kiln. You can pick them up on Friday from ten.",
+      "default": "To = mia@example.com; Subject = Your tickets are ready; Text = Hello Mia, all twelve are at the desk. You can pick them up on Friday from ten.",
       "target": "js"
     },
     {

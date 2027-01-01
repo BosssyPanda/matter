@@ -29,7 +29,7 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "What should it be?",
+      "default": "What do you bring?",
       "target": "text"
     },
     {
@@ -43,14 +43,14 @@
       "key": "hint",
       "label": "In the field while it is empty",
       "type": "text",
-      "default": "A bowl, a vase, a plate",
+      "default": "Tent, caravan, van",
       "target": "js"
     },
     {
       "key": "help",
       "label": "Help under it",
       "type": "text",
-      "default": "As it should stand on the box.",
+      "default": "We keep a place for it by the lake.",
       "target": "text"
     },
     {
@@ -91,7 +91,7 @@
     "size": 42,
     "values": {
       "state": "good",
-      "value": "Fruit plate, large"
+      "value": "Two tents, one car"
     }
   },
   "source": {

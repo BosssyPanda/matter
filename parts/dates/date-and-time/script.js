@@ -47,7 +47,7 @@ export function mount(root, options = {}) {
   function build() { cal = month(root, $('cal'), { sunday: o.sunday, off: closed, today: now, look: (d, x) => { x.setAttribute('aria-selected', String(d === day)); if (closed(d)) x.title = 'Closed'; else x.removeAttribute('title'); }, press: (d) => pick(d) }); }
   function take() {
     if (!el.value.trim()) { show(); return; } const r = readBoth(el.value, now);
-    if (!r) { stand(root, el, 'wrong'); help.textContent = 'That does not read as a day and time. Try "tomorrow 9:30" or "12 Jan 2pm".'; return; } const d = r.day ?? day; if (closed(d)) { stand(root, el, 'wrong'); help.textContent = `The workshop is closed on ${days.say(d, { weekday: 'long', day: 'numeric', month: 'long' })}. Pick another day.`; return; }
+    if (!r) { stand(root, el, 'wrong'); help.textContent = 'That does not read as a day and time. Try "tomorrow 9:30" or "12 Jan 2pm".'; return; } const d = r.day ?? day; if (closed(d)) { stand(root, el, 'wrong'); help.textContent = `We are closed on ${days.say(d, { weekday: 'long', day: 'numeric', month: 'long' })}. Pick another day.`; return; }
     day = d; if (r.h !== null) { h = r.h; m = snap(r.m); } cal.show(day); put(); told(true); el.value = words(); el.select();
   }
   boxes.forEach((box, i) => box.addEventListener('keydown', (e) => {

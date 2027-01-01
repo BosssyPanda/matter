@@ -29,7 +29,7 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Test tiles",
+      "default": "Street trees",
       "target": "text"
     },
     {
@@ -46,14 +46,14 @@
       "key": "word",
       "label": "Word in front of the number",
       "type": "text",
-      "default": "Tile",
+      "default": "Tree",
       "target": "js"
     },
     {
-      "key": "glazes",
+      "key": "colours",
       "label": "Kinds and their colours, separated by commas",
       "type": "text",
-      "default": "Celadon #93b39d, Cobalt #2f4d99, Iron red #97402a, Oat #cdb78e, Tenmoku #49301f, Ash #8d9188, Copper #3f8a78, Shino #c98a5b",
+      "default": "Elm #93b39d, Spruce #2f4d99, Beech #97402a, Oak #cdb78e, Chestnut #49301f, Ash #8d9188, Cedar #3f8a78, Larch #c98a5b",
       "target": "js"
     },
     {
@@ -87,7 +87,7 @@
   },
   "source": {
     "kind": "original",
-    "observation": "Test tiles of glaze libraries. Made for MATTER in the Keys look."
+    "observation": "A register of street trees. Made for MATTER in the Keys look."
   },
   "views": {
     "standout": null,

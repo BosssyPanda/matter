@@ -4,8 +4,8 @@
   "library": "choices",
   "std": "Colour swatches",
   "links": [],
-  "line": "A handful of colours to pick from, each one a glazed key. The picked one lies lower, has a tick, and its name stands above.",
-  "why": "For glazes, labels and product colours, where the choice is made for you already and only one or two words are needed.",
+  "line": "A handful of colours to pick from, each one a key. The picked one lies lower, has a tick, and its name stands above.",
+  "why": "For paints, labels and product colours, where the choice is made for you already and only one or two words are needed.",
   "meantToBe": [
     "Every chip is a key in its own colour",
     "The tick turns dark or light by itself, so it is seen on every colour",
@@ -29,14 +29,14 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Glaze",
+      "default": "Colour of the frame",
       "target": "text"
     },
     {
       "key": "items",
       "label": "Colours: \"Name #colour\", separated by commas, \"(out)\" is sold out",
       "type": "text",
-      "default": "Celadon #9fc4b0, Cobalt #27489a, Tomato #c8402a, Butter #e9c75a, Chalk #ece6d8, Plum #64324f, Leaf #4f7d4b, Slate #40474f (out)",
+      "default": "Mint #9fc4b0, Cobalt #27489a, Tomato #c8402a, Butter #e9c75a, Chalk #ece6d8, Plum #64324f, Leaf #4f7d4b, Slate #40474f (out)",
       "target": "js"
     },
     {

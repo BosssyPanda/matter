@@ -15,7 +15,7 @@
     <button class="mt-profile-card__write" type="button" aria-expanded="false" aria-controls="{{uid}}-field">{{icon:chat}}<span>Write</span></button>
     <button class="mt-profile-card__follow" type="button" aria-pressed="false"><i class="mt-profile-card__light" aria-hidden="true"></i><span class="mt-profile-card__verb">Follow</span><span class="mt-profile-card__count" aria-hidden="true"></span></button>
   </div>
-  <form class="mt-profile-card__field" id="{{uid}}-field" hidden>
+  <form method="post" class="mt-profile-card__field" id="{{uid}}-field" hidden>
     <label class="mt-profile-card__well"><span class="mt-profile-card__hidden">Your message</span><input class="mt-profile-card__in" type="text" autocomplete="off" maxlength="280" placeholder="Write a message"></label>
     <button class="mt-profile-card__send" type="submit" aria-label="Send">{{icon:send}}</button>
     <p class="mt-profile-card__sent" role="status"></p>

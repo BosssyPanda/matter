@@ -36,7 +36,7 @@
       "key": "things",
       "label": "What can be found: \"Name / more\", separated by commas",
       "type": "text",
-      "default": "Tall vase, blue / 1042, Vase with two handles / 1036, Small vase, white / 1031, Six bowls / 1041, Teapot / 1040, Forty wall tiles / 1039, Two mugs / 1038",
+      "default": "Platform 9, lift / 1042, Platform 9, stairs / 1036, Platform 4, clock / 1031, Left luggage / 1041, Ticket hall / 1040, Bus stop C / 1039, Taxis / 1038",
       "target": "js"
     },
     {
@@ -72,7 +72,7 @@
     "at": "start center",
     "room": "72px 56px 40px",
     "values": {
-      "value": "vase"
+      "value": "platform"
     }
   },
   "source": {

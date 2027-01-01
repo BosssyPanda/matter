@@ -29,7 +29,7 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Pieces taken out of the kiln",
+      "default": "Days with a swim",
       "target": "text"
     },
     {
@@ -50,7 +50,7 @@
       "key": "unit",
       "label": "What is counted",
       "type": "text",
-      "default": "pieces",
+      "default": "lengths",
       "target": "js"
     },
     {

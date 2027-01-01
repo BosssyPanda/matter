@@ -29,14 +29,14 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "What shall we make?",
+      "default": "What would you like?",
       "target": "text"
     },
     {
       "key": "items",
       "label": "Cards: \"Name / text / price / sign\", separated by commas",
       "type": "text",
-      "default": "Tall vase / holds three long stems / $64 / vase, Fruit bowl / for six apples / $48 / bowl, Two mugs / with a rest for the thumb / $36 / cup",
+      "default": "Cabin / two beds and a window / $64 / key, Deck chair / outside and under the roof / $18 / sun, Coffee ticket / as many as you like / $9 / cup",
       "target": "js"
     },
     {

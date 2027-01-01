@@ -29,14 +29,14 @@
       "key": "filters",
       "label": "Filters: \"Kind: value / value\", separated by commas",
       "type": "text",
-      "default": "State: Drying / Firing / Packed, Glaze: Celadon / Cobalt / Oxblood, Price: Under $50 / $50 to $100 / Over $100, For when: Today / This week",
+      "default": "State: To let / Viewed / Taken, Floor: Ground / Second / Top, Price: Under $900 / $900 to $1,400 / Over $1,400, From when: Today / This month",
       "target": "js"
     },
     {
       "key": "on",
       "label": "On at the start: \"Kind: value\"",
       "type": "text",
-      "default": "State: Firing, Glaze: Cobalt",
+      "default": "State: To let, Floor: Top",
       "target": "js"
     },
     {

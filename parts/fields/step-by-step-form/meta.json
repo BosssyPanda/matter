@@ -29,7 +29,7 @@
       "key": "steps",
       "label": "Questions: \"Question?: answer / answer\", \"#\" for a number, \"...\" for free text",
       "type": "text",
-      "default": "What should it be?: Vase / Bowl / Plate, How many pieces?: #, Which glaze?: Celadon / Cobalt / Oxblood / No glaze, Anything else?: ...",
+      "default": "What do you want to hire?: Canoe / Kayak / Rowing boat, How many people?: #, How long?: One hour / Half a day / All day / Two days, Anything else?: ...",
       "target": "js"
     },
     {

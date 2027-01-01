@@ -48,7 +48,7 @@
       "key": "text",
       "label": "Text",
       "type": "text",
-      "default": "Edda gets a letter with the receipt.",
+      "default": "Inés gets a letter with the receipt.",
       "target": "text"
     },
     {

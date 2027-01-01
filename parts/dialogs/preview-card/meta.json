@@ -29,7 +29,7 @@
       "key": "before",
       "label": "Words before the link",
       "type": "text",
-      "default": "The lids stay open for an hour, as with the",
+      "default": "Everybody cooked in the yard, in the",
       "target": "text"
     },
     {
@@ -43,7 +43,7 @@
       "key": "after",
       "label": "Words after the link",
       "type": "text",
-      "default": "of last spring.",
+      "default": "from the market.",
       "target": "text"
     },
     {
@@ -64,7 +64,7 @@
       "key": "text",
       "label": "Text on the card",
       "type": "text",
-      "default": "Order 988, sent in April. Tomato, leaf green and butter.",
+      "default": "Steel, enamelled inside and out. Tomato, leaf green and butter.",
       "target": "text"
     },
     {

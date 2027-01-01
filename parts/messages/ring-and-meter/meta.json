@@ -29,7 +29,7 @@
       "key": "label",
       "label": "What it measures",
       "type": "text",
-      "default": "Clay in store",
+      "default": "Oil in the tank",
       "target": "text"
     },
     {

@@ -43,7 +43,7 @@
       "key": "role",
       "label": "What they do",
       "type": "text",
-      "default": "Potter, sample quote",
+      "default": "Swimmer",
       "target": "text"
     },
     {
@@ -88,7 +88,7 @@
   },
   "source": {
     "kind": "original",
-    "observation": "The plate with a motto over a workshop door. Made for MATTER in the Keys look."
+    "observation": "Made for MATTER in the Keys look."
   },
   "views": {
     "standout": null,

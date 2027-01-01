@@ -29,7 +29,7 @@
       "key": "tabs",
       "label": "Tabs: Name =number: text; next tab",
       "type": "text",
-      "default": "Order: Vase with two handles, celadon, 34 cm high. Edda picks it up on 12 January.; Glaze: Two thin coats, sprayed. The second one only when the first is dry to the touch.; Firing: Kiln two, up to 1,240 °C, then eleven hours to cool down.; Notes =3: Wrap the handles twice. Edda pays by card. Send a picture before it leaves.",
+      "default": "Route: Over the pass, 34 km, 1,120 m up. The last water is at the chapel.; Weather: Dry until four, then wind from the west. The pass is cold at any hour.; Food: Bread and soup at the hut, open from nine to five.; Notes =3: Carry a spare tube. The hut takes cards. Send a message from the top.",
       "target": "js"
     },
     {

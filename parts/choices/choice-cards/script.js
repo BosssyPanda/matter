@@ -1,7 +1,7 @@
 import { names, parts, tell } from 'keys';
 
-const SIGNS = { vase: '{{icon:vase}}', bowl: '{{icon:bowl}}', cup: '{{icon:cup}}', box: '{{icon:box}}', truck: '{{icon:truck}}', gift: '{{icon:gift}}', home: '{{icon:home}}', user: '{{icon:user}}', users: '{{icon:users}}', card: '{{icon:card}}', star: '{{icon:star}}', bolt: '{{icon:bolt}}', pin: '{{icon:pin}}' };
-/** "Tall vase / holds three stems / $64 / vase" ; the last word may name a sign */
+const SIGNS = { vase: '{{icon:vase}}', bowl: '{{icon:bowl}}', key: '{{icon:key}}', sun: '{{icon:sun}}', cup: '{{icon:cup}}', box: '{{icon:box}}', truck: '{{icon:truck}}', gift: '{{icon:gift}}', home: '{{icon:home}}', user: '{{icon:user}}', users: '{{icon:users}}', card: '{{icon:card}}', star: '{{icon:star}}', bolt: '{{icon:bolt}}', pin: '{{icon:pin}}' };
+/** "Cabin / two beds / $64 / key" ; the last word may name a sign */
 const read = (t) => String(t ?? '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 8).map((s) => { const bits = s.split('/').map((x) => x.trim()), sign = SIGNS[bits.at(-1)] ? bits.pop() : ''; const [name, text = '', price = ''] = bits; return { name, text, price, sign }; });
 
 export function mount(root, options = {}) {

@@ -30,7 +30,7 @@
       "key": "name",
       "label": "What it did (sign)",
       "type": "text",
-      "default": "Looked into the glaze book (search)",
+      "default": "Looked into the timetable (search)",
       "target": "js"
     },
     {
@@ -49,14 +49,14 @@
       "key": "asked",
       "label": "What was asked",
       "type": "text",
-      "default": "glazes.find({ name: \"celadon\", cone: 9 })",
+      "default": "trains.find({ from: \"Oslo\", after: 9 })",
       "target": "js"
     },
     {
       "key": "answer",
       "label": "What came back",
       "type": "text",
-      "default": "{\\n  \"name\": \"Celadon, pale\",\\n  \"from\": 1200,\\n  \"to\": 1240,\\n  \"runs\": true\\n}",
+      "default": "{\\n  \"name\": \"Night train, Oslo\",\\n  \"from\": 1200,\\n  \"to\": 1240,\\n  \"runs\": true\\n}",
       "target": "js"
     },
     {

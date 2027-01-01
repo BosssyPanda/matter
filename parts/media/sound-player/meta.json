@@ -43,14 +43,14 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Kiln watch",
+      "default": "Night bus",
       "target": "text"
     },
     {
       "key": "by",
       "label": "Line below",
       "type": "text",
-      "default": "Plucked strings, a sample",
+      "default": "Plucked strings, one take",
       "target": "text"
     },
     {

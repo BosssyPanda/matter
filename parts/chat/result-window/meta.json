@@ -30,14 +30,14 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Glaze plan for January",
+      "default": "Training plan for January",
       "target": "js"
     },
     {
       "key": "text",
       "label": "Result (\\n--- parts versions)",
       "type": "text",
-      "default": "# Glaze plan for January\\nFour pieces, two firings.\\n\\n1. **Monday** first firing, 950 °C\\n2. **Wednesday** celadon, on the inside only\\n3. **Thursday** second firing\\n---\\n# Glaze plan for January\\nFour pieces, two firings.\\n\\n1. **Monday** first firing, 950 °C\\n2. **Wednesday** celadon, on the inside only\\n3. **Thursday** second firing, 1,220 °C\\n4. **Friday** open the kiln below 120 °C\\n\\nKeep 4 mm of every foot free of glaze.",
+      "default": "# Training plan for January\\nFour days, two rests.\\n\\n1. **Monday** easy run, 6 km\\n2. **Wednesday** hills, ten times up\\n3. **Thursday** long run\\n---\\n# Training plan for January\\nFour days, two rests.\\n\\n1. **Monday** easy run, 6 km\\n2. **Wednesday** hills, ten times up\\n3. **Thursday** long run, 14 km\\n4. **Friday** swim, then sleep\\n\\nKeep the last 2 km of every run slow.",
       "target": "js"
     },
     {

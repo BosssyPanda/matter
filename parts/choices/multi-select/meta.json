@@ -36,7 +36,7 @@
       "key": "items",
       "label": "Choices: \"Name / more (on)\", separated by commas",
       "type": "text",
-      "default": "Ada / wheel (on), Bo / glazes (on), Cleo / kiln, Dan / packing, Edda / wheel (on), Finn / clay, Gus / deliveries, Hana / shop",
+      "default": "Mia / lights (on), Omar / sound (on), Jule / stage, Ravi / tickets, Lena / costumes (on), Tom / bar, Nils / van, Hana / posters",
       "target": "js"
     },
     {

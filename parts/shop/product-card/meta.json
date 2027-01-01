@@ -54,7 +54,7 @@
       "target": "js"
     },
     {
-      "key": "glazes",
+      "key": "colours",
       "label": "Colours: name #colour place in the picture, …",
       "type": "text",
       "default": "Tomato #c8452f 26, Leaf #3f6b4d 50, Cobalt #2b48b8 78",

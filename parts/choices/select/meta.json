@@ -30,14 +30,14 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Glaze",
+      "default": "Flavour",
       "target": "text"
     },
     {
       "key": "choices",
       "label": "Choices, separated by commas. A colour after a name gives it a lamp",
       "type": "text",
-      "default": "Celadon #9cc5b0, Cobalt #2f55d4, Oxblood #a3201f, Tenmoku #4a2a1a, Shino white #efe6d6, Ash green #7d8f5a",
+      "default": "Pistachio #9cc5b0, Blueberry #2f55d4, Cherry #a3201f, Chocolate #4a2a1a, Vanilla #efe6d6, Olive oil #7d8f5a",
       "target": "js"
     },
     {
@@ -54,7 +54,7 @@
       "key": "help",
       "label": "Help under it",
       "type": "text",
-      "default": "Fired once at 1260 degrees.",
+      "default": "Two scoops in a cup or a cone.",
       "target": "text"
     },
     {

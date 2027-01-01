@@ -29,7 +29,7 @@
       "key": "actions",
       "label": "Small keys: \"Name: sign\", separated by commas",
       "type": "text",
-      "default": "New order: cart, New glaze: drop, Take a photo: image",
+      "default": "New trip: cart, New fill-up: drop, Take a photo: image",
       "target": "js"
     },
     {

@@ -29,7 +29,7 @@
       "key": "places",
       "label": "Places: Name =number (sign); plus makes the yellow key",
       "type": "text",
-      "default": "Orders =12 (cart), Kilns (fire), New (plus), Glazes (drop), You (user)",
+      "default": "Trips =12 (cart), Streaks (fire), New (plus), Water (drop), You (user)",
       "target": "js"
     },
     {

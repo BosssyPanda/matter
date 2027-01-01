@@ -29,7 +29,7 @@
       "key": "people",
       "label": "People: Name =here, busy or away (picture), …",
       "type": "text",
-      "default": "Ada =here (/assets/pictures/dahlia-800.webp), Bo =busy, Cleo =here (/assets/pictures/citrus-800.webp), Dan, Edda =away, Finn, Gus, Hana =here",
+      "default": "Ada =here (/assets/pictures/dahlia-800.webp), Bo =busy, Cleo =here (/assets/pictures/citrus-800.webp), Dan, Inés =away, Finn, Gus, Hana =here",
       "target": "js"
     },
     {
@@ -98,7 +98,7 @@
   },
   "source": {
     "kind": "original",
-    "observation": "The enamel badges on a workshop coat. Made for MATTER in the Keys look."
+    "observation": "Made for MATTER in the Keys look."
   },
   "views": {
     "standout": null,

@@ -21,12 +21,12 @@
 .mt-product-header__set[hidden] { display: none; }
 .mt-product-header__legend { padding: 0; margin-bottom: calc(11 * var(--u)); color: var(--soft); font-size: calc(16 * var(--u)); font-weight: 600; }
 .mt-product-header__legend b { color: var(--ink); font-weight: 700; }
-.mt-product-header__glazes { display: flex; flex-wrap: wrap; gap: calc(14 * var(--u)); padding: calc(5 * var(--u)); }
-.mt-product-header__glaze { @keys disc; --lamp: var(--c); position: relative; width: calc(38 * var(--u)); height: calc(38 * var(--u)); cursor: pointer; }
-.mt-product-header__glaze::after { content: ""; position: absolute; inset: calc(-5.4 * var(--u)); border-radius: 50%; }
-.mt-product-header__glaze:has(:checked)::after { box-shadow: 0 0 0 calc(3 * var(--u)) var(--key); }
-.mt-product-header__glaze:has(:focus-visible)::after { box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus), 0 0 0 calc(5.4 * var(--u)) #111; }
-.mt-product-header :is(.mt-product-header__glaze, .mt-product-header__size) input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.mt-product-header__colours { display: flex; flex-wrap: wrap; gap: calc(14 * var(--u)); padding: calc(5 * var(--u)); }
+.mt-product-header__colour { @keys disc; --lamp: var(--c); position: relative; width: calc(38 * var(--u)); height: calc(38 * var(--u)); cursor: pointer; }
+.mt-product-header__colour::after { content: ""; position: absolute; inset: calc(-5.4 * var(--u)); border-radius: 50%; }
+.mt-product-header__colour:has(:checked)::after { box-shadow: 0 0 0 calc(3 * var(--u)) var(--key); }
+.mt-product-header__colour:has(:focus-visible)::after { box-shadow: 0 0 0 calc(3 * var(--u)) var(--focus), 0 0 0 calc(5.4 * var(--u)) #111; }
+.mt-product-header :is(.mt-product-header__colour, .mt-product-header__size) input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 .mt-product-header__sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(96 * var(--u)), 1fr)); gap: calc(11 * var(--u)); }
 .mt-product-header__size { @keys key, quiet; min-height: calc(54 * var(--u)); padding: calc(6 * var(--u)) calc(10 * var(--u)); overflow-wrap: anywhere; }
 .mt-product-header__size:has(:checked) { --face: var(--key); --on: var(--key-ink); translate: 0 calc(1.5 * var(--u)); box-shadow: var(--down); }

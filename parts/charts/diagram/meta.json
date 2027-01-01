@@ -29,7 +29,7 @@
       "key": "text",
       "label": "Way: a > b > c; b > d (words on the cable)",
       "type": "text",
-      "default": "Throw > Dry > First firing > Glaze > Second firing > Pack; First firing > Sand (rough foot) > Glaze; Second firing > Glaze again (too thin) > Second firing",
+      "default": "Write > Read > First edit > Cover > Second edit > Print; First edit > Cut (too long) > Cover; Second edit > Cover again (too dark) > Second edit",
       "target": "js"
     },
     {
@@ -58,7 +58,7 @@
       "key": "yellow",
       "label": "The yellow box",
       "type": "text",
-      "default": "Glaze",
+      "default": "Cover",
       "target": "js"
     },
     {

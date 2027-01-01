@@ -29,7 +29,7 @@
       "key": "value",
       "label": "Text",
       "type": "text",
-      "default": "Six bowls, white",
+      "default": "Back wheel, 28 inch",
       "target": "js"
     },
     {

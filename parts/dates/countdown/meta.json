@@ -59,14 +59,14 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "The kiln opens in",
+      "default": "The night train leaves in",
       "target": "text"
     },
     {
       "key": "done",
       "label": "When it is over",
       "type": "text",
-      "default": "The kiln is open.",
+      "default": "The train has left.",
       "target": "js",
       "with": {
         "state": "Over"

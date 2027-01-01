@@ -29,7 +29,7 @@
       "key": "panels",
       "label": "Panels: Name: line / line; next panel (two or three)",
       "type": "text",
-      "default": "Orders: 1036 Vase with two handles / 1037 Bowls, set of six / 1038 Teapot, matt black / 1039 Plates, set of four; 1036 Vase with two handles: Celadon, 34 cm high. Edda picks it up on 12 January. The handles are pulled, not cast.; Notes: Wrap the handles twice. Send a picture before it leaves.",
+      "default": "Letters: 1036 To the landlord / 1037 To grandma / 1038 To the school / 1039 To the editor; 1036 To the landlord: The heating has been off since Sunday evening. Could somebody come before the weekend? We are at home from four.; Notes: Keep it short. Send a picture of the boiler with it.",
       "target": "js"
     },
     {

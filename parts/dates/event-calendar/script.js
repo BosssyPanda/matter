@@ -1,7 +1,7 @@
 import { calm, days, drag, parts, say, tell } from 'keys';
 
 const two = (n) => String(n).padStart(2, '0'), clock = (h) => `${two(Math.floor(h + 1e-6))}:${two(Math.round(h % 1 * 60) % 60)}`, hour = (t) => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
-/** "2027-01-12 09:00-12:00 Glaze day / Bo / yellow" */
+/** "2027-01-12 09:00-12:00 Lights / Bo / yellow" */
 const read = (t) => String(t ?? '').split(',').map((s) => /^\s*(\d{4}-\d{2}-\d{2})\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})\s+([^/]+?)\s*(?:\/\s*([^/]*?)\s*)?(?:\/\s*(yellow|grey|white)\s*)?$/.exec(s)).filter(Boolean).slice(0, 400).map(([, day, a, b, name, who, tint]) => ({ day, a: hour(a), b: Math.max(hour(b), hour(a) + .25), name, who: who ?? '', tint: tint ?? 'white' }));
 
 /** `day` is the day to show ('2027-01-12'), `now` a moment to take for now ('2027-01-12 11:20'); without them it is today. */

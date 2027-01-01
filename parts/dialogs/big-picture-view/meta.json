@@ -29,7 +29,7 @@
       "key": "pictures",
       "label": "Pictures: \"address / caption\", separated by semicolons",
       "type": "text",
-      "default": "/assets/pictures/bottles.webp / Three bottles, blown in March; /assets/pictures/enamel-pots.webp / Enamel pots, order 988; /assets/pictures/pocket-radio.webp / Radio, for the workshop; /assets/pictures/desk-lamp.webp / Lamp, foot by Edda; /assets/pictures/brass-gears.webp / Gears of the old wheel; /assets/pictures/pebbles.webp / Pebbles, for a glaze",
+      "default": "/assets/pictures/bottles.webp / Three bottles, blown glass; /assets/pictures/enamel-pots.webp / Pots on the blue table; /assets/pictures/pocket-radio.webp / Radio from the market; /assets/pictures/desk-lamp.webp / Lamp, still working; /assets/pictures/brass-gears.webp / Gears of a station clock; /assets/pictures/pebbles.webp / Pebbles from the north beach",
       "target": "js"
     },
     {

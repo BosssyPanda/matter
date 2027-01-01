@@ -29,7 +29,7 @@
       "key": "items",
       "label": "Rows: \"Name / text\", separated by commas",
       "type": "text",
-      "default": "First firing / Shelf one to three, Glaze the bowls / Celadon, Photos of the vase / Order 1036, Pack 1041 / Two fruit plates, Order white clay / 42 kg are left",
+      "default": "Opening song / Everybody on stage, The letter / Mia alone, Fight on the stairs / Omar and Tom, The storm / Lights first and then sound, Last song / Everybody twice",
       "target": "js"
     },
     {

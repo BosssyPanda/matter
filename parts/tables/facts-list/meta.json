@@ -29,21 +29,21 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Order 1036",
+      "default": "Found cat",
       "target": "text"
     },
     {
       "key": "facts",
       "label": "Facts: \"Name: value\", separated by semicolons",
       "type": "text",
-      "default": "Piece: Vase with two handles; For: Edda; State: Firing; Clay: White stoneware, 2.4 kg; Glaze: Celadon; Ready: 12 January 2027; Price: $96",
+      "default": "Cat: Tabby, two years old; Found: Mill Street 14; State: At the vet; Weight: 4.1 kg, no collar; Chip: None; Ready: 12 January 2027; Fee: $96",
       "target": "js"
     },
     {
       "key": "lamps",
       "label": "Lamps: word and colour, separated by commas",
       "type": "text",
-      "default": "Firing yellow, Packed green, Late red",
+      "default": "At the vet yellow, Home green, Missing red",
       "target": "js"
     },
     {

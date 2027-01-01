@@ -36,7 +36,7 @@
       "key": "words",
       "label": "What it shows",
       "type": "text",
-      "default": "Three enamel pots in the evening sun",
+      "default": "Three pots in the evening sun",
       "target": "js"
     },
     {

@@ -46,7 +46,7 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Show the kiln plan by",
+      "default": "Show the tides by",
       "target": "text"
     },
     {

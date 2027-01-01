@@ -37,14 +37,14 @@
       "key": "before",
       "label": "Before (new line: \\n)",
       "type": "text",
-      "default": "import { kiln } from './kiln.js';\\n\\nexport function ready(order) {\\n  const heat = kiln.now(order.kiln);\\n  if (heat > 120) return false;\\n  return order.glazed;\\n}\\n\\nexport const least = 2;",
+      "default": "import { tide } from './tide.js';\\n\\nexport function maySail(boat) {\\n  const water = tide.now(boat.harbour);\\n  if (water < 120) return false;\\n  return boat.checked;\\n}\\n\\nexport const least = 2;",
       "target": "js"
     },
     {
       "key": "after",
       "label": "After (new line: \\n)",
       "type": "text",
-      "default": "import { kiln } from './kiln.js';\\n\\nexport function ready(order) {\\n  const heat = kiln.now(order.kiln);\\n  if (heat > 80) return false;\\n  return order.glazed && order.paid;\\n}\\n\\n// Two shelves are always kept free.\\nexport const least = 2;",
+      "default": "import { tide } from './tide.js';\\n\\nexport function maySail(boat) {\\n  const water = tide.now(boat.harbour);\\n  if (water < 80) return false;\\n  return boat.checked && boat.fuelled;\\n}\\n\\n// Two people are always on board.\\nexport const least = 2;",
       "target": "js"
     },
     {

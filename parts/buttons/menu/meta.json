@@ -36,7 +36,7 @@
       "key": "items",
       "label": "Lines: \"=\" a shortcut, \":\" a second level with \"/\", \"-\" a line, \"(on)\" a tick, \"!\" red",
       "type": "text",
-      "default": "Open =Enter, Duplicate =D, Move to: Kiln one / Kiln two / Shelf three, Gift wrap (on), -, Delete! =Del",
+      "default": "Open =Enter, Duplicate =D, Move to: This week / Next week / Some day, Remind me (on), -, Delete! =Del",
       "target": "js"
     },
     {

@@ -29,7 +29,7 @@
       "key": "label",
       "label": "Words",
       "type": "text",
-      "default": "Fire the kiln",
+      "default": "Lower the bridge",
       "target": "text"
     },
     {

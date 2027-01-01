@@ -29,7 +29,7 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Kiln temperature",
+      "default": "Height of the walk",
       "target": "text"
     },
     {
@@ -63,7 +63,7 @@
       "key": "unit",
       "label": "Unit",
       "type": "text",
-      "default": "°C",
+      "default": "m",
       "target": "js"
     },
     {

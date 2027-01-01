@@ -1,7 +1,7 @@
 import { parts } from 'keys';
 
-const SIGNS = { vase: '{{icon:vase}}', bowl: '{{icon:bowl}}', cup: '{{icon:cup}}', box: '{{icon:box}}', truck: '{{icon:truck}}', user: '{{icon:user}}', file: '{{icon:file}}', folder: '{{icon:folder}}', mail: '{{icon:mail}}', image: '{{icon:image}}', gift: '{{icon:gift}}', pin: '{{icon:pin}}' };
-/** "Tall vase / 1036, for Edda / $96 / vase; Six bowls / …" */
+const SIGNS = { vase: '{{icon:vase}}', bowl: '{{icon:bowl}}', tag: '{{icon:tag}}', gift: '{{icon:gift}}', bell: '{{icon:bell}}', cup: '{{icon:cup}}', box: '{{icon:box}}', truck: '{{icon:truck}}', user: '{{icon:user}}', file: '{{icon:file}}', folder: '{{icon:folder}}', mail: '{{icon:mail}}', image: '{{icon:image}}', gift: '{{icon:gift}}', pin: '{{icon:pin}}' };
+/** "Two scarves / 1036, found on the 9:40 / $2 / tag; Six umbrellas / …" */
 const read = (t) => String(t ?? '').split(';').map((s) => s.split(' / ').map((x) => x.trim())).map(([name, more = '', value = '', sign = '']) => ({ name, more, value, sign })).filter((r) => r.name).slice(0, 60);
 
 export function mount(root, options = {}) {

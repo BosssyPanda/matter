@@ -36,7 +36,7 @@
       "key": "marks",
       "label": "Entries: \"day words / colour\", separated by commas",
       "type": "text",
-      "default": "2027-01-05 Clay arrives / green, 2027-01-08 First firing / yellow, 2027-01-12 Glaze day / yellow, 2027-01-12 Ada and Bo at the wheel / green, 2027-01-15 Second firing / yellow, 2027-01-19 Orders leave / red, 2027-01-22 First firing / yellow, 2027-01-26 Open evening / green",
+      "default": "2027-01-05 Bins out / green, 2027-01-08 Choir, small hall / yellow, 2027-01-12 Parents' evening / yellow, 2027-01-12 Dentist, 15:40 / green, 2027-01-15 Choir, small hall / yellow, 2027-01-19 Rent is due / red, 2027-01-22 Choir, small hall / yellow, 2027-01-26 Lena turns nine / green",
       "target": "js"
     },
     {

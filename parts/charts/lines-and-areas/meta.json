@@ -29,21 +29,21 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Firing on 12 January",
+      "default": "People in the pool on 12 January",
       "target": "text"
     },
     {
       "key": "values",
       "label": "Names; line: values; …",
       "type": "text",
-      "default": "6:00, 8:00, 10:00, 12:00, 14:00, 16:00, 18:00, 20:00, 22:00; Kiln one: 20, 160, 390, 640, 860, 1060, 1190, 1240, 1080; Kiln two: 20, 110, 250, 430, 600, 740, 880, 960, 990",
+      "default": "6:00, 8:00, 10:00, 12:00, 14:00, 16:00, 18:00, 20:00, 22:00; Large pool: 20, 160, 390, 640, 860, 1060, 1190, 1240, 1080; Small pool: 20, 110, 250, 430, 600, 740, 880, 960, 990",
       "target": "js"
     },
     {
       "key": "unit",
       "label": "Unit",
       "type": "text",
-      "default": "°C",
+      "default": "",
       "target": "js"
     },
     {
@@ -69,7 +69,7 @@
       "key": "goal",
       "label": "Goal: number and name",
       "type": "text",
-      "default": "1220 Glaze melts",
+      "default": "1220 Full",
       "target": "js"
     }
   ],
@@ -86,7 +86,7 @@
   },
   "source": {
     "kind": "original",
-    "observation": "The curve of a kiln on its control box. Made for MATTER in the Keys look."
+    "observation": "The counter at the door of a pool. Made for MATTER in the Keys look."
   },
   "views": {
     "standout": null,

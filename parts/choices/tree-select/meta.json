@@ -29,14 +29,14 @@
       "key": "label",
       "label": "Label",
       "type": "text",
-      "default": "Show these pieces",
+      "default": "Show these books",
       "target": "text"
     },
     {
       "key": "items",
       "label": "Choices as ways: \"Branch > Branch > Name (on)\", separated by commas",
       "type": "text",
-      "default": "Tableware > Bowls > Small (on), Tableware > Bowls > Large, Tableware > Plates, Tableware > Mugs (on), Vases > Tall, Vases > Round, Tiles",
+      "default": "Novels > Crime > Short (on), Novels > Crime > Long, Novels > Love, Novels > Ghosts (on), Travel > Trains, Travel > Islands, Maps",
       "target": "js"
     },
     {

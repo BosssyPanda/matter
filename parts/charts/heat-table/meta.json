@@ -4,7 +4,7 @@
   "library": "charts",
   "std": "Heat table",
   "links": [],
-  "line": "Rows and columns of glazed tiles: the stronger the colour, the more. Point at one and its row and column come up as keys.",
+  "line": "Rows and columns of tiles: the stronger the colour, the more. Point at one and its row and column come up as keys.",
   "why": "A table of numbers hides the pattern; tinted tiles show the busy hours at a glance and the numbers stay in reach.",
   "meantToBe": [
     "The busiest tile is the strongest colour, the quietest is nearly dark",
@@ -91,7 +91,7 @@
   },
   "source": {
     "kind": "original",
-    "observation": "A swimming pool's day, hour by hour, as a table of glazed tiles. Keyboard: the chart is one slider-style stop, arrow keys step through the tiles, with the same numbers as a table behind the toggle. Made for MATTER in the Keys look."
+    "observation": "A swimming pool's day, hour by hour, as a table of tiles. Keyboard: the chart is one slider-style stop, arrow keys step through the tiles, with the same numbers as a table behind the toggle. Made for MATTER in the Keys look."
   },
   "views": {
     "standout": null,

@@ -1,6 +1,6 @@
 import { parts, tell } from 'keys';
 
-/** "Six bowls / 1030 (on), Tall vase (off)" : "(on)" is ticked, "(off)" cannot be pressed */
+/** "Torch / 0.2 kg (on), Rain jacket (off)" : "(on)" is ticked, "(off)" cannot be pressed */
 const read = (t) => String(t ?? '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 40).map((s) => { const [name, more = ''] = s.replace(/\s*\((on|off)\)/g, '').split('/').map((x) => x.trim()); return { name, more, on: /\(on\)/.test(s), off: /\(off\)/.test(s) }; });
 
 export function mount(root, options = {}) {

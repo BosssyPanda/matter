@@ -29,7 +29,7 @@
       "key": "items",
       "label": "Lines: \"Question / answer\", separated by semicolons",
       "type": "text",
-      "default": "When is my order ready? / Most things need three weeks: one to throw, one to dry, and one for the two firings.; Can I still change the glaze? / Yes, until the second firing. Write to us with the number of your order.; What if something breaks on the way? / Send us a picture. We make it again, and you pay nothing.; May I visit the workshop? / Every Friday from two to six. Ring the bell at the green door.",
+      "default": "When does my parcel come? / Most parcels need three days: one to pack, one on the road, and one for the last mile.; Can I still change the address? / Yes, until it leaves the depot. Write to us with the number of your order.; What if something breaks on the way? / Send us a picture. We send it again, and you pay nothing.; May I pick it up myself? / Every Friday from two to six. Ring the bell at the green door.",
       "target": "js"
     },
     {

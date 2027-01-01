@@ -29,7 +29,7 @@
       "key": "steps",
       "label": "Steps: name and seconds, …",
       "type": "text",
-      "default": "Read the question 2, Looked into the glaze book 5, Compared three firings 4, Wrote the answer 3",
+      "default": "Read the question 2, Looked into the timetable 5, Compared three trains 4, Wrote the answer 3",
       "target": "js"
     },
     {

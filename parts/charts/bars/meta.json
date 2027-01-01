@@ -29,14 +29,14 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Orders this week",
+      "default": "Bikes lent this week",
       "target": "text"
     },
     {
       "key": "values",
       "label": "Names; line: values; …",
       "type": "text",
-      "default": "Mon, Tue, Wed, Thu, Fri, Sat, Sun; Orders: 14, 11, 17, 9, 22, 31, 12",
+      "default": "Mon, Tue, Wed, Thu, Fri, Sat, Sun; Bikes: 14, 11, 17, 9, 22, 31, 12",
       "target": "js"
     },
     {

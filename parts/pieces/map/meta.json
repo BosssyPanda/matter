@@ -4,7 +4,7 @@
   "library": "pieces",
   "std": "Map",
   "links": [],
-  "line": "A place on a map you can push, bring closer and read. Pins say what is there. The sample town is drawn; your own tiles fit in too.",
+  "line": "A place on a map you can push, bring closer and read. Pins say what is there. The town is drawn; your own tiles fit in too.",
   "why": "Where something is becomes clear in one look, and how to get there in two.",
   "meantToBe": [
     "No service is asked until you give it one",
@@ -29,7 +29,7 @@
       "key": "pins",
       "label": "Pins: name, across, down: words; … (in percent)",
       "type": "text",
-      "default": "Workshop, 47, 40: Beside the mill park. Open until six; Clay yard, 71, 62: Pick-up on Fridays; Landing, 23, 78: The boat leaves at nine",
+      "default": "Library, 47, 40: Beside the mill park. Open until six; Scrapyard, 71, 62: Drop off on Fridays; Landing, 23, 78: The boat leaves at nine",
       "target": "js"
     },
     {

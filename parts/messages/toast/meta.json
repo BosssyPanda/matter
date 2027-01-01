@@ -30,7 +30,7 @@
       "key": "messages",
       "label": "Messages: text = key (good, wait or wrong), separated by semicolons",
       "type": "text",
-      "default": "Order 1036 saved = Undo (good); Kiln two has started (wait); The label printer is out of paper = Try again (wrong)",
+      "default": "Seat 14 C saved = Undo (good); Boarding starts at 9:25 (wait); The printer at gate 4 is out of paper = Try again (wrong)",
       "target": "js"
     },
     {

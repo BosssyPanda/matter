@@ -29,21 +29,21 @@
       "key": "title",
       "label": "Name of the app",
       "type": "text",
-      "default": "Workshop",
+      "default": "Ferry",
       "target": "text"
     },
     {
       "key": "groups",
       "label": "Places: Group: Name =number (sign), …; next group",
       "type": "text",
-      "default": "Workshop: Orders =5 (cart), Kilns =2 (fire), Glazes (drop), Shelves (grid); Office: Customers (users), Bills (file)",
+      "default": "Today: Sailings =5 (cart), Alarms =2 (fire), Fuel (drop), Berths (grid); Office: Passengers (users), Bills (file)",
       "target": "js"
     },
     {
       "key": "now",
       "label": "Where you are",
       "type": "text",
-      "default": "Orders",
+      "default": "Sailings",
       "target": "js"
     },
     {

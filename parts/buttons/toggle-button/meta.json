@@ -5,7 +5,7 @@
   "std": "Toggle button",
   "links": [],
   "line": "A key that stays down. Its lamp says whether it is on.",
-  "why": "For things that are on or off while the rest goes on: the light in the kiln, the sound, the favourites.",
+  "why": "For things that are on or off while the rest goes on: the light on the porch, the sound, the favourites.",
   "meantToBe": [
     "On: the key lies lower and its lamp is lit",
     "Off: the key stands up and its lamp is dark",
@@ -29,7 +29,7 @@
       "key": "label",
       "label": "Words",
       "type": "text",
-      "default": "Kiln light",
+      "default": "Porch light",
       "target": "text"
     },
     {

@@ -29,7 +29,7 @@
       "key": "events",
       "label": "Events: day; time: what, who (good, wait or wrong); …",
       "type": "text",
-      "default": "12 January; 08:40: Picked up, Edda (good); 11 January; 16:15: Handles wrapped, Hana (good); 09:05: Kiln two opened, Bo; 10 January; 21:30: Last firing finished, 1,240 °C, Bo (good); 07:50: Glaze ran at the foot, Ada (wrong); 9 January; 14:20: Second coat of celadon, Ada; 10:00: First coat of celadon, Ada",
+      "default": "12 January; 08:40: Picked up, Inés (good); 11 January; 16:15: At the post office, Hana (good); 09:05: Left the depot, Bo; 10 January; 21:30: Sorted, belt 12, Bo (good); 07:50: Label could not be read, Ada (wrong); 9 January; 14:20: Weighed, 2.4 kg, Ada; 10:00: Handed in, Ada",
       "target": "js"
     },
     {

@@ -29,7 +29,7 @@
       "key": "lines",
       "label": "Pieces: \"name / picture / price x count\", separated by semicolons",
       "type": "text",
-      "default": "Tall bottle / /assets/pictures/bottles-800.webp / 38 x 2; Enamel pot / /assets/pictures/enamel-pots-800.webp / 24 x 1; Workshop radio / /assets/pictures/pocket-radio-800.webp / 64 x 1",
+      "default": "Tall bottle / /assets/pictures/bottles-800.webp / 38 x 2; Enamel pot / /assets/pictures/enamel-pots-800.webp / 24 x 1; Pocket radio / /assets/pictures/pocket-radio-800.webp / 64 x 1",
       "target": "js"
     },
     {

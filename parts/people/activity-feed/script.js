@@ -1,7 +1,7 @@
 import { calm, parts, say, tell } from 'keys';
 
 const SIGNS = { fire: '{{icon:fire}}', image: '{{icon:image}}', arrow: '{{icon:arrow-right}}', check: '{{icon:check}}', box: '{{icon:box}}', truck: '{{icon:truck}}', pencil: '{{icon:pencil}}', upload: '{{icon:upload}}', user: '{{icon:user}}', flag: '{{icon:flag}}', plus: '{{icon:plus}}', tag: '{{icon:tag}}' };
-/** "Cleo / lit the kiln / 08:10 / fire; Edda / "Please keep it free." / 08:42" */
+/** "Cleo / opened the gates / 08:10 / fire; Inés / "Please keep it free." / 08:42" */
 const read = (t) => String(t ?? '').split(';').map((s) => s.split(' / ').map((x) => x.trim())).filter(([who]) => who).slice(0, 300).map(([who, what = '', when = '', sign = '']) => { const q = /^["“](.*)["”]$/s.exec(what); return { who, what: q ? q[1] : what, said: !!q, when, sign }; });
 
 /** `me` is the name that stands over a new comment. */

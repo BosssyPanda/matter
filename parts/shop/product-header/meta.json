@@ -4,7 +4,7 @@
   "library": "shop",
   "std": "Product header",
   "links": [],
-  "line": "The top of a product page: a large picture with its others below, glaze and size as keys, how many, and one yellow key with the sum on it.",
+  "line": "The top of a product page: a large picture with its others below, colour and size as keys, how many, and one yellow key with the sum on it.",
   "why": "Everything somebody needs to decide stands in one place, nothing opens over the picture.",
   "meantToBe": [
     "The price on the key is what you will pay",
@@ -68,7 +68,7 @@
       "target": "js"
     },
     {
-      "key": "glazes",
+      "key": "colours",
       "label": "Colours: name #colour picture, …",
       "type": "text",
       "default": "Tomato #d8432c 2, Leaf #3fa03c 1, Butter #ecc57c 3",
@@ -77,7 +77,7 @@
   ],
   "demo": [
     {
-      "click": ".mt-product-header__glaze:nth-child(3)"
+      "click": ".mt-product-header__colour:nth-child(3)"
     },
     {
       "wait": 700

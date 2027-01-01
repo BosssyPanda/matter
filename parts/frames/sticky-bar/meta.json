@@ -29,7 +29,7 @@
       "key": "title",
       "label": "Name",
       "type": "text",
-      "default": "Order 1036",
+      "default": "Oslo to Narvik",
       "target": "text"
     },
     {
