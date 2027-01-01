@@ -56,7 +56,7 @@ Three judges saw 54 pictures without names. 0 is surely a person, 100 is surely 
 - **Neat stories.** The same invented people, the same workshop, the same pictures. So: uneven, ordinary data, other names, other trades, other pictures in every part.
 
 ## The pages parts are shown on: none
-Four blind tests on 2 January, each with pictures nobody had seen, 0 = surely a person, 100 = surely AI:
+Five blind tests on 2 January, each with pictures nobody had seen, 0 = surely a person, 100 = surely AI:
 
 | what the judges saw of ours | ours | winners | AI builders |
 |---|---|---|---|
@@ -64,11 +64,22 @@ Four blind tests on 2 January, each with pictures nobody had seen, 0 = surely a 
 | the parts on invented sample pages (own typeface, three arrangements, headline, menu, one sentence with a link) | **63** | 15 | 85 |
 | the same parts again, with nothing invented around them | **47** | 19 | 83 |
 | 24 other parts, alone, with plain words | 55 (one judge 71, one 52, one 41) | 17 | 83 |
+| **24 parts made tonight after the flat recipe below** | **29** (8, 43 and 38; from 5 to 68) | 21 | 86 |
 
-The last row is not worse work than the row above it: they are different parts, and the three judges differ by 30 points on ours while they agree on the winners and the AI pages. One of them gave 21 verdicts for 20 pictures; the numbers after the tenth were matched again by what the judge described. **Ours are still not below 40 on average.** The goal is not reached.
+The fourth row is not worse work than the row above it: they are different parts, and the three judges differ by 30 points on ours while they agree on the winners and the AI pages. One of them gave 21 verdicts for 20 pictures; the numbers after the tenth were matched again by what the judge described. The fifth row is the first one below 40, and next to the winners. It counts for the 24 parts made tonight, **not for the whole library**: the older parts are still where rows one to four put them. 13 of its 36 reference pictures had been used in an earlier test; the judges were new ones each time.
 
 An invented headline, three menu words and one underlined sentence were recognised in 22 of 24 pictures, whatever the typeface. So `lib/frames.mjs` gives a part the whole picture and nothing else. Only a menu or a notice stands on something: a picture, chosen with `"preview": { "under": "raw-stack 50% 50%" }`; `"preview": { "zoom": 1.9 }` shows a small thing larger. **Never bring back a sample headline, a sample menu or a sample sentence.**
 
 Words in parts: what would really be printed there. Sizes, times, places, prices of a shop, a name of a thing. No sentence that explains the effect, no instruction unless nobody could use the part without it, no full stop after a headline, no "X, not Y", no sentence answered by a second shorter one.
 
 What is left, said by all judges of the last two tests: **smooth rendered objects standing in the middle, and the same pictures again and again** (dahlia, enamel pots, citrus, terracotta tower, radio). So: crop hard, let something run out of the frame, one thing out of line, wear that differs from place to place, and do not use those five pictures in a new part. Real photographs would help most; they need the founder's yes.
+
+## The flat recipe, and its own danger
+What brought 55 down to 29: two or three flat strong colours that fill the frame; a letter or a shape so large that it runs out of it; one odd idea taken literally that has a real use; no rendered object; plain words; another typeface in every part.
+
+What the judges of the fifth test still found, with numbers from 50 to 68:
+- **An animal made of ovals.** An owl as a slab with two circles, a rabbit with an egg for a head. Draw a silhouette one would know in the dark, give it a fault on one side, and cut the fur or the feathers with many small strokes. Owl, hare and bow were drawn again after that.
+- **A thing wrapped in an outline, mirrored left and right.** Take the outline away, let one side hang lower, give it a flat shadow of cut paper and one detail somebody chose (a name on a tag).
+- **A small word in a large empty field.** The word is as tall as the figure or it is not there.
+
+**Two of three judges said: these eight come from one hand** (flat drawing, cream, dark brown, teal, mustard, red, fat letters). One recipe for everything becomes the next fingerprint. So a round never has more than two parts of the same technique. Change between: cut paper, linocut, one brush line, type alone, a grid of dots or characters, black and one colour, our own photographs cropped hard, a technical drawing, woven or stitched lines.

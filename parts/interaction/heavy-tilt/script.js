@@ -60,18 +60,16 @@ export function mount(root, options = {}) {
     // The lamp is top left: a face that leans up or left catches more of it.
     const lit = clamp(-0.6 * now.x - 0.8 * now.y, -1, 1);
     // Pressed down, the plate is nearer the ground: its sides show less and its shadow draws in. At rest the slab shows its lower right; once the plate leans, real depth takes over and the raised side shows.
-    const seat = 1 - 0.55 * press; const sc = 1 - 0.052 * Math.max(0, press);
+    const seat = 1 - 0.55 * press;
     const reach = 1 - 0.8 * Math.min(1, Math.hypot(now.x, now.y));
-    const sx = (0.26 * seat * reach).toFixed(3); const sy = (0.4 * seat * reach).toFixed(3);
-    // The shadow lies flat but is as wide as the leaning plate looks.
-    const wx = Math.cos((now.x * o.lean * Math.PI) / 180); const wy = Math.cos((now.y * o.lean * Math.PI) / 180);
+    const sx = (0.3 * seat * reach).toFixed(3); const sy = (0.55 * seat * reach).toFixed(3);
     for (const [plate, rig] of rigs) {
-      plate.style.transform = turn; rig.slab.style.transform = turn;
+      plate.style.transform = turn; rig.slab.style.transform = turn; rig.ground.style.transform = turn;
       rig.slab.style.setProperty('--shx', `${sx}px`); rig.slab.style.setProperty('--shy', `${sy}px`);
-      // The raised side throws its shadow further; the side that is down sits on it.
-      rig.soft.style.transform = `translate3d(${((12 - now.x * 9) * seat).toFixed(2)}px, ${((26 - now.y * 9) * seat).toFixed(2)}px, 0) scale(${(sc * 0.98 * wx).toFixed(4)}, ${(sc * 0.98 * wy).toFixed(4)})`;
-      rig.soft.style.opacity = (0.46 - 0.12 * press).toFixed(3);
-      rig.tight.style.transform = `translate3d(${((2 - now.x * 1.5) * seat).toFixed(2)}px, ${((4 - now.y * 2) * seat).toFixed(2)}px, 0) scale(${(sc * wx).toFixed(4)}, ${(sc * wy).toFixed(4)})`;
+      // The shadow is a copy of the outline the plate shows, thrown down and to the right onto what is behind it. The raised side throws it further; the side that is down sits on it.
+      rig.soft.style.transform = `translate3d(${((13 - now.x * 8) * seat).toFixed(2)}px, ${((36 - now.y * 8) * seat).toFixed(2)}px, 0) scale(.98)`;
+      rig.soft.style.opacity = (0.52 - 0.14 * press).toFixed(3);
+      rig.tight.style.transform = `translate3d(${((3 - now.x * 1.5) * seat).toFixed(2)}px, ${((6 - now.y * 2) * seat).toFixed(2)}px, 0)`;
       rig.tight.style.opacity = (0.55 + 0.3 * press).toFixed(3);
       if (plate.classList.contains('mt-heavy-tilt__demo')) { plate.style.setProperty('--nx', now.x.toFixed(3)); plate.style.setProperty('--lit', lit.toFixed(3)); }
     }

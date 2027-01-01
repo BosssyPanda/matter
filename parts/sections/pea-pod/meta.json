@@ -1,0 +1,113 @@
+{
+  "slug": "pea-pod",
+  "name": "Pea pod",
+  "library": "sections",
+  "std": "Podcast episodes",
+  "links": [
+    "media",
+    "navigation",
+    "motion"
+  ],
+  "line": "The episodes of a podcast are the peas in a pod, and each one is as big as the episode is long.",
+  "why": "Ten grey rows with a round play button each: that is what every podcast page looks like. This one is taken at its word.",
+  "meantToBe": [
+    "Press a pea and it jumps out of the pod and starts",
+    "Press it again and it drops back in",
+    "The bigger the pea, the longer the episode",
+    "Names and minutes are two lines you write, and the pod gets as many peas",
+    "The page is told which episode to play, so any player can hang on to it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ff8a5c",
+    "ink": "#12351f"
+  },
+  "settle": 1100,
+  "demoMs": 900,
+  "fonts": [
+    "Literata"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "names",
+      "label": "Episodes, with commas",
+      "type": "text",
+      "default": "Soil, Seeds, Rain, Slugs, Harvest, Frost",
+      "target": "js"
+    },
+    {
+      "key": "mins",
+      "label": "Minutes, with commas",
+      "type": "text",
+      "default": "24, 41, 18, 33, 56, 29",
+      "target": "js"
+    },
+    {
+      "key": "on",
+      "label": "Playing",
+      "type": "range",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "default": 2,
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#ff8a5c",
+      "target": "css"
+    },
+    {
+      "key": "pod",
+      "label": "Pod",
+      "type": "color",
+      "default": "#2f8a3c",
+      "target": "css"
+    },
+    {
+      "key": "pea",
+      "label": "Peas",
+      "type": "color",
+      "default": "#a7d84a",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-pea-pod button"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": [
+        1010,
+        560
+      ]
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Shelling peas on the back step, and eating every third one."
+  },
+  "views": {
+    "standout": "Making a pea jump out.",
+    "pattern": null
+  },
+  "role": "articles",
+  "preview": {
+    "interactive": true
+  }
+}

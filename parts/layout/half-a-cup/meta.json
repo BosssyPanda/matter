@@ -1,0 +1,132 @@
+{
+  "slug": "half-a-cup",
+  "name": "Half a cup",
+  "library": "layout",
+  "std": "Split screen",
+  "links": [
+    "sections",
+    "navigation",
+    "interaction"
+  ],
+  "line": "A split screen that splits one thing: a single cup, tea on the left and coffee on the right, cut exactly down the middle.",
+  "why": "Two pictures side by side are two pictures. One cup cut in half says at once that there are two ways to have the same thing.",
+  "meantToBe": [
+    "Point at a side and the line moves over, so more of it shows",
+    "Press it and that side takes the whole frame, press again and it goes back",
+    "The cup rocks a little when the line moves",
+    "Both words, the line and the four colours are settings",
+    "Two real buttons, so the keyboard does the same"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#8fc7c0",
+    "ink": "#3b1626"
+  },
+  "settle": 1000,
+  "demoMs": 900,
+  "fonts": [
+    "Saira"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "left",
+      "label": "Left",
+      "type": "text",
+      "default": "Tea",
+      "target": "js"
+    },
+    {
+      "key": "right",
+      "label": "Right",
+      "type": "text",
+      "default": "Coffee",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Where the line is",
+      "type": "range",
+      "min": 25,
+      "max": 75,
+      "step": 1,
+      "default": 50,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Left ground",
+      "type": "color",
+      "default": "#8fc7c0",
+      "target": "js"
+    },
+    {
+      "key": "night",
+      "label": "Right ground",
+      "type": "color",
+      "default": "#4a1a30",
+      "target": "js"
+    },
+    {
+      "key": "china",
+      "label": "Left cup",
+      "type": "color",
+      "default": "#fff6e4",
+      "target": "js"
+    },
+    {
+      "key": "mug",
+      "label": "Right cup",
+      "type": "color",
+      "default": "#ff8038",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        260,
+        500
+      ]
+    },
+    {
+      "wait": 900
+    },
+    {
+      "hover": [
+        1200,
+        500
+      ]
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": [
+        1200,
+        500
+      ]
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Asking a full table: tea or coffee."
+  },
+  "views": {
+    "standout": "Moving from one side to the other and watching the cup change.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

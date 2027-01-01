@@ -27,7 +27,12 @@ const put = (f, text) => { if (!existsSync(f) || readFileSync(f, 'utf8') !== tex
 
 const previews = readJson(join(ROOT, 'content', 'previews.json'), {});
 const parts = []; const broken = []; const waiting = []; const addons = new Set(); const keep = new Set();
+/** A name belongs to one part only: page, picture and search words are all kept under it. */
+const owner = new Map();
 for (const id of listParts()) {
+  const slug = id.split('/').pop();
+  if (owner.has(slug)) { broken.push({ id, errors: [`the name "${slug}" already belongs to ${owner.get(slug)}`] }); continue; }
+  owner.set(slug, id);
   // Only what somebody has looked at and passed (scripts/accept.mjs): makers may be at work in the other folders.
   if (!readJson(join(ROOT, 'generated', 'checked', `${id.split('/').pop()}.json`), null)?.passed) { waiting.push(id); continue; }
   let p;

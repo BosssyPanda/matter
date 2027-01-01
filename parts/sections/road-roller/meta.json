@@ -1,0 +1,131 @@
+{
+  "slug": "road-roller",
+  "name": "Road roller",
+  "library": "sections",
+  "std": "Roadmap",
+  "links": [
+    "charts",
+    "interaction",
+    "motion"
+  ],
+  "line": "A roadmap as a road being laid. Drag the roller to say how far the work has got. Every step is a big word with its month.",
+  "why": "A roadmap is usually a row of dots on a line. Here the work is a road: what is done lies behind the roller, what comes is still rough ground.",
+  "meantToBe": [
+    "The road is laid up to the drum and nowhere else, and taken back when the roller goes back",
+    "The drum turns by exactly the distance it rolls, forwards and back",
+    "Steps behind the roller are solid, the one under it sits on a plate, the ones ahead are only marked out",
+    "Press a step and the roller drives there; the arrow keys move it a quarter step",
+    "Steps, months and three colours are settings, and the ink follows the ground"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#e7a13a",
+    "ink": "#1e1d22"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Michroma"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "steps",
+      "label": "Steps, with commas",
+      "type": "text",
+      "default": "New vans, Packing shop, Night crews, Storage, Second depot",
+      "target": "js"
+    },
+    {
+      "key": "months",
+      "label": "Months, with commas",
+      "type": "text",
+      "default": "Mar, May, Aug, Oct, Jan",
+      "target": "js"
+    },
+    {
+      "key": "laid",
+      "label": "Road laid",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 38,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "line",
+      "label": "Painted line",
+      "type": "select",
+      "options": [
+        "Dashed",
+        "Solid",
+        "Double"
+      ],
+      "default": "Dashed",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#e7a13a",
+      "target": "css"
+    },
+    {
+      "key": "asphalt",
+      "label": "Asphalt",
+      "type": "color",
+      "default": "#1e1d22",
+      "target": "css"
+    },
+    {
+      "key": "roller",
+      "label": "Roller",
+      "type": "color",
+      "default": "#d5402b",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-road-roller__grip",
+        [
+          520,
+          0
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-road-roller__steps li:nth-child(2) button"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The roadworks at the end of a street, where a sign says what is finished and what comes next."
+  },
+  "views": {
+    "standout": "Rolling the road back over a step and seeing its stake stand up again.",
+    "pattern": null
+  },
+  "role": "how",
+  "preview": {
+    "interactive": true
+  }
+}

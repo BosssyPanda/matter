@@ -1,0 +1,115 @@
+{
+  "slug": "fan-deck",
+  "name": "Fan deck",
+  "library": "choices",
+  "std": "Colour picker",
+  "links": [
+    "colour",
+    "fields",
+    "frames"
+  ],
+  "line": "A colour picker like the fan at the paint shop: spread the strips, press a field, and the whole wall is painted in it.",
+  "why": "A square with a dot in it shows a colour as small as a stamp. Here you see it as large as a wall before you take it.",
+  "meantToBe": [
+    "Drag the fan open and shut, or let the wheel do it",
+    "Press a field and the ground is painted with it, from that field outwards",
+    "The value stands there large and can be copied",
+    "How many strips, and how strong their colours are, are settings",
+    "Arrow keys go from field to field"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#e0862f",
+    "ink": "#221407"
+  },
+  "settle": 1100,
+  "demoMs": 900,
+  "fonts": [
+    "BBH Hegarty"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "value",
+      "label": "Colour",
+      "type": "color",
+      "default": "#e0862f",
+      "target": "js"
+    },
+    {
+      "key": "strips",
+      "label": "Strips",
+      "type": "range",
+      "min": 5,
+      "max": 15,
+      "step": 1,
+      "default": 11,
+      "target": "js"
+    },
+    {
+      "key": "strong",
+      "label": "How strong",
+      "type": "range",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "How far open",
+      "type": "range",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "card",
+      "label": "Card",
+      "type": "color",
+      "default": "#fffaf0",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": [
+        300,
+        330
+      ]
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "click": [
+        470,
+        300
+      ]
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The counter at the paint shop, and the fan that never folds back together."
+  },
+  "views": {
+    "standout": "Painting the whole wall with one press.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

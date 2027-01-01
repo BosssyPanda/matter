@@ -66,14 +66,14 @@
       "key": "hare",
       "label": "Hare",
       "type": "color",
-      "default": "#f6e7d0",
+      "default": "#cf8f52",
       "target": "css"
     },
     {
       "key": "inside",
       "label": "Inside of the ears",
       "type": "color",
-      "default": "#f0764e",
+      "default": "#f7c9a8",
       "target": "css"
     }
   ],

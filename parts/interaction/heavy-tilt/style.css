@@ -6,6 +6,8 @@
   min-height: 0;
   perspective: 1100px;
 }
+/* A plate that is larger than its frame is cropped by the frame, and so are its shadow and its sides. Around anything else the shadow may reach out as far as it likes. */
+.mt-heavy-tilt:has(> .mt-heavy-tilt__demo) { overflow: clip; }
 /* The thing being worn. No filter, no will-change, nothing that would turn it into a picture: its words stay real text, sharp and clickable. */
 .mt-heavy-tilt > :not(.mt-heavy-tilt__rig) {
   min-width: 0;
@@ -23,15 +25,15 @@
   pointer-events: none;
   z-index: 0;
 }
-/* The ground shadow: flat, it never turns with the plate. A tight dark one where it touches, a wide soft one further out. Pressing draws the wide one in and darkens the tight one. */
+/* The shadow on whatever is behind: flat, it never turns with the plate. A tight dark one where it touches, a wide soft one further out. Pressing draws the wide one in and darkens the tight one. */
 .mt-heavy-tilt__ground > i { position: absolute; border-radius: inherit; }
 /* Each is filled as well as shadowed, so the shadow has no light hole in the middle when it slides out from under the plate. */
-.mt-heavy-tilt__ground > i:first-child { inset: 12px; background: rgb(46 28 12); box-shadow: 0 0 22px 9px rgb(46 28 12); }
-.mt-heavy-tilt__ground > i:last-child { inset: 6px; background: rgb(30 12 4); box-shadow: 0 0 7px 2px rgb(30 12 4); }
+.mt-heavy-tilt__ground > i:first-child { inset: 8px; background: rgb(52 34 10); box-shadow: 0 0 30px 10px rgb(52 34 10); }
+.mt-heavy-tilt__ground > i:last-child { inset: 5px; background: rgb(28 16 4); box-shadow: 0 0 6px 2px rgb(28 16 4); }
 
-/* The slab: slices (each is scaled up by exactly what the perspective takes away, so head-on it does not vanish behind its own face)  a plate-thickness deep, one every 2px, each a ring in the colour of the side it shows. The lamp is top left: the top and left sides catch it, the right and bottom do not. The slice next to the face is the bright rim; deeper ones darken towards the same red, never towards black. */
+/* The slab: slices (each is scaled up by exactly what the perspective takes away, so head-on it does not vanish behind its own face)  a plate-thickness deep, one every 2px, each a ring in the colour of the side it shows. The lamp is top left: the top and left sides catch it, the right and bottom do not. The slice next to the face is the bright rim; deeper ones darken towards the same hue, never towards black. */
 .mt-heavy-tilt__slab {
-  --acc: var(--mt-accent, #de2a17);
+  --acc: var(--mt-accent, #1e4f9a);
   --s-top: oklch(from var(--acc) calc(l + .16) calc(c * 1.06) h);
   --s-left: oklch(from var(--acc) calc(l + .06) calc(c * 1.02) h);
   --s-right: oklch(from var(--acc) calc(l * .56) calc(c * .96) h);
@@ -55,87 +57,142 @@
   border-bottom-color: color-mix(in oklab, var(--s-bottom), var(--deep) var(--dark));
 }
 
-/* The demo: an enamel sign. Fine speckle, broad mottling, a few chips, and a red that is never quite the same twice. */
+/* The demo: the bath rules of a swimming bath, on a plate screwed to a wall. It is larger than its frame: the top and the right edge lie outside it, the left and the bottom inside. Every length inside is in u, one hundredth of the plate's width (or a little less when the plate is flat), so the words fit in any box. */
 .mt-heavy-tilt__demo {
+  --wall: var(--mt-bg, #c6a04c);
+  --enamel: var(--mt-accent, #1e4f9a);
+  --paint: var(--mt-on-accent, #f2eee2);
   position: relative;
   container-type: size;
   overflow: clip;
-  margin: 9%;
-  padding: 6.2% 8%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-radius: 10px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .01 0 0 0 0 0 13 0 0 0 -9.9'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .66 0 0 0 0 .56 -13 0 0 0 3.45'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23a)'/%3E%3Crect width='360' height='360' filter='url(%23b)' opacity='.5'/%3E%3C/svg%3E") 0 0 / 360px 360px,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' preserveAspectRatio='none'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0042 .0065' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .02 0 0 0 0 .02 1 0 0 0 -.52'/%3E%3C/filter%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .0045' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .34 0 0 0 0 .12 0 .9 0 0 -.44'/%3E%3C/filter%3E%3Crect width='600' height='400' filter='url(%23m)'/%3E%3Crect width='600' height='400' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 100% 100%,
-    radial-gradient(120% 90% at 12% 0%, rgb(255 255 255 / .2), rgb(255 255 255 / 0) 55%),
-    radial-gradient(55% 48% at 80% 74%, rgb(120 0 0 / .17), rgb(120 0 0 / 0)),
-    radial-gradient(38% 36% at 26% 84%, rgb(255 150 110 / .1), rgb(255 150 110 / 0)),
-    var(--mt-accent, #de2a17);
-  color: var(--mt-on-accent, #fff3e8);
+  margin: -3% -4% 5% 3%;
+  border-radius: 9px 9px 9px 5px;
+  background: var(--enamel);
+  color: var(--paint);
   font-family: var(--mt-display, "Big Shoulders"), sans-serif;
-  box-shadow: 0 0 0 1px rgb(84 8 3 / .6), inset 0 3px 1px rgb(255 255 255 / .5), inset 3px 0 1px rgb(255 255 255 / .2), inset 0 -4px 4px rgb(80 0 0 / .4);
+  font-kerning: normal;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 2px rgb(8 12 22 / .62), inset 0 3px 1px 1px rgb(255 255 255 / .36), inset 3px 0 1px rgb(255 255 255 / .16), inset 0 -4px 3px rgb(0 0 20 / .34);
 }
-/* A band of light that slides across as the plate leans: it moves with the transform, so it costs nothing to redraw. */
-.mt-heavy-tilt__sheen {
-  position: absolute;
+.mt-heavy-tilt__demo > * { --u: min(1cqi, 1.56cqb); position: absolute; margin: 0; pointer-events: none; }
+.mt-heavy-tilt__demo svg { display: block; overflow: visible; }
+
+/* The enamel itself. Pits and pale flecks where the glaze trapped air, broad thin and thick places, and wear that is not the same anywhere: a dull patch where it has been rubbed, grime low on the left, a stripe where water runs off, a lamp on the upper left. */
+.mt-heavy-tilt__wash {
   inset: 0;
   border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(104deg, rgb(255 255 255 / 0) 34%, rgb(255 255 255 / .2) 49%, rgb(255 255 255 / 0) 60%);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .03 0 0 0 0 .08 13 0 0 0 -9.9'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .95 0 0 0 0 1 -13 0 0 0 3.45'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23a)'/%3E%3Crect width='360' height='360' filter='url(%23b)' opacity='.4'/%3E%3C/svg%3E") 0 0 / 360px 360px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' preserveAspectRatio='none'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0042 .0065' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 -.7'/%3E%3C/filter%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .0045' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1 0 0 -.6'/%3E%3C/filter%3E%3Crect width='600' height='400' filter='url(%23m)'/%3E%3Crect width='600' height='400' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 100% 100%,
+    radial-gradient(calc(var(--u) * 34) calc(var(--u) * 17) at calc(var(--u) * 70) calc(var(--u) * 19), rgb(226 232 240 / .2), rgb(226 232 240 / 0)),
+    radial-gradient(calc(var(--u) * 44) calc(var(--u) * 20) at calc(var(--u) * 12) calc(var(--u) * 70), rgb(8 4 0 / .34), rgb(8 4 0 / 0)),
+    linear-gradient(90deg, rgb(0 0 0 / 0), rgb(0 0 0 / .13) 46%, rgb(255 255 255 / .06) 62%, rgb(0 0 0 / 0)) calc(var(--u) * 72) 0 / calc(var(--u) * 8) calc(var(--u) * 47) no-repeat,
+    radial-gradient(120% 90% at 6% 0%, rgb(255 255 255 / .24), rgb(255 255 255 / 0) 55%),
+    radial-gradient(55% 48% at 96% 90%, rgb(0 0 30 / .26), rgb(0 0 30 / 0));
+}
+
+/* A band of light that slides across as the plate leans. One hard edge that runs out into the enamel on the other side, and a weak second one. It moves with the transform, so it costs nothing to redraw. */
+.mt-heavy-tilt__sheen {
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(104deg, rgb(255 255 255 / 0) 24%, rgb(255 255 255 / .05) 36%, rgb(255 255 255 / .24) 46.6%, rgb(255 255 255 / 0) 47.2%, rgb(255 255 255 / 0) 63%, rgb(255 255 255 / .07) 66%, rgb(255 255 255 / 0) 69%);
   opacity: calc(.6 + var(--lit, 0) * .4);
   transform: translateX(calc(var(--nx, 0) * -22%));
 }
-.mt-heavy-tilt__demo::before {
-  content: "";
-  position: absolute;
-  inset: 3.6cqi;
-  border: max(2px, .55cqi) solid color-mix(in oklab, var(--mt-on-accent, #fff3e8) 90%, transparent);
-  border-radius: 6px;
-  pointer-events: none;
-}
-/* Chips: enamel breaks where a sign is screwed on and where it is dropped, so they sit on screw holes and edges. Bare steel with rust creeping in; the thick coat throws a shade on its upper left and catches light on its lower right. */
-.mt-heavy-tilt__chip { position: absolute; display: block; overflow: visible; pointer-events: none; }
-.mt-heavy-tilt__chip .lip { fill: none; stroke: rgb(255 226 210 / .85); stroke-width: 1.4; transform: translate(1px, 1.1px); }
-.mt-heavy-tilt__chip .bare { fill: #8f9293; stroke: #3b0a04; stroke-width: 1.7; stroke-linejoin: round; }
-.mt-heavy-tilt__chip .rust { fill: #8a4a24; }
-.mt-heavy-tilt__chip .crack { fill: none; stroke: rgb(60 8 2 / .7); stroke-width: .7; stroke-linecap: round; }
-.mt-heavy-tilt__chip:nth-of-type(1) { left: calc(100% - 11.6cqi); top: 2.6cqi; width: 9cqi; transform: rotate(12deg); }
-.mt-heavy-tilt__chip:nth-of-type(2) { left: 61%; top: calc(100% - 3.1cqi); width: 6.6cqi; transform: rotate(-12deg); }
-.mt-heavy-tilt__chip:nth-of-type(3) { left: calc(100% - 2.6cqi); top: 57%; width: 5cqi; transform: rotate(160deg); }
-.mt-heavy-tilt__chip:nth-of-type(4) { left: 4.4cqi; top: calc(100% - 9.4cqi); width: 5.4cqi; transform: rotate(40deg); }
-/* Four screw holes, each a dark disc over a thin crescent of light on its lower right. */
-.mt-heavy-tilt__demo::after {
-  content: "";
-  position: absolute;
+
+/* Enamel lettering stands a little proud of the ground: a dark lip on the lower right, away from the lamp. Each line is its own size, as a sign writer with a fixed plate has to make it. */
+.mt-heavy-tilt__shower, .mt-heavy-tilt__swim, .mt-heavy-tilt__rules, .mt-heavy-tilt__times { text-shadow: .012em .02em 0 rgb(4 10 34 / .5), .02em .035em .04em rgb(0 0 20 / .22); white-space: nowrap; }
+.mt-heavy-tilt__shower { left: calc(var(--u) * 5.4); top: calc(var(--u) * 1.9); font-size: calc(min(1cqi, 1.65cqb) * 29.9); font-weight: 800; line-height: 1; letter-spacing: -.012em; word-spacing: -.06em; }
+.mt-heavy-tilt__shower span:nth-child(2) { margin-left: .014em; }
+.mt-heavy-tilt__shower span:nth-child(3) { margin-left: -.012em; position: relative; top: .004em; }
+.mt-heavy-tilt__shower span:nth-child(4) { margin-left: -.02em; }
+.mt-heavy-tilt__shower span:nth-child(5) { margin-left: .01em; }
+.mt-heavy-tilt__shower span:nth-child(6) { margin-left: -.008em; }
+.mt-heavy-tilt__swim { left: calc(var(--u) * 7.4); top: calc(var(--u) * 31.6); font-size: calc(var(--u) * 13); font-weight: 700; line-height: 1; letter-spacing: .005em; }
+.mt-heavy-tilt__swim span { font-size: .52em; font-weight: 600; letter-spacing: .03em; }
+.mt-heavy-tilt__rules { left: calc(var(--u) * 6.4); bottom: calc(var(--u) * 3.6); width: calc(var(--u) * 46); font-size: calc(var(--u) * 2.5); font-weight: 600; line-height: 1.22; letter-spacing: .035em; white-space: normal; }
+.mt-heavy-tilt__times { left: calc(var(--u) * 56); bottom: calc(var(--u) * 2.6); display: grid; grid-template-columns: auto auto; column-gap: calc(var(--u) * 2.6); font-size: calc(var(--u) * 2.6); font-weight: 700; line-height: 1.14; letter-spacing: .03em; }
+.mt-heavy-tilt__times span { font-weight: 500; }
+.mt-heavy-tilt__times em { grid-column: 1 / -1; margin-top: .5em; font-style: normal; font-weight: 800; letter-spacing: .05em; }
+
+/* Things that happened to the plate. Bare steel where the enamel broke, its thick edge catching a little light; rust where water got in. */
+.mt-heavy-tilt__demo .bare { fill: #25292d; stroke: rgb(6 8 12 / .8); stroke-width: 1.2; stroke-linejoin: round; }
+.mt-heavy-tilt__demo .lip { fill: none; stroke: rgb(236 240 246 / .7); stroke-width: 1.3; stroke-linejoin: round; transform: translate(.9px, 1px); }
+.mt-heavy-tilt__demo .steel { fill: #4d555b; opacity: .72; }
+.mt-heavy-tilt__demo .rusty { fill: #8b4521; opacity: .85; }
+.mt-heavy-tilt__demo .flake { fill: #25292d; }
+.mt-heavy-tilt__demo .crack { fill: none; stroke: rgb(4 6 10 / .6); stroke-width: .8; stroke-linecap: round; }
+
+/* Enamel broken where a ladder hit the edge of the plate. */
+.mt-heavy-tilt__ladder { left: calc(var(--u) * 36); bottom: -.2px; width: calc(var(--u) * 27); height: calc(var(--u) * 4.725); }
+.mt-heavy-tilt__chip { width: calc(var(--u) * 3); height: calc(var(--u) * 3); }
+.mt-heavy-tilt__chip--a { left: calc(var(--u) * 24.4); top: calc(var(--u) * 17); transform: rotate(14deg); }
+.mt-heavy-tilt__chip--b { left: calc(var(--u) * 77.6); top: calc(var(--u) * 36); width: calc(var(--u) * 1.9); height: calc(var(--u) * 1.9); transform: rotate(-30deg); }
+.mt-heavy-tilt__chip--d { left: calc(var(--u) * 67.6); top: calc(var(--u) * 21.4); width: calc(var(--u) * 1.7); height: calc(var(--u) * 1.7); transform: rotate(70deg); }
+.mt-heavy-tilt__chip--e { left: calc(var(--u) * 85); top: calc(var(--u) * 25.6); width: calc(var(--u) * 1.2); height: calc(var(--u) * 1.2); transform: rotate(-12deg); }
+.mt-heavy-tilt__chip--c { left: calc(var(--u) * 55); top: calc(var(--u) * 55.6); width: calc(var(--u) * 1.3); height: calc(var(--u) * 1.3); }
+
+/* Dirt and water lie on top of the lettering as well: brown low on the left where it collects, a stripe where rain runs off the top edge, a little limescale. */
+.mt-heavy-tilt__soil {
   inset: 0;
-  pointer-events: none;
+  border-radius: inherit;
   background:
-    radial-gradient(circle at 7cqi 7cqi, rgb(34 8 4) 0 .85cqi, rgb(34 8 4 / 0) .95cqi),
-    radial-gradient(circle at calc(7cqi + .22cqi) calc(7cqi + .22cqi), rgb(255 226 210 / .6) 0 1.05cqi, rgb(255 226 210 / 0) 1.15cqi),
-    radial-gradient(circle at calc(100% - 7cqi) 7cqi, rgb(34 8 4) 0 .85cqi, rgb(34 8 4 / 0) .95cqi),
-    radial-gradient(circle at calc(100% - 7cqi + .22cqi) calc(7cqi + .22cqi), rgb(255 226 210 / .6) 0 1.05cqi, rgb(255 226 210 / 0) 1.15cqi),
-    radial-gradient(circle at 7cqi calc(100% - 7cqi), rgb(34 8 4) 0 .85cqi, rgb(34 8 4 / 0) .95cqi),
-    radial-gradient(circle at calc(7cqi + .22cqi) calc(100% - 7cqi + .22cqi), rgb(255 226 210 / .6) 0 1.05cqi, rgb(255 226 210 / 0) 1.15cqi),
-    radial-gradient(circle at calc(100% - 7cqi) calc(100% - 7cqi), rgb(34 8 4) 0 .85cqi, rgb(34 8 4 / 0) .95cqi),
-    radial-gradient(circle at calc(100% - 7cqi + .22cqi) calc(100% - 7cqi + .22cqi), rgb(255 226 210 / .6) 0 1.05cqi, rgb(255 226 210 / 0) 1.15cqi);
+    linear-gradient(90deg, rgb(255 250 235 / 0), rgb(255 250 235 / .13) 38%, rgb(70 54 26 / .14) 58%, rgb(70 54 26 / 0)) calc(var(--u) * 56) 0 / calc(var(--u) * 8) calc(var(--u) * 44) no-repeat,
+    radial-gradient(calc(var(--u) * 30) calc(var(--u) * 26) at calc(var(--u) * 14) calc(var(--u) * 64), rgb(66 50 22 / .22), rgb(66 50 22 / 0)),
+    radial-gradient(calc(var(--u) * 14) calc(var(--u) * 3.4) at calc(var(--u) * 47) calc(var(--u) * 59), rgb(236 240 238 / .16), rgb(236 240 238 / 0)),
+    linear-gradient(rgb(66 50 22 / 0) 60%, rgb(66 50 22 / .12));
 }
-.mt-heavy-tilt__demo > strong, .mt-heavy-tilt__demo > span { --fs: clamp(48px, min(38cqi, 62cqb), 460px); } /* the two lines fill the plate, in height or in width */
-.mt-heavy-tilt__demo strong {
-  position: relative;
-  margin-block: auto;
-  font-size: var(--fs);
-  font-weight: 900;
-  line-height: .8;
-  text-transform: uppercase;
-  white-space: nowrap;
-  /* Raised enamel letters: a dark lip on the lower right, away from the lamp. */
-  text-shadow: .012em .02em 0 rgb(96 10 4 / .5);
-}
-/* The small line stands in the corner the short first word leaves free. */
-.mt-heavy-tilt__demo span { position: absolute; margin-left: calc(var(--fs) * 2); max-width: 12ch; font-size: clamp(16px, calc(var(--fs) * .13), 38px); font-weight: 700; line-height: 1.1; }
-@container (max-aspect-ratio: 5 / 4) {
-  .mt-heavy-tilt__demo strong { margin-block: 0; }
-  .mt-heavy-tilt__demo span { position: relative; margin-left: 0; margin-top: .45em; max-width: 18ch; font-size: clamp(18px, 8cqi, 38px); }
+
+/* Where ladders scraped along it. */
+.mt-heavy-tilt__scratch { left: calc(var(--u) * 37); top: calc(var(--u) * 53); width: calc(var(--u) * 24); height: calc(var(--u) * 9); }
+.mt-heavy-tilt__scratch path { fill: none; stroke: rgb(0 0 16 / .3); stroke-width: .55; }
+.mt-heavy-tilt__scratch .lit { stroke: rgb(255 255 255 / .22); stroke-width: .5; }
+
+/* One screw is left, with its washer. Rust comes out from under it and runs down the plate, over the letters. */
+.mt-heavy-tilt__screw { left: calc(var(--u) * 1.4); top: calc(var(--u) * 5.4); width: calc(var(--u) * 7); height: calc(var(--u) * 7); }
+.mt-heavy-tilt__screw .bloom { fill: rgb(140 62 22 / .3); }
+.mt-heavy-tilt__screw .cast { fill: rgb(0 0 20 / .36); }
+.mt-heavy-tilt__screw .washer { fill: #5d6468; stroke: #1c2024; stroke-width: 1; }
+.mt-heavy-tilt__screw .washer-lit { fill: #b9bec0; }
+.mt-heavy-tilt__screw .ring { fill: none; stroke: rgb(0 0 0 / .32); stroke-width: 1.1; }
+.mt-heavy-tilt__screw .rust { fill: #8d4a22; opacity: .85; }
+.mt-heavy-tilt__screw .head { fill: #4b5155; stroke: #1c2024; stroke-width: .9; }
+.mt-heavy-tilt__screw .head-lit { fill: #a9aeb1; }
+.mt-heavy-tilt__screw .slot { fill: #16191c; }
+.mt-heavy-tilt__screw .slot-lit { fill: rgb(255 255 255 / .3); }
+.mt-heavy-tilt__drip { left: calc(var(--u) * 3.6); top: calc(var(--u) * 11); width: calc(var(--u) * 3.4); height: calc(var(--u) * 41); -webkit-mask-image: linear-gradient(#000 0 40%, rgb(0 0 0 / .5) 72%, transparent); mask-image: linear-gradient(#000 0 40%, rgb(0 0 0 / .5) 72%, transparent); }
+.mt-heavy-tilt__drip .wide { fill: rgb(128 58 20 / .62); }
+.mt-heavy-tilt__drip .thin { fill: rgb(86 34 10 / .5); }
+
+/* Two old holes, empty. The wall shows through them. */
+.mt-heavy-tilt__hole { width: calc(var(--u) * 5); height: calc(var(--u) * 5); }
+.mt-heavy-tilt__hole .rim { fill: none; stroke: rgb(120 56 22 / .9); stroke-width: 1.6; }
+.mt-heavy-tilt__hole .dark { fill: rgb(10 8 6 / .7); }
+.mt-heavy-tilt__hole .through { fill: color-mix(in oklab, var(--wall) 40%, #0a0806); }
+.mt-heavy-tilt__hole .run { fill: rgb(120 56 22 / .55); }
+.mt-heavy-tilt__hole--a { left: calc(var(--u) * 86.4); top: calc(var(--u) * 6.2); }
+.mt-heavy-tilt__hole--b { left: calc(var(--u) * 87.4); top: calc(var(--u) * 53.4); width: calc(var(--u) * 4.4); height: calc(var(--u) * 4.4); }
+
+/* One corner was bent back. The enamel cracked along the fold, and the metal next to it was pulled out of true. */
+.mt-heavy-tilt__corner { left: 0; bottom: 0; width: calc(var(--u) * 19); height: calc(var(--u) * 19); }
+.mt-heavy-tilt__corner .buckle { fill: rgb(255 255 255 / .09); }
+.mt-heavy-tilt__corner .flap { fill: rgb(0 0 24 / .55); }
+.mt-heavy-tilt__corner .fan { fill: none; stroke: rgb(0 0 20 / .3); stroke-width: .8; }
+.mt-heavy-tilt__corner .crease { fill: none; stroke: #25292d; stroke-width: 2.4; stroke-linejoin: round; }
+.mt-heavy-tilt__corner .crease-lit { fill: none; stroke: rgb(236 240 246 / .6); stroke-width: 1; stroke-linejoin: round; }
+
+@container (max-aspect-ratio: 1 / 1) {
+  .mt-heavy-tilt__shower { top: calc(var(--u) * 5.4); }
+  .mt-heavy-tilt__swim { top: calc(var(--u) * 36); }
+  .mt-heavy-tilt__rules { bottom: calc(var(--u) * 40); width: calc(var(--u) * 84); font-size: calc(var(--u) * 4.3); }
+  .mt-heavy-tilt__times { left: calc(var(--u) * 6.4); bottom: calc(var(--u) * 7.6); font-size: calc(var(--u) * 4.6); column-gap: calc(var(--u) * 5); }
+  .mt-heavy-tilt__scratch { top: auto; bottom: calc(var(--u) * 6); left: calc(var(--u) * 60); }
+  .mt-heavy-tilt__hole--b { top: auto; bottom: calc(var(--u) * 24); left: calc(var(--u) * 88); }
+  .mt-heavy-tilt__chip--a { top: calc(var(--u) * 20); }
+  .mt-heavy-tilt__chip--b { top: calc(var(--u) * 42); }
+  .mt-heavy-tilt__chip--c { top: auto; bottom: calc(var(--u) * 34); }
+  .mt-heavy-tilt__chip--d { top: calc(var(--u) * 24); }
+  .mt-heavy-tilt__chip--e { top: calc(var(--u) * 28); }
+  .mt-heavy-tilt__drip { height: calc(var(--u) * 56); }
 }

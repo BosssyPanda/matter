@@ -1,0 +1,111 @@
+{
+  "slug": "two-slices",
+  "name": "Two slices",
+  "library": "motion",
+  "shelf": "loading",
+  "std": "Loading screen, number",
+  "links": [
+    "layout",
+    "sections",
+    "effects"
+  ],
+  "line": "The page is in the toaster: two slices brown while it loads, and at a hundred they jump out, one of them straight at you.",
+  "why": "Everybody knows this wait, and everybody knows how it ends. That makes the same four seconds feel shorter.",
+  "meantToBe": [
+    "The bread gets browner with every percent",
+    "The lever goes down at the start and snaps up at the end",
+    "Near the end the toaster begins to shake",
+    "One slice comes so close that it fills the window and becomes the page",
+    "The browner you like it, the darker the page that opens"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffc93c",
+    "ink": "#40160a"
+  },
+  "settle": 6200,
+  "demoMs": 3000,
+  "fonts": [
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "seconds",
+      "label": "Seconds the sample takes",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "default": 4.5,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "body",
+      "label": "Toaster",
+      "type": "color",
+      "default": "#e5492f",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "band",
+      "label": "Front",
+      "type": "color",
+      "default": "#fff3dc",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "wall",
+      "label": "Kitchen",
+      "type": "color",
+      "default": "#ffc93c",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "brown",
+      "label": "How brown",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "again",
+      "label": "Key that shows it again",
+      "type": "text",
+      "default": "Load again",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-two-slices__again"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Standing in front of the toaster and looking away on purpose, because then it jumps."
+  },
+  "views": {
+    "standout": "The slice that flies at you and turns into the page.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

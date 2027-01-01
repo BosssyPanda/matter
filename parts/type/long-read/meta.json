@@ -1,0 +1,135 @@
+{
+  "slug": "long-read",
+  "name": "Long read",
+  "library": "type",
+  "std": "Paragraph you read line by line",
+  "links": [
+    "effects",
+    "sections",
+    "motion"
+  ],
+  "line": "A paragraph as large as the window. The line you are reading stands tall and the others lie flat until it is their turn.",
+  "why": "Nobody reads six lines at once. So the one being read gets the room, and the words need no fading and no light to show where you are.",
+  "meantToBe": [
+    "Move down and the next line gets up while the last one lies down",
+    "It follows the scrolling of the page, the pointer, a tap and the arrow keys",
+    "The lines break so that all of them are about equally long and fill the width",
+    "Everything together always fills the frame exactly",
+    "Screen readers get the plain paragraph"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffffff",
+    "ink": "#0d0d0d"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Stack Sans Notch"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "text",
+      "label": "Text",
+      "type": "text",
+      "default": "Take tram 4 to the last stop. Walk along the river for ten minutes. The door is green and has no bell. Knock, we are on the second floor. Bring the letter with you.",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Line to start on",
+      "type": "range",
+      "min": 1,
+      "max": 9,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "grow",
+      "label": "How tall it stands",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "default": 7,
+      "unit": "×",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#ffffff",
+      "target": "css"
+    },
+    {
+      "key": "ink",
+      "label": "Lines",
+      "type": "color",
+      "default": "#0d0d0d",
+      "target": "css"
+    },
+    {
+      "key": "now",
+      "label": "Line being read",
+      "type": "color",
+      "default": "#ff3a12",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        700,
+        120
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "hover": [
+        700,
+        420
+      ]
+    },
+    {
+      "wait": 600
+    },
+    {
+      "hover": [
+        700,
+        760
+      ]
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Stack Sans Notch\"",
+      "--mt-display-weight": "700",
+      "--mt-text": "\"Stack Sans Notch\"",
+      "--mt-text-weight": "400"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Holding a ruler under the line in a long contract."
+  },
+  "views": {
+    "standout": "Running the pointer from top to bottom and seeing the paragraph breathe.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

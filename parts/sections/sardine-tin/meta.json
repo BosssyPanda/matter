@@ -1,0 +1,112 @@
+{
+  "slug": "sardine-tin",
+  "name": "Sardine tin",
+  "library": "sections",
+  "shelf": "openings",
+  "role": "opening",
+  "std": "Opening while the page loads",
+  "links": [
+    "materials",
+    "motion",
+    "interaction",
+    "type"
+  ],
+  "line": "A printed tin lid rolls back on a key as the page loads, and under it lie the sardines, with the headline set over them.",
+  "why": "A loading screen that is one physical act: the lid rolls up as fast as the page arrives, can be wound back by hand, and leaves a page of sardines with the headline cut by one of them.",
+  "meantToBe": [
+    "The lid is one printed sheet with a raised bead round its edge; the print is flat and crisp, with no soft rim on any letter or fish, and what has been rolled up shows its bare steel back",
+    "The roll grows thicker with every turn, its end shows the layers of the spiral with a glint on each torn edge, and the key turns with it",
+    "Opens by itself once in under two seconds; drag the lid back and forth, or use the arrow keys on the key",
+    "When told how much of the page has loaded, the lid winds back exactly that far",
+    "Under the lid lie eight to ten sardines in rows from edge to edge, drawn flat in the inks of the lid, each one different, with oil between them, a bay leaf and a red pepper lying across two",
+    "The headline is set very large over the fish and one fish lies across it; on a phone the whole tin is narrow, so the page fits the width and nothing is cut off"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#101C33",
+    "ink": "#EFE4C8"
+  },
+  "settle": 1800,
+  "demoMs": 2800,
+  "fonts": [
+    "Dela Gothic One",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline (one to five words)",
+      "type": "text",
+      "default": "Tinned fish counter",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "Sardines, mackerel and anchovies by the tin or by the case. Open Tuesday to Saturday, 8 to 6, at Pier 4.",
+      "target": "text"
+    },
+    {
+      "key": "loaded",
+      "label": "Page loaded (100 opens the tin by itself)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "tin",
+      "label": "Colour of the tin",
+      "type": "color",
+      "default": "#1F7A6B",
+      "target": "js"
+    },
+    {
+      "key": "page",
+      "label": "Page under the lid",
+      "type": "color",
+      "default": "#101C33"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-sardine-tin__key",
+        [
+          -210,
+          0
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 1700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in openings: a loading screen that is one object with a real mechanism, a printed sheet that is rolled up by a key at the speed the page arrives."
+  },
+  "views": {
+    "standout": "The lid is wound up on a key: the roll thickens with every turn and shows the spiral of its layers at the end.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Fish counter at Pier 4",
+    "text": "Tins of sardines, mackerel and anchovies are sold at the counter by the tin or by the case.",
+    "action": "See the price list"
+  }
+}

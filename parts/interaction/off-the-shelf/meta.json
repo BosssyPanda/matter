@@ -1,0 +1,118 @@
+{
+  "slug": "off-the-shelf",
+  "name": "Off the shelf",
+  "library": "interaction",
+  "shelf": "pointers",
+  "std": "Pointer that knocks things over",
+  "links": [
+    "navigation",
+    "effects",
+    "type"
+  ],
+  "line": "The pointer is the paw of a cat, and the headline is porcelain on a shelf. What the paw touches goes over the edge.",
+  "why": "Everybody knows what a cat does with a shelf. Here the visitor is the cat.",
+  "meantToBe": [
+    "Push a letter a little and it tips, push on and it falls",
+    "Fallen letters drop back onto the shelf after a moment",
+    "The cat below follows its own paw with its eyes, and they grow wide when something falls",
+    "Press and the claws come out",
+    "Links under the paw work as always"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ff8fa0",
+    "ink": "#4f0f2b"
+  },
+  "settle": 1400,
+  "demoMs": 2600,
+  "fonts": [
+    "Gloock"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "word",
+      "label": "On the shelf",
+      "type": "text",
+      "default": "Vases",
+      "target": "js"
+    },
+    {
+      "key": "back",
+      "label": "Seconds until it is back",
+      "type": "range",
+      "min": 0.5,
+      "max": 6,
+      "step": 0.5,
+      "default": 1.5,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#ff8fa0",
+      "target": "css"
+    },
+    {
+      "key": "china",
+      "label": "Porcelain",
+      "type": "color",
+      "default": "#fffaf0",
+      "target": "js"
+    },
+    {
+      "key": "paint",
+      "label": "Painting",
+      "type": "color",
+      "default": "#1f4bb8",
+      "target": "js"
+    },
+    {
+      "key": "fur",
+      "label": "Fur",
+      "type": "color",
+      "default": "#1c1418",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        0.78,
+        0.3
+      ]
+    },
+    {
+      "move": [
+        0.5,
+        0.3
+      ]
+    },
+    {
+      "move": [
+        0.25,
+        0.42
+      ]
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A cat on a cupboard that looks at you while it pushes the glass."
+  },
+  "views": {
+    "standout": "Sweep across the whole word and wait for it to fall back into place.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

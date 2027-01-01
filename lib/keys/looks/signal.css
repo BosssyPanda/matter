@@ -1,0 +1,72 @@
+/* SIGNAL. Like the signs at a station: a black board on one loud colour, large narrow letters, thick rules, square corners. What is chosen turns round and wears the colour. */
+@recipe part {
+  --u: calc(var(--k-size, 17px) / 17); DYE
+  --house: var(--paper); --panel: var(--pen); --well: var(--pen); --key: var(--pen); --key-ink: #ffffff; --quiet: color-mix(in oklab, var(--paper) 80%, var(--pen)); --quiet-ink: var(--pen); --strong: var(--pen); --strong-ink: var(--loud); --hot: #ffffff; --hot-ink: var(--pen);
+  --danger: #ff4a2b; --danger-ink: #0b0b0c; --mark: var(--pen); --good: var(--pen); --bad: var(--pen); --wait: var(--pen);
+  --ink: var(--pen); --soft: color-mix(in oklab, var(--pen) 86%, var(--paper)); --faint: color-mix(in oklab, var(--pen) 66%, var(--paper)); --focus: var(--pen); --cut: var(--pen); --lip: transparent;
+  --r-s: 0px; --r: 0px; --r-l: 0px; --r-xl: 0px; --up: 0 0 0 0 transparent; --down: 0 0 0 0 transparent; --sunk: 0 0 0 0 transparent; --slab: 0 0 0 0 transparent; --glint: none;
+  --quick: .06s; --calm: .2s; --go: cubic-bezier(.2, .8, .3, 1); --drop: cubic-bezier(.3, 1.2, .5, 1);
+  box-sizing: border-box; color: var(--ink); font-family: var(--k-face, "Saira"), sans-serif; font-size: calc(18 * var(--u)); font-weight: 600; font-stretch: 78%; line-height: 1.22; letter-spacing: -.002em; text-align: start; -webkit-font-smoothing: antialiased;
+  :where(& *), :where(&) *::before, :where(&) *::after { box-sizing: border-box; }
+  :where(& :is(button, input, textarea, select)) { font: inherit; letter-spacing: inherit; color: inherit; }
+  :where(& svg) { flex: none; }
+}
+@recipe key {
+  --face: var(--key); --on: var(--key-ink);
+  appearance: none; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: calc(10 * var(--u)); min-height: calc(54 * var(--u)); margin: 0; padding: 0 calc(18 * var(--u)); border: 0; border-radius: 0; background: var(--face); color: var(--on);
+  font-weight: 800; font-stretch: 72%; font-size: calc(21 * var(--u)); line-height: 1; letter-spacing: -.01em; text-align: center; text-decoration: none; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  &:hover { --face: var(--hot); --on: var(--hot-ink); }
+  &:active, &[aria-pressed="true"], &[data-down] { --face: var(--hot); --on: var(--hot-ink); }
+  &:focus-visible { outline: calc(4 * var(--u)) solid var(--focus); outline-offset: calc(4 * var(--u)); }
+  &:disabled, &[aria-disabled="true"] { background: none; box-shadow: none; color: var(--faint); text-decoration: line-through; cursor: not-allowed; }
+}
+@recipe strong { --face: var(--strong); --on: var(--strong-ink); }
+@recipe quiet { --face: var(--quiet); --on: var(--quiet-ink); }
+@recipe danger { --face: var(--danger); --on: var(--danger-ink); }
+@recipe small { min-height: calc(42 * var(--u)); padding: 0 calc(13 * var(--u)); font-size: calc(18 * var(--u)); }
+@recipe large { min-height: calc(74 * var(--u)); padding: 0 calc(26 * var(--u)); font-size: calc(32 * var(--u)); }
+@recipe round { min-height: 0; width: calc(52 * var(--u)); height: calc(52 * var(--u)); padding: 0; border-radius: 0; background: var(--face); }
+@recipe word {
+  appearance: none; margin: 0; padding: calc(6 * var(--u)) 0; border: 0; border-radius: 0; background: none; color: var(--mark); font-weight: 800; cursor: pointer; text-decoration: none;
+  &:hover { color: var(--ink); }
+  &:focus-visible { outline: calc(4 * var(--u)) solid var(--focus); outline-offset: calc(2 * var(--u)); }
+}
+@recipe thumb { width: calc(14 * var(--u)); height: calc(50 * var(--u)); border: 0; border-radius: 0; background: #ffffff; touch-action: none; }
+@recipe well {
+  display: flex; align-items: center; gap: calc(12 * var(--u)); min-height: calc(62 * var(--u)); padding: 0 calc(16 * var(--u)); border: 0; border-radius: 0; background: var(--well); --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); color: #ffffff;
+  &:has(:focus-visible) { box-shadow: inset calc(8 * var(--u)) 0 0 var(--loud); }
+  &[data-bad] { box-shadow: inset calc(8 * var(--u)) 0 0 var(--bad); }
+}
+@recipe input {
+  appearance: none; flex: 1; min-width: 0; width: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: none; font-size: calc(28 * var(--u)); font-weight: 700; font-stretch: 74%; letter-spacing: -.01em; color: #ffffff; caret-color: var(--loud);
+  &::placeholder { color: var(--faint); font-weight: 500; opacity: 1; }
+  &:disabled { color: var(--faint); cursor: not-allowed; }
+}
+@recipe window { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; border-radius: 0; background: var(--pen); color: #ffffff; }
+@recipe slot { border-radius: 0; background: #39393c; }
+@recipe house { background: var(--paper); }
+@recipe panel { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; border-radius: 0; background: var(--pen); color: #ffffff; }
+@recipe pop { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; border-radius: 0; background: var(--pen); color: #ffffff; }
+@recipe line { box-shadow: inset 0 calc(3 * var(--u)) 0 #ffffff; }
+@recipe row {
+  display: flex; align-items: center; gap: calc(12 * var(--u)); min-height: calc(50 * var(--u)); padding: calc(6 * var(--u)) calc(14 * var(--u)); border-radius: 0; color: var(--ink); cursor: pointer; outline: 0;
+  &:hover, &[data-active] { background: color-mix(in oklab, var(--ink) 22%, transparent); }
+  &:focus-visible { box-shadow: inset calc(6 * var(--u)) 0 0 var(--focus); }
+  &[aria-disabled="true"] { color: var(--faint); cursor: not-allowed; background: none; text-decoration: line-through; }
+}
+@recipe picked { background: var(--hot); color: var(--hot-ink); --soft: var(--hot-ink); --ink: var(--hot-ink); }
+@recipe big { font-size: calc(104 * var(--u)); font-weight: 800; font-stretch: 62%; line-height: .86; letter-spacing: -.02em; }
+@recipe title { font-size: calc(46 * var(--u)); font-weight: 800; font-stretch: 68%; line-height: .94; letter-spacing: -.015em; }
+@recipe name { font-size: calc(25 * var(--u)); font-weight: 800; font-stretch: 74%; line-height: 1.04; letter-spacing: -.01em; }
+@recipe label { display: block; color: var(--ink); font-size: calc(17 * var(--u)); font-weight: 700; line-height: 1.2; }
+@recipe help { color: var(--soft); font-size: calc(16 * var(--u)); line-height: 1.3; }
+@recipe wrong { color: var(--bad); font-size: calc(16 * var(--u)); font-weight: 800; line-height: 1.3; }
+@recipe number { font-variant-numeric: tabular-nums lining-nums; font-weight: 800; }
+@recipe icon { width: calc(24 * var(--u)); height: calc(24 * var(--u)); fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: butt; stroke-linejoin: miter; }
+@recipe lamp { --lamp: var(--mark); display: inline-block; flex: none; width: calc(15 * var(--u)); height: calc(15 * var(--u)); border-radius: 0; background: var(--lamp); }
+@recipe disc {
+  --lamp: var(--key); display: grid; place-items: center; flex: none; width: calc(44 * var(--u)); height: calc(44 * var(--u)); border-radius: 0; color: var(--key-ink); background: var(--lamp);
+  & > svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: butt; stroke-linejoin: miter; }
+  &[data-state="wait"] { --lamp: var(--strong); color: var(--strong-ink); }
+  &[data-state="wrong"] { --lamp: var(--danger); color: #0b0b0c; }
+}

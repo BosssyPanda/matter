@@ -1,0 +1,132 @@
+{
+  "slug": "cut-to-fit",
+  "name": "Cut to fit",
+  "library": "sections",
+  "std": "Log-in form",
+  "links": [
+    "fields",
+    "buttons",
+    "dialogs"
+  ],
+  "line": "A log-in form with a key that grows its teeth while you type: every sign of the password cuts one more, and then it has to turn.",
+  "why": "Two grey boxes and a button look the same on every page. A key that is cut from what you type is a log-in you remember.",
+  "meantToBe": [
+    "Each letter of the password cuts its own tooth into the key",
+    "The teeth never show which letter it was, only that there is one",
+    "Enter pushes the key into the lock and turns it",
+    "If the page says no, the key gets stuck and comes back out",
+    "Name, password and button are real fields that a password manager can fill in"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f0c419",
+    "ink": "#1f2a5c"
+  },
+  "settle": 1000,
+  "demoMs": 900,
+  "fonts": [
+    "Gasoek One",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Log in",
+      "target": "js"
+    },
+    {
+      "key": "first",
+      "label": "First field",
+      "type": "text",
+      "default": "E-mail",
+      "target": "js"
+    },
+    {
+      "key": "second",
+      "label": "Second field",
+      "type": "text",
+      "default": "Password",
+      "target": "js"
+    },
+    {
+      "key": "answer",
+      "label": "What the page says",
+      "type": "select",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "default": "Yes",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "wall",
+      "label": "Ground",
+      "type": "color",
+      "default": "#f0c419",
+      "target": "css"
+    },
+    {
+      "key": "key",
+      "label": "Key",
+      "type": "color",
+      "default": "#1f2a5c",
+      "target": "css"
+    },
+    {
+      "key": "lock",
+      "label": "Lock",
+      "type": "color",
+      "default": "#e2452b",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-cut-to-fit input[type=password]"
+    },
+    {
+      "key": "m"
+    },
+    {
+      "key": "a"
+    },
+    {
+      "key": "t"
+    },
+    {
+      "key": "t"
+    },
+    {
+      "key": "e"
+    },
+    {
+      "key": "r"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The man at the station who cuts keys while you wait."
+  },
+  "views": {
+    "standout": "Typing a password and seeing a key come out of it.",
+    "pattern": null
+  },
+  "role": "contact",
+  "preview": {
+    "interactive": true
+  }
+}

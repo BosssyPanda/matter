@@ -1,0 +1,118 @@
+{
+  "slug": "two-arms",
+  "name": "Two arms",
+  "library": "dates",
+  "std": "Clock",
+  "links": [
+    "screens",
+    "pieces",
+    "charts"
+  ],
+  "line": "A clock whose hands are hands: a short arm shows the hour, a long one the minute, and a fly walks round once a minute.",
+  "why": "Every clock in every app is two lines and a circle. Two arms in striped sleeves are read just as fast and remembered far longer.",
+  "meantToBe": [
+    "The short arm is the hour, the long arm the minute",
+    "The fly is the second hand: one step every second",
+    "At night the ground gets dark by itself, or you fix its colour",
+    "Time here or in five other cities, or any time you write down",
+    "The time is there in words for those who do not see it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#f2603c",
+    "ink": "#22160f"
+  },
+  "settle": 700,
+  "demoMs": 900,
+  "fonts": [
+    "Boldonse"
+  ],
+  "deps": {},
+  "continuous": true,
+  "controls": [
+    {
+      "key": "zone",
+      "label": "Place",
+      "type": "select",
+      "options": [
+        "Here",
+        "Lisbon",
+        "New York",
+        "Nairobi",
+        "Tokyo",
+        "Sydney"
+      ],
+      "default": "Here",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "time",
+      "label": "Time, or now",
+      "type": "text",
+      "default": "now",
+      "target": "js"
+    },
+    {
+      "key": "night",
+      "label": "Dark at night",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "day",
+      "label": "Ground by day",
+      "type": "color",
+      "default": "#f2603c",
+      "target": "js"
+    },
+    {
+      "key": "sleeve",
+      "label": "Sleeves",
+      "type": "color",
+      "default": "#1f4e8c",
+      "target": "css"
+    },
+    {
+      "key": "stripe",
+      "label": "Stripes",
+      "type": "color",
+      "default": "#ffe9c9",
+      "target": "css"
+    },
+    {
+      "key": "skin",
+      "label": "Hands",
+      "type": "color",
+      "default": "#8a4b2d",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Somebody who always points at the clock when you are late."
+  },
+  "views": {
+    "standout": "Seeing the two arms point at ten past ten.",
+    "pattern": null
+  },
+  "preview": {
+    "values": {
+      "time": "10:08"
+    },
+    "interactive": true
+  }
+}

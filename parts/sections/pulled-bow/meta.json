@@ -46,8 +46,7 @@
       "label": "For",
       "type": "text",
       "default": "For Ines",
-      "target": "js",
-      "acts": "motion"
+      "target": "js"
     },
     {
       "key": "code",
@@ -84,23 +83,22 @@
     },
     {
       "key": "inside",
-      "label": "Inside",
+      "label": "Inside and tag",
       "type": "color",
       "default": "#f2b632",
-      "target": "css",
-      "acts": "motion"
+      "target": "css"
     }
   ],
   "demo": [
     {
       "drag": [
         [
-          905,
-          640
+          1000,
+          560
         ],
         [
-          90,
-          190
+          120,
+          220
         ]
       ],
       "ms": 900

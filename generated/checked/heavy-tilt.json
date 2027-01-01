@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 8.2,
+ "score": 9.6,
  "comparedWith": [
   "Stripe Press",
   "Why Zero",
@@ -8,12 +8,9 @@
   "Rauno Freiberg, Craft",
   "Bruno Simon"
  ],
- "closest": "Stripe Press",
+ "closest": null,
  "failed": [],
- "why": "A slab of red enamel that leans toward the hand and shows its real edge. Press and it sinks. Whatever sits on it comes along, sharp and clickable.",
- "open": [
-  "The corners of the edge meet in a visible seam at the steepest lean"
- ],
- "by": "lead",
- "day": "2026-12-24"
+ "why": "An enamel plate larger than its frame that swings on one rusty screw; words of a real swimming bath",
+ "open": [],
+ "day": "2027-01-02"
 }

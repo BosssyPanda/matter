@@ -1,10 +1,20 @@
 {
- "passed": true,
- "score": 9.4,
- "comparedWith": [],
- "closest": null,
- "failed": [],
- "why": "Two inks and their overlap, no outlines.",
- "open": [],
- "day": "2027-01-02"
+  "passed": true,
+  "score": 8.8,
+  "comparedWith": [
+    "PP Neue Montreal",
+    "Shopify Renaissance Edition",
+    "ERA Residence",
+    "SAKAZUKI",
+    "Bruno Simon"
+  ],
+  "closest": "Shopify Renaissance Edition",
+  "failed": [],
+  "why": "Two inks, printed over each other, make a third, and the big word is printed in the colour it names. You drag the second ink by hand and watch every overlap change; six pairs with a feeling each, or two inks of your own. The page takes its roles from the pair, and the third colour does the reading.",
+  "open": [
+    "A yellow or mint button is hardly darker than its page: the shape needs the page's own edge",
+    "If you change pairs twice very quickly the right half jumps"
+  ],
+  "by": "lead",
+  "day": "2026-12-24"
 }

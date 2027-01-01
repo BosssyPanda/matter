@@ -1,0 +1,84 @@
+.mt-sardine-tin {
+  --ground: var(--mt-surface, var(--page, #101C33));
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.14, (.62 - l) * 100, .97) .04 88));
+  --f-back: #0c3a33; --f-flank: #1c6f61; --f-belly: #efe4c8; --f-deep: #0c3a33; --f-red: #d8432a; --f-oil: #0a1223; --f-ko: #101c33; --f-glint: #4d5870; --f-leaf: #81a598; --f-spot: #0c3a33; --f-rim: #5f9a8c; --f-wear: #a9b4b0;
+  --focus: var(--mt-focus, #F6EBD0);
+  --u: 1px;
+  --ks: 1;
+  --fl: 96px;
+  --ox: 1030px;
+  --rim: 140px;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  background: linear-gradient(#1F7A6B 0 84%, #0f3d36 84%);
+  color: var(--ink);
+  font-family: var(--mt-text, "Hubot Sans"), sans-serif;
+  font-weight: var(--mt-text-weight, 500);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mt-sardine-tin.mt-sardine-tin { min-height: 460px; }
+.mt-sardine-tin[data-drag] { cursor: grabbing; }
+
+.mt-sardine-tin__page { position: absolute; inset: 0; background: var(--ground); visibility: hidden; overflow: hidden; }
+.mt-sardine-tin[data-ready] .mt-sardine-tin__page, .mt-sardine-tin[data-mode="flat"] .mt-sardine-tin__page { visibility: visible; }
+
+/* the fish: flat print in the inks of the lid; the script sets the colours from the tin and the oil */
+.mt-sardine-tin__fish { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; overflow: hidden; }
+.mt-sardine-tin__fish :is(path, circle, ellipse) { stroke: none; }
+.mt-sardine-tin__fish .f { fill: color-mix(in oklab, var(--f-flank), var(--f-belly) var(--v, 0%)); }
+.mt-sardine-tin__fish .k { fill: color-mix(in oklab, var(--f-back), var(--tin) var(--vb, 0%)); }
+.mt-sardine-tin__fish .c { fill: var(--f-belly); }
+.mt-sardine-tin__fish .r { fill: var(--f-red); }
+.mt-sardine-tin__fish .s { fill: var(--f-spot); }
+.mt-sardine-tin__fish .l { fill: var(--f-leaf); }
+.mt-sardine-tin__fish .o { fill: var(--f-oil); }
+.mt-sardine-tin__fish .ko { fill: var(--f-ko); stroke: var(--f-ko); stroke-linejoin: round; }
+.mt-sardine-tin__fish .g { stroke: var(--f-glint); }
+.mt-sardine-tin__fish .m { stroke: var(--f-rim); }
+.mt-sardine-tin__fish .w { stroke: var(--f-wear); }
+.mt-sardine-tin__fish .c[fill="none"] { stroke: var(--f-belly); }
+.mt-sardine-tin__fish .k[fill="none"] { stroke: var(--f-back); }
+.mt-sardine-tin__fish [fill="none"] { fill: none; }
+
+.mt-sardine-tin__title {
+  position: absolute; margin: 0; left: calc(var(--fl) + 40 * var(--u)); top: calc(30 * var(--u)); width: calc(var(--ox) - var(--fl) - 80 * var(--u));
+  font-family: var(--mt-display, "Hubot Sans"), sans-serif;
+  font-weight: var(--mt-display-weight, 900);
+  font-stretch: var(--mt-display-stretch, 75%);
+  font-size: calc(150 * var(--u));
+  line-height: .84; letter-spacing: -.028em; text-wrap: balance; overflow-wrap: normal;
+  color: var(--ink);
+}
+.mt-sardine-tin__title { text-shadow: .03em 0 0 var(--f-ko), -.03em 0 0 var(--f-ko), 0 .03em 0 var(--f-ko), 0 -.03em 0 var(--f-ko), .022em .022em 0 var(--f-ko), -.022em .022em 0 var(--f-ko), .022em -.022em 0 var(--f-ko), -.022em -.022em 0 var(--f-ko); }
+.mt-sardine-tin__title::first-line { line-height: var(--lh1, .84); }
+.mt-sardine-tin__text {
+  position: absolute; margin: 0; left: calc(var(--fl) + 40 * var(--u)); top: 0; width: calc(420 * var(--u));
+  font-size: max(15px, calc(21 * var(--u))); line-height: 1.3; letter-spacing: -.004em; text-wrap: pretty; color: var(--ink);
+}
+
+.mt-sardine-tin__tin { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+.mt-sardine-tin__key {
+  position: absolute; left: 0; top: 0; z-index: 3; width: calc(96 * var(--u) * var(--ks)); height: calc(96 * var(--u) * var(--ks));
+  margin: calc(-48 * var(--u) * var(--ks)) 0 0 calc(-48 * var(--u) * var(--ks)); border-radius: 50%; background: transparent; cursor: grab; touch-action: none;
+}
+.mt-sardine-tin__key:focus-visible { outline-offset: -4px; }
+.mt-sardine-tin__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.mt-sardine-tin__flat { display: none; }
+.mt-sardine-tin[data-mode="flat"] .mt-sardine-tin__flat {
+  display: block; position: absolute; inset: 0 0 calc(var(--rim) - 24px) 0; z-index: 2; background: #1F7A6B; overflow: hidden;
+  border-bottom: calc(14 * var(--u)) solid #0f3d36; translate: calc(var(--p, 0) * 86%) 0;
+}
+.mt-sardine-tin__flat b {
+  position: absolute; left: 7cqi; top: 22cqb; font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 11.5cqi; line-height: 1; color: #EFE4C8;
+}
+.mt-sardine-tin__flat::after { content: ""; position: absolute; left: 44cqi; top: 44cqb; width: 64cqb; height: 64cqb; border-radius: 50%; background: #D8432A; mix-blend-mode: normal; z-index: -1; }
+
