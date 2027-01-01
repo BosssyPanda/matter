@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.5,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Both answers are exactly the same size. That is rare, and everybody notices.",
+ "open": [],
+ "day": "2027-01-02"
+}

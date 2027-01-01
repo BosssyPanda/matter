@@ -1,0 +1,128 @@
+{
+  "slug": "pull-cord",
+  "name": "Pull cord",
+  "library": "interaction",
+  "std": "Pull to switch",
+  "links": [
+    "controls",
+    "effects",
+    "motion"
+  ],
+  "line": "A lamp with a cord over a table with a cat on it. Pull, and it is dark but for two eyes. Pull again, and something has fallen over.",
+  "why": "A switch between light and dark is a small sun and moon on every website. This one is a lamp, and it has consequences.",
+  "meantToBe": [
+    "The cord stretches, clicks at a certain length and swings back",
+    "The light is a cone that swings with the lamp, and the rest of the room is dim",
+    "In the dark the pupils are wide, in the light they are slits, as with every cat",
+    "One thing more lies on its side each time, until somebody tidies up",
+    "A press or the Enter key pulls the cord too, and the state is said aloud"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#11151f",
+    "ink": "#ffdc8f"
+  },
+  "settle": 2600,
+  "demoMs": 900,
+  "fonts": [
+    "Gloock"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#ee6a4a",
+      "target": "css"
+    },
+    {
+      "key": "table",
+      "label": "Table",
+      "type": "color",
+      "default": "#2b62c9",
+      "target": "css"
+    },
+    {
+      "key": "lamp",
+      "label": "Lamp",
+      "type": "color",
+      "default": "#1d8f63",
+      "target": "css"
+    },
+    {
+      "key": "cat",
+      "label": "Cat",
+      "type": "select",
+      "options": [
+        "Black",
+        "Ginger",
+        "Grey"
+      ],
+      "default": "Black",
+      "target": "js"
+    },
+    {
+      "key": "cone",
+      "label": "How wide the light falls",
+      "type": "range",
+      "min": 24,
+      "max": 74,
+      "step": 2,
+      "default": 52,
+      "unit": "deg",
+      "target": "js"
+    },
+    {
+      "key": "on",
+      "label": "Light",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "sound",
+      "label": "Click and clatter",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-pull-cord button"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "click": ".mt-pull-cord button"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Coming home to a cat beside a broken vase, and the look it gives you."
+  },
+  "views": {
+    "standout": "Turning the light off and on four times.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "It was like this when I came in",
+    "text": "Pull the cord and the light goes out. Put it on again and see what fell this time.",
+    "action": "Blame the cat",
+    "place": "around",
+    "frame": 1
+  }
+}

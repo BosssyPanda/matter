@@ -1,0 +1,114 @@
+{
+  "slug": "window-seat",
+  "name": "Window seat",
+  "library": "sounds",
+  "std": "Background noise mixer",
+  "links": [
+    "screens",
+    "media",
+    "choices"
+  ],
+  "line": "Rain on the glass, wind in the tree, a fire and a purring cat. Four sliders mix the sound of the room, and the picture does what you hear.",
+  "why": "People pay for rain to fall asleep to. It sounds better when you can see it run down the window.",
+  "meantToBe": [
+    "Each slider changes the sound and the picture at the same time",
+    "All four sounds are made by code and never repeat",
+    "The cat breathes at the speed of its purring",
+    "It starts only when somebody asks for it, and fades in",
+    "The picture stands still for people who want less motion"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#7a2b22",
+    "ink": "#ffe6bf"
+  },
+  "settle": 1000,
+  "demoMs": 900,
+  "fonts": [
+    "Big Shoulders",
+    "Gloock"
+  ],
+  "deps": {},
+  "continuous": true,
+  "controls": [
+    {
+      "key": "rain",
+      "label": "Rain",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "wind",
+      "label": "Wind",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 35,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "fire",
+      "label": "Fire",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 55,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "cat",
+      "label": "Cat",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#7a2b22",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-window-seat__play"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-window-seat__play"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A deep window sill with a cushion, in a house with a stove, on a wet evening in November."
+  },
+  "views": {
+    "standout": "Pull the wind up and watch the tree and the rain lean over.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

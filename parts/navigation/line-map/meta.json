@@ -1,0 +1,113 @@
+{
+  "slug": "line-map",
+  "name": "Line map",
+  "library": "navigation",
+  "std": "Site map",
+  "links": [
+    "interaction",
+    "type",
+    "motion"
+  ],
+  "line": "Every page of a website as a station on an underground map. Point at one and a small train goes there along the lines.",
+  "why": "A site map is a list nobody reads. People read underground maps for pleasure.",
+  "meantToBe": [
+    "Lines run level, upright or at 45 degrees, and all corners have one radius",
+    "One line of text is enough: the map draws itself from your page names",
+    "The train takes the real way and changes at the interchange",
+    "Every station is a link and can be reached with the tab key",
+    "On a phone the map stands upright"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#cfe6f1",
+    "ink": "#14233c"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pages",
+      "label": "Lines and stations",
+      "type": "text",
+      "default": "Repairs, Shop, Home, New, Used, Parts, Basket / Opening hours, Home, People, Workshop, Jobs, Find us / Letters, Home, Guides, Prices, Hire, Questions",
+      "target": "js"
+    },
+    {
+      "key": "here",
+      "label": "You are here",
+      "type": "text",
+      "default": "Workshop",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#cfe6f1",
+      "target": "css"
+    },
+    {
+      "key": "thick",
+      "label": "Thickness of the lines",
+      "type": "range",
+      "min": 8,
+      "max": 34,
+      "step": 1,
+      "default": 20,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "pace",
+      "label": "Speed of the train",
+      "type": "range",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-line-map nav a:first-child"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "hover": ".mt-line-map nav a:last-child"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Underground maps, where a city becomes three colours and two angles."
+  },
+  "views": {
+    "standout": "The train slowing into the interchange and leaving on the other line.",
+    "pattern": null
+  },
+  "preview": {
+  "under": "dunes 50% 78%",
+    "interactive": true,
+    "title": "Change at Home.",
+    "text": "Every page is a station. Point at one and the train goes there, changing lines where it has to.",
+    "action": "Find the shop",
+    "frame": 0
+  }
+}

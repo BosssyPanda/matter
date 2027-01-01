@@ -1,0 +1,52 @@
+<section class="mt-scratch-card" aria-label="Scratch card">
+  <canvas class="mt-scratch-card__counter" aria-hidden="true"></canvas>
+  <canvas class="mt-scratch-card__pile" aria-hidden="true"></canvas>
+  <div class="mt-scratch-card__slide">
+    <div class="mt-scratch-card__rig">
+      <span class="mt-scratch-card__shadow" aria-hidden="true"></span>
+      <canvas class="mt-scratch-card__face" aria-hidden="true"></canvas>
+      <h2 class="mt-scratch-card__title" data-text="title">Winter tyre week</h2>
+      <p class="mt-scratch-card__small" data-text="caption">Valid until 28 February. One card for each customer. Show the code at the counter.</p>
+      <button class="mt-scratch-card__rub" type="button">Scratch it all off</button>
+      <div class="mt-scratch-card__prize" inert>
+        <p class="mt-scratch-card__offer" data-text="text">Free wheel balancing with every new tyre.</p>
+        <form class="mt-scratch-card__form" novalidate>
+          <label class="mt-scratch-card__label" for="{{uid}}-mail">E-mail</label>
+          <input class="mt-scratch-card__mail" id="{{uid}}-mail" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="{{uid}}-help">
+          <p class="mt-scratch-card__help" id="{{uid}}-help">One e-mail with your code. Nothing else.</p>
+          <p class="mt-scratch-card__err" id="{{uid}}-err" role="alert" hidden></p>
+          <button class="mt-scratch-card__send" type="submit"><span data-text="action">Send me the code</span></button>
+        </form>
+        <div class="mt-scratch-card__done" hidden>
+          <p class="mt-scratch-card__ok" tabindex="-1">Code sent.</p>
+          <p class="mt-scratch-card__sentto"></p>
+          <p class="mt-scratch-card__honest">This sample sends nothing. On your site it goes to your address.</p>
+        </div>
+      </div>
+      <canvas class="mt-scratch-card__foil" aria-hidden="true"></canvas>
+      <canvas class="mt-scratch-card__dust" aria-hidden="true"></canvas>
+      <span class="mt-scratch-card__spot" data-spot="0" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="1" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="2" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="3" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="4" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="5" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="6" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="7" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="8" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="9" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="10" aria-hidden="true"></span>
+      <span class="mt-scratch-card__spot" data-spot="11" aria-hidden="true"></span>
+    </div>
+  </div>
+  <canvas class="mt-scratch-card__fx" aria-hidden="true"></canvas>
+  <span class="mt-scratch-card__coin" aria-hidden="true"><canvas></canvas></span>
+  <button class="mt-scratch-card__away" type="button" aria-label="Put the card away">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="butt"/></svg>
+  </button>
+  <div class="mt-scratch-card__empty" hidden>
+    <p class="mt-scratch-card__gone">Card put away.</p>
+    <button class="mt-scratch-card__again" type="button">Take it out again</button>
+  </div>
+  <p class="mt-scratch-card__live" role="status"></p>
+</section>

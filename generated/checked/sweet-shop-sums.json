@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9.1,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "A grid of eighteen keys that you want to press without having a sum.",
+ "open": [],
+ "day": "2027-01-02"
+}

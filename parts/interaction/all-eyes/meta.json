@@ -1,0 +1,124 @@
+{
+  "slug": "all-eyes",
+  "name": "All eyes",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Call to action button",
+  "links": [
+    "type",
+    "buttons",
+    "motion"
+  ],
+  "line": "A button whose O is an eye. All of them follow the pointer, open wide when it comes near and blink when it presses.",
+  "why": "Nobody can walk past eyes that look at them. Book a room has four.",
+  "meantToBe": [
+    "Every O in your words becomes an eye, however many there are",
+    "The eyes look where the pointer is, each from its own place",
+    "Near the button the pupils grow, and a press makes all of them blink",
+    "The letters fill whatever box the button is given",
+    "Words without an O get a pair of eyes of their own"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#f6a5c1",
+    "ink": "#b0101f"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Words",
+      "type": "text",
+      "default": "Book a room",
+      "target": "js"
+    },
+    {
+      "key": "link",
+      "label": "Where it leads",
+      "type": "text",
+      "default": "#book",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#f6a5c1",
+      "target": "css"
+    },
+    {
+      "key": "letters",
+      "label": "Letters",
+      "type": "color",
+      "default": "#b0101f",
+      "target": "css"
+    },
+    {
+      "key": "iris",
+      "label": "Iris",
+      "type": "color",
+      "default": "#2d66c4",
+      "target": "css"
+    },
+    {
+      "key": "pupil",
+      "label": "Pupils",
+      "type": "range",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "default": 38,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        200,
+        200
+      ]
+    },
+    {
+      "wait": 300
+    },
+    {
+      "hover": [
+        900,
+        600
+      ]
+    },
+    {
+      "wait": 300
+    },
+    {
+      "click": ".mt-all-eyes a"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The eyes of a portrait that follow you through the room."
+  },
+  "views": {
+    "standout": "Circling slowly round the word.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

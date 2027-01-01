@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9.2,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "Finding a station by ear instead of from a list.",
+ "open": [],
+ "day": "2027-01-02"
+}

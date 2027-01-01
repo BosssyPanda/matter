@@ -1,0 +1,112 @@
+{
+  "slug": "true-size",
+  "name": "True size",
+  "library": "sections",
+  "std": "Product size",
+  "links": [
+    "shop",
+    "imagery",
+    "interaction"
+  ],
+  "line": "Small things at the size they really are. Hold a bank card to the screen once, and every millimetre on it is right.",
+  "why": "Nobody can tell from a picture on a shop page how large a thing is. Here you can lay your hand beside it.",
+  "meantToBe": [
+    "Lay any bank card on the outline and pull its edge: from then on a millimetre is a millimetre",
+    "The size is remembered on this device for the next visit",
+    "Drag a thing and it can be laid beside another to compare",
+    "The rule along the edge counts in the same millimetres",
+    "Draw your own things as outlines; the last number of each entry is its length"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#d9e24a",
+    "ink": "#14231f"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Saira",
+    "Martian Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "things",
+      "label": "Things and lengths in mm",
+      "type": "text",
+      "default": "Key 58, Bottle opener 92, Tea spoon 138, Screw 40, Comb 127, Match 48, Paper clip 33, Pencil 175, Fish hook 27",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#d9e24a",
+      "target": "css"
+    },
+    {
+      "key": "iron",
+      "label": "Things",
+      "type": "color",
+      "default": "#14231f",
+      "target": "css"
+    },
+    {
+      "key": "mm",
+      "label": "Pixels for a millimetre",
+      "type": "range",
+      "min": 3,
+      "max": 9,
+      "step": 0.05,
+      "default": 5.6,
+      "target": "js"
+    },
+    {
+      "key": "inch",
+      "label": "Inches",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          300,
+          110
+        ],
+        [
+          60,
+          40
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The wall of an ironmonger, where a sample of every screw is sewn on a card."
+  },
+  "views": {
+    "standout": "Laying a real key on the screen.",
+    "pattern": null
+  },
+  "role": "details",
+  "preview": {
+    "interactive": true,
+    "title": "Small iron goods",
+    "text": "All things in their true size.",
+    "action": "Measure",
+    "frame": 0
+  }
+}

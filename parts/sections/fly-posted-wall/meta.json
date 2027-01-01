@@ -1,0 +1,145 @@
+{
+  "slug": "fly-posted-wall",
+  "name": "Fly-posted wall",
+  "library": "sections",
+  "shelf": "stories",
+  "std": "Story in posters",
+  "role": "story",
+  "links": [
+    "materials",
+    "motion",
+    "interaction"
+  ],
+  "line": "A story as posters pasted over each other on a wall. Scroll and the next is brushed on; pull a corner and it tears, and the older one shows.",
+  "why": "Each chapter is a poster with its own colours, type and shape, made from your words. The paper wrinkles where the brush passed and lies flat, and what you tear away really reveals the chapter before it.",
+  "meantToBe": [
+    "A plastered wall seen straight on, covered with faded older posters whose edges are torn and show white paper",
+    "Every chapter is a poster of its own size, angle, flat colours and typeface, printed a little out of register, with at least one torn edge or corner",
+    "Scrolling, keys or the wheel brush the next poster on: a wavy wet front crosses it, bubbles and creases follow the brush and flatten within about a second",
+    "A corner of the top poster is lifted; pulling it curls the paper under the hand and tears along a ragged line with a white edge, and the piece falls away",
+    "The poster below shows where the top one is torn, the older ones stay visible at the sides, and the last poster carries one label for the action"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#8d8f88",
+    "ink": "#16110e"
+  },
+  "settle": 1900,
+  "demoMs": 6800,
+  "fonts": [
+    "Dela Gothic One",
+    "Big Shoulders Stencil",
+    "Gasoek One",
+    "Climate Crisis",
+    "Bagel Fat One",
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline of the first poster",
+      "type": "text",
+      "default": "The baths are open.",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Line on the first poster",
+      "type": "text",
+      "default": "Early swimmers, school classes and the evening club share one pool. Every day of the week.",
+      "target": "text"
+    },
+    {
+      "key": "chapters",
+      "label": "The posters after it, one after another: headline / line | headline / line (up to six)",
+      "type": "text",
+      "default": "The roof leaks. / Water comes through the ceiling over the deep end every time it rains. | They want to close it. / The council has the baths on a list of buildings to sell. Nobody asked the people who swim there. | Sign at the desk. / Every name on the paper counts. The form is on the front desk, next to the lockers. | Come and swim. / Saturday morning, when the doors open. Bring a towel.",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Label across the last poster (empty for none)",
+      "type": "text",
+      "default": "Sign the paper",
+      "target": "text",
+      "acts": "motion"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#8d8f88"
+    },
+    {
+      "key": "wrinkles",
+      "label": "How much the wet paper wrinkles",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "layers",
+      "label": "Older posters on the wall",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "worn": {},
+  "demo": [
+    {
+      "focus": ".mt-fly-posted-wall"
+    },
+    {
+      "wait": 400
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "wait": 1900
+    },
+    {
+      "key": "t"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "key": "End"
+    },
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: a story told chapter by chapter where every chapter is a different printed poster and the older ones stay under it, instead of slides that replace each other."
+  },
+  "views": {
+    "standout": "Posters are real paper drawn in WebGL: wet paste wrinkles and bubbles that flatten, and a corner you can peel until it tears along a ragged white edge over the older poster.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Read the wall.",
+    "text": "New posters go up over the old ones. Stop and read what is on top.",
+    "action": "See the older ones"
+  }
+}

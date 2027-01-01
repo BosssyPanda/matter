@@ -1,0 +1,117 @@
+{
+  "slug": "plug-board",
+  "name": "Switchboard",
+  "library": "sections",
+  "std": "Works with",
+  "links": [
+    "interaction",
+    "motion",
+    "choices"
+  ],
+  "line": "Everything your product works with, as the board of a telephone exchange. Pull a cord over, plug it in, and the lamp comes on.",
+  "why": "Pages for connections show forty small logos in a grid. Here you make one connection and see what it does.",
+  "meantToBe": [
+    "The cords hang with weight, swing when you let go and come to rest",
+    "A plug goes in with a jolt, the lamp beside it lights up and one line says what that means",
+    "Drag a plug, or press a name and the nearest cord comes",
+    "Pull a plug out and it falls back onto its place on the shelf",
+    "Four to ten names, each with a line of its own"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#2a1210",
+    "ink": "#ffe2ae"
+  },
+  "settle": 2400,
+  "demoMs": 900,
+  "fonts": [
+    "Jaro",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading",
+      "type": "text",
+      "default": "We put you through",
+      "target": "text"
+    },
+    {
+      "key": "names",
+      "label": "Name, what it does / next one",
+      "type": "text",
+      "default": "Calendar, bookings appear within a minute / Mail, receipts come from your own address / Till, sales and refunds / Stock, counts go down with every sale / Post, labels print at four / Bank, payouts every Friday / Maps, opening hours stay up to date / Printer, no promises",
+      "target": "js"
+    },
+    {
+      "key": "cords",
+      "label": "Cords",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "room",
+      "label": "Room",
+      "type": "color",
+      "default": "#2a1210",
+      "target": "css"
+    },
+    {
+      "key": "wood",
+      "label": "Wood",
+      "type": "color",
+      "default": "#a4582a",
+      "target": "js"
+    },
+    {
+      "key": "sound",
+      "label": "Clunk",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-plug-board li:nth-child(6) button"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "click": ".mt-plug-board li:nth-child(3) button"
+    },
+    {
+      "wait": 1000
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Old films in which somebody says one moment please and is already holding the next cord."
+  },
+  "views": {
+    "standout": "Letting go of a plug halfway.",
+    "pattern": null
+  },
+  "role": "names",
+  "preview": {
+    "interactive": true,
+    "title": "We put you through",
+    "text": "Four cords, eight places. Plug one in and read what happens there.",
+    "action": "Connect your own",
+    "frame": 1
+  }
+}

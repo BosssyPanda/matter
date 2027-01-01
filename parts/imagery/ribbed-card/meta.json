@@ -1,0 +1,144 @@
+{
+  "slug": "ribbed-card",
+  "name": "Ribbed card",
+  "library": "imagery",
+  "std": "Two pictures in one",
+  "links": [
+    "effects",
+    "interaction",
+    "motion"
+  ],
+  "line": "A picture card under plastic ribs. Lean it one way and you see the first picture, lean it back and it is the second.",
+  "why": "Before and after usually means a slider with a handle in the middle. This one fitted in a cereal box.",
+  "meantToBe": [
+    "Each rib shows a strip of one picture or the other, and in between you see both",
+    "A little of the other picture always shines through, as on the real ones",
+    "The card leans in space and its ribs catch the light as it goes",
+    "Left and right lean it, Enter turns it over",
+    "The back is printed too"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#ee7fa0",
+    "ink": "#2c0a1c"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [
+    "Bagel Fat One"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/ribbed-card/noon.webp",
+    "/assets/parts/ribbed-card/midnight.webp"
+  ],
+  "controls": [
+    {
+      "key": "one",
+      "label": "First picture",
+      "type": "image",
+      "default": "/assets/parts/ribbed-card/noon.webp",
+      "target": "image"
+    },
+    {
+      "key": "two",
+      "label": "Second picture",
+      "type": "image",
+      "default": "/assets/parts/ribbed-card/midnight.webp",
+      "target": "image",
+      "with": {
+        "side": "Second picture"
+      }
+    },
+    {
+      "key": "ribs",
+      "label": "Ribs",
+      "type": "range",
+      "min": 24,
+      "max": 120,
+      "step": 2,
+      "default": 64,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "table",
+      "label": "Table",
+      "type": "color",
+      "default": "#ee7fa0",
+      "target": "css"
+    },
+    {
+      "key": "back",
+      "label": "Words on the back",
+      "type": "text",
+      "default": "Hold it to the light and tilt",
+      "target": "text",
+      "with": {
+        "side": "Back"
+      }
+    },
+    {
+      "key": "side",
+      "label": "Lies on the table with",
+      "type": "select",
+      "options": [
+        "First picture",
+        "Second picture",
+        "Back"
+      ],
+      "default": "First picture",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        150,
+        300
+      ]
+    },
+    {
+      "wait": 400
+    },
+    {
+      "hover": [
+        620,
+        300
+      ]
+    },
+    {
+      "wait": 200
+    },
+    {
+      "hover": [
+        1100,
+        300
+      ]
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The winking cards that came free with breakfast, kept in a drawer for twenty years."
+  },
+  "views": {
+    "standout": "Holding it exactly in the middle.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Tilt it and the owl comes",
+    "text": "One card, two pictures, and a sheet of plastic ribs on top. Tilt it until somebody else sits on the branch.",
+    "action": "Turn it over",
+    "frame": 0
+  }
+}

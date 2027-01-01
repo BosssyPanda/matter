@@ -1,0 +1,149 @@
+{
+  "slug": "school-globe",
+  "name": "School globe",
+  "library": "imagery",
+  "std": "Globe",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A printed classroom globe, close enough to read: spin it by hand, and your places stand on it as pins joined by a thread.",
+  "why": "A real printed ball rather than a flat map: twelve glued strips with seams, varnish with a window bent across it, wear at the middle, and a thread that follows the shortest way round.",
+  "meantToBe": [
+    "A varnished paper globe so close that it runs out of the picture, in the daylight of one window; the closeness can be set until the whole brass stand is in view",
+    "Twelve paper strips meet at the poles with fine seams, the polar caps are laid a little crooked, and the colours of each strip are printed a hair beside their lines",
+    "The land is true (Natural Earth 1:110m), each country in ochre, brick, moss or tan so that no two neighbours match, with printed names for oceans, continents and a few countries only",
+    "Three to eight places from a control stand on the ball as brass pins with enamel heads, joined in order by a thread that lies on the surface along the shortest way round, and the same places are listed as text with the distance of each leg",
+    "Dragging follows the hand one to one and stops dead where it is held; let go and it runs on by its weight; pressing a place in the list brings it round to the middle",
+    "Arrow keys turn it, Home brings the first place round, and a picture of your own can be printed on the strips instead of the school map"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#E3A62B",
+    "ink": "#1A0A08"
+  },
+  "settle": 1800,
+  "demoMs": 3200,
+  "fonts": [
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Printed map (a picture twice as wide as it is high; leave it for the school map, or print any picture on the strips)",
+      "type": "image",
+      "default": "/assets/parts/school-globe/map.webp",
+      "target": "image"
+    },
+    {
+      "key": "places",
+      "label": "Places, 3 to 8, separated by commas: town names from the atlas (Lisbon, Cairo) or a name with latitude and longitude (Harbour 52.1 4.3)",
+      "type": "text",
+      "default": "Lisbon, Cairo, Nairobi, Cape Town, Mumbai",
+      "target": "js",
+      "test": [
+        "Oslo, Lima, Perth",
+        "Harbour 52.1 4.3, Quay -33.9 18.4, Reykjavik, Lagos, Hanoi, Suva, Denver, Santiago"
+      ]
+    },
+    {
+      "key": "thread",
+      "label": "Thread and pin heads",
+      "type": "color",
+      "default": "#F1E6CC"
+    },
+    {
+      "key": "floor",
+      "label": "Cloth and wall",
+      "type": "color",
+      "default": "#E3A62B"
+    },
+    {
+      "key": "near",
+      "label": "Closeness",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 75,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "wear",
+      "label": "Wear at the middle",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 55,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "weight",
+      "label": "Weight (how long it runs on)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-school-globe",
+        [
+          260,
+          0
+        ]
+      ],
+      "ms": 420
+    },
+    {
+      "wait": 900
+    },
+    {
+      "drag": [
+        ".mt-school-globe",
+        [
+          -420,
+          0
+        ]
+      ],
+      "ms": 300
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": {
+    "places": ""
+  },
+  "preview": {
+    "frame": 1,
+    "interactive": true,
+    "title": "Round the ball",
+    "text": "The shortest way between two towns is not the line on a flat map. Spin the globe and see the thread run round it.",
+    "action": "Plan the route"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: world maps in component libraries are flat SVG or a glowing dotted sphere. This one is a printed object with seams, varnish and wear, and its pins and thread follow the real shortest route."
+  },
+  "views": {
+    "standout": "Pick a place in the list and the globe turns it to the front with weight, while a thread run from pin to pin on the surface along the great circle.",
+    "pattern": null
+  }
+}

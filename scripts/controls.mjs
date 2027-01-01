@@ -47,7 +47,7 @@ const readable = async (page, pic, part) => {
       const size = Math.hypot(M.a, M.b), lean = Math.abs(Math.sin(Math.atan2(M.b, M.a))), air = lean > .05 ? .3 * parseFloat(s.fontSize) * size : 0;
       // So does the box of large upright letters: what counts is the ink, from the top of the capitals to the lowest tail.
       const pen = (window.__pen ??= document.createElement('canvas').getContext('2d')); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const ink = pen.measureText(s.textTransform === 'uppercase' ? words.toUpperCase() : words);
-      const up = Math.max(air, (ink.fontBoundingBoxAscent - ink.actualBoundingBoxAscent) * size), down = Math.max(air, (ink.fontBoundingBoxDescent - ink.actualBoundingBoxDescent) * size);
+      const high = Math.hypot(M.c, M.d), up = Math.max(air, (ink.fontBoundingBoxAscent - ink.actualBoundingBoxAscent) * high), down = Math.max(air, (ink.fontBoundingBoxDescent - ink.actualBoundingBoxDescent) * high);   // letters stretched upwards have taller empty corners too
       all.push({ words: words.slice(0, 26), b }); if (words.length > 1 && (b.left < F.left - 3 - air || b.right > F.right + 3 + air || (!front && (b.top + up < F.top - 6 || b.bottom - down > F.bottom + 6)))) out.add(words.slice(0, 26));
     }
     for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const a = all[i], c = all[j]; if (a.words === c.words || a.words.length < 2 || c.words.length < 2) continue; const w = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left), h = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top); if (w > 4 && h > 5 && w * h > .22 * Math.min(a.b.width * a.b.height, c.b.width * c.b.height)) over.add(`${a.words} / ${c.words}`); }

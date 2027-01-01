@@ -1,0 +1,120 @@
+{
+  "slug": "coat-hooks",
+  "name": "Who is in",
+  "library": "sections",
+  "std": "Team",
+  "links": [
+    "people",
+    "interaction",
+    "dates"
+  ],
+  "line": "The coats of the people who work here, on their hooks. Who is in has a coat hanging there, who is out has an empty hook.",
+  "why": "Teams are shown as round portraits, all in the same light. Coats tell more, and they tell who can be asked right now.",
+  "meantToBe": [
+    "Six coats, each cut differently and worn by somebody else",
+    "A coat hangs there only in the hours of its person, by the clock of the visitor",
+    "Lift a coat and let it go: it swings on its hook",
+    "Tap one to see the hours on the rail",
+    "Names instead of departments work just as well"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#e6b93a",
+    "ink": "#1d1a33"
+  },
+  "settle": 1600,
+  "demoMs": 900,
+  "fonts": [
+    "Familjen Grotesk",
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "people",
+      "label": "Person: hours, next one",
+      "type": "text",
+      "default": "Workshop: 7 to 15, Front desk: 9 to 18, Deliveries: 6 to 14, Apprentice: 8 to 16, Accounts: 9 to 13, Design: 10 to 18",
+      "target": "js"
+    },
+    {
+      "key": "now",
+      "label": "Clock: real, or hour of the day",
+      "type": "range",
+      "min": -0.5,
+      "max": 24,
+      "step": 0.5,
+      "default": -0.5,
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#e6b93a",
+      "target": "css"
+    },
+    {
+      "key": "rail",
+      "label": "Rail",
+      "type": "color",
+      "default": "#1d1a33",
+      "target": "css"
+    },
+    {
+      "key": "swing",
+      "label": "Swing",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          300,
+          420
+        ],
+        [
+          120,
+          -20
+        ]
+      ],
+      "ms": 500
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The row of hooks behind the door of a workshop, which tells you who is at work before you have seen anybody."
+  },
+  "views": {
+    "standout": "Pushing one coat so that it swings against nothing.",
+    "pattern": null
+  },
+  "role": "team",
+  "preview": {
+    "values": {
+      "now": 12.5
+    },
+    "interactive": true,
+    "title": "Who is in today",
+    "text": "Six people and their hours.",
+    "action": "Call the workshop",
+    "frame": 2
+  }
+}

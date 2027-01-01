@@ -1,19 +1,19 @@
 // Printed echo. The distance of every point of the sheet to the nearest letter is worked out once. A shader then prints each coat as its own pass of a screen: an
 // inked ring between two distances, cut in that screen's own position (a little turned, a little to one side), so the coats are exactly parallel to the letters and
-// still never agree with each other. Inks are thin films that multiply where they overlap. One ink was pulled out of its place to the edge of the sheet.
+// still never agree with each other. Inks are thin films that multiply where they overlap. The very fat coat was pulled out of its place to the edge of the sheet.
 const SLOTS = [0.42, 1.7, 0.5, 3.2, 0.9, 2.1, 0.6]; // widths of the first seven coats in bands: thin, fat, thin, very fat ... (the shader goes on from here)
 const WIDE = 3; // the coat that carries the small line
 const NOTE_E = SLOTS.slice(0, WIDE).reduce((a, b) => a + b, 0) + SLOTS[WIDE] / 2; // middle of that coat, in bands from the key line
 const INKS = 5;
-const PULLED = INKS - 1; // the one cold ink, and the one that was dragged: at rest it lies in the very fat coat
 const SETS = { // stock, then five inks that take turns from the letters outward (the last one only once), then the key ink that prints the line round the letters and the small line
-  'Pink stock': { stock: '#f2c9cf', inks: ['#b3121f', '#e8632a', '#6a1030', '#f0b02c', '#2147c4'], key: '#170f16' },
+  'Pink stock': { stock: '#f2c9cf', inks: ['#b3121f', '#e8632a', '#6a1030', '#f0b02c', '#1f3f9e'], key: '#170f16' },
   'Yellow stock': { stock: '#f2e9a8', inks: ['#e0417a', '#c4202e', '#f08a3c', '#7b2a6e', '#1f5fb8'], key: '#1a1320' },
   'Green stock': { stock: '#cfe3c9', inks: ['#0d5b47', '#1d8a64', '#0a3a2c', '#f2c230', '#d6283d'], key: '#0f1d17' },
   'Blue stock': { stock: '#c8dbec', inks: ['#e5502b', '#f2b41f', '#9b1c3d', '#e9765b', '#15357d'], key: '#101722' },
 };
 // Where each screen sat on the press: turn in degrees, and shift in pixels. Coats 0 to 5, then the key, then the letters. Nothing here is symmetrical on purpose.
-const REG = [[0.9, -3.2, 1.6], [-1.4, 2.6, 3.4], [0.4, -1.2, -3.6], [-0.7, 4.1, -1.1], [1.6, -2.4, 2.2], [0, 0, 0], [-0.5, 2.6, 1.8]];
+const REG = [[0.8, -3.2, 1.6], [-1.2, 2.6, 3.4], [0.4, -1.2, -3.6], [-0.6, 4.1, -1.1], [1.1, -2.4, 2.2], [0, 0, 0], [-0.5, 2.6, 1.8]];
+const SHIFT = [-0.06, 0.035]; // the words stand a little left of and below the middle of the sheet
 const PULL_AT = (6 * Math.PI) / 180; // the direction it was dragged: right, a little down
 const REST_AT = (70 * Math.PI) / 180;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -23,7 +23,7 @@ const VERT = `#version 300 es
 in vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }`;
 const FRAG = `#version 300 es
 precision highp float;
-uniform sampler2D far, ink; uniform vec2 size, pad; uniform float fine, cell, band, born, line, age, wait, pullOn, noteE; uniform vec4 tip, pull; uniform int base, kinds, pullInk; uniform vec3 paint[${INKS}], key, letters, stock, reg[7];
+uniform sampler2D far, ink; uniform vec2 size, pad; uniform float fine, cell, band, born, line, age, wait, pullOn, pullAt, noteE; uniform vec4 tip, pull; uniform int base, kinds; uniform vec3 paint[${INKS}], key, letters, stock, reg[7];
 out vec4 o;
 const int NC = 8;
 float reach(vec2 q) { return texture(far, (q + pad) / (size + 2. * pad)).r * cell; }
@@ -42,26 +42,25 @@ void main() {
     float w = slot(j), g = growOf(j), eOut = pre + born * w; pre += w;
     float rIn = rPrev, rOut = line + eOut * band * g; vec2 lIn = lPrev, lOut = lagOf(eOut) * g; rPrev = rOut; lPrev = lOut;
     if (rOut - rIn < .05) continue;
-    int ci = (j - base + kinds) % kinds; vec2 qm = at(q, reg[ci]); float s = 0.;
-    bool pulled = pullOn > 0. && ci == pullInk; vec2 u = pull.zw, nr = vec2(-u.y, u.x);
-    if (pulled) { s = max(dot(qm - pull.xy, u), 0.); qm -= u * s + nr * ((vn(vec2(s * .011, float(j))) - .5) * 5. * smoothstep(0., 90., s)); } // past the pivot this ink only slides: the cut at the pivot runs on to the edge
-    float dOut = reach(qm - lOut), dIn = reach(qm - lIn);
+    int ci = (j - base + kinds) % kinds; vec2 qm = at(q, reg[ci]), u = pull.zw, nr = vec2(-u.y, u.x); float s = 0.;
+    float dOut = reach(qm - lOut), dIn = reach(qm - lIn), P = pullOn * (1. - smoothstep(0., 1., abs(float(j - 1) + born - pullAt))); // the very fat coat, whatever ink is in it, was dragged
+    if (P > 0.) { s = max(dot(qm - pull.xy, u) - (1. - P) * (1. - P) * size.x * 1.3, 0.); vec2 qp = qm - u * s - nr * ((vn(vec2(s * .011, 7.3)) - .5) * 5. * smoothstep(0., 90., s)); dOut = reach(qp - lOut); dIn = reach(qp - lIn); } // past the pivot it only slides: the cut at the pivot runs on to the edge, and the pivot travels in from the right as the coat comes to this place
     if (dOut > rOut + 4. || dIn < rIn - 4.) continue;
     float wob = (vn(q * .045 + float(ci) * 17.3) - .5) * 2.4 + (vn(q * .21 + float(j) * 5.1) - .5) * .9;
     float eo = rOut - (dOut + wob), ei = (dIn + wob) - rIn, e = min(eo, ei), a = cov(eo) * cov(ei), nearE = exp(-max(e, 0.) / 2.6);
     if (j == NC) a *= 1. - born;
-    a *= step(.0006 + .07 * nearE * nearE, h21(floor(q) + vec2(float(ci) * 7.1, 1.7))); // pin holes, most of all along the edge
-    float dens = .84 + .3 * vn(q * vec2(.012, .16) + float(ci) * 9.); // mottle, stretched the way the squeegee went
-    if (pulled && s > 0.) dens *= .62 + .95 * vn(vec2(s * .005, dot(q, nr) * .3 + float(j)));
+    a *= step(.00015 + .06 * nearE * nearE, h21(floor(q) + vec2(float(ci) * 7.1, 1.7))); // pin holes, most of all along the edge
+    float dens = .88 + .22 * vn(q * vec2(.012, .16) + float(ci) * 9.); // mottle, stretched the way the squeegee went
+    if (s > 0.) dens *= mix(1., .62 + .95 * vn(vec2(s * .005, dot(q, nr) * .3 + 3.)), smoothstep(0., 70., s) * P);
     dens *= 1. + .55 * exp(-max(e, 0.) / 1.7); // ink stands a little thicker at the edges
     vec3 rel = min(paint[ci] / stock, vec3(1.));
     c = mix(c * mix(vec3(1.), pow(rel, vec3(dens)), a), paint[ci], .08 * a);
   }
   vec2 qk = at(q, reg[5]); float dK = reach(qk) + (vn(q * .06 + 40.) - .5) * 1.4, ek = line - dK, nearK = exp(-max(ek, 0.) / 2.6);
-  float ring = cov(ek) * (1. - texture(ink, qk / size).r) * step(.003 + .05 * nearK * nearK, h21(floor(q) + 91.3));
+  float ring = cov(ek) * (1. - texture(ink, qk / size).r) * step(.0003 + .05 * nearK * nearK, h21(floor(q) + 91.3));
   c *= mix(vec3(1.), pow(min(key / stock, vec3(1.)), vec3(1.05 + .45 * exp(-max(ek, 0.) / 1.7))), ring);
   float n = texture(ink, (qk - lagOf(noteE)) / size).g * clamp((age - .5) / .5, 0., 1.); // the small line, printed with the key, riding in its coat
-  float lum = smoothstep(.13, .26, dot(c, vec3(.3, .59, .11)));
+  float lum = smoothstep(.1, .24, dot(pow(c, vec3(2.2)), vec3(.2126, .7152, .0722)));
   c = mix(mix(c, stock * .97, n), c * pow(min(key / stock, vec3(1.)), vec3(1.2)), lum * n);
   float aL = texture(ink, at(q, reg[6]) / size).r, rim = 4. * aL * (1. - aL);
   c = mix(c, letters * (.96 + .04 * vn(q * vec2(.05, .07))) * (1. - .16 * rim), aL); // the letters, opaque, last
@@ -112,7 +111,7 @@ export function mount(root, options = {}) {
 
   const make = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); return s; };
   const prog = gl.createProgram(); gl.attachShader(prog, make(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, make(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog); gl.useProgram(prog);
-  const at = (n) => gl.getUniformLocation(prog, n), U = Object.fromEntries(['far', 'ink', 'size', 'pad', 'fine', 'cell', 'band', 'born', 'line', 'age', 'wait', 'tip', 'pull', 'pullOn', 'pullInk', 'noteE', 'base', 'kinds', 'paint', 'key', 'letters', 'stock', 'reg'].map((n) => [n, at(n)]));
+  const at = (n) => gl.getUniformLocation(prog, n), U = Object.fromEntries(['far', 'ink', 'size', 'pad', 'fine', 'cell', 'band', 'born', 'line', 'age', 'wait', 'tip', 'pull', 'pullOn', 'pullAt', 'noteE', 'base', 'kinds', 'paint', 'key', 'letters', 'stock', 'reg'].map((n) => [n, at(n)]));
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(gl.getAttribLocation(prog, 'p')); gl.vertexAttribPointer(gl.getAttribLocation(prog, 'p'), 2, gl.FLOAT, false, 0, 0);
   const exact = !!gl.getExtension('OES_texture_float_linear'); // without it the distances are kept in half the digits, which is still smooth
   const texture = (unit) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
@@ -127,20 +126,21 @@ export function mount(root, options = {}) {
   /** Breaks the words into the lines that let them stand largest in the middle of the sheet. */
   function setting() {
     const s = getComputedStyle(words); let t = words.textContent.trim().replace(/\s+/g, ' ').slice(0, 90); if (s.textTransform === 'uppercase') t = t.toUpperCase(); if (s.textTransform === 'lowercase') t = t.toLowerCase();
-    const face = (px) => `${s.fontWeight} ${px}px ${s.fontFamily}`, space = (parseFloat(s.letterSpacing) || 0) / 100; pen.font = face(100); try { pen.fontStretch = s.fontStretch; } catch { /* Safari: none */ }
+    const face = (px) => `${s.fontWeight} ${px}px ${s.fontFamily}`, space = (parseFloat(s.letterSpacing) || 0) / (parseFloat(s.fontSize) || 100); pen.font = face(100); if (s.fontStretch !== '100%') try { pen.fontStretch = s.fontStretch; } catch { /* Safari: none */ }
     const wide = (x) => pen.measureText(x).width / 100 + space * Math.max(0, x.length - 1), ink = pen.measureText(t || 'H'), up = Math.max(0.5, ink.actualBoundingBoxAscent / 100), down = Math.max(0, ink.actualBoundingBoxDescent / 100), step = Math.max(0.82, up + down * 0.55 + 0.1);
     const list = t.split(' '); let best = { size: 0, lines: [t] };
     for (let n = 1; n <= Math.min(4, list.length); n++) for (const lines of splits(list, n)) { const size = Math.min((W * 0.7) / Math.max(0.3, ...lines.map(wide)), (H * 0.6) / (up + down + step * (n - 1))); if (size > best.size) best = { size, lines }; }
     return { ...best, widths: best.lines.map(wide), face: face(best.size), stretch: s.fontStretch, space, up, down, step };
   }
   function write(ctx, type, dx, dy, scale, colour) {
-    const { size, lines, widths, up, down, step, space } = type; ctx.setTransform(scale, 0, 0, scale, dx * scale, dy * scale); ctx.font = type.face; try { ctx.fontStretch = type.stretch; } catch { /* Safari: none */ } ctx.fillStyle = colour;
+    dx += SHIFT[0] * W; dy += SHIFT[1] * H;
+    const { size, lines, widths, up, down, step, space } = type; ctx.setTransform(scale, 0, 0, scale, dx * scale, dy * scale); ctx.font = type.face; if (type.stretch !== '100%') try { ctx.fontStretch = type.stretch; } catch { /* Safari: none */ } ctx.fillStyle = colour;
     const tall = (up + down + step * (lines.length - 1)) * size; let y = (H - tall) / 2 + up * size;
     for (const [n, t] of lines.entries()) { const x = (W - widths[n] * size) / 2; let before = ''; [...t].forEach((c, i) => { before += c; ctx.fillText(c, x + ctx.measureText(before).width - ctx.measureText(c).width + i * space * size, y); }); y += step * size; }
   }
   /** The line of the coat, at the given distance from the letters, round the lower half of the sheet: found by walking in from the outside along rays from the middle. */
   function ribbon(R, f, side) {
-    const cx = W / 2, cy = H / 2, reach = (x, y) => { const u = (x + pad) / f.cell - 0.5, v = (y + pad) / f.cell - 0.5; if (u < 0 || v < 0 || u >= f.gw - 1 || v >= f.gh - 1) return 1e4; const i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * f.gw + i, g = f.grid; return ((g[k] * (1 - a) + g[k + 1] * a) * (1 - b) + (g[k + f.gw] * (1 - a) + g[k + f.gw + 1] * a) * b) * f.cell; };
+    const cx = W / 2 + SHIFT[0] * W, cy = H / 2 + SHIFT[1] * H, reach = (x, y) => { const u = (x + pad) / f.cell - 0.5, v = (y + pad) / f.cell - 0.5; if (u < 0 || v < 0 || u >= f.gw - 1 || v >= f.gh - 1) return 1e4; const i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * f.gw + i, g = f.grid; return ((g[k] * (1 - a) + g[k + 1] * a) * (1 - b) + (g[k + f.gw] * (1 - a) + g[k + f.gw + 1] * a) * b) * f.cell; };
     const N = 160, far = Math.hypot(W, H) / 2 + pad * 0.8, rho = [];
     for (let k = 0; k <= N; k++) {
       const t = Math.PI * (1 - side * (k / N)), dx = Math.cos(t), dy = Math.sin(t); let r = far, found = -1;
@@ -153,19 +153,22 @@ export function mount(root, options = {}) {
   /** Sets the small line along that coat, in the green channel of the same sheet the letters are in (red). It takes the lower side of the sheet, or the upper one where that has more room. */
   function inscribe(f) {
     const text = (note.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 120); if (!text) return;
-    const s = getComputedStyle(note), b = bandPx(), R = b * 0.7 + NOTE_E * b, size0 = Math.min(SLOTS[WIDE] * b * 0.36, 24); if (size0 < 8) return;
-    const ctx = big, m = size0, inside = (p) => p && p[0] > m && p[0] < W - m && p[1] > m && p[1] < H - m;
+    const s = getComputedStyle(note), b = bandPx(), R = b * 0.7 + NOTE_E * b, size0 = Math.min(SLOTS[WIDE] * b * 0.36, 24); if (size0 < 10) return;
+    const ctx = big, m = size0, stop = o.pull > 0 ? pivotAt() * W - m : W - m, inside = (p) => p && p[0] > m && p[0] < stop && p[1] > m && p[1] < H - m;
     const set = (px) => { ctx.font = `${s.fontWeight} ${px}px ${s.fontFamily}`; };
     const advances = (px) => { set(px); const out = []; let before = ''; for (const c of [...text]) { out.push(ctx.measureText(before + c).width - ctx.measureText(before).width); before += c; } return out; };
-    const tries = [1, -1].map((side) => {
-      const pts = ribbon(R, f, side), mid = Math.floor(pts.length / 2); if (!inside(pts[mid])) return null;
-      let a = mid, z = mid; while (a > 0 && inside(pts[a - 1])) a--; while (z < pts.length - 1 && inside(pts[z + 1])) z++;
-      const path = pts.slice(a, z + 1), arc = [0]; for (let i = 1; i < path.length; i++) arc.push(arc[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
-      const sMid = arc[mid - a]; return { path, arc, sMid, room: Math.min(sMid, arc[arc.length - 1] - sMid) * 2 * 0.94 };
-    }).filter(Boolean).sort((p, q) => q.room - p.room);
-    if (!tries.length) return;
-    const { path, arc, sMid, room } = tries[0]; let size = size0, adv = advances(size), total = adv.reduce((p, q) => p + q, 0);
-    if (total > room) { size *= room / total; if (size < 8) return; adv = advances(size); total = adv.reduce((p, q) => p + q, 0); }
+    const runs = []; // every stretch of the lower and the upper half that is on the sheet and before the pivot of the pulled coat
+    for (const side of [1, -1]) {
+      const pts = ribbon(R, f, side); let from = -1;
+      for (let k = 0; k <= pts.length; k++) {
+        if (k < pts.length && inside(pts[k])) { if (from < 0) from = k; continue; }
+        if (from >= 0) { const path = pts.slice(from, k), arc = [0]; for (let i = 1; i < path.length; i++) arc.push(arc[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1])); runs.push({ path, arc, len: arc[arc.length - 1] }); from = -1; }
+      }
+    }
+    runs.sort((p, q) => q.len - p.len); if (!runs.length) return;
+    const { path, arc, len } = runs[0], room = len * 0.94; let size = size0, adv = advances(size), total = adv.reduce((p, q) => p + q, 0);
+    if (total > room) { size *= room / total; if (size < 10) return; adv = advances(size); total = adv.reduce((p, q) => p + q, 0); }
+    const sMid = len / 2;
     const at = (d) => { let i = 1; while (i < arc.length - 1 && arc[i] < d) i++; const t = (d - arc[i - 1]) / Math.max(1e-6, arc[i] - arc[i - 1]); return [path[i - 1][0] + (path[i][0] - path[i - 1][0]) * t, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * t]; };
     let d = sMid - total / 2; ctx.fillStyle = '#0f0'; set(size);
     [...text].forEach((c, i) => {
@@ -196,13 +199,14 @@ export function mount(root, options = {}) {
   function draw() {
     const set = sheet(), b = bandPx(), base = Math.floor(sent), top = hex(o.letters); let line = hex(set.key);
     const lt = light(top), kt = light(line); if ((Math.max(lt, kt) + 0.05) / (Math.min(lt, kt) + 0.05) < 3) line = lt > 0.3 ? [0.03, 0.02, 0.02] : [1, 0.98, 0.93]; // the line round the letters keeps them readable whatever colour they get
-    const f = clamp(o.off / 60, 0, 1.7), u = unit(), reg = REG.flatMap(([deg, x, y]) => [x * f * u, y * f * u, (deg * f * Math.PI) / 180]), pivot = 0.93 - 0.55 * (o.pull / 100);
+    const f = clamp(o.off / 60, 0, 1.7), u = unit(), reg = REG.flatMap(([deg, x, y]) => [x * f * u, y * f * u, (deg * f * Math.PI) / 180]), pivot = pivotAt();
     gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(U.size, W, H); gl.uniform2f(U.pad, pad, pad); gl.uniform1f(U.fine, fine); gl.uniform1f(U.band, b); gl.uniform1f(U.line, b * 0.7); gl.uniform1f(U.born, sent - base); gl.uniform1i(U.base, ((base % INKS) + INKS) % INKS);
     gl.uniform1i(U.kinds, INKS); gl.uniform3fv(U.paint, set.inks.flatMap(hex)); gl.uniform3fv(U.key, line); gl.uniform3fv(U.letters, top); gl.uniform3fv(U.stock, hex(set.stock)); gl.uniform3fv(U.reg, reg);
-    gl.uniform1f(U.pullOn, o.pull > 0 ? 1 : 0); gl.uniform1i(U.pullInk, PULLED); gl.uniform4f(U.pull, pivot * W, H * 0.5, Math.cos(PULL_AT), Math.sin(PULL_AT)); gl.uniform1f(U.noteE, NOTE_E);
+    gl.uniform1f(U.pullOn, o.pull > 0 ? 1 : 0); gl.uniform1f(U.pullAt, WIDE); gl.uniform4f(U.pull, pivot * W, H * 0.5, Math.cos(PULL_AT), Math.sin(PULL_AT)); gl.uniform1f(U.noteE, NOTE_E);
     wait = 0.07; gl.uniform1f(U.age, age); gl.uniform1f(U.wait, wait); gl.uniform4f(U.tip, near[0] * b, near[1] * b, far[0] * b, far[1] * b);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+  const pivotAt = () => 0.93 - 0.55 * (o.pull / 100); // where the pulled coat stops following the letters, as a share of the width
   /** Where the stack tips when nobody touches it. At most 0.55 of a coat for each band, so that no coat ever disappears. */
   const rest = () => { const l = (o.lean / 100) * 0.55; return [Math.cos(REST_AT) * l, Math.sin(REST_AT) * l]; };
   function tick(now) {
@@ -221,8 +225,10 @@ export function mount(root, options = {}) {
   }
   const run = () => { if (!frame && seen && !dead) { if (performance.now() - last > 60) last = performance.now(); frame = requestAnimationFrame(tick); } };
 
-  const over = (e) => { if (e.pointerType === 'touch') return; const r = root.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width, 0, 1) * 2 - 1, y = clamp((e.clientY - r.top) / r.height, 0, 1) * 2 - 1, l = 0.1 + (o.lean / 100) * 0.55; aim = o.lean ? [x * l, y * l] : [0, 0]; run(); };
-  const out = () => { aim = rest(); stop(); run(); };
+  let hover = null; // where the pointer stands over the sheet, from -1 to 1 each way
+  const tilt = () => { if (!hover) return rest(); const l = 0.1 + (o.lean / 100) * 0.55; return o.lean ? [hover[0] * l, hover[1] * l] : [0, 0]; };
+  const over = (e) => { if (e.pointerType === 'touch' || (e.movementX === 0 && e.movementY === 0)) return; const r = root.getBoundingClientRect(); hover = [clamp((e.clientX - r.left) / r.width, 0, 1) * 2 - 1, clamp((e.clientY - r.top) / r.height, 0, 1) * 2 - 1]; aim = tilt(); run(); };
+  const out = () => { hover = null; aim = rest(); stop(); run(); };
   const down = (e) => { if (e.button) return; held = performance.now(); clearTimeout(timer); timer = setTimeout(() => { holding = true; run(); }, 260); };
   function stop() { clearTimeout(timer); if (!holding) return; holding = false; goal = Math.ceil(goal); run(); }
   const click = () => { if (held && performance.now() - held > 260) { held = 0; return; } held = 0; goal = Math.round(goal) + 1; run(); };
@@ -238,7 +244,7 @@ export function mount(root, options = {}) {
   load();
 
   return {
-    update(next) { o = { ...o, ...next }; aim = rest(); near = [...aim]; far = [...aim]; load(); colours(); if (made !== key()) lay(); else run(); },
+    update(next) { o = { ...o, ...next }; aim = tilt(); near = [...aim]; far = [...aim]; load(); colours(); if (made !== key()) lay(); else run(); },
     destroy() {
       dead = true; cancelAnimationFrame(frame); clearTimeout(timer); size.disconnect(); eye.disconnect();
       wall.removeEventListener('pointermove', over); wall.removeEventListener('pointerleave', out); wall.removeEventListener('pointerdown', down); wall.removeEventListener('pointerup', stop); wall.removeEventListener('pointercancel', stop); wall.removeEventListener('click', click); canvas.removeEventListener('webglcontextlost', gone);

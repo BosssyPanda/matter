@@ -1,0 +1,103 @@
+{
+  "slug": "doing-words",
+  "name": "Doing words",
+  "library": "sections",
+  "std": "Steps",
+  "links": [
+    "type",
+    "motion",
+    "tables"
+  ],
+  "line": "The steps of a job as one large word each, and every word does what it says: it is cut, folded, pressed flat or hung up.",
+  "why": "Steps come as 1, 2, 3 in circles with an icon. Here the word itself shows what happens, so nobody needs the icon.",
+  "meantToBe": [
+    "The words do their work one after another as the page comes into view",
+    "Move over a word and it does it again",
+    "Known words choose their own act: measure, cut, fold, press, hang, wash, turn, paint and many more",
+    "Any other word takes the act that is next in line",
+    "Read by a screen reader it is a plain numbered list"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#14452f",
+    "ink": "#f6bdd2"
+  },
+  "settle": 4200,
+  "demoMs": 900,
+  "fonts": [
+    "Special Gothic Expanded One",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "steps",
+      "label": "Word: what happens / next step",
+      "type": "text",
+      "default": "Measure: We come twice, in the morning, 20 minutes each time. / Cut: All panels from one roll, 280 cm wide. / Fold: Pleats of 12 cm, pinned by hand. / Press: Steam at 150 degrees, then a night on the table. / Hang: Rail, hooks and ladder come with us.",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#14452f",
+      "target": "css"
+    },
+    {
+      "key": "word",
+      "label": "Words",
+      "type": "color",
+      "default": "#f6bdd2",
+      "target": "css"
+    },
+    {
+      "key": "pace",
+      "label": "Pace",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-doing-words li:nth-child(2)"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "hover": ".mt-doing-words li:nth-child(5)"
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The word \"bed\", which looks like one. And a sewing room where every table has one verb above it."
+  },
+  "views": {
+    "standout": "Hang, which swings until it is still.",
+    "pattern": null
+  },
+  "role": "how",
+  "preview": {
+    "interactive": true,
+    "title": "How curtains are made",
+    "text": "Five steps, about three weeks.",
+    "action": "See the steps",
+    "frame": 1
+  }
+}

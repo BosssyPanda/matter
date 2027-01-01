@@ -1,0 +1,253 @@
+{
+  "slug": "scratch-card",
+  "name": "Scratch card",
+  "library": "sections",
+  "std": "Offer with a field",
+  "role": "letter",
+  "links": [
+    "interaction",
+    "materials",
+    "motion",
+    "colour"
+  ],
+  "line": "An offer hidden under the silver of a printed card on a kraft counter. Scratch it with a coin and the offer and an e-mail field come out.",
+  "why": "An offer section where finding the offer is the event. It is a real form underneath, with a key for people who cannot scratch, words for every mistake and a cross that puts the card away.",
+  "meantToBe": [
+    "A loud two-colour printed card, green and yellow with black, tilted a little on a flat kraft counter and lit from the top left; the ink sits slightly beside its keylines, the right and bottom edges show bare paper, one corner is worn, there is a perforated stub with a bar code and a number",
+    "Rub-off silver in grey with a fine printed pattern covers a yellow panel; the coin scrapes it, leaving ragged tracks with the odd fleck of silver left inside",
+    "Crumbs of silver slide off the card, fall over its lower edge and lie there on the counter; a few stay on the card",
+    "At two thirds scratched the rest flakes off by itself in chunks; a printed key on the card does the same for everybody who cannot scratch",
+    "Under the silver: the offer, one e-mail field with help and a black bar for each error, one key; a cross in the top corner puts the card away and a key brings it back"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#B98A58",
+    "ink": "#141210"
+  },
+  "settle": 1500,
+  "demoMs": 9800,
+  "fonts": [
+    "Jaro",
+    "Chivo Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name on the card (1 to 5 words)",
+      "type": "text",
+      "default": "Winter tyre week",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Offer under the silver",
+      "type": "text",
+      "default": "Free wheel balancing with every new tyre.",
+      "target": "text",
+      "with": {
+        "open": true
+      }
+    },
+    {
+      "key": "action",
+      "label": "Button (about 16 letters fit best)",
+      "type": "text",
+      "default": "Send me the code",
+      "target": "text",
+      "with": {
+        "open": true
+      }
+    },
+    {
+      "key": "caption",
+      "label": "Small print on the card",
+      "type": "text",
+      "default": "Valid until 28 February. One card for each customer. Show the code at the counter.",
+      "target": "text",
+      "with": {
+        "open": true
+      }
+    },
+    {
+      "key": "ink",
+      "label": "Print colours",
+      "type": "select",
+      "options": [
+        "Green and yellow",
+        "Red and pink",
+        "Blue and orange",
+        "Dark green and acid",
+        "My colours"
+      ],
+      "default": "Green and yellow",
+      "target": "js"
+    },
+    {
+      "key": "coin",
+      "label": "Size of the coin",
+      "type": "range",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "default": 40,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Show the offer without scratching",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-scratch-card__spot[data-spot='0']"
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='0']",
+        [
+          470,
+          16
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='1']",
+        [
+          -470,
+          12
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='2']",
+        [
+          470,
+          16
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='3']",
+        [
+          -470,
+          12
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='4']",
+        [
+          470,
+          16
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='5']",
+        [
+          -470,
+          12
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='6']",
+        [
+          470,
+          16
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='7']",
+        [
+          -470,
+          12
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='8']",
+        [
+          470,
+          16
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='9']",
+        [
+          -470,
+          12
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='10']",
+        [
+          470,
+          16
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "drag": [
+        ".mt-scratch-card__spot[data-spot='11']",
+        [
+          -470,
+          12
+        ]
+      ],
+      "ms": 330
+    },
+    {
+      "wait": 1900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: an offer with an e-mail field is a banner and a box. This one is a real printed scratch card that you rub with a coin, and the form underneath is complete and honest."
+  },
+  "views": {
+    "standout": "Ragged tracks, silver crumbs that slide off the card and lie along its edge, and a printed card with its ink a little beside its lines.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Winter tyres, fitted while you wait.",
+    "text": "Bring the car in before the first frost. No booking needed on weekdays.",
+    "action": "See opening hours"
+  }
+}

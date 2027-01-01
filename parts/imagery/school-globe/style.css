@@ -1,0 +1,47 @@
+.mt-school-globe {
+  --floor: #E3A62B;
+  --thread: #F1E6CC;
+  --ink: #1A0A08;
+  --ink-soft: color-mix(in oklab, var(--ink) 64%, transparent);
+  --focus: var(--mt-focus, #F0E2C8);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--floor);
+  color: var(--ink);
+  font-family: var(--mt-display, "Familjen Grotesk"), sans-serif;
+  container-type: inline-size;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+}
+.mt-school-globe.is-drag { cursor: grabbing; }
+.mt-school-globe::after { content: ""; position: absolute; inset: 6px; pointer-events: none; outline: 0 solid var(--focus); z-index: 5; }
+.mt-school-globe:focus-visible::after { outline-width: 3px; outline-offset: -3px; }
+.mt-school-globe__scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+/* the version without a graphics chip: the printed map wrapped round a ball in plain CSS */
+.mt-school-globe__still { position: absolute; z-index: 0; display: none; border-radius: 50%; background: url("/assets/parts/school-globe/map.webp") 38% 50% / 230% 100% no-repeat, #7FA9A6; box-shadow: inset -2.2em -1.6em 2.6em rgb(20 4 6 / .72), inset 1em 1em 1.4em rgb(255 240 210 / .16), .9em 1.2em 1.6em rgb(10 1 2 / .5); }
+.mt-school-globe.is-flat .mt-school-globe__still { display: block; left: 50%; top: 50%; width: min(60cqi, 520px); aspect-ratio: 1; translate: -50% -50%; }
+
+.mt-school-globe__route { position: absolute; z-index: 2; left: 0; bottom: 0; margin: 0; padding: 0; list-style: none; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mt-school-globe.is-roomy .mt-school-globe__route { left: clamp(20px, 4.2cqi, 64px); bottom: clamp(18px, 4cqi, 56px); width: min(25cqi, 380px); height: auto; overflow: visible; clip-path: none; }
+.mt-school-globe.is-tight .mt-school-globe__leg, .mt-school-globe.is-tight .mt-school-globe__sum small { display: none; }
+.mt-school-globe__route li { margin: 0; padding: 0; }
+.mt-school-globe__stop { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 1.6em 1fr; column-gap: .5em; width: 100%; padding: .36em 0 .5em; cursor: pointer; color: var(--ink); font-size: clamp(14px, 1.55cqi, 24px); line-height: 1.12; }
+.mt-school-globe__stop:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.mt-school-globe__no { grid-row: 1 / span 3; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-soft); padding-top: .12em; font-size: .78em; }
+.mt-school-globe__name { font-weight: 700; font-size: 1.95em; letter-spacing: -.035em; line-height: .95; text-decoration: underline 0.09em transparent; text-underline-offset: .16em; transition: text-decoration-color 160ms cubic-bezier(.2, .7, .2, 1); }
+.mt-school-globe__stop:hover .mt-school-globe__name, .mt-school-globe__stop[aria-current="true"] .mt-school-globe__name { text-decoration-color: currentColor; }
+.mt-school-globe__xy { font-size: .78em; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-soft); margin-top: .3em; }
+.mt-school-globe__leg { font-size: .78em; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ink-soft); margin-top: .12em; }
+.mt-school-globe__sum { margin: .5em 0 0; padding-left: 2.1em; font-size: clamp(14px, 1.55cqi, 24px); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.mt-school-globe__sum small { display: block; font-size: .78em; font-weight: 500; color: var(--ink-soft); letter-spacing: .01em; margin-top: .3em; }
+.mt-school-globe__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .mt-school-globe__name { transition: none; } }

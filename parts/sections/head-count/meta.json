@@ -1,0 +1,121 @@
+{
+  "slug": "head-count",
+  "name": "Counted out",
+  "library": "sections",
+  "std": "Numbers",
+  "links": [
+    "charts",
+    "interaction",
+    "motion"
+  ],
+  "line": "Large numbers put together from exactly as many things as they say. Count them: 412 is made of 412 chairs.",
+  "why": "Rows of large numbers are on every page and nobody believes them. These can be checked.",
+  "meantToBe": [
+    "Every number is drawn from exactly that many things, up to 1500",
+    "The things come in and look for their places",
+    "Move through them and they make way, then go back",
+    "Chair, key, boat, book, tree, bottle, fish, person, house, loaf, cup and egg are drawn already, chosen by the word",
+    "Read out it is a plain list of numbers"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#7c1322",
+    "ink": "#ff9a62"
+  },
+  "settle": 3200,
+  "demoMs": 900,
+  "fonts": [
+    "Rubik Mono One",
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "numbers",
+      "label": "Number and word, next one",
+      "type": "text",
+      "default": "38 rooms, 412 chairs, 6 boats",
+      "target": "js",
+      "test": [
+        "250 books, 12 trees",
+        "7 eggs",
+        "1500 fish, 3 houses, 40 people"
+      ]
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#7c1322",
+      "target": "css"
+    },
+    {
+      "key": "things",
+      "label": "Things",
+      "type": "color",
+      "default": "#ff9a62",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the things",
+      "type": "range",
+      "min": 60,
+      "max": 130,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "push",
+      "label": "They make way",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        300,
+        300
+      ]
+    },
+    {
+      "wait": 200
+    },
+    {
+      "hover": [
+        640,
+        330
+      ]
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A stocktaking, when every chair of a hotel is carried into one room."
+  },
+  "views": {
+    "standout": "Drawing the pointer slowly through the chairs.",
+    "pattern": null
+  },
+  "role": "numbers",
+  "preview": {
+    "interactive": true,
+    "title": "38 rooms, 412 chairs, 6 boats",
+    "text": "The house in numbers.",
+    "action": "See the house",
+    "frame": 0
+  }
+}

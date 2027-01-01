@@ -1,0 +1,111 @@
+{
+  "slug": "lit-hours",
+  "name": "Open hours",
+  "library": "sections",
+  "std": "Opening hours",
+  "links": [
+    "dates",
+    "type",
+    "pieces"
+  ],
+  "line": "The week in seven tall letters. Each letter is lit from the hour the door opens to the hour it closes, and a line shows the time.",
+  "why": "Opening hours are a small grey table at the bottom of every page, though most people come only for them.",
+  "meantToBe": [
+    "One look answers the only question: is it open now?",
+    "The time line moves with the clock and is thick on the letter of today",
+    "Move over a day to read its hours, or step through the week with the arrow keys",
+    "A break at noon or hours past midnight are fine: 9-12 & 14-19, 18-2",
+    "Set the visitor to the time zone of the shop with the option zone"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#1c2f6b",
+    "ink": "#ffd84a"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Big Shoulders",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "week",
+      "label": "Hours",
+      "type": "text",
+      "default": "Mon 8-18, Tue 8-18, Wed 8-13, Thu 8-20, Fri 8-18, Sat 9-14, Sun closed",
+      "target": "js"
+    },
+    {
+      "key": "now",
+      "label": "Clock: real, or hour of the day",
+      "type": "range",
+      "min": -0.5,
+      "max": 24,
+      "step": 0.5,
+      "default": -0.5,
+      "target": "js"
+    },
+    {
+      "key": "shut",
+      "label": "Closed",
+      "type": "color",
+      "default": "#1c2f6b",
+      "target": "css"
+    },
+    {
+      "key": "lit",
+      "label": "Open",
+      "type": "color",
+      "default": "#ffd84a",
+      "target": "css"
+    },
+    {
+      "key": "line",
+      "label": "Time line",
+      "type": "color",
+      "default": "#ff5a36",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-lit-hours li:nth-child(4)"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "hover": ".mt-lit-hours li:nth-child(7)"
+    },
+    {
+      "wait": 800
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A house across the street at seven in the evening: you see at once who is at home."
+  },
+  "views": {
+    "standout": "Wednesday, when the light goes out at one.",
+    "pattern": null
+  },
+  "role": "contact",
+  "preview": {
+    "values": {
+      "now": 11.5
+    },
+    "interactive": true,
+    "title": "Open until six",
+    "text": "Opening hours for the whole week.",
+    "action": "See the week",
+    "frame": 2
+  }
+}

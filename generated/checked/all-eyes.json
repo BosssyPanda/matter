@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.7,
+ "comparedWith": [
+  "Stripe Press",
+  "Why Zero",
+  "Lusion",
+  "Rauno Freiberg, Craft",
+  "Bruno Simon"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Nobody walks past four eyes that are looking at them, and the words still say what the button does.",
+ "open": [],
+ "day": "2027-01-02"
+}

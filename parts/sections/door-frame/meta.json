@@ -1,0 +1,122 @@
+{
+  "slug": "door-frame",
+  "name": "Door frame",
+  "library": "sections",
+  "std": "Timeline",
+  "links": [
+    "charts",
+    "dates",
+    "people"
+  ],
+  "line": "A history as pencil marks on a door frame, where families measure their children. Each mark is at its true height.",
+  "why": "Timelines run along a line with dots, as if every year were the same. On a door frame you see when something shot up.",
+  "meantToBe": [
+    "All marks are measured from the floor, so the heights can be compared",
+    "A book lies on the head that is measured, and the words stand on the book",
+    "Press a mark or drag the book: it stops at the nearest mark",
+    "The years are written in pencil, each digit drawn by hand for this part",
+    "Two to nine marks, any unit"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#e2553a",
+    "ink": "#2a120c"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Schibsted Grotesk",
+    "Special Gothic Expanded One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "What is measured",
+      "type": "text",
+      "default": "The tallest building in the world",
+      "target": "text"
+    },
+    {
+      "key": "marks",
+      "label": "Year name: height",
+      "type": "text",
+      "default": "1913 Woolworth Building: 241, 1930 Chrysler Building: 319, 1931 Empire State Building: 381, 1974 Sears Tower: 442, 2004 Taipei 101: 508, 2010 Burj Khalifa: 828",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "m",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Mark at the start",
+      "type": "range",
+      "min": 1,
+      "max": 9,
+      "step": 1,
+      "default": 5,
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#e2553a",
+      "target": "css"
+    },
+    {
+      "key": "wood",
+      "label": "Frame",
+      "type": "color",
+      "default": "#f7ecd8",
+      "target": "css"
+    },
+    {
+      "key": "book",
+      "label": "Book",
+      "type": "color",
+      "default": "#174a8c",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-door-frame button:nth-of-type(6)"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "click": ".mt-door-frame button:nth-of-type(2)"
+    },
+    {
+      "wait": 1000
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The kitchen door of a house where three children grew up, painted every ten years around the marks."
+  },
+  "views": {
+    "standout": "How far the last mark is from all the others.",
+    "pattern": null
+  },
+  "role": "history",
+  "preview": {
+    "interactive": true,
+    "title": "The tallest building in the world",
+    "text": "Six records, each at its true height against the others.",
+    "action": "Next record",
+    "frame": 2
+  }
+}

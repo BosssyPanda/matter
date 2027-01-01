@@ -1,0 +1,132 @@
+{
+  "slug": "washing-line",
+  "name": "Washing line",
+  "library": "type",
+  "std": "Letters that swing",
+  "links": [
+    "motion",
+    "imagery",
+    "effects"
+  ],
+  "line": "A word hung out to dry, one letter on each cloth. The wind runs through it, and so does your pointer.",
+  "why": "Letters that wobble are everywhere. Letters with a reason to wobble are not.",
+  "meantToBe": [
+    "Every cloth hangs from two pegs, and only what hangs can swing",
+    "The letter is printed on the cloth and bends with it",
+    "The sun comes through where the cloth is thin",
+    "The pointer pushes the cloths it passes, and the arrow keys send a gust",
+    "From one letter to fourteen, a space leaves a gap on the line"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#8fcbe0",
+    "ink": "#14233c"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Dela Gothic One"
+  ],
+  "deps": {},
+  "continuous": true,
+  "controls": [
+    {
+      "key": "word",
+      "label": "Word",
+      "type": "text",
+      "default": "FRESH",
+      "target": "js"
+    },
+    {
+      "key": "sky",
+      "label": "Sky",
+      "type": "color",
+      "default": "#8fcbe0",
+      "target": "js"
+    },
+    {
+      "key": "first",
+      "label": "First cloth",
+      "type": "color",
+      "default": "#e2402a",
+      "target": "js"
+    },
+    {
+      "key": "second",
+      "label": "Second cloth",
+      "type": "color",
+      "default": "#fdf7ea",
+      "target": "js"
+    },
+    {
+      "key": "wind",
+      "label": "Wind",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 65,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        200,
+        300
+      ]
+    },
+    {
+      "hover": [
+        700,
+        320
+      ]
+    },
+    {
+      "hover": [
+        1100,
+        300
+      ]
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{sky}",
+      "--mt-surface": "{sky}",
+      "--mt-ink": "oklch(from {sky} clamp(.2, (.6 - l) * 1000, .97) .05 262)",
+      "--mt-accent": "oklch(from {sky} clamp(.2, (.6 - l) * 1000, .97) .05 262)",
+      "--mt-on-accent": "{sky}",
+      "--mt-display": "\"Dela Gothic One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "-0.05em",
+      "--mt-display-case": "none",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "600"
+    },
+    "layer": false
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Sheets between two houses on a windy Monday, and how the last one always lifts first."
+  },
+  "views": {
+    "standout": "One quick stroke of the hand along the line.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Out since eight",
+    "text": "One letter on every cloth, two pegs each. The pointer is the wind.",
+    "action": "Blow harder"
+  }
+}

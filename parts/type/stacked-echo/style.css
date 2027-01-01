@@ -24,7 +24,7 @@
   color: var(--letters);
   -webkit-text-stroke: .09em var(--key);
   paint-order: stroke fill;
-  font-family: var(--mt-display, "Bagel Fat One"), sans-serif;
+  font-family: var(--mt-display, "Dela Gothic One"), sans-serif;
   font-weight: var(--mt-display-weight, 400);
   font-stretch: var(--mt-display-stretch, 100%);
   letter-spacing: var(--mt-display-spacing, -.01em);
@@ -49,4 +49,4 @@
 .mt-stacked-echo[data-gl="on"] .mt-stacked-echo__words { inset: auto; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: 100px; -webkit-text-stroke: 0; }
 .mt-stacked-echo[data-gl="on"] .mt-stacked-echo__note { inset: auto; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: 100px; }
 .mt-stacked-echo__wall { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.mt-stacked-echo__wall:focus-visible { outline: 5px solid var(--key); outline-offset: -12px; }
+.mt-stacked-echo__wall:focus-visible { outline: 4px solid var(--letters); outline-offset: -12px; box-shadow: inset 0 0 0 8px var(--key); }

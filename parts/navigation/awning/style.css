@@ -1,0 +1,177 @@
+.mt-awning {
+  --a: var(--mt-accent, var(--stripe, #0F6B47));
+  --b: var(--mt-on-accent, var(--cloth, #F0E9D8));
+  --ink: var(--mt-on-accent, var(--cloth, #F0E9D8));
+  --u: 1px;
+  --f: 1;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  align-self: start;
+  container-type: inline-size;
+  color: var(--ink-fix, var(--ink));
+  font-family: var(--mt-display, "Big Shoulders"), sans-serif;
+  font-weight: var(--mt-display-weight, 800);
+  font-stretch: var(--mt-display-stretch, 100%);
+  text-transform: var(--mt-display-case, uppercase);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the first coat, until the cloth is drawn (and for a browser without WebGL) */
+.mt-awning:not([data-ready="cloth"])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(var(--u) * 226);
+  background:
+    linear-gradient(var(--a), var(--a)) 0 calc(var(--u) * 164) / 100% calc(var(--u) * 62) no-repeat,
+    repeating-linear-gradient(90deg, var(--a) 0 calc(var(--u) * 72), var(--b) 0 calc(var(--u) * 144)) 0 0 / 100% calc(var(--u) * 164) no-repeat;
+  box-shadow: 0 calc(var(--u) * 12) calc(var(--u) * 16) -6px rgb(24 12 6 / .4);
+  pointer-events: none;
+}
+
+.mt-awning__cloth {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---- the roll is a button: a click winds the awning up or lets it down ---- */
+.mt-awning__roll {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--u) * 60);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mt-awning__roll::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * 6) calc(var(--u) * 10);
+  border: 3px solid transparent;
+  pointer-events: none;
+}
+.mt-awning__roll:focus-visible { outline: none; }
+.mt-awning__roll:focus-visible::after { border-color: var(--focus-ring, var(--b)); outline: 2px solid var(--focus-edge, var(--a)); outline-offset: 0; }
+.mt-awning__say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- the words are painted on the flap, centred: name in the middle, links either side ---- */
+.mt-awning__front {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--u) * 50);
+  pointer-events: none;
+  will-change: transform;
+}
+.mt-awning__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: calc(var(--u) * 46 * var(--f));
+  height: 100%;
+  padding: 0 4cqi;
+  box-sizing: border-box;
+}
+.mt-awning__side {
+  display: flex;
+  gap: calc(var(--u) * 34 * var(--f));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(var(--u) * 22 * var(--f));
+  font-weight: var(--mt-display-weight, 650);
+  letter-spacing: .07em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.mt-awning__side--left { justify-self: end; }
+.mt-awning__side--right { justify-self: start; }
+.mt-awning__side li { margin: 0; padding: 0; }
+.mt-awning__name {
+  grid-column: 2;
+  font-size: calc(var(--u) * 40 * var(--f));
+  letter-spacing: .045em;
+  line-height: 1;
+  white-space: nowrap;
+  rotate: -.35deg; /* painted by hand, and not quite level */
+}
+.mt-awning a {
+  position: relative;
+  display: inline-block;
+  padding: calc(var(--u) * 9 * var(--f)) 0 calc(var(--u) * 7 * var(--f));
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+  -webkit-user-drag: none;
+}
+.mt-awning__side a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: max(2px, calc(var(--u) * 3));
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .26s cubic-bezier(.2, .7, .2, 1);
+}
+.mt-awning__side a:hover::after,
+.mt-awning__side a:focus-visible::after { transform: scaleX(1); }
+.mt-awning a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* a narrow block: name on top, links under it */
+.mt-awning[data-rows="2"] .mt-awning__row {
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  justify-content: center;
+  align-content: center;
+  row-gap: calc(var(--u) * 4 * var(--f));
+  column-gap: calc(var(--u) * 34 * var(--f));
+}
+.mt-awning[data-rows="2"] .mt-awning__name { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+.mt-awning[data-rows="2"] .mt-awning__side { grid-row: 2; }
+
+.mt-awning__probe {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mt-awning__probe--a { color: var(--a); }
+.mt-awning__probe--b { color: var(--b); }
+.mt-awning__probe--i { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-awning__side a::after { transition-duration: .12s; }
+}

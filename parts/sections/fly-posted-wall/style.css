@@ -1,0 +1,36 @@
+.mt-fly-posted-wall {
+  --ground: var(--mt-surface, var(--wall, #8d8f88));
+  --focus: var(--mt-focus, #16110e);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ground);
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-fly-posted-wall:focus { outline: none; }
+.mt-fly-posted-wall:focus-visible::after { content: ''; position: absolute; inset: 7px; z-index: 3; pointer-events: none; border: 4px solid var(--focus); box-shadow: 0 0 0 2px #f3eedf; }
+.mt-fly-posted-wall__wall { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.mt-fly-posted-wall__wall[data-pull] { cursor: grabbing; }
+.mt-fly-posted-wall__words { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.mt-fly-posted-wall__words > h2, .mt-fly-posted-wall__words > p, .mt-fly-posted-wall__rest {
+  position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none;
+}
+.mt-fly-posted-wall__rest li, .mt-fly-posted-wall__rest h3, .mt-fly-posted-wall__rest p { margin: 0; font: inherit; }
+.mt-fly-posted-wall__action {
+  position: absolute; z-index: 2; left: 0; top: 0; width: 1px; height: 1px; display: block; overflow: hidden;
+  color: transparent; text-decoration: none; font: 700 16px/1 sans-serif; white-space: nowrap; pointer-events: none; transform-origin: 50% 50%;
+  clip-path: inset(50%);
+}
+.mt-fly-posted-wall__action[data-live] { pointer-events: auto; cursor: pointer; clip-path: none; }
+.mt-fly-posted-wall__action:focus-visible { clip-path: none; outline: 4px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 7px #f3eedf; }
+.mt-fly-posted-wall__live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .mt-fly-posted-wall__wall { cursor: default; }
+}

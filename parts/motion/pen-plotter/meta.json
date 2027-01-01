@@ -1,0 +1,116 @@
+{
+  "slug": "pen-plotter",
+  "name": "Pen plotter",
+  "library": "motion",
+  "std": "Line that draws itself",
+  "links": [
+    "effects",
+    "imagery",
+    "charts"
+  ],
+  "line": "A machine with a steel arm draws your picture line by line, lifts the pen for the gaps and goes to fetch another colour.",
+  "why": "Lines that draw themselves are everywhere, and nobody ever asks who is drawing. Here you can watch the one who does.",
+  "meantToBe": [
+    "The pen is exactly where the line is, and it lifts for every gap",
+    "For another colour it travels to the holder and comes back with it",
+    "Ink is a little darker where the pen starts and stops",
+    "Press the sheet for the next drawing, or give it your own as SVG paths",
+    "With motion turned off the finished drawing lies there at once"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#f4c63a",
+    "ink": "#1b1a16"
+  },
+  "settle": 10500,
+  "demoMs": 900,
+  "fonts": [
+    "Science Gothic"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "drawing",
+      "label": "Drawing",
+      "type": "select",
+      "options": [
+        "Bicycle",
+        "Fern",
+        "Fish",
+        "My own"
+      ],
+      "default": "Bicycle",
+      "target": "js"
+    },
+    {
+      "key": "path",
+      "label": "My own, as an SVG path",
+      "type": "text",
+      "default": "M10 90L60 10L110 90Z M35 50H85 M60 10V90 M20 100H100",
+      "target": "js",
+      "with": {
+        "drawing": "My own"
+      }
+    },
+    {
+      "key": "bed",
+      "label": "Machine bed",
+      "type": "color",
+      "default": "#f4c63a",
+      "target": "js"
+    },
+    {
+      "key": "first",
+      "label": "First ink",
+      "type": "color",
+      "default": "#16233f",
+      "target": "js"
+    },
+    {
+      "key": "second",
+      "label": "Second ink",
+      "type": "color",
+      "default": "#e0321c",
+      "target": "js"
+    },
+    {
+      "key": "speed",
+      "label": "Speed",
+      "type": "range",
+      "min": 20,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The plotter in the corner of an engineering office, and everybody who stopped to watch it."
+  },
+  "views": {
+    "standout": "The moment it goes away to change the pen.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Nobody is holding the pen",
+    "text": "The machine draws the whole picture, lifts its pen where the line ends, and fetches another colour when it needs one.",
+    "action": "Draw the next one",
+    "place": "around",
+    "frame": 2
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "street-plan",
+  "name": "Street plan",
+  "library": "sections",
+  "std": "Footer",
+  "links": [
+    "navigation",
+    "pieces",
+    "type"
+  ],
+  "line": "The end of a page as the plan of a small town. Its streets are the links, and the shop stands at the corner.",
+  "why": "The foot of every page is four columns of small grey links. Here they are streets, and the address is on the same plan.",
+  "meantToBe": [
+    "Every street is a real link and is as wide as its name needs",
+    "A street lights up over its whole length when you come near",
+    "The town builds itself around as many streets as you have, up to ten",
+    "The address stands on the block where the shop is",
+    "On a phone the town turns upright"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#f3a7bd",
+    "ink": "#132a5e"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Big Shoulders",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "streets",
+      "label": "Streets",
+      "type": "text",
+      "default": "Opening hours, Delivery, Returns, Contact, Jobs, Newsletter, Imprint, Privacy, Press",
+      "target": "js"
+    },
+    {
+      "key": "name",
+      "label": "Name",
+      "type": "text",
+      "default": "Shoe repair",
+      "target": "text"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "type": "text",
+      "default": "14 Dock Road, next to the bridge",
+      "target": "text"
+    },
+    {
+      "key": "blocks",
+      "label": "Houses",
+      "type": "color",
+      "default": "#f3a7bd",
+      "target": "css"
+    },
+    {
+      "key": "water",
+      "label": "River",
+      "type": "color",
+      "default": "#2f6fd0",
+      "target": "css"
+    },
+    {
+      "key": "road",
+      "label": "Streets",
+      "type": "color",
+      "default": "#fff6ea",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-street-plan a:nth-of-type(2)"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "hover": ".mt-street-plan a:nth-of-type(5)"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The folded plan from a tourist office, on which somebody has drawn a cross with a ballpoint pen."
+  },
+  "views": {
+    "standout": "Running along the long street.",
+    "pattern": null
+  },
+  "role": "footer",
+  "preview": {
+    "interactive": true,
+    "title": "Where to find what",
+    "text": "All links of the site as streets.",
+    "action": "Imprint",
+    "frame": 0
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "squeeze",
+  "name": "Squeeze",
+  "library": "sections",
+  "std": "Questions",
+  "links": [
+    "type",
+    "motion",
+    "pieces"
+  ],
+  "line": "Questions that fill the whole page. Open one and it stands up tall while the others are pressed flat to make room.",
+  "why": "Lists of questions are always grey lines with a small plus. These take all the room there is and share it out.",
+  "meantToBe": [
+    "The question you open grows by its letters, not by an empty box",
+    "The others are pressed flat but stay readable",
+    "It springs a little, as something under pressure does",
+    "Works with the keyboard and with a finger, and one answer is always open",
+    "Two to six questions, each as long as you like"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#f0532d",
+    "ink": "#2b0a1c"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Science Gothic",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "questions",
+      "label": "Question? Answer / next one",
+      "type": "text",
+      "default": "Can I bring it back? Yes, for thirty days, with the receipt or without it. We refund the way you paid. / How long does it take? Two to four days inside the country. Anything over 30 kilos goes by van and we ring you the day before. / Do you fix other makes? If we can get the part, yes. Bring it in on a Thursday, that is when the workshop has time. / Who pays for the post? We do, both ways, from 40 euros up.",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Ground",
+      "type": "color",
+      "default": "#f0532d",
+      "target": "css"
+    },
+    {
+      "key": "lit",
+      "label": "Open one",
+      "type": "color",
+      "default": "#ffc9dd",
+      "target": "css"
+    },
+    {
+      "key": "press",
+      "label": "Pressure",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-squeeze li:nth-child(3) button"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-squeeze li:nth-child(2) button"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A full suitcase: what you want on top pushes everything else flat."
+  },
+  "views": {
+    "standout": "Going quickly from one question to the next.",
+    "pattern": null
+  },
+  "role": "questions",
+  "preview": {
+    "interactive": true,
+    "title": "Can I bring it back?",
+    "text": "Questions and answers.",
+    "action": "Ask another",
+    "frame": 1
+  }
+}

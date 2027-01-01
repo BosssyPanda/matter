@@ -1,0 +1,106 @@
+{
+  "slug": "ride-the-song",
+  "name": "Ride the song",
+  "library": "screens",
+  "std": "Music player",
+  "links": [
+    "media",
+    "sounds",
+    "motion"
+  ],
+  "line": "The song is a road over hills, and every hill is a note. Somebody rides along it on a bicycle; drag the hills and they ride back.",
+  "why": "Every player shows a line with a dot on it. Here the line is the melody, and the dot has legs.",
+  "meantToBe": [
+    "High notes are high hills: what you see is what you hear",
+    "Uphill is slow pedalling, downhill is rolling",
+    "The trees jump when their note is played",
+    "The whole song lies small at the bottom and can be dragged",
+    "The song is played by code, without a file"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffc928",
+    "ink": "#1b1410"
+  },
+  "settle": 1000,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "sky",
+      "label": "Sky",
+      "type": "color",
+      "default": "#ffc928",
+      "target": "js"
+    },
+    {
+      "key": "hill",
+      "label": "Hills",
+      "type": "color",
+      "default": "#e5482d",
+      "target": "js"
+    },
+    {
+      "key": "steep",
+      "label": "How steep it is",
+      "type": "range",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 65,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "pace",
+      "label": "Notes a minute",
+      "type": "range",
+      "min": 100,
+      "max": 320,
+      "step": 10,
+      "default": 210,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "song",
+      "label": "Name of the song",
+      "type": "text",
+      "default": "Up and over",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-ride-the-song__play"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-ride-the-song__play"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The profile of a mountain stage in a cycling race, which looks like a song if you hold it to your ear."
+  },
+  "views": {
+    "standout": "Going over the highest note with the legs still.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

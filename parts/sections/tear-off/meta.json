@@ -1,0 +1,113 @@
+{
+  "slug": "tear-off",
+  "name": "Tear-off days",
+  "library": "sections",
+  "std": "Events calendar",
+  "links": [
+    "dates",
+    "interaction",
+    "motion"
+  ],
+  "line": "Dates as large as the page, on a block of tear-off sheets. Pull one down and it rips along the top and falls.",
+  "why": "Events stand in rows with a small date box at the left. Here one day at a time has the whole page, and the next one is under it.",
+  "meantToBe": [
+    "Pull a sheet with the mouse or a finger: it tears from the side you pull at",
+    "Let go early and it stays hanging by the rest",
+    "Strips of the torn sheets stay on the pad, each torn differently",
+    "The arrow keys go forward and back, and every sheet is read out",
+    "After the last date the pad is full again"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#e9452c",
+    "ink": "#f7efd9"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody",
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "days",
+      "label": "Dates: day, weekday, what, hour, where / next",
+      "type": "text",
+      "default": "14 January, Thursday, Bell ringing, 19:30, St Mary, north tower / 16 January, Saturday, Ice swimming, 9:00, West pier, bring a towel / 23 January, Saturday, Knife grinding, 10 to 14, Market hall, two euros a blade / 2 February, Tuesday, Town council, 18:00, Town hall, room 4, open to all / 13 February, Saturday, Carnival, 15:11, From the station to the river",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Weekday paper",
+      "type": "color",
+      "default": "#bcd3e2",
+      "target": "css"
+    },
+    {
+      "key": "rest",
+      "label": "Weekend paper",
+      "type": "color",
+      "default": "#e9452c",
+      "target": "css",
+      "with": {
+        "days": "16 January, Saturday, Ice swimming, 9:00, West pier, bring a towel / 23 January, Saturday, Knife grinding, 10 to 14, Market hall, two euros a blade / 2 February, Tuesday, Town council, 18:00, Town hall, room 4, open to all / 13 February, Saturday, Carnival, 15:11, From the station to the river"
+      }
+    },
+    {
+      "key": "ink",
+      "label": "Ink",
+      "type": "color",
+      "default": "#171310",
+      "target": "css"
+    },
+    {
+      "key": "sound",
+      "label": "Sound of tearing",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          700,
+          250
+        ],
+        [
+          -90,
+          420
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 1400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The day pad on the kitchen wall, with the strips of all the days that are over."
+  },
+  "views": {
+    "standout": "Pulling slowly from one corner.",
+    "pattern": null
+  },
+  "role": "events",
+  "preview": {
+    "interactive": true,
+    "title": "In January and February",
+    "text": "Five dates in the town.",
+    "action": "Next date",
+    "frame": 2
+  }
+}

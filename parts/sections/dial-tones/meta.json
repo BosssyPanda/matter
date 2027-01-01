@@ -1,0 +1,107 @@
+{
+  "slug": "dial-tones",
+  "name": "Dial tones",
+  "library": "sections",
+  "std": "Phone number",
+  "links": [
+    "type",
+    "sounds",
+    "buttons"
+  ],
+  "line": "A phone number as large as the page. Each digit sounds its real dialling tone, and one press calls.",
+  "why": "Phone numbers stand in the smallest type of the page. Who wants to be called can also show the number.",
+  "meantToBe": [
+    "The digits fill the page in the groups in which the number is spoken",
+    "Press a digit and it sounds the two tones a telephone uses for it",
+    "Hear it dialled: the whole number runs through, digit by digit",
+    "Call is a real telephone link, and the number can be copied",
+    "Silent until somebody presses, and the sound can be switched off"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#0f5a45",
+    "ink": "#ffb9cb"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "number",
+      "label": "Number, a space between groups",
+      "type": "text",
+      "default": "01632 960 211",
+      "target": "js"
+    },
+    {
+      "key": "note",
+      "label": "When",
+      "type": "text",
+      "default": "Monday to Friday, 8 to 17",
+      "target": "text"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#0f5a45",
+      "target": "css"
+    },
+    {
+      "key": "digit",
+      "label": "Digits",
+      "type": "color",
+      "default": "#ffb9cb",
+      "target": "css"
+    },
+    {
+      "key": "hit",
+      "label": "Pressed",
+      "type": "color",
+      "default": "#ff4b1f",
+      "target": "css"
+    },
+    {
+      "key": "sound",
+      "label": "Tones",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-dial-tones__play"
+    },
+    {
+      "wait": 1900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Redial on an old push-button telephone: eleven notes that everybody who called home knew by heart."
+  },
+  "views": {
+    "standout": "Playing a tune on a phone number.",
+    "pattern": null
+  },
+  "role": "contact",
+  "preview": {
+    "interactive": true,
+    "title": "Call the workshop",
+    "text": "Somebody picks up, usually after two rings.",
+    "action": "Call",
+    "frame": 2
+  }
+}

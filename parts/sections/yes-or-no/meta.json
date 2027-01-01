@@ -1,0 +1,130 @@
+{
+  "slug": "yes-or-no",
+  "name": "Yes or no",
+  "library": "sections",
+  "std": "Cookie banner",
+  "links": [
+    "buttons",
+    "messages",
+    "dialogs"
+  ],
+  "line": "A cookie question with two answers of exactly the same size. What you choose pushes the other one out of the page.",
+  "why": "Cookie banners hide the no behind a small grey link. Here both words share the width, and either costs one press.",
+  "meantToBe": [
+    "Yes and No have the same size, the same weight and the same number of presses",
+    "The line between them leans away from the word you point at",
+    "The chosen word grows over the whole strip, then the strip drops away",
+    "A small tab stays at the edge, so the answer can be changed later",
+    "The page hears which answer was given; the part itself stores nothing"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#e9dfc9",
+    "ink": "#201a12"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody",
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "question",
+      "label": "Question",
+      "type": "text",
+      "default": "May we count your visit?",
+      "target": "text"
+    },
+    {
+      "key": "what",
+      "label": "What happens then",
+      "type": "text",
+      "default": "One number a day, no name, nobody else gets it",
+      "target": "text"
+    },
+    {
+      "key": "yes",
+      "label": "Yes",
+      "type": "text",
+      "default": "Yes",
+      "target": "js"
+    },
+    {
+      "key": "no",
+      "label": "No",
+      "type": "text",
+      "default": "No",
+      "target": "js"
+    },
+    {
+      "key": "left",
+      "label": "Left half",
+      "type": "color",
+      "default": "#1d6b4f",
+      "target": "css"
+    },
+    {
+      "key": "right",
+      "label": "Right half",
+      "type": "color",
+      "default": "#f05a28",
+      "target": "css"
+    },
+    {
+      "key": "lean",
+      "label": "How far the line leans",
+      "type": "range",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 12,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-yes-or-no button:nth-of-type(2)"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-yes-or-no button:nth-of-type(2)"
+    },
+    {
+      "wait": 1400
+    },
+    {
+      "click": ".mt-yes-or-no__tab"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A show of hands in two halves of a room."
+  },
+  "views": {
+    "standout": "Pushing No and watching Yes leave the page.",
+    "pattern": null
+  },
+  "role": "cookies",
+  "preview": {
+    "interactive": true,
+    "title": "The bridge is open again",
+    "text": "Since Monday, for walkers and bicycles.",
+    "action": "How to get there",
+    "frame": 2
+  }
+}

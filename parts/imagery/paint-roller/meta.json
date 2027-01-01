@@ -1,0 +1,115 @@
+{
+  "slug": "paint-roller",
+  "name": "Roller",
+  "library": "imagery",
+  "std": "Picture that uncovers itself",
+  "links": [
+    "motion",
+    "effects",
+    "colour"
+  ],
+  "line": "A paint roller puts your picture on the wall in strips that do not quite meet. Take it in your hand and finish the job.",
+  "why": "Pictures on websites fade in. Nobody has ever remembered a fade.",
+  "meantToBe": [
+    "Paint comes where the roller was, and nowhere else",
+    "It runs dry: the end of a long stroke is thinner",
+    "Wet paint shines for a moment, then it is matt",
+    "After the first strips it waits for you, and the arrow keys roll too",
+    "Any picture, any size"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#e9b7a4",
+    "ink": "#33120c"
+  },
+  "settle": 5400,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/pictures/citrus.webp"
+  ],
+  "controls": [
+    {
+      "key": "picture",
+      "label": "Picture",
+      "type": "image",
+      "default": "/assets/pictures/citrus.webp",
+      "target": "image"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#e9b7a4",
+      "target": "js"
+    },
+    {
+      "key": "wide",
+      "label": "Width of the roller",
+      "type": "range",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "default": 24,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "dry",
+      "label": "How soon it runs dry",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "handle",
+      "label": "Handle",
+      "type": "color",
+      "default": "#1f6f54",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-paint-roller canvas",
+        [
+          0,
+          220
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A house painter who paints the last strip a little crooked and is right to do so."
+  },
+  "views": {
+    "standout": "Rolling back over a dry place and seeing it fill.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "One coat is enough",
+    "text": "The picture goes onto the wall with a roller, strip by strip. Take the roller and do the rest yourself.",
+    "action": "Start again",
+    "frame": 2
+  }
+}

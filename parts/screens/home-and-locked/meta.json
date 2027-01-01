@@ -1,0 +1,98 @@
+{
+  "slug": "home-and-locked",
+  "name": "Home and locked",
+  "library": "screens",
+  "std": "Door lock",
+  "links": [
+    "choices",
+    "buttons",
+    "media"
+  ],
+  "line": "A lock that looks like one. Push the brass bolt home and the door is shut; pull it back and it swings open on the street outside.",
+  "why": "Nobody trusts a grey switch with their front door. A bolt you can see is either in or out.",
+  "meantToBe": [
+    "The bolt is the switch: in the keeper is locked, pulled back is open",
+    "The door really stands ajar while it is open, so you see it from across the room",
+    "The spyhole is a camera: it shows who waits outside",
+    "The other doors stand beside it and work the same way",
+    "Works with the space key and says its state aloud"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#2a1a1c",
+    "ink": "#ffe9d2"
+  },
+  "settle": 1100,
+  "demoMs": 900,
+  "fonts": [
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "paint",
+      "label": "Door",
+      "type": "color",
+      "default": "#d4566e",
+      "target": "css"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#2a1a1c",
+      "target": "css"
+    },
+    {
+      "key": "state",
+      "label": "Front door",
+      "type": "select",
+      "options": [
+        "Locked",
+        "Open"
+      ],
+      "default": "Locked",
+      "target": "js"
+    },
+    {
+      "key": "ajar",
+      "label": "How far it stands open",
+      "type": "range",
+      "min": 8,
+      "max": 60,
+      "step": 1,
+      "default": 34,
+      "unit": "deg",
+      "target": "css",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-home-and-locked__bolt"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-home-and-locked__bolt"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The inside of a front door with a brass barrel bolt, painted many times."
+  },
+  "views": {
+    "standout": "The cat in the spyhole, who has been waiting.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

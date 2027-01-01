@@ -1,0 +1,115 @@
+{
+  "slug": "letter-board",
+  "name": "Letter board",
+  "library": "sections",
+  "std": "Price list and menu",
+  "links": [
+    "tables",
+    "type",
+    "interaction"
+  ],
+  "line": "A price list on a felt board, in letters pushed into its grooves. Change a price and new figures go in. Press a letter and it falls off.",
+  "why": "Price lists on websites are tables with ticks in them. This one has been put up by hand, letter by letter.",
+  "meantToBe": [
+    "Every letter sits in a groove, a hair crooked, and throws its own small shadow",
+    "Point at a row: its letters come forward and the groove leads the eye to the price",
+    "A letter you press falls onto the ledge, and goes back when you press it there",
+    "A price that changes is pulled out and pushed in again, nothing else moves",
+    "For a reader it is a plain list with names and prices"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#a8d3dd",
+    "ink": "#1b1f2a"
+  },
+  "settle": 2200,
+  "demoMs": 900,
+  "fonts": [
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "rows",
+      "label": "Group: thing price, thing price / next group",
+      "type": "text",
+      "default": "Until eleven: Porridge, plums 4.20, Two eggs, any way 3.80, Toast and jam 2.50 / After that: Soup of today 5.00, Pie, ask which 6.40, Cheese and pickle 5.60 / All day: Coffee 2.10, Tea in a pot 2.40, Cake, if any 3.00 / Sold out: Fish pie, Lentil salad",
+      "target": "js"
+    },
+    {
+      "key": "sign",
+      "label": "Heading",
+      "type": "text",
+      "default": "Kitchen is open",
+      "target": "js"
+    },
+    {
+      "key": "felt",
+      "label": "Felt",
+      "type": "color",
+      "default": "#b3241f",
+      "target": "css"
+    },
+    {
+      "key": "wood",
+      "label": "Frame",
+      "type": "color",
+      "default": "#e2a65a",
+      "target": "css"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#a8d3dd",
+      "target": "css"
+    },
+    {
+      "key": "loose",
+      "label": "How crooked",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-letter-board li:nth-child(2)"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-letter-board__sign i:nth-of-type(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The board over the counter where the last E has been a three since spring."
+  },
+  "views": {
+    "standout": "Pressing letters until the word says something else.",
+    "pattern": null
+  },
+  "role": "price",
+  "preview": {
+    "interactive": true,
+    "title": "What we have",
+    "text": "A price list in loose letters.",
+    "action": "Book a table",
+    "frame": 1
+  }
+}

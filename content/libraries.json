@@ -171,6 +171,14 @@
    "definition": "The first seconds of a website: a thing that shows honestly how far it is and then opens the page."
   },
   {
+   "id": "presses",
+   "name": "Website buttons",
+   "group": "life",
+   "shelf": "interaction",
+   "question": "What do people press?",
+   "definition": "The one large button of a page: book, order, buy, call. It fills whatever box it is given and answers the hand that comes near."
+  },
+  {
    "id": "pointers",
    "name": "Pointers",
    "group": "life",

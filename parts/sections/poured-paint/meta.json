@@ -1,0 +1,58 @@
+{
+  "slug": "poured-paint",
+  "name": "Poured paint",
+  "library": "sections",
+  "role": "opening",
+  "shelf": "openings",
+  "std": "Opening with a headline",
+  "links": ["type", "materials", "interaction"],
+  "line": "Raised letters on a board with a colour card printed on it. Enamel is poured over the whole board and runs down past the bottom edge.",
+  "why": "The paint is a real film that flows: curtains of different width and length, held up by the letters, covering the printed words where they cross. Tilting the board makes the paint creep and the gloss slide.",
+  "meantToBe": [
+    "Thick letters stand proud of an aubergine board, lit from the top left by a lamp close to the board: the wall and the shadow of each letter differ from place to place, and each letter is set a hair out of line",
+    "Enamel is poured over the top edge of the whole part and runs down in curtains of very different width and length: two or three go all the way down and over the bottom edge, one catches on a letter and hangs there",
+    "Small words are printed on the dry board like the lettering on a paint tin (name of the colour, its number, what it is for); where a run crosses them it covers them",
+    "The paint is glossy and calm: one long window is mirrored in it, hard and bright on one edge, running out on the other, bent by the paint and broken by the letters",
+    "The pointer (hover or drag) or the arrow keys tilt the board: the paint creeps that way and the tops of the letters shift against their feet",
+    "Pour again, from the printed key at the bottom left or with the key P: the old coat runs off the bottom and a new pour arrives with its curtains in other places; reduced motion shows the poured coat without the run"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#2A0F24", "ink": "#F1E6CF" },
+  "settle": 9500,
+  "demoMs": 5200,
+  "fonts": ["Anybody"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Headline (one to five words; it breaks itself)", "type": "text", "default": "Floor enamel", "target": "text" },
+    { "key": "caption", "label": "Colour name and number", "type": "text", "default": "Ochre 1006", "target": "text" },
+    { "key": "text", "label": "What it is for", "type": "text", "default": "For concrete, wood and steel. 8 square metres per litre.", "target": "text" },
+    { "key": "board", "label": "Board", "type": "color", "default": "#2A0F24" },
+    { "key": "paint", "label": "Paint", "type": "color", "default": "#E8A600" },
+    { "key": "letters", "label": "Letters", "type": "color", "default": "#F1E6CF" },
+    { "key": "coat", "label": "Thickness of the coat", "type": "range", "min": 0, "max": 100, "step": 5, "default": 55, "unit": "%", "target": "js", "acts": "motion" }
+  ],
+  "demo": [
+    { "hover": [980, 260] },
+    { "wait": 2300 },
+    { "hover": [260, 300] },
+    { "wait": 1200 },
+    { "click": ".mt-poured-paint__again", "wait": 1500 }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "interactive": true,
+    "title": "Drying times",
+    "text": "Touch dry after four hours, safe to walk on after a day, fully hard after a week.",
+    "action": "Read the data sheet"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in openings: a headline is usually text on a picture. Here the letters are objects on a board, the small print is on the same board, and a liquid that really runs over all of it is the picture."
+  },
+  "views": {
+    "standout": "Paint poured over the whole board in curtains of different length, held up by raised letters, running over the printed colour card and off the bottom edge.",
+    "pattern": null
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "birds-on-the-wires",
+  "name": "Birds on the wires",
+  "library": "sounds",
+  "std": "Music player, melody",
+  "links": [
+    "media",
+    "choices",
+    "buttons"
+  ],
+  "line": "Five telephone wires are the lines of a song, and the birds on them are the notes. Carry a bird to another wire and the tune changes.",
+  "why": "Nobody has to read music to move a bird. And no order of birds sounds wrong.",
+  "meantToBe": [
+    "High wire, high note: five wires, five notes that always fit together",
+    "The wires swing when a bird lands, and the bird that sings opens its beak",
+    "Every bird can be dragged, or moved with the arrow keys",
+    "The song goes round until somebody stops it",
+    "Works as the sound key of a website too: the birds are the picture, the word is the switch"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffb385",
+    "ink": "#15161c"
+  },
+  "settle": 1100,
+  "demoMs": 900,
+  "fonts": [
+    "Gloock"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pace",
+      "label": "Notes a minute",
+      "type": "range",
+      "min": 60,
+      "max": 260,
+      "step": 5,
+      "default": 150,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "voice",
+      "label": "Voice",
+      "type": "select",
+      "options": [
+        "Whistle",
+        "Music box",
+        "Flute"
+      ],
+      "default": "Whistle",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "loud",
+      "label": "Loudness",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "sky",
+      "label": "Sky",
+      "type": "color",
+      "default": "#ffb385",
+      "target": "css"
+    },
+    {
+      "key": "slack",
+      "label": "How far the wires hang",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-birds-on-the-wires__play"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-birds-on-the-wires__play"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Starlings on telephone wires, which look like notes to everybody who ever had to learn them."
+  },
+  "views": {
+    "standout": "Carry one bird up and down while the song goes on.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

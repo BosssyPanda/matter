@@ -1,0 +1,108 @@
+{
+  "slug": "sweet-shop-sums",
+  "name": "Sweet shop sums",
+  "library": "screens",
+  "std": "Calculator",
+  "links": [
+    "buttons",
+    "shop",
+    "media"
+  ],
+  "line": "A calculator whose keys are sweets: numbers in boiled sugar, plus and minus in liquorice. The sum stands large and can be read back.",
+  "why": "Every calculator is a grey grid. This one is a grid too, and you want to press all of it.",
+  "meantToBe": [
+    "Numbers are clear sugar that lets the light through, signs are black and soft",
+    "A key gives way like a sweet under a thumb",
+    "The whole sum stays visible while you type it",
+    "It works with the number keys of a keyboard",
+    "It counts times before plus, as at school"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffd9e2",
+    "ink": "#31121f"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Bagel Fat One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "ground",
+      "label": "Counter",
+      "type": "color",
+      "default": "#ffd9e2",
+      "target": "css"
+    },
+    {
+      "key": "sugar",
+      "label": "How clear the sugar is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "css"
+    },
+    {
+      "key": "soft",
+      "label": "How far a key gives way",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "places",
+      "label": "Places after the point",
+      "type": "range",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 2,
+      "unit": "",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": "[data-k=\"C\"]"
+    },
+    {
+      "click": "[data-k=\"7\"]"
+    },
+    {
+      "click": "[data-k=\"×\"]"
+    },
+    {
+      "click": "[data-k=\"6\"]"
+    },
+    {
+      "click": "[data-k=\"=\"]"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The jars on a sweet shop counter: boiled drops, liquorice blocks, chewing gum."
+  },
+  "views": {
+    "standout": "The light in the red seven.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

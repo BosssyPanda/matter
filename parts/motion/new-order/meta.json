@@ -1,0 +1,109 @@
+{
+  "slug": "new-order",
+  "name": "New order",
+  "library": "motion",
+  "std": "Same things, new order",
+  "links": [
+    "interaction",
+    "choices",
+    "tables"
+  ],
+  "line": "A shelf of books that sorts itself. Choose an order: the books lift out, pass behind each other and stand down in their new places.",
+  "why": "When a list changes its order, everything jumps and you lose your place. Here you can follow every single thing.",
+  "meantToBe": [
+    "Books that travel far are lifted higher, so they never cross through each other",
+    "They stand close without gaps, in every order",
+    "You can choose again while they are still moving",
+    "Pull a book out with a press and read its back",
+    "The order is announced to a screen reader"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#8fb7c9",
+    "ink": "#16222c"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Young Serif",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "order",
+      "label": "Order",
+      "type": "select",
+      "options": [
+        "As they came",
+        "Height",
+        "Colour",
+        "Name"
+      ],
+      "default": "As they came",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#8fb7c9",
+      "target": "css"
+    },
+    {
+      "key": "wood",
+      "label": "Shelf",
+      "type": "color",
+      "default": "#a4582f",
+      "target": "css"
+    },
+    {
+      "key": "pace",
+      "label": "How long a move takes",
+      "type": "range",
+      "min": 300,
+      "max": 1800,
+      "step": 50,
+      "default": 850,
+      "unit": "ms",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-new-order__keys button:nth-child(3)"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "click": ".mt-new-order__keys button:nth-child(2)"
+    },
+    {
+      "wait": 1300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The argument about whether books belong in order of colour."
+  },
+  "views": {
+    "standout": "Pressing Colour and then Height before it has finished.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "In what order?",
+    "text": "The same twelve books by height, by colour or by name. They move over themselves.",
+    "action": "Shuffle",
+    "place": "around",
+    "frame": 0
+  }
+}

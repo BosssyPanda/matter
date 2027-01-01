@@ -1,0 +1,111 @@
+{
+  "slug": "ways-here",
+  "name": "Ways here",
+  "library": "sections",
+  "std": "How to get here",
+  "links": [
+    "charts",
+    "motion",
+    "type"
+  ],
+  "line": "The ways to a place as words that set off together. Each runs for as long as the trip takes, and the car still has to park.",
+  "why": "Comparisons stand in tables with ticks. Here they start at the same moment, and you see who is there and who is not.",
+  "meantToBe": [
+    "Ten minutes of the trip take one second on the page",
+    "The tram stops at its stations, whoever walks hops along, the car drives on in search of a place",
+    "What comes on top, such as parking or waiting, is a part of its own and is counted",
+    "Press a way and it sets off again, press the title and all do",
+    "Two to six ways, of any length"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#bfe0ef",
+    "ink": "#14253d"
+  },
+  "settle": 6500,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "From where",
+      "type": "text",
+      "default": "From the north station, 4 km",
+      "target": "text"
+    },
+    {
+      "key": "ways",
+      "label": "Way: minutes + more minutes and why",
+      "type": "text",
+      "default": "Tram: 14, Bicycle: 17, Car: 12 + 15 to park, On foot: 50",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#bfe0ef",
+      "target": "css"
+    },
+    {
+      "key": "one",
+      "label": "First way",
+      "type": "color",
+      "default": "#e0402a",
+      "target": "css"
+    },
+    {
+      "key": "two",
+      "label": "Second way",
+      "type": "color",
+      "default": "#17563c",
+      "target": "css"
+    },
+    {
+      "key": "pace",
+      "label": "Pace",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-ways-here h2 button"
+    },
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Four friends who leave the same station and bet who will be at the harbour first."
+  },
+  "views": {
+    "standout": "The car, which overtakes everybody and then drives in circles.",
+    "pattern": null
+  },
+  "role": "compare",
+  "preview": {
+    "interactive": true,
+    "title": "From the north station, 4 km",
+    "text": "Four ways to the harbour and how long they take.",
+    "action": "Start again",
+    "frame": 2
+  }
+}

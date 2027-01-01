@@ -1,0 +1,126 @@
+{
+  "slug": "empty-chairs",
+  "name": "Empty chairs",
+  "library": "sections",
+  "std": "Jobs",
+  "links": [
+    "imagery",
+    "effects",
+    "navigation"
+  ],
+  "line": "Open jobs as empty chairs on a dark stage. Point at one and the spotlight travels there with its weight, and the job stands in the light.",
+  "why": "Job lists look like invoices. An empty chair says the only thing that matters: somebody is missing.",
+  "meantToBe": [
+    "The light has weight: it starts slowly, runs on and comes back a little",
+    "Every chair throws its own shadow, and the shadow turns as the light passes",
+    "The chairs that are not lit stay visible as outlines",
+    "On a phone the stage moves along with the light",
+    "The last place is only a cross of tape on the floor: write to us anyway"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#0c0b10",
+    "ink": "#ffeccb"
+  },
+  "settle": 1900,
+  "demoMs": 900,
+  "fonts": [
+    "Imbue",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading",
+      "type": "text",
+      "default": "These seats are empty",
+      "target": "text"
+    },
+    {
+      "key": "jobs",
+      "label": "Job, how and where / next one",
+      "type": "text",
+      "default": "Cabinet maker, full time in the workshop / Bookkeeper, three mornings from anywhere / Driver, early and home by two / Somebody for the phone, afternoons",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Link",
+      "type": "text",
+      "default": "Take this seat",
+      "target": "js"
+    },
+    {
+      "key": "anyway",
+      "label": "Last place",
+      "type": "text",
+      "default": "Nothing here for you? Write to us anyway",
+      "target": "js",
+      "with": {
+        "start": 5
+      }
+    },
+    {
+      "key": "start",
+      "label": "Light begins at seat",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 2,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "light",
+      "label": "Light",
+      "type": "color",
+      "default": "#ffdf9e",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Curtain",
+      "type": "color",
+      "default": "#7d1b25",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-empty-chairs li:nth-child(3) a"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "hover": ".mt-empty-chairs li:nth-child(1) a"
+    },
+    {
+      "wait": 1300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "An empty stage before the rehearsal, with the chairs already out."
+  },
+  "views": {
+    "standout": "Going from the first chair to the last in one stroke.",
+    "pattern": null
+  },
+  "role": "jobs",
+  "preview": {
+    "interactive": true,
+    "title": "These seats are empty",
+    "text": "Jobs as chairs on a stage.",
+    "action": "Take this seat",
+    "frame": 1
+  }
+}

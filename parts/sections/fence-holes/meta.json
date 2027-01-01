@@ -1,0 +1,139 @@
+{
+  "slug": "fence-holes",
+  "name": "Holes in the fence",
+  "library": "sections",
+  "std": "Gallery",
+  "links": [
+    "imagery",
+    "motion",
+    "interaction"
+  ],
+  "line": "A building-site fence with holes sawn into it. The pictures stand behind: move and you see more, press a hole and it opens.",
+  "why": "Galleries show everything at once in equal boxes. A hole in a fence makes everybody look.",
+  "meantToBe": [
+    "Every hole has another shape, and each shows its picture from where you stand",
+    "Move the pointer and the pictures behind shift against the fence, as they do for an eye at a hole",
+    "Press a hole and its shape grows until the picture fills the page; press again or Escape and it closes",
+    "Arrow keys walk from picture to picture while one is open",
+    "Three to seven pictures, by name from the library or by address"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#f2c230",
+    "ink": "#1b1712"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Painted on the fence",
+      "type": "text",
+      "default": "Work from this year",
+      "target": "js"
+    },
+    {
+      "key": "works",
+      "label": "Name: picture, next one",
+      "type": "text",
+      "default": "Stairs: staircase, Chair: tube-chair, Gears: brass-gears, Dunes: dunes, Arcade: arcade, Bottles: bottles, Radio: pocket-radio",
+      "target": "js"
+    },
+    {
+      "key": "fence",
+      "label": "Fence",
+      "type": "color",
+      "default": "#f2c230",
+      "target": "css"
+    },
+    {
+      "key": "paint",
+      "label": "Paint",
+      "type": "color",
+      "default": "#1b1712",
+      "target": "css"
+    },
+    {
+      "key": "holes",
+      "label": "Size of the holes",
+      "type": "range",
+      "min": 60,
+      "max": 120,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "depth",
+      "label": "How far behind",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        300,
+        300
+      ]
+    },
+    {
+      "wait": 300
+    },
+    {
+      "hover": [
+        1000,
+        560
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-fence-holes button:nth-of-type(2)"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "key": "Escape"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The fence round a building site, where somebody always stands with one eye at a hole."
+  },
+  "views": {
+    "standout": "Walking from hole to hole with the pointer.",
+    "pattern": null
+  },
+  "role": "gallery",
+  "preview": {
+    "interactive": true,
+    "title": "Work from this year",
+    "text": "Seven pieces, photographed in the yard.",
+    "action": "All pieces",
+    "frame": 2
+  }
+}

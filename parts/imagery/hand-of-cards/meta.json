@@ -1,0 +1,120 @@
+{
+  "slug": "hand-of-cards",
+  "name": "Hand of cards",
+  "library": "imagery",
+  "std": "Fan of pictures",
+  "links": [
+    "interaction",
+    "motion",
+    "media"
+  ],
+  "line": "Pictures held like a hand of cards. Run along them and each one rises; take one and it lies in front of you.",
+  "why": "A row of pictures with arrows shows you one and hides six. A hand of cards shows you all of them a little.",
+  "meantToBe": [
+    "The cards turn about one point below them, as in a hand",
+    "The one under your pointer rises and its neighbours make room",
+    "Take a card and it turns upright and comes close, and the others wait",
+    "It goes back into its own place",
+    "Left and right walk through the cards, Enter takes one, Escape puts it back"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#15694f",
+    "ink": "#fdf3dc"
+  },
+  "settle": 1700,
+  "demoMs": 900,
+  "fonts": [
+    "Gloock"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/pictures/peaks-800.webp",
+    "/assets/pictures/citrus-800.webp",
+    "/assets/pictures/dahlia-800.webp",
+    "/assets/pictures/pocket-radio-800.webp",
+    "/assets/pictures/staircase-800.webp",
+    "/assets/pictures/enamel-pots-800.webp",
+    "/assets/pictures/dunes-800.webp"
+  ],
+  "controls": [
+    {
+      "key": "one",
+      "label": "First picture",
+      "type": "image",
+      "default": "/assets/pictures/peaks-800.webp",
+      "target": "image"
+    },
+    {
+      "key": "two",
+      "label": "Middle picture",
+      "type": "image",
+      "default": "/assets/pictures/pocket-radio-800.webp",
+      "target": "image"
+    },
+    {
+      "key": "fan",
+      "label": "How far the hand is open",
+      "type": "range",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 70,
+      "unit": "°",
+      "target": "js"
+    },
+    {
+      "key": "table",
+      "label": "Table",
+      "type": "color",
+      "default": "#15694f",
+      "target": "css"
+    },
+    {
+      "key": "edge",
+      "label": "White edge",
+      "type": "range",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 11,
+      "unit": "px",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-hand-of-cards button:nth-child(3)"
+    },
+    {
+      "wait": 300
+    },
+    {
+      "click": ".mt-hand-of-cards button:nth-child(4)"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Somebody holding their cards a little too open at a kitchen table."
+  },
+  "views": {
+    "standout": "Running along the whole hand in one go.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Pick one, any one",
+    "text": "Seven pictures, held like a hand of cards. Run along them, pull one out, and put it back where it was.",
+    "action": "Deal again",
+    "frame": 1
+  }
+}

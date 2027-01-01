@@ -3,40 +3,134 @@
   "name": "Printed echo",
   "library": "type",
   "std": "Echo text",
-  "links": ["colour", "motion"],
-  "line": "Headline lettering printed as a screen print: coats of ink round the letters, each one a little off, with a line of small type set along one coat.",
+  "links": [
+    "colour",
+    "motion"
+  ],
+  "line": "Headline lettering printed as a screen print: coats of ink round the letters, each a little off, with a line of small type set along one.",
   "why": "Each coat is its own pass: its own width, a little crooked, printing a third colour where it overlaps its neighbour. A press sends the colours one coat outward.",
   "meantToBe": [
     "Every coat keeps the exact shape of the letters round every corner, in widths that differ clearly: thin, fat, thin, very fat",
     "Each ink sits a little off its neighbours, turned a degree or so and shifted a few pixels: paper shows on one side of a coat, a darker third colour where two inks overlap on the other",
-    "One ink was pulled: its coat runs on to the edge of the sheet in one direction only",
-    "The small line is set along the very fat coat, follows its curve and stays readable, or is left out when the coat is too small for it",
-    "Flat ink on paper with fibre: pin holes, ink a little thicker along the edges, no shading, no blur, no glow",
+    "The very fat coat was pulled: it runs on to the edge of the sheet in one direction only, and stays in that place while the colours move through it",
+    "The small line is set along the very fat coat, follows its curve, stays readable on any ink, and is left out when there is no room for it at 10 px or more",
+    "Flat ink on paper with fibre: pin holes along the edges, ink a little thicker at the edges, no shading, no blur, no glow",
     "The word can be read at every moment, because a dark line and an opaque letter colour always sit on top of the coats"
   ],
   "fit": "fill",
-  "size": { "w": 10, "h": 6 },
-  "stage": { "bg": "#f3cdd0", "ink": "#1a1216" },
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#f3cdd0",
+    "ink": "#1a1216"
+  },
   "settle": 1900,
   "demoMs": 1500,
-  "fonts": ["Bagel Fat One", "Familjen Grotesk"],
+  "fonts": [
+    "Dela Gothic One",
+    "Familjen Grotesk"
+  ],
   "deps": {},
   "controls": [
-    { "key": "title", "label": "Words (one to five)", "type": "text", "default": "Soul night", "target": "text" },
-    { "key": "note", "label": "Small line along a coat", "type": "text", "default": "Saturday 13 March, doors 9 pm, Town Hall, Todmorden", "target": "text" },
-    { "key": "set", "label": "Paper and inks", "type": "select", "options": ["Pink stock", "Yellow stock", "Green stock", "Blue stock"], "default": "Pink stock", "target": "js" },
-    { "key": "letters", "label": "Letters", "type": "color", "default": "#f6ecd4", "target": "js" },
-    { "key": "band", "label": "Width of a coat", "type": "range", "min": 10, "max": 50, "step": 1, "default": 26, "unit": "px", "target": "js" },
-    { "key": "off", "label": "How far the screens are off", "type": "range", "min": 0, "max": 100, "step": 1, "default": 60, "unit": "%", "target": "js" },
-    { "key": "pull", "label": "Where the pulled coat starts", "type": "range", "min": 0, "max": 100, "step": 1, "default": 55, "unit": "%", "target": "js" },
-    { "key": "lean", "label": "How far the stack tips", "type": "range", "min": 0, "max": 100, "step": 1, "default": 30, "unit": "%", "target": "js" }
+    {
+      "key": "title",
+      "label": "Words (one to five)",
+      "type": "text",
+      "default": "Soul night",
+      "target": "text"
+    },
+    {
+      "key": "note",
+      "label": "Small line along a coat",
+      "type": "text",
+      "default": "Saturday 13 March, doors 9 pm, Town Hall, Todmorden",
+      "target": "text"
+    },
+    {
+      "key": "set",
+      "label": "Paper and inks",
+      "type": "select",
+      "options": [
+        "Pink stock",
+        "Yellow stock",
+        "Green stock",
+        "Blue stock"
+      ],
+      "default": "Pink stock",
+      "target": "js"
+    },
+    {
+      "key": "letters",
+      "label": "Letters",
+      "type": "color",
+      "default": "#f6ecd4",
+      "target": "js"
+    },
+    {
+      "key": "band",
+      "label": "Width of a coat",
+      "type": "range",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "default": 26,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "off",
+      "label": "How far the screens are off",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "pull",
+      "label": "Where the pulled coat starts",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 55,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "lean",
+      "label": "How far the stack tips",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "unit": "%",
+      "target": "js"
+    }
   ],
-  "demo": [{ "click": ".mt-stacked-echo__wall" }, { "wait": 1400 }],
+  "demo": [
+    {
+      "click": ".mt-stacked-echo__wall"
+    },
+    {
+      "wait": 1400
+    }
+  ],
   "slot": false,
   "page": {
     "tokens": {
-      "--mt-display": "\"Bagel Fat One\"", "--mt-display-weight": "400", "--mt-display-stretch": "100%", "--mt-display-spacing": "-0.01em", "--mt-display-case": "none",
-      "--mt-text": "\"Familjen Grotesk\"", "--mt-text-weight": "500"
+      "--mt-display": "\"Dela Gothic One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "-0.01em",
+      "--mt-display-case": "none",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "500"
     },
     "layer": false
   },
@@ -44,6 +138,14 @@
     "kind": "original",
     "observation": "Fills a gap in type: an echo of a word made as a screen print, with true parallel coats cut in separate screens that do not quite agree."
   },
-  "views": { "standout": "Every coat follows the letters exactly, and every coat is still a little off: the printing is in the lettering, not laid over it.", "pattern": null },
-  "preview": { "interactive": true, "title": "Soul night", "text": "Records on the Town Hall floor from nine until two.", "action": "Tickets on the door" }
+  "views": {
+    "standout": "Every coat follows the letters exactly, and every coat is still a little off: the printing is in the lettering, not laid over it.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Soul night",
+    "text": "Records on the Town Hall floor from nine until two.",
+    "action": "Tickets on the door"
+  }
 }

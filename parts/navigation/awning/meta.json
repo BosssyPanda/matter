@@ -1,0 +1,128 @@
+{
+  "slug": "awning",
+  "name": "Awning",
+  "library": "navigation",
+  "std": "Header that gets smaller",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A shop awning for a header. Scroll down and it winds onto its roller; scroll back and the cloth comes out again and swings once.",
+  "why": "A header that shrinks by physics instead of by a fade: the canvas really wraps a tube that thickens as the stripes get shorter, and the name and links stay painted on the front flap the whole way.",
+  "meantToBe": [
+    "Woven striped canvas on a roller: stripes run down the slope and round the roll, seams are stitched, every panel bellies a little, and the scalloped flap ends in a bound edge",
+    "Winding up makes the stripes shorter and the roll thicker (area kept: the tube grows with the length wound on); unwinding does the reverse, and the lit side is always the top left",
+    "The name and three to five links stay real, readable links painted on the front flap, in the rolled state and the open state, at the same size, keyboard reachable",
+    "It follows the scroll with weight: down winds, up lets out faster, the cloth overshoots slightly and the flap swings out once when the scrolling stops, then hangs still within two seconds",
+    "The scalloped edge ripples in the wind while the cloth moves and is perfectly still at rest; the shadow on the page below is cut by the scallops and shortens as the awning rolls up",
+    "Without a scrolling page a drag on the cloth, the wheel, the arrow keys or the roll button do the same; a click on the roll winds it up or lets it down"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#EF8DAE",
+    "ink": "#17241c"
+  },
+  "settle": 2000,
+  "demoMs": 5200,
+  "fonts": [
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name painted on the flap",
+      "type": "text",
+      "default": "Greengrocer",
+      "target": "text"
+    },
+    {
+      "key": "links",
+      "label": "Links, three to five, separated by commas",
+      "type": "text",
+      "default": "Boxes, Fruit, Opening hours, Find us",
+      "target": "js"
+    },
+    {
+      "key": "stripe",
+      "label": "Stripe and flap colour",
+      "type": "color",
+      "default": "#0F6B47"
+    },
+    {
+      "key": "cloth",
+      "label": "Light stripe and lettering",
+      "type": "color",
+      "default": "#F0E9D8"
+    },
+    {
+      "key": "width",
+      "label": "Stripe width",
+      "type": "range",
+      "min": 40,
+      "max": 120,
+      "step": 2,
+      "default": 72,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "drop",
+      "label": "How far it comes out",
+      "type": "range",
+      "min": 60,
+      "max": 130,
+      "step": 2,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "wind",
+      "label": "Wind: swing and ripple, 0 hangs dead still",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 1200
+    },
+    {
+      "scroll": 420,
+      "wait": 1900
+    },
+    {
+      "scroll": -420,
+      "wait": 2200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: navigation that shrinks on scroll does it with a fade or a slide, none is a piece of cloth that really winds onto a tube and swings when it comes out."
+  },
+  "views": {
+    "standout": "The roll thickens by area as the stripes shorten, and the flap swings out once when the scrolling stops.",
+    "pattern": null
+  },
+  "preview": {
+  "under": "citrus 50% 50%",
+    "interactive": true,
+    "title": "Fresh crates every morning.",
+    "text": "The van unloads at five and the shelves are full by seven. Boxes are packed the evening before and go out on the first round.",
+    "action": "Order a box",
+    "height": 330
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "slug": "bus-sign",
+  "name": "Bus sign",
+  "library": "type",
+  "std": "Changing word",
+  "links": [
+    "motion",
+    "interaction",
+    "sections"
+  ],
+  "line": "Your words in the lamps above the windscreen of a bus. Press, and the wipers swing and wipe the next words on.",
+  "why": "A changing word on a website mostly types itself. A bus has been doing it better for decades, and everybody reads it.",
+  "meantToBe": [
+    "Every lamp is a round lens, also when it is off",
+    "The letters are drawn for the lamps, not squeezed out of a typeface",
+    "The next words come with the wipers",
+    "Holds still under the pointer, and waits for nobody who prefers no motion",
+    "The words are there for a screen reader too"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#d8321f",
+    "ink": "#fff1d6"
+  },
+  "settle": 1100,
+  "demoMs": 900,
+  "fonts": [
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "number",
+      "label": "Number",
+      "type": "text",
+      "default": "7",
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Words, with a comma between them",
+      "type": "text",
+      "default": "The sea, Old harbour, Nowhere yet, Your street",
+      "target": "js"
+    },
+    {
+      "key": "lamp",
+      "label": "Lamps",
+      "type": "color",
+      "default": "#ffae1a",
+      "target": "js"
+    },
+    {
+      "key": "bus",
+      "label": "Paint",
+      "type": "color",
+      "default": "#d8321f",
+      "target": "js"
+    },
+    {
+      "key": "every",
+      "label": "Seconds until the next words",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-bus-sign__next"
+    },
+    {
+      "wait": 1400
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{bus}",
+      "--mt-surface": "{bus}",
+      "--mt-ink": "oklch(from {bus} clamp(.18, (.62 - l) * 1000, .97) .035 80)",
+      "--mt-accent": "oklch(from {bus} clamp(.18, (.62 - l) * 1000, .97) .035 80)",
+      "--mt-on-accent": "{bus}",
+      "--mt-display": "\"Big Shoulders\"",
+      "--mt-display-weight": "900",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "-0.02em",
+      "--mt-display-case": "none",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "600"
+    },
+    "layer": false
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A bus coming round the corner in the rain, and the one word on it that you were hoping for."
+  },
+  "views": {
+    "standout": "The wiper crossing the glass and the next place standing there behind it.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Last stop, the sea",
+    "text": "The seven leaves when it is full. Press the wipers if you want to go somewhere else.",
+    "action": "See all stops"
+  }
+}

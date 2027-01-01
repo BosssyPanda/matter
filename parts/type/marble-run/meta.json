@@ -1,0 +1,141 @@
+{
+  "slug": "marble-run",
+  "name": "Marble run",
+  "library": "type",
+  "std": "A headline that marbles roll over",
+  "links": [
+    "motion",
+    "interaction"
+  ],
+  "line": "A headline on tilted rails. Marbles roll along each line, drop to the next and colour the letters they pass.",
+  "why": "Headlines slide in, word by word, on every page. Here something with weight runs through them and leaves a trace.",
+  "meantToBe": [
+    "The marbles fall, bounce and roll by their weight, and the steeper the line, the faster",
+    "Every marble carries paint for a few letters, the next one goes on where it ran out",
+    "The letters stretch and grow until they fill the wedge between two rails",
+    "At the end they queue against a peg, and the eighth opens it",
+    "Press anywhere and a marble drops there",
+    "On a phone every word gets a line of its own"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#bfe0cd",
+    "ink": "#10352b"
+  },
+  "settle": 7800,
+  "demoMs": 900,
+  "fonts": [
+    "Science Gothic",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "lines",
+      "label": "Lines, with a / between them",
+      "type": "text",
+      "default": "Ask us / We draw / You nod",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#bfe0cd",
+      "target": "js"
+    },
+    {
+      "key": "slope",
+      "label": "Slope",
+      "type": "range",
+      "min": 1,
+      "max": 7,
+      "step": 0.5,
+      "default": 3.5,
+      "unit": "°",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Marbles",
+      "type": "range",
+      "min": 50,
+      "max": 160,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "paint",
+      "label": "They colour the letters",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "sound",
+      "label": "Clicks",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": [
+        420,
+        60
+      ]
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": [
+        640,
+        60
+      ]
+    },
+    {
+      "wait": 2200
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{wall}",
+      "--mt-surface": "{wall}",
+      "--mt-ink": "oklch(from {wall} clamp(.24, (.6 - l) * 1000, .96) .05 165)",
+      "--mt-accent": "oklch(from {wall} clamp(.24, (.6 - l) * 1000, .96) .05 165)",
+      "--mt-on-accent": "{wall}",
+      "--mt-display": "\"Science Gothic\"",
+      "--mt-display-weight": "900",
+      "--mt-display-stretch": "150%",
+      "--mt-display-spacing": "-0.03em",
+      "--mt-display-case": "none",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "600",
+      "--mt-radius": "0px"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A wooden marble run from a children’s room, and how long everybody in the room keeps looking at it."
+  },
+  "views": {
+    "standout": "Three marbles in a row, one right after the other.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Ask us, we draw, you nod",
+    "text": "Press anywhere for another marble.",
+    "action": "Drop one"
+  }
+}

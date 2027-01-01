@@ -1,0 +1,99 @@
+{
+  "slug": "door-bells",
+  "name": "Door bells",
+  "library": "sections",
+  "std": "Contact, all my links",
+  "links": [
+    "interaction",
+    "buttons",
+    "navigation"
+  ],
+  "line": "Your contacts as the bell panel beside a house door. Press a bell: it buzzes, the label lights up, and somebody is at the door.",
+  "why": "A contact page asks you to fill in a form. A door with names on it asks you to ring.",
+  "meantToBe": [
+    "Every bell is a real link with a name and a second line",
+    "The button sinks, the label behind its pane lights up",
+    "The lamp over the door goes on when somebody is called",
+    "The buzz is made by code and only ever comes from a press",
+    "As good with three names as with eight"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f2b6a0",
+    "ink": "#3b0f12"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Reddit Sans Condensed",
+    "Bagel Fat One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "bells",
+      "label": "Bells: name, second line / next one",
+      "type": "text",
+      "default": "Workshop, ring twice / Shop, until six / Letters, slot below / Repairs, back entrance / Night bell, emergencies only",
+      "target": "js"
+    },
+    {
+      "key": "house",
+      "label": "House",
+      "type": "color",
+      "default": "#f2b6a0",
+      "target": "css"
+    },
+    {
+      "key": "door",
+      "label": "Door",
+      "type": "color",
+      "default": "#1f4f8f",
+      "target": "css"
+    },
+    {
+      "key": "number",
+      "label": "Number",
+      "type": "text",
+      "default": "24",
+      "target": "js"
+    },
+    {
+      "key": "sound",
+      "label": "Buzz",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-door-bells__panel a:nth-of-type(1)"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The bell panel of a house where everybody has written their own label."
+  },
+  "views": {
+    "standout": "Pressing the night bell.",
+    "pattern": null
+  },
+  "role": "contact",
+  "preview": {
+    "interactive": true,
+    "title": "Who is it for?",
+    "text": "Five bells, and each one is a link. Press and the label lights up.",
+    "action": "Ring"
+  }
+}

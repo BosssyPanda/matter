@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.5,
+ "comparedWith": [
+  "Why Zero",
+  "Igloo",
+  "Daylight",
+  "Aether 1",
+  "100 Years Without Monet"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Twenty-six thousand blades in low sun, and your hand lays them down.",
+ "open": [],
+ "day": "2027-01-02"
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "between-stations",
+  "name": "Between stations",
+  "library": "screens",
+  "std": "Radio",
+  "links": [
+    "media",
+    "sounds",
+    "choices"
+  ],
+  "line": "A radio as large as the screen. Turn the scale through the hiss until a station comes up, then let go. Everything is played by code.",
+  "why": "Lists of stations are for people who know what they want. A dial is for finding something.",
+  "meantToBe": [
+    "The needle stands still and the whole scale moves",
+    "Between two stations it hisses, near one the music comes up",
+    "Let go near a station and it slides onto it",
+    "Five stations, all made up and all played by code",
+    "Silent until the key is pressed"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f26b21",
+    "ink": "#1c0f08"
+  },
+  "settle": 1100,
+  "demoMs": 900,
+  "fonts": [
+    "Big Shoulders",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "case",
+      "label": "Case",
+      "type": "color",
+      "default": "#f26b21",
+      "target": "css"
+    },
+    {
+      "key": "scale",
+      "label": "Scale",
+      "type": "color",
+      "default": "#fbeecb",
+      "target": "css"
+    },
+    {
+      "key": "loud",
+      "label": "Loudness",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "wide",
+      "label": "Distance between two numbers",
+      "type": "range",
+      "min": 60,
+      "max": 260,
+      "step": 10,
+      "default": 150,
+      "unit": "px",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-between-stations__band",
+        [
+          -260,
+          0
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The glass scale of an old table radio, with a needle behind it that never quite stood where it should."
+  },
+  "views": {
+    "standout": "Turning slowly out of the waltz into the hiss and out of the hiss into the bells.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

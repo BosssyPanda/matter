@@ -1,0 +1,107 @@
+{
+  "slug": "coin-jar",
+  "name": "Coin jar",
+  "library": "screens",
+  "std": "Savings goal",
+  "links": [
+    "charts",
+    "shop",
+    "buttons"
+  ],
+  "line": "Savings as a jar of coins. Press a coin and it falls in, rolls about and stays, until the heap reaches the tape with the name of the thing.",
+  "why": "A bar at 64 per cent leaves you cold. A jar that is nearly full makes you look for more coins.",
+  "meantToBe": [
+    "Every coin in the jar is a coin that was put in, and they lie as coins do",
+    "The strip of tape shows how far it still is, in words",
+    "Coins can be taken out again, the last one first",
+    "Shake the jar with the pointer and they settle closer",
+    "The number counts up as each coin lands"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#1f9e8f",
+    "ink": "#ffffff"
+  },
+  "settle": 2600,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "goal",
+      "label": "How much it costs",
+      "type": "range",
+      "min": 60,
+      "max": 400,
+      "step": 10,
+      "default": 180,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "thing",
+      "label": "What it is for",
+      "type": "text",
+      "default": "Bicycle",
+      "target": "js"
+    },
+    {
+      "key": "money",
+      "label": "Sign of the money",
+      "type": "select",
+      "options": [
+        "€",
+        "$",
+        "£",
+        "¥"
+      ],
+      "default": "€",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#1f9e8f",
+      "target": "css"
+    },
+    {
+      "key": "board",
+      "label": "Shelf",
+      "type": "color",
+      "default": "#0c4740",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-coin-jar__coins button:nth-child(1)"
+    },
+    {
+      "wait": 300
+    },
+    {
+      "click": ".mt-coin-jar__coins button:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The jam jar on top of a fridge, with a strip of tape on it and a word on the tape."
+  },
+  "views": {
+    "standout": "Ten coins in one go, and the sound you hear in your head.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}
