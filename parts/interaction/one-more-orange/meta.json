@@ -1,0 +1,129 @@
+{
+  "slug": "one-more-orange",
+  "name": "One more orange",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Add to basket button",
+  "links": [
+    "buttons",
+    "shop",
+    "motion"
+  ],
+  "line": "Every press drops one more orange into the button. They roll, knock and pile up, and the price counts with them.",
+  "why": "A shop says \"3 in the basket\" in a grey circle. Here the three are lying there, and you can push them about.",
+  "meantToBe": [
+    "A press drops an orange where your finger is",
+    "The minus takes one out again, and the price follows",
+    "The oranges roll away from the pointer",
+    "Name, price, currency and both colours are settings, so they can be tomatoes or plums as well",
+    "Arrow up and down count with the keyboard"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#1f4fb4",
+    "ink": "#ffffff"
+  },
+  "settle": 2200,
+  "demoMs": 900,
+  "fonts": [
+    "Gasoek One",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "goods",
+      "label": "What it is",
+      "type": "text",
+      "default": "Oranges",
+      "target": "js"
+    },
+    {
+      "key": "price",
+      "label": "Price of one",
+      "type": "range",
+      "min": 0.1,
+      "max": 9.9,
+      "step": 0.1,
+      "default": 0.6,
+      "target": "js"
+    },
+    {
+      "key": "currency",
+      "label": "Currency",
+      "type": "text",
+      "default": "€",
+      "target": "js"
+    },
+    {
+      "key": "count",
+      "label": "In it at first",
+      "type": "range",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 7,
+      "target": "js"
+    },
+    {
+      "key": "fruit",
+      "label": "Fruit",
+      "type": "color",
+      "default": "#f78a1d",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#1f4fb4",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": [
+        500,
+        300
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": [
+        800,
+        260
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": [
+        420,
+        260
+      ]
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Oranges that roll out of a torn bag."
+  },
+  "views": {
+    "standout": "Dropping them one after another until it is full.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

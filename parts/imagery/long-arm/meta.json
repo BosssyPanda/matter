@@ -1,0 +1,126 @@
+{
+  "slug": "long-arm",
+  "name": "Long arm",
+  "library": "imagery",
+  "std": "List with a picture on hover",
+  "links": [
+    "navigation",
+    "interaction",
+    "sections"
+  ],
+  "line": "A list of names, and an arm that reaches in from the side and holds up the picture of the name you are on.",
+  "why": "A list of work is quick to read but shows nothing. The arm shows it without one click.",
+  "meantToBe": [
+    "Move over a name and the arm fetches the picture that belongs to it",
+    "The picture swings in the hand when the arm moves",
+    "The sleeve bends behind the hand and comes out of the edge",
+    "Names, four pictures, ground, sleeve and skin are settings",
+    "Every name is a link, and the keyboard moves the arm as well"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f26a1b",
+    "ink": "#2a0f08"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Stack Sans Notch"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "names",
+      "label": "Names, with commas",
+      "type": "text",
+      "default": "Ammonite, Crystals, Pebbles, Linen",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "First picture",
+      "type": "image",
+      "default": "/assets/pictures/ammonite-800.webp",
+      "target": "image"
+    },
+    {
+      "key": "image2",
+      "label": "Second picture",
+      "type": "image",
+      "default": "/assets/pictures/crystals-800.webp",
+      "target": "image"
+    },
+    {
+      "key": "image3",
+      "label": "Third picture",
+      "type": "image",
+      "default": "/assets/pictures/pebbles-800.webp",
+      "target": "image"
+    },
+    {
+      "key": "image4",
+      "label": "Fourth picture",
+      "type": "image",
+      "default": "/assets/pictures/folded-cloth-800.webp",
+      "target": "image"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#f26a1b",
+      "target": "css"
+    },
+    {
+      "key": "sleeve",
+      "label": "Sleeve",
+      "type": "color",
+      "default": "#1d2f6f",
+      "target": "css"
+    },
+    {
+      "key": "skin",
+      "label": "Hand",
+      "type": "color",
+      "default": "#a8683f",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-long-arm li:nth-child(3) a"
+    },
+    {
+      "wait": 1100
+    },
+    {
+      "hover": ".mt-long-arm li:nth-child(2) a"
+    },
+    {
+      "wait": 1100
+    },
+    {
+      "hover": ".mt-long-arm li:nth-child(4) a"
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Somebody behind the curtain who knows where everything is."
+  },
+  "views": {
+    "standout": "Running down the list and watching the arm keep up.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

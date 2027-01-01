@@ -1,0 +1,134 @@
+{
+  "slug": "back-row",
+  "name": "Back row",
+  "library": "choices",
+  "std": "Seat picker",
+  "links": [
+    "shop",
+    "dates",
+    "tables"
+  ],
+  "line": "Choosing seats in a hall seen from the last row. Where somebody sits you see the back of a head, and your choice appears on the screen.",
+  "why": "A plan of small grey squares does not tell you that a tall hat is sitting in front of you.",
+  "meantToBe": [
+    "Press a free seat and you sit down in it, press again and you get up",
+    "Taken seats have somebody in them, every head is a different one",
+    "Seats and price stand on the screen in the letters of a film title",
+    "Rows, seats per row, price and how full the hall is are settings",
+    "Arrow keys walk from seat to seat, every seat is read out with row and number"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#2b0c12",
+    "ink": "#fff0cf"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Imbue"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "On the screen",
+      "type": "text",
+      "default": "Thursday, 20:15",
+      "target": "js"
+    },
+    {
+      "key": "rows",
+      "label": "Rows",
+      "type": "range",
+      "min": 3,
+      "max": 7,
+      "step": 1,
+      "default": 5,
+      "target": "js"
+    },
+    {
+      "key": "seats",
+      "label": "Seats in a row",
+      "type": "range",
+      "min": 6,
+      "max": 14,
+      "step": 2,
+      "default": 10,
+      "target": "js"
+    },
+    {
+      "key": "full",
+      "label": "Taken",
+      "type": "range",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "price",
+      "label": "Price of a seat",
+      "type": "range",
+      "min": 1,
+      "max": 60,
+      "step": 0.5,
+      "default": 11.5,
+      "unit": "€",
+      "target": "js"
+    },
+    {
+      "key": "seat",
+      "label": "Seats",
+      "type": "color",
+      "default": "#c92f2c",
+      "target": "css"
+    },
+    {
+      "key": "hall",
+      "label": "Hall",
+      "type": "color",
+      "default": "#2b0c12",
+      "target": "css"
+    },
+    {
+      "key": "you",
+      "label": "You",
+      "type": "color",
+      "default": "#f6c431",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-back-row button[aria-pressed=false]"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-back-row button[aria-pressed=false]"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The last row of a small cinema, just before the light goes out."
+  },
+  "views": {
+    "standout": "Sitting down next to the tall hat.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "slug": "threaded-arrow",
+  "name": "Threaded arrow",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Call to action button",
+  "links": [
+    "type",
+    "buttons",
+    "motion"
+  ],
+  "line": "A button with an arrow threaded through its letters. It reaches for the pointer, and a press sends it out on the other side.",
+  "why": "The little arrow behind a button is the most worn-out sign on the web. This one is as thick as the letters and goes through them.",
+  "meantToBe": [
+    "The arrow goes over one letter and under the next, like a lace",
+    "Its head follows the pointer, and the rest of it bends after",
+    "A press shoots it out to the right, and it comes back in from the left",
+    "Words, colours, thickness and bends are settings",
+    "The letters fill whatever box the button is given"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#c5dbe8",
+    "ink": "#16181d"
+  },
+  "settle": 1300,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Words",
+      "type": "text",
+      "default": "All dates",
+      "target": "js"
+    },
+    {
+      "key": "link",
+      "label": "Where it leads",
+      "type": "text",
+      "default": "#dates",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#c5dbe8",
+      "target": "css"
+    },
+    {
+      "key": "letters",
+      "label": "Letters",
+      "type": "color",
+      "default": "#16181d",
+      "target": "css"
+    },
+    {
+      "key": "arrow",
+      "label": "Arrow",
+      "type": "color",
+      "default": "#e8341c",
+      "target": "css"
+    },
+    {
+      "key": "thick",
+      "label": "Thickness",
+      "type": "range",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 11,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "bend",
+      "label": "Bends",
+      "type": "range",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 24,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        500,
+        250
+      ]
+    },
+    {
+      "wait": 300
+    },
+    {
+      "hover": [
+        1100,
+        560
+      ]
+    },
+    {
+      "wait": 400
+    },
+    {
+      "click": ".mt-threaded-arrow a"
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A red lace pulled through the eyelets of a boot."
+  },
+  "views": {
+    "standout": "Leading the arrow through the letters.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

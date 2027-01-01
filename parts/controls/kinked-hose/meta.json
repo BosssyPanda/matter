@@ -1,0 +1,115 @@
+{
+  "slug": "kinked-hose",
+  "name": "Kinked hose",
+  "library": "controls",
+  "std": "Toggle switch",
+  "links": [
+    "interaction",
+    "motion",
+    "effects"
+  ],
+  "line": "A switch for on and off: a garden hose that somebody has bent. Straighten it and the water runs.",
+  "why": "On a grey switch nobody knows which side is on. Here water comes out, or it does not.",
+  "meantToBe": [
+    "One press kinks the hose, the next one lets it go",
+    "The water stops a moment later, because there is still some in the hose",
+    "The last drops fall after it is off",
+    "Name, both states and all colours are settings",
+    "It is a real switch for the keyboard and for screen readers"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#f2b632",
+    "ink": "#16351f"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [
+    "Dela Gothic One"
+  ],
+  "deps": {},
+  "continuous": true,
+  "controls": [
+    {
+      "key": "name",
+      "label": "What it switches",
+      "type": "text",
+      "default": "Newsletter",
+      "target": "js"
+    },
+    {
+      "key": "yes",
+      "label": "On",
+      "type": "text",
+      "default": "On",
+      "target": "js"
+    },
+    {
+      "key": "no",
+      "label": "Off",
+      "type": "text",
+      "default": "Off",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "on",
+      "label": "Is on",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "hose",
+      "label": "Hose",
+      "type": "color",
+      "default": "#1e7a46",
+      "target": "css"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#f2b632",
+      "target": "css"
+    },
+    {
+      "key": "water",
+      "label": "Water",
+      "type": "color",
+      "default": "#1f6fd1",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-kinked-hose button"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "click": ".mt-kinked-hose button"
+    },
+    {
+      "wait": 1300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The oldest trick in the garden: bend the hose, wait until somebody looks into it, let go."
+  },
+  "views": {
+    "standout": "Kinking it and watching the last drops.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

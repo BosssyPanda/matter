@@ -1,0 +1,121 @@
+{
+  "slug": "last-stop",
+  "name": "Last stop",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Slide to confirm",
+  "links": [
+    "buttons",
+    "shop",
+    "motion"
+  ],
+  "line": "A slide to confirm as a tram: drive it to the last stop and it is paid. Let go too early and it rolls back.",
+  "why": "What costs money should take one second and a whole movement. This one people do twice because it is fun.",
+  "meantToBe": [
+    "The tram follows the hand one to one and leans when it speeds up or brakes",
+    "Let go before the last stop and it rolls back to the start",
+    "At the end the bell rings, and behind the tram stands what has happened",
+    "Enter or a click makes the tram drive by itself, so nobody has to drag",
+    "Price, both words and the line number are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#f3cf58",
+    "ink": "#1d2233"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Special Gothic Expanded One",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "price",
+      "label": "On the tram",
+      "type": "text",
+      "default": "24.50 €",
+      "target": "js"
+    },
+    {
+      "key": "before",
+      "label": "Before",
+      "type": "text",
+      "default": "Drive to pay",
+      "target": "js"
+    },
+    {
+      "key": "after",
+      "label": "Afterwards",
+      "type": "text",
+      "default": "Paid",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "line",
+      "label": "Line and last stop",
+      "type": "text",
+      "default": "7 Checkout",
+      "target": "js"
+    },
+    {
+      "key": "tram",
+      "label": "Tram",
+      "type": "color",
+      "default": "#cf2e22",
+      "target": "css"
+    },
+    {
+      "key": "sky",
+      "label": "Sky",
+      "type": "color",
+      "default": "#f3cf58",
+      "target": "css"
+    },
+    {
+      "key": "ring",
+      "label": "Bell",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          300,
+          500
+        ],
+        [
+          820,
+          0
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A tram that crosses the whole street in front of you and shows what stood behind it."
+  },
+  "views": {
+    "standout": "Shaking the tram to and fro before you let it go.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

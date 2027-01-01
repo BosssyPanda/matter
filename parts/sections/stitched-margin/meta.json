@@ -1,0 +1,109 @@
+{
+  "slug": "stitched-margin",
+  "name": "Stitched margin",
+  "library": "sections",
+  "std": "Article with reading progress",
+  "links": [
+    "type",
+    "motion",
+    "navigation"
+  ],
+  "line": "A long text with a needle that sews along its margin while you read. Every paragraph is a knot, and a press takes you there.",
+  "why": "The thin blue line at the top of a page tells you that something is moving. A seam shows how far you are and where you left off.",
+  "meantToBe": [
+    "The needle sews stitch by stitch as you scroll, and undoes the seam on the way back",
+    "A knot for every heading, press it and the text goes there",
+    "Minutes left to read stand beside the needle",
+    "The first letter is as tall as its paragraph",
+    "Your own text goes into the page as plain headings and paragraphs"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#21395c",
+    "ink": "#f3ead9"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Literata",
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "How a pin tumbler lock works",
+      "target": "text"
+    },
+    {
+      "key": "cloth",
+      "label": "Cloth",
+      "type": "color",
+      "default": "#21395c",
+      "target": "css"
+    },
+    {
+      "key": "thread",
+      "label": "Thread",
+      "type": "color",
+      "default": "#f0912d",
+      "target": "css"
+    },
+    {
+      "key": "stitch",
+      "label": "Length of a stitch",
+      "type": "range",
+      "min": 10,
+      "max": 44,
+      "step": 2,
+      "default": 24,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the text",
+      "type": "range",
+      "min": 16,
+      "max": 26,
+      "step": 1,
+      "default": 22,
+      "unit": "px",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        800,
+        500
+      ]
+    },
+    {
+      "wheel": 420
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The orange seam along the leg of a pair of jeans, with the needle still in it."
+  },
+  "views": {
+    "standout": "Scrolling slowly and watching the needle go in and come out again.",
+    "pattern": null
+  },
+  "role": "article",
+  "preview": {
+    "interactive": true
+  }
+}

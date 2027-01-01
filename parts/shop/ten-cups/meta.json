@@ -1,0 +1,120 @@
+{
+  "slug": "ten-cups",
+  "name": "Ten cups",
+  "library": "shop",
+  "std": "Loyalty card",
+  "links": [
+    "tables",
+    "interaction",
+    "buttons"
+  ],
+  "line": "A loyalty card as a table seen from above: every coffee you have had is an empty cup, the last one is on a yellow saucer and free.",
+  "why": "A row of ten grey circles is a form. Ten cups are ten coffees, and you can count what is left in the blink of an eye.",
+  "meantToBe": [
+    "Press a cup and it is drunk, press it again and it is full",
+    "A drunk cup keeps its brown ring, and some leave a drop on the saucer",
+    "The number of cups, how many are drunk and all words are settings",
+    "The cup on the yellow saucer is the free one",
+    "Works with the keyboard, and the count is read out"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#b92f25",
+    "ink": "#fff3dc"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Young Serif"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "total",
+      "label": "Cups",
+      "type": "range",
+      "min": 6,
+      "max": 12,
+      "step": 1,
+      "default": 10,
+      "target": "js"
+    },
+    {
+      "key": "drunk",
+      "label": "Drunk so far",
+      "type": "range",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Words",
+      "type": "text",
+      "default": "to go",
+      "target": "js"
+    },
+    {
+      "key": "free",
+      "label": "At the end",
+      "type": "text",
+      "default": "This one is free",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "table",
+      "label": "Table",
+      "type": "color",
+      "default": "#b92f25",
+      "target": "css"
+    },
+    {
+      "key": "saucer",
+      "label": "Saucers",
+      "type": "color",
+      "default": "#fff3dc",
+      "target": "css"
+    },
+    {
+      "key": "coffee",
+      "label": "Coffee",
+      "type": "color",
+      "default": "#47210f",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-ten-cups button:nth-of-type(7)"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-ten-cups button:nth-of-type(8)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A cafe table after a long afternoon, seen from the stairs above it."
+  },
+  "views": {
+    "standout": "Drinking one cup after the other.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

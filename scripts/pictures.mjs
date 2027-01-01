@@ -67,7 +67,7 @@ if (todo.length) {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       try {
         await page.goto(url + j.src, { waitUntil: 'load', timeout: 30000 });
-        await page.mouse.move(700, 420);
+        if (parts.find((p) => p.slug === j.slug)?.shelf !== 'presses') await page.mouse.move(700, 420); // a button is pictured before anybody touches it
         await page.waitForTimeout(j.src.startsWith('/wear') ? 4200 : 2200);
         // a part that stands further down is brought into the window, as the live page does when somebody wears it
         const moved = j.name.endsWith('-worn') && await page.evaluate((slug) => {

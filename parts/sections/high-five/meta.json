@@ -1,0 +1,119 @@
+{
+  "slug": "high-five",
+  "name": "High five",
+  "library": "sections",
+  "std": "Closing call to action",
+  "links": [
+    "interaction",
+    "motion",
+    "buttons"
+  ],
+  "line": "The end of a page as a raised hand. It waves when people arrive, spreads its fingers for the pointer and takes a high five.",
+  "why": "Most pages end with \"Ready to get started?\". A hand that wants to be slapped is an ending people touch.",
+  "meantToBe": [
+    "The hand waves once when it comes into view",
+    "Near the pointer the fingers spread and the hand leans towards it",
+    "A press brings a second hand in from the other side, with the clap to go with it",
+    "Two lines of words and one link: when, where, and how to say yes",
+    "Skin, sleeve and ground take any colour"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#ef4e2b",
+    "ink": "#1b1a17"
+  },
+  "settle": 1600,
+  "demoMs": 900,
+  "fonts": [
+    "BBH Hegarty",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Words",
+      "type": "text",
+      "default": "See you Thursday",
+      "target": "js"
+    },
+    {
+      "key": "facts",
+      "label": "Below",
+      "type": "text",
+      "default": "Doors open at 18:00, last entry 21:30",
+      "target": "text"
+    },
+    {
+      "key": "link",
+      "label": "Link",
+      "type": "text",
+      "default": "Save a seat",
+      "target": "text"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#ef4e2b",
+      "target": "css"
+    },
+    {
+      "key": "hand",
+      "label": "Hand",
+      "type": "color",
+      "default": "#7a4326",
+      "target": "css"
+    },
+    {
+      "key": "sleeve",
+      "label": "Sleeve",
+      "type": "color",
+      "default": "#ffd23f",
+      "target": "css"
+    },
+    {
+      "key": "clap",
+      "label": "Clap",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        1050,
+        300
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-high-five button"
+    },
+    {
+      "wait": 1300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The driver who holds a hand out of the bus window at the last stop."
+  },
+  "views": {
+    "standout": "Slapping it again and again.",
+    "pattern": null
+  },
+  "role": "ending",
+  "preview": {
+    "interactive": true
+  }
+}

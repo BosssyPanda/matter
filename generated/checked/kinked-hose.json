@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.4,
+ "comparedWith": [
+  "Teenage Engineering",
+  "Teenage Engineering",
+  "Linear",
+  "Daylight",
+  "Stripe Press"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Water runs or it does not, so nobody has to guess which side of a switch is on.",
+ "open": [],
+ "day": "2027-01-02"
+}

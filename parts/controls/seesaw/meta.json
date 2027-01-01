@@ -1,0 +1,141 @@
+{
+  "slug": "seesaw",
+  "name": "Seesaw",
+  "library": "controls",
+  "std": "Slider between two values",
+  "links": [
+    "interaction",
+    "motion",
+    "choices"
+  ],
+  "line": "Dividing something between two sides: walk the elephant along the plank and the plank tips to its side.",
+  "why": "Two numbers that always add up to a hundred are easier to feel on a plank than on a line with a dot.",
+  "meantToBe": [
+    "Drag the elephant or press anywhere on the plank",
+    "The plank bends under the weight, swings and comes to rest in its own time",
+    "Both shares stand under the ends and always make a hundred",
+    "Both names, the start and all colours are settings",
+    "Arrow keys move it by one, page keys by ten"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#ffc2cb",
+    "ink": "#1c1230"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Krona One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "left",
+      "label": "Left side",
+      "type": "text",
+      "default": "Rent",
+      "target": "js"
+    },
+    {
+      "key": "right",
+      "label": "Right side",
+      "type": "text",
+      "default": "Savings",
+      "target": "js"
+    },
+    {
+      "key": "value",
+      "label": "Share on the right",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "lean",
+      "label": "How far it tips",
+      "type": "range",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "default": 11,
+      "unit": "°",
+      "target": "js"
+    },
+    {
+      "key": "plank",
+      "label": "Plank",
+      "type": "color",
+      "default": "#e23a22",
+      "target": "css"
+    },
+    {
+      "key": "figure",
+      "label": "Elephant",
+      "type": "color",
+      "default": "#2743c9",
+      "target": "css"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#ffc2cb",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          0.38,
+          0.4
+        ],
+        [
+          0.72,
+          0.4
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "drag": [
+        [
+          0.72,
+          0.4
+        ],
+        [
+          0.5,
+          0.4
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The plank in every playground, and an elephant that has found it."
+  },
+  "views": {
+    "standout": "Walking past the middle and feeling it tip.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

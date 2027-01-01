@@ -1,23 +1,43 @@
-// Wax seals. One WebGL2 canvas draws everything that is paper, wax and brass: a height field per seal (rim, tongues, droplet,
-// the flat floor the stamp left, the raised sign from a small distance field), lit by one lamp at the top left.
-// The names are real text on top; the seals are real buttons over the wax.
+// Wax seals. One WebGL2 canvas draws everything that lies on an opened parcel: the folded paper with its creases, the ink printed on it
+// (the heading, the names, the line of sailing days), the string, and the wax. Each seal is a height field (rim, tongues, droplet, the flat
+// floor the stamp left, the raised sign from a small distance field), lit by one lamp at the top left, and each is poured differently.
+// The seals are real buttons over the wax; the words are real text for a screen reader and are printed into the picture.
 const CELL = 256, BIG = 512, SPREAD = 28;
-const FACE = '"Bodoni Moda", "Gloock", serif';
-const DEFAULT_NAMES = ['Anchor', 'Birch', 'Cedar', 'Dune', 'Ember', 'Fennel'];
-const SAMPLES = ['Name one', 'Name two', 'Name three', 'Name four'];
+const FACE = '"Bodoni Moda", "Gloock", serif';                              // the letters inside the signs
+const PRINT = '"Big Shoulders", sans-serif';       // everything printed on the paper
+const DEFAULT_NAMES = ['Antwerp', 'Bergen', 'Cadiz', 'Dover', 'Esbjerg', 'Faro'];
+const SPARE = ['Gdansk', 'Hull', 'Izmir', 'Jeddah'];
 
 const WAX = { Vermilion: '#C92A17', Ochre: '#C98A12', 'Bottle green': '#12502F', Ultramarine: '#1B2F8F', Black: '#1A181C', Bone: '#E4DAC2' };
-const MIXED = ['Vermilion', 'Ochre', 'Bottle green', 'Ultramarine', 'Black', 'Bone', 'Vermilion', 'Ultramarine'];
+const MIXED = ['Vermilion', 'Ochre', 'Black', 'Bottle green', 'Ultramarine', 'Vermilion', 'Ochre', 'Black'];
+const TWINE = '#a08552';
 
-// Where the seals lie, in a box 1.6 wide and 1 high: x, y, radius. The first is always the largest.
-const DESIGN = {
-  4: [[0.93, 0.5, 0.215], [0.4, 0.69, 0.15], [1.38, 0.27, 0.125], [1.3, 0.78, 0.1]],
-  5: [[0.98, 0.5, 0.205], [0.47, 0.68, 0.15], [1.4, 0.265, 0.12], [1.36, 0.775, 0.095], [0.16, 0.76, 0.1]],
-  6: [[1.0, 0.5, 0.205], [0.5, 0.665, 0.15], [1.4, 0.265, 0.125], [0.165, 0.745, 0.105], [1.345, 0.75, 0.09], [0.8, 0.155, 0.08]],
-  7: [[0.98, 0.5, 0.19], [0.5, 0.665, 0.14], [1.4, 0.265, 0.118], [0.165, 0.745, 0.1], [1.35, 0.76, 0.088], [0.8, 0.155, 0.078], [0.78, 0.83, 0.066]],
-  8: [[0.98, 0.5, 0.18], [0.55, 0.62, 0.135], [1.4, 0.255, 0.115], [0.17, 0.7, 0.1], [1.37, 0.72, 0.085], [0.8, 0.165, 0.075], [0.78, 0.8, 0.065], [1.18, 0.85, 0.06]],
+// The parcel. The string and one long fold cross under the largest seal; the others get smaller the further they lie from it, along
+// either line. A seal is [place on its line, distance from the line, radius, line ('s' string, 'f' fold), how it was poured].
+// Wide: a box 1.6 wide and 1 high, a line's place is x on the string and y on the fold. Tall: a box 1 wide and 1.72 high.
+const SMEAR = [-0.82, -0.57];
+const WIDE = {
+  box: [1.6, 1], string: [[-0.08, 0.93], [0.70, 0.80], [1.68, 0.60]], fold: [[1.23, 1.0], [1.42, 0.0]],
+  creases: [[1.20, 1.05, 1.45, -0.05, 0.05, 420, 0.8, 0.12], [-0.1, 0.58, 1.7, 0.49, -0.045, 380, 0.7, 0.10], [0.98, -0.06, 1.68, 0.36, 0.04, 260, 0.7, 0.32], [-0.04, 0.55, 0.34, 1.04, -0.035, 220, 0.7, 0.35], [0.47, -0.1, 0.60, 0.62, 0.035, 300, 0.7, 0.25]],
+  seals: {
+    4: [[1.36, 0.05, 0.33, 's', 'smear'], [0.74, -0.03, 0.15, 's', 'crack'], [0.32, -0.04, 0.09, 's', 'thread'], [0.17, 0, 0.04, 'f']],
+    5: [[1.36, 0.05, 0.33, 's', 'smear'], [0.76, -0.03, 0.14, 's', 'crack'], [0.46, 0.0, 0.095, 's'], [0.24, -0.05, 0.07, 's', 'thread'], [0.12, 0, 0.04, 'f']],
+    6: [[1.36, 0.05, 0.33, 's', 'smear'], [0.76, -0.03, 0.135, 's', 'crack'], [0.46, 0.0, 0.095, 's'], [0.24, -0.05, 0.07, 's', 'thread'], [0.27, 0, 0.06, 'f'], [0.07, 0, 0.035, 'f']],
+    7: [[1.36, 0.05, 0.33, 's', 'smear'], [0.76, -0.03, 0.135, 's', 'crack'], [0.46, 0.0, 0.095, 's'], [0.24, -0.05, 0.07, 's', 'thread'], [0.27, 0, 0.06, 'f'], [0.07, 0, 0.035, 'f'], [0.07, 0.02, 0.04, 's']],
+    8: [[1.36, 0.05, 0.33, 's', 'smear'], [0.76, -0.03, 0.135, 's', 'crack'], [0.46, 0.0, 0.095, 's'], [0.24, -0.05, 0.07, 's', 'thread'], [0.30, 0, 0.06, 'f'], [0.05, 0, 0.033, 'f'], [0.07, 0.02, 0.04, 's'], [0.17, 0, 0.045, 'f']],
+  },
 };
-const NARROW_SIZE = [1, 0.8, 0.92, 0.72, 0.86, 0.68, 0.8, 0.7];
+const TALL = {
+  box: [1, 1.72], string: [[-0.06, 1.74], [0.5, 1.28], [1.06, 0.88]], fold: [[0.0, 1.52], [1.1, 1.66]],
+  creases: [[-0.1, 1.5, 1.2, 1.68, 0.05, 420, 0.8, 0.12], [-0.1, 0.84, 1.1, 0.76, -0.045, 380, 0.7, 0.10], [1.1, 1.0, 0.5, 1.5, 0.04, 260, 0.7, 0.3]],
+  seals: {
+    4: [[0.22, 0, 0.30, 's', 'smear'], [0.60, -0.03, 0.115, 's', 'crack'], [0.88, -0.04, 0.075, 's', 'thread'], [0.80, 0, 0.05, 'h']],
+    5: [[0.22, 0, 0.30, 's', 'smear'], [0.60, -0.03, 0.115, 's', 'crack'], [0.80, -0.02, 0.08, 's'], [0.95, -0.05, 0.06, 's', 'thread'], [0.80, 0, 0.05, 'h']],
+    6: [[0.22, 0, 0.30, 's', 'smear'], [0.60, -0.03, 0.115, 's', 'crack'], [0.80, -0.02, 0.08, 's'], [0.95, -0.05, 0.06, 's', 'thread'], [0.66, 0, 0.055, 'h'], [0.90, 0, 0.04, 'h']],
+    7: [[0.22, 0, 0.30, 's', 'smear'], [0.60, -0.03, 0.115, 's', 'crack'], [0.80, -0.02, 0.08, 's'], [0.95, -0.05, 0.06, 's', 'thread'], [0.66, 0, 0.055, 'h'], [0.90, 0, 0.04, 'h'], [0.99, 0, 0.032, 'h']],
+    8: [[0.22, 0, 0.30, 's', 'smear'], [0.60, -0.03, 0.115, 's', 'crack'], [0.80, -0.02, 0.08, 's'], [0.95, -0.05, 0.06, 's', 'thread'], [0.62, 0, 0.055, 'h'], [0.90, 0, 0.04, 'h'], [0.99, 0, 0.032, 'h'], [0.76, 0, 0.045, 'h']],
+  },
+};
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -157,6 +177,9 @@ uniform vec4 uPos[8]; uniform vec4 uHa[8]; uniform vec4 uHp[8];
 uniform vec4 uT0[8]; uniform vec4 uT1[8]; uniform vec4 uT2[8];
 uniform vec4 uDr[8]; uniform vec4 uFl[8];
 uniform vec3 uCa[8]; uniform vec3 uCb[8];
+uniform sampler2D uInk; uniform vec3 uInkC; uniform vec3 uTw; uniform vec3 uUnder; uniform vec2 uOff;
+uniform vec4 uFa[5]; uniform vec4 uFb[5]; uniform int uNF;
+uniform vec4 uStr; uniform vec4 uMk[8]; uniform vec4 uMd[8];
 uniform vec4 uS1[8]; uniform vec4 uS2[8]; uniform vec4 uS3[8];
 const vec3 LD = vec3(-0.5621, -0.6337, 0.5315);        // towards the lamp: top left, 32 degrees above the paper
 const vec3 LP = vec3(-0.5360, -0.6560, 0.5300);        // the small sharp one
@@ -192,14 +215,35 @@ float signD(vec2 sq, int i){
   vec2 uv = (cell + sq * 0.5 + 0.5) / vec2(4.0, 2.0);
   return (texture(uSign, uv).r - 0.5) * 2.0 * (${SPREAD}.0 / 128.0);
 }
+float strDist(vec2 P){ float f = uStr.x + uStr.y * P.x + uStr.z * P.x * P.x; float fp = uStr.y + 2.0 * uStr.z * P.x; return (P.y - f) / sqrt(1.0 + fp * fp); }
+float sealR(int i){ return uPos[i].z * uS3[i].y; }
+float crackM(vec2 q, int i, float aa){
+  vec4 mk = uMk[i]; if (mk.x <= 0.0) return 0.0;
+  vec4 md = uMd[i]; vec4 f = uFl[i];
+  vec2 qc = q - f.xy; float rc = length(qc); float ac = atan(qc.y, qc.x + 1e-5);
+  float w = max(0.0085, aa * 1.4); float cm = 0.0;
+  for (int k = 0; k < 5; k++) {
+    float fk = float(k);
+    float a0 = md.y + fk * 1.2566 + (hash21(vec2(fk, md.x)) - 0.5);
+    float jit = 0.14 * (vn(vec2(rc * 5.0, fk * 3.1 + md.x)) - 0.5) + 0.05 * (vn(vec2(rc * 17.0, fk * 1.7 + md.x)) - 0.5);
+    float da = ac - a0 - jit; da = atan(sin(da), cos(da));
+    float dp = abs(da) * rc;
+    float r0 = f.z * 0.97; float r1 = 0.88 + 0.30 * hash21(vec2(fk + 7.0, md.x));
+    cm = max(cm, exp(-(dp / w) * (dp / w)) * smoothstep(r0, r0 + 0.05, rc) * (1.0 - smoothstep(r1 - 0.14, r1, rc)));
+  }
+  return cm;
+}
 float waxH(vec2 q, int i, float aa, out float fl){
   vec4 s1 = uS1[i]; vec4 s2 = uS2[i]; float T = s1.x; float P = s1.y;
+  vec4 mk = uMk[i]; vec2 sdir = uMd[i].zw;
   float d = bodyD(q, i) - s2.w; float x = -d;
   float ew = 0.13 * (1.0 + 0.4 * T);
   float Hm = 0.20 * (1.0 + 0.5 * P);
   float x0 = -(bodyR(q, i) - s2.w);
   float top = Hm * edgeProf(x, ew) + 0.05 * (1.0 + P) * exp(-((x0 - 0.16) / 0.10) * ((x0 - 0.16) / 0.10));
-  vec4 f = uFl[i]; vec2 qf = q - f.xy; float rr = length(qf); float th = atan(qf.y, qf.x + 1e-5);
+  vec4 f = uFl[i]; vec2 qf = q - f.xy;
+  if (mk.z > 0.0) qf -= sdir * dot(qf, sdir) * 0.13 * mk.z;                  // the stamp was pulled away too early: the floor is dragged long
+  float rr = length(qf); float th = atan(qf.y, qf.x + 1e-5);
   float rf = f.z * (1.0 + 0.012 * sin(5.0 * th + f.w) + 0.007 * sin(9.0 * th + f.w * 2.3));
   float ww = max(0.010, aa * 1.3) * (1.0 + 14.0 * T);
   fl = 1.0 - smoothstep(rf - ww, rf + ww, rr);
@@ -208,12 +252,29 @@ float waxH(vec2 q, int i, float aa, out float fl){
   float h = mix(top, hf, fl);
   float c = cos(uPos[i].w), s = sin(uPos[i].w);
   vec2 sq = vec2(c * qf.x + s * qf.y, -s * qf.x + c * qf.y) / (rf * 0.92);
-  float sd = signD(sq, i) * (rf * 0.92);
-  float rw = max(0.007, aa * 1.2) + 0.045 * s2.y;
+  float sd;
+  if (mk.z > 0.0) {                                                          // the sign is dragged along the pull
+    vec2 dd = vec2(c * sdir.x + s * sdir.y, -s * sdir.x + c * sdir.y) * mk.z * 0.20;
+    sd = 0.0; for (int j = 0; j < 6; j++) sd += signD(sq + dd * (float(j) / 5.0), i);
+    sd = sd / 6.0 * (rf * 0.92);
+  } else sd = signD(sq, i) * (rf * 0.92);
+  float rw = max(0.007, aa * 1.2) + 0.045 * s2.y + 0.035 * mk.z;
   float tt = clamp((sd + rw) / (rw + 0.05), 0.0, 1.0);                       // a rounded ridge: it climbs over a twentieth of the seal
-  h += 0.072 * s2.x * sin(tt * 1.5708) * fl;
-  float dd = dropD(q, i); float sz = uDr[i].w;
-  if (dd < 0.0) h = max(h, sz * 0.9 * edgeProf(-dd, sz));
+  h += 0.072 * s2.x * (1.0 - 0.3 * mk.z) * sin(tt * 1.5708) * fl;
+  float dd2 = dropD(q, i); float sz = uDr[i].w;
+  if (dd2 < 0.0) h = max(h, sz * 0.9 * edgeProf(-dd2, sz));
+  if (mk.z > 0.0) {
+    vec2 qd = q - (f.xy + sdir * f.z * 1.10); float dpk = length(vec2(dot(qd, sdir) / 1.9, dot(qd, vec2(-sdir.y, sdir.x))));
+    h += 0.11 * mk.z * exp(-(dpk / 0.17) * (dpk / 0.17)) * smoothstep(0.0, 0.03, top);   // wax lifted with the stamp
+    float along = dot(q - f.xy, sdir); float across = dot(q - f.xy, vec2(-sdir.y, sdir.x));
+    h += 0.004 * mk.z * sin(across * 38.0 + f.w * 3.0) * smoothstep(-0.3, 0.5, along) * fl;     // streaks where it slid
+  }
+  if (mk.x > 0.0) h -= 0.075 * crackM(q, i, aa) * smoothstep(0.0, 0.05, h);
+  if (mk.y > 0.5) {                                                          // a thread pressed into the wax
+    float R = sealR(i); float rt = uStr.w / R; float dt = abs(strDist(uPos[i].xy + q * R)) / R;
+    float gv = 1.0 - smoothstep(rt, rt * 2.8, dt); float cord = sqrt(max(1.0 - (dt / rt) * (dt / rt), 0.0));
+    h += -0.9 * rt * gv + rt * 0.95 * cord;
+  }
   return h;
 }
 float stampSh(vec2 q, int i){
@@ -246,21 +307,29 @@ vec3 shadeWax(vec2 q, int i, float aa){
   float hot = max(uS1[i].x, 0.28 * uS3[i].z);
   vec3 alb = mix(thin, deep, 0.35 + 0.65 * smoothstep(0.02, 0.7, t));
   alb = mix(alb, alb * 1.22 + thin * 0.24, hot * 0.85);
+  vec4 mk = uMk[i]; float cm = crackM(q, i, aa); alb *= 1.0 - 0.55 * cm;
+  float cordM = 0.0;
+  if (mk.y > 0.5) {
+    float R = sealR(i); float rt = uStr.w / R; float dtq = strDist(uPos[i].xy + q * R) / R;
+    cordM = 1.0 - smoothstep(rt * 0.85, rt * 1.05, abs(dtq));
+    float tw = 0.5 + 0.5 * sin(((uPos[i].x + q.x * R) * 0.95 + dtq * R * 1.6) * 6.2832 / (uStr.w * 3.0));
+    alb = mix(alb, uTw * (0.55 + 0.45 * tw), cordM);
+  }
   float ndl = dot(n, LD);
   float wrap = clamp((ndl + 0.2) / 1.2, 0.0, 1.0);
   float ao = 1.0 - 0.6 * fl * (1.0 - smoothstep(0.0, 0.2, f.z - length(q - f.xy)));
-  vec3 amb = vec3(0.50, 0.44, 0.62) * 0.30 * (0.5 + 0.5 * n.z) * ao;
+  vec3 amb = uPaper * 0.34 * (0.5 + 0.5 * n.z) * ao;
   vec3 c = alb * (amb + vec3(1.0, 0.88, 0.72) * 1.9 * wrap * lampOn);
   c += thin * 0.2 * (1.0 - smoothstep(0.0, 0.45, t)) * (0.35 + 0.65 * lampOn);
   vec3 r = vec3(2.0 * n.x * n.z, 2.0 * n.y * n.z, 2.0 * n.z * n.z - 1.0);
   float a = dot(r, LD);
   float F = 0.05 + 0.95 * pow(1.0 - n.z, 5.0);
-  float gl = uGloss * (1.0 + 0.9 * hot) * (1.0 - smoothstep(mix(1.2, 0.8, fl), mix(2.4, 1.5, fl), gr));
+  float gl = uGloss * mk.w * (1.0 - 0.85 * cordM) * (1.0 - 0.5 * cm) * (1.0 + 0.9 * hot) * (1.0 - smoothstep(mix(1.2, 0.8, fl), mix(2.4, 1.5, fl), gr));
   float broad = smoothstep(0.88, 0.985, a) * 14.0 + pow(max(a, 0.0), 22.0) * 3.0;
   float sharp = smoothstep(0.9988, 0.99985, dot(r, LP)) * 60.0;
   broad *= mix(1.0, 0.6, fl); sharp *= mix(1.0, 0.45, fl) * smoothstep(0.55, 0.8, n.z); broad *= smoothstep(0.3, 0.6, n.z);
   c += vec3(1.0, 0.94, 0.84) * (broad + sharp) * F * gl * lampOn;
-  c += vec3(0.5, 0.45, 0.62) * 0.12 * F * (0.4 + 0.6 * ao);
+  c += uPaper * 0.16 * F * (0.4 + 0.6 * ao);
   vec2 fq = (q - f.xy) / f.z; float side = dot(fq, ld);
   c *= 1.0 + fl * 0.14 * side;
   float band = exp(-((side - 0.3) / 0.35) * ((side - 0.3) / 0.35));
@@ -314,20 +383,59 @@ vec4 stampShade(vec2 q, int i, float aa){
   c = mix(c, wc, clamp(film, 0.0, 0.92));
   return vec4(c, cov * al);
 }
-float paperH(vec2 P){
-  return 0.50 * vn(P * 0.85) + 0.30 * vn(P * 1.9 + 3.0) + 0.22 * vn(vec2(P.x * 0.22, P.y * 1.5) + 9.0) + 0.16 * vn(P * 0.33 + 5.0);
+float noiseH(vec2 P){ return 0.55 * (0.50 * vn(P * 0.85) + 0.30 * vn(P * 1.9 + 3.0) + 0.22 * vn(vec2(P.x * 0.22, P.y * 1.5) + 9.0) + 0.16 * vn(P * 0.33 + 5.0)); }
+float creaseAt(float s, vec4 b){
+  float r = sqrt(s * s + b.z * b.z) / b.y;
+  return 1.9 * b.x * b.y * r * inversesqrt(1.0 + r * r) + 0.85 * max(1.0 - abs(s) / 2.0, 0.0);
 }
-vec3 paper(vec2 P){
-  float h0 = paperH(P); float hx = paperH(P + vec2(0.7, 0.0)); float hy = paperH(P + vec2(0.0, 0.7));
+vec3 paper(vec2 P, out float lit){
+  float h0 = noiseH(P); float hx = noiseH(P + vec2(0.7, 0.0)); float hy = noiseH(P + vec2(0.0, 0.7));
+  float fibre = 0.0;
+  for (int k = 0; k < 5; k++) {
+    if (k >= uNF) break;
+    vec4 a = uFa[k]; vec4 b = uFb[k];
+    vec2 d = a.zw - a.xy; float L = length(d); d /= L; vec2 n = vec2(-d.y, d.x);
+    vec2 pp = P - a.xy; float s0 = dot(pp, n);
+    if (abs(s0) > b.y * 2.6) continue;
+    float t = dot(pp, d); float fk = float(k);
+    float s = s0 + 1.6 * sin(t * 0.011 + fk * 5.0) + 0.9 * sin(t * 0.047 + fk * 2.0);
+    float e = smoothstep(0.0, L * b.w, t) * (1.0 - smoothstep(L * (1.0 - b.w), L, t));
+    h0 += e * creaseAt(s, b); hx += e * creaseAt(s + 0.7 * n.x, b); hy += e * creaseAt(s + 0.7 * n.y, b);
+    fibre = max(fibre, e * exp(-(s / 1.5) * (s / 1.5)));
+  }
   vec3 n = normalize(vec3(-(hx - h0) * 0.75, -(hy - h0) * 0.75, 1.0));
-  float lit = dot(n, LD) / LD.z;
-  float pool = mix(1.12, 0.78, smoothstep(0.0, 1.5, length(P / uRes.y - vec2(0.12, -0.1))));
-  float mottle = 0.93 + 0.14 * vn(P / 240.0 + 11.0) - 0.03 * vn(P / 40.0);
-  return uPaper * lit * pool * mottle;
+  lit = dot(n, LD) / LD.z;
+  float mottle = 0.985 + 0.03 * vn(P / 300.0 + 11.0);
+  return uPaper * lit * mottle * (1.0 + 0.16 * fibre);
+}
+vec3 cordCol(vec2 P, float ds, float rs){
+  float t = clamp(ds / rs, -1.0, 1.0);
+  float fp = uStr.y + 2.0 * uStr.z * P.x; vec2 m = vec2(-fp, 1.0) / sqrt(1.0 + fp * fp);
+  vec3 n = normalize(vec3(m * t, sqrt(max(1.0 - t * t, 0.02))));
+  float lt = clamp(dot(n, LD) / LD.z, 0.0, 1.6);
+  float u = P.x * sqrt(1.0 + uStr.y * uStr.y);
+  float tw = 0.5 + 0.5 * sin((u + t * rs * 1.6) * 6.2832 / (rs * 3.0));
+  float fib = 0.85 + 0.3 * vn(vec2(u * 0.7, t * 3.0));
+  return uTw * (0.50 + 0.50 * tw) * fib * (0.30 + 0.85 * lt);
 }
 void main(){
   vec2 P = vec2(gl_FragCoord.x, uRes.y * uScale - gl_FragCoord.y) / uScale;
-  vec3 col = paper(P);
+  float lit;
+  vec3 col = paper(P, lit);
+  vec4 ik = texture(uInk, P / uRes);
+  vec4 ik2 = texture(uInk, (P - uOff) / uRes);
+  float under = smoothstep(0.40, 0.60, ik2.a + 0.2 * (vn(P * 0.8 + 1.0) - 0.5)) * step(0.5, ik2.g) * (0.86 + 0.14 * vn(P * 0.03 + 2.0));
+  col = mix(col, uUnder * lit, clamp(under, 0.0, 1.0) * 0.92);
+  float ia = smoothstep(0.40, 0.60, ik.a + 0.22 * (vn(P * 0.9 + 6.0) - 0.5));
+  col = mix(col, uInkC * lit * (0.93 + 0.07 * vn(P * 0.02 + 8.0)), clamp(ia, 0.0, 1.0));
+  float rs = uStr.w;
+  if (rs > 0.0) {
+    float sh = strDist(P - SD * rs * 1.2);
+    col *= 1.0 - 0.34 * (1.0 - smoothstep(rs * 0.4, rs * 2.4 + 1.0, abs(sh)));
+    float ds = strDist(P);
+    float cv = 1.0 - smoothstep(rs - 0.6, rs + 0.6, abs(ds));
+    if (cv > 0.0) col = mix(col, cordCol(P, ds, rs), cv);
+  }
   vec3 mul = vec3(1.0);
   for (int i = 0; i < 8; i++) {
     if (i >= uN) break;
@@ -343,7 +451,7 @@ void main(){
     float T2 = 1.0 - smoothstep(-0.06, 0.14, bodyD(q - SD * 0.12, i) - uS2[i].w);
     float T3 = 1.0 - smoothstep(-0.14, 0.26, bodyD(q - SD * 0.24, i) - uS2[i].w);
     float S = 1.0 - (1.0 - 0.6 * C) * (1.0 - 0.55 * T1) * (1.0 - 0.4 * T2) * (1.0 - 0.22 * T3);
-    mul *= mix(vec3(1.0), vec3(0.16, 0.14, 0.16), clamp(S * ex, 0.0, 1.0) * 0.9);
+    mul *= mix(vec3(1.0), vec3(0.22, 0.26, 0.35), clamp(S * ex, 0.0, 1.0) * 0.86);
     mul *= 1.0 - 0.75 * stampSh(q, i);
   }
   col *= mul;
@@ -390,6 +498,9 @@ export function mount(root, options = {}) {
   const head = root.querySelector('.mt-wax-seals__head');
   const picture = root.querySelector('.mt-wax-seals__own');
   const live = root.querySelector('.mt-wax-seals__live');
+  const titleEl = root.querySelector('.mt-wax-seals__title'); const textEl = root.querySelector('.mt-wax-seals__text');
+  const inkCanvas = document.createElement('canvas'); const inkG = inkCanvas.getContext('2d'); let inkTex = null;
+  let inkRgb = [16, 24, 32];
   const sampleSrc = picture ? picture.src : '';        // the sample key: only another picture takes the first seal
   const original = Array.from(list.children).map((n) => n.cloneNode(true));
   const off = new AbortController();
@@ -404,7 +515,7 @@ export function mount(root, options = {}) {
   // names -> list of strings, four to eight
   const namesOf = () => {
     const raw = String(o.names ?? '').split(/[,\n]/).map((s) => s.trim()).filter(Boolean).slice(0, 8);
-    for (let i = 0; raw.length < 4; i++) raw.push(SAMPLES[raw.length]);
+    for (let i = 0; raw.length < 4; i++) raw.push(SPARE[i]);
     return raw;
   };
   const waxOf = (i) => (o.wax && o.wax !== 'Mixed' && WAX[o.wax] ? o.wax : MIXED[i % MIXED.length]);
@@ -484,12 +595,16 @@ export function mount(root, options = {}) {
     gl.attachShader(program, vs); gl.attachShader(program, fs); gl.bindAttribLocation(program, 0, 'p'); gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { root.setAttribute('data-flat', ''); program = null; }
     else {
-      for (const n of ['uRes', 'uScale', 'uN', 'uAA', 'uPaper', 'uPLum', 'uGloss', 'uSign', 'uPos', 'uHa', 'uHp', 'uT0', 'uT1', 'uT2', 'uDr', 'uFl', 'uCa', 'uCb', 'uS1', 'uS2', 'uS3']) U[n] = gl.getUniformLocation(program, n);
+      for (const n of ['uRes', 'uScale', 'uN', 'uAA', 'uPaper', 'uPLum', 'uGloss', 'uSign', 'uPos', 'uHa', 'uHp', 'uT0', 'uT1', 'uT2', 'uDr', 'uFl', 'uCa', 'uCb', 'uS1', 'uS2', 'uS3', 'uInk', 'uInkC', 'uTw', 'uFa', 'uFb', 'uNF', 'uStr', 'uMk', 'uMd', 'uUnder', 'uOff']) U[n] = gl.getUniformLocation(program, n);
       vao = gl.createVertexArray(); gl.bindVertexArray(vao); buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       atlas = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, atlas);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, CELL * 4, CELL * 2, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array(CELL * 4 * CELL * 2));
       for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      inkTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, inkTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      gl.activeTexture(gl.TEXTURE0);
     }
   }
 
@@ -517,58 +632,119 @@ export function mount(root, options = {}) {
     return { T, P, z, cling, sign, soft, pull, grow: 0.05 * P, stampA, scale: intro, ex: s.intro ? sm(0, 0.1, t) : 1 };
   }
 
-  // ---- arranging ----
+  // ---- arranging: the seals lie along the string and the fold, and the words are printed round them ----
+  const quadFit = (p) => {
+    const [[x0, y0], [x1, y1], [x2, y2]] = p; const d0 = (x0 - x1) * (x0 - x2), d1 = (x1 - x0) * (x1 - x2), d2 = (x2 - x0) * (x2 - x1);
+    const a0 = y0 / d0, a1 = y1 / d1, a2 = y2 / d2;
+    return [a0 * x1 * x2 + a1 * x0 * x2 + a2 * x0 * x1, -(a0 * (x1 + x2) + a1 * (x0 + x2) + a2 * (x0 + x1)), a0 + a1 + a2];
+  };
+  let geo = { string: [0, 0, 0, 2], creases: new Float32Array(40) };
   function arrange() {
-    const n = seals.length; const narrow = W < 560;
-    const hb = { x: head.offsetLeft, y: head.offsetTop, w: head.offsetWidth, h: head.offsetHeight };
-    const fs = parseFloat(getComputedStyle(list.querySelector('.mt-wax-seals__name') || root).fontSize) || 24;
-    const items = [];
-    if (!narrow) {
-      const design = DESIGN[n]; const s = Math.min(H, W / 1.6) * (1 + 0.17 * sm(1.7, 2.2, W / H));   // a wide box has room for larger seals
-      for (let i = 0; i < n; i++) items.push({ x: (design[i][0] / 1.6) * W, y: design[i][1] * H, r: design[i][2] * s });
-    } else {
-      const rows = Math.ceil(n / 2); const top = hb.y + hb.h + 14; const rowH = Math.max(80, (H - top - 8) / rows);
-      const base = Math.min(W * 0.2, (rowH - fs * 2.4 - 10) / 2.45);
-      for (let i = 0; i < n; i++) { const col = i % 2, row = Math.floor(i / 2); items.push({ x: W * (col ? 0.73 : 0.27) + (row % 2 ? -1 : 1) * W * 0.02, y: top + rowH * (row + 0.5) - fs * 0.5, r: Math.max(18, base * NARROW_SIZE[i]) }); }
-    }
-    for (let i = 0; i < n; i++) {
-      const it = items[i]; const nm = seals[i].name;
-      it.nw = clamp(it.r * 2.7, 104, 200); const est = nm.length * fs * 0.36; const lines = Math.max(1, Math.ceil(est / it.nw)); it.tw = Math.min(est, it.nw); it.nh = lines * fs * 1.14;
-      it.off = it.r * 1.34 + 4;
-    }
-    // push apart: seals from seals, seals from names, names from names, everything from the heading and the edges
-    const pushCR = (cx, cy, rad, rx, ry, rw, rh) => {
-      const nx = clamp(cx, rx, rx + rw), ny = clamp(cy, ry, ry + rh); let dx = cx - nx, dy = cy - ny; const d = Math.hypot(dx, dy);
-      if (d >= rad) return null; if (d > 0.001) return [(dx / d) * (rad - d), (dy / d) * (rad - d)];
-      const l = cx - rx, r = rx + rw - cx, u = cy - ry, b = ry + rh - cy, m = Math.min(l, r, u, b);
-      return m === l ? [-(l + rad), 0] : m === r ? [r + rad, 0] : m === u ? [0, -(u + rad)] : [0, b + rad];
-    };
-    const rect = (it) => ({ x: it.x - it.tw / 2 - 3, y: it.y + it.off, w: it.tw + 6, h: it.nh });
-    for (let pass = 0; pass < 70; pass++) {
+    const n = seals.length; const narrow = W < 560; const L = narrow ? TALL : WIDE; const set = L.seals[n];
+    const X = (x) => (x / L.box[0]) * W, Y = (y) => (y / L.box[1]) * H;
+    const unit = narrow ? W : Math.min(H, W / 1.6) * (1 + 0.17 * sm(1.7, 2.2, W / H));
+    const qd = quadFit(L.string); const foldAt = (y) => { const [[x0, y0], [x1, y1]] = L.fold; return x0 + ((y - y0) / (y1 - y0)) * (x1 - x0); };
+    const items = set.map((e) => {
+      const line = e[3]; let dx; let dy;
+      if (line === 's') { dx = e[0]; dy = qd[0] + qd[1] * dx + qd[2] * dx * dx + e[1]; } else if (line === 'h') { const [[x0, y0], [x1, y1]] = L.fold; dx = e[0]; dy = y0 + ((dx - x0) / (x1 - x0)) * (y1 - y0) + e[1]; } else { dy = e[0]; dx = foldAt(dy) + e[1]; }
+      return { x: X(dx), y: Y(dy), r: Math.max(20, e[2] * unit), make: e[4] || null };
+    });
+    for (let pass = 0; pass < 40; pass++) {                                  // whatever a long list or a small box squeezes together is pushed apart
       for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
-        const A = items[a], B = items[b];
-        let dx = B.x - A.x, dy = B.y - A.y; const d = Math.hypot(dx, dy) || 1; const need = (A.r + B.r) * 1.2 + 10;
-        if (d < need) { const k = (need - d) / 2; A.x -= (dx / d) * k; A.y -= (dy / d) * k; B.x += (dx / d) * k; B.y += (dy / d) * k; }
-        for (const [P, Q] of [[A, B], [B, A]]) {
-          const rq = rect(Q); const v = pushCR(P.x, P.y, P.r * 1.35 + 28, rq.x, rq.y, rq.w, rq.h);
-          if (v) { P.x += v[0] / 2; P.y += v[1] / 2; Q.x -= v[0] / 2; Q.y -= v[1] / 2; }
-        }
-        const ra = rect(A), rb = rect(B); const ox = Math.min(ra.x + ra.w, rb.x + rb.w) - Math.max(ra.x, rb.x), oy = Math.min(ra.y + ra.h, rb.y + rb.h) - Math.max(ra.y, rb.y);
-        if (ox > 0 && oy > 0) { if (ox < oy) { const s = ra.x < rb.x ? 1 : -1; A.x -= (s * ox) / 2; B.x += (s * ox) / 2; } else { const s = ra.y < rb.y ? 1 : -1; A.y -= (s * oy) / 2; B.y += (s * oy) / 2; } }
+        const A = items[a], B = items[b]; const dx = B.x - A.x, dy = B.y - A.y; const d = Math.hypot(dx, dy) || 1; const need = (A.r + B.r) * 1.06 + 5;
+        if (d < need) { const k = need - d; if (a === 0) { B.x += (dx / d) * k; B.y += (dy / d) * k; } else { A.x -= (dx / d) * k / 2; A.y -= (dy / d) * k / 2; B.x += (dx / d) * k / 2; B.y += (dy / d) * k / 2; } }
       }
-      for (const it of items) {
-        const v = pushCR(it.x, it.y, it.r * 1.2 + 6, hb.x - 10, hb.y - 6, hb.w + 20, hb.h + 12); if (v) { it.x += v[0]; it.y += v[1]; }
-        const rr = rect(it); const w = pushCR(rr.x + rr.w / 2, rr.y + rr.h / 2, 0.01, hb.x - 8, hb.y - 6, hb.w + 16, hb.h + 12); if (w) { it.y += Math.sign(w[1] || 1) * 4; }
-        const m = it.r * 1.25 + 8;
-        it.x = clamp(it.x, m, Math.max(m, W - m)); it.y = clamp(it.y, m, Math.max(m, H - it.off - it.nh - 10));
-      }
+      for (let k = 1; k < n; k++) { const it = items[k]; const m = it.r * 1.1 + 4; it.x = clamp(it.x, m, Math.max(m, W - m)); it.y = clamp(it.y, m, Math.max(m, H - m)); }
     }
     for (let i = 0; i < n; i++) {
-      const it = items[i], s = seals[i]; s.cx = it.x; s.cy = it.y; s.R = it.r;
+      const it = items[i], s = seals[i]; s.cx = it.x; s.cy = it.y; s.R = it.r; s.make = it.make;
+      s.mk = [it.make === 'crack' ? 1 : 0, it.make === 'thread' ? 1 : 0, it.make === 'smear' ? 0.7 : 0, it.make === 'crack' ? 0.55 : it.make === 'smear' ? 0.85 : 1];
+      const r = seeded(s.i * 104729 + 17);
+      s.md = [r() * 50, r() * 6.28, SMEAR[0], SMEAR[1]];
       s.item.style.setProperty('--x', `${it.x.toFixed(1)}px`); s.item.style.setProperty('--y', `${it.y.toFixed(1)}px`);
-      s.item.style.setProperty('--r', `${it.r.toFixed(1)}px`); s.item.style.setProperty('--nw', `${it.nw.toFixed(0)}px`);
+      s.item.style.setProperty('--r', `${it.r.toFixed(1)}px`);
     }
+    // string and creases in pixels
+    const px = (p) => [X(p[0]), Y(p[1])]; const hs = H / 900;
+    const sp = quadFit(L.string.map(px)); geo.string = [sp[0], sp[1], sp[2], clamp(H * 0.0027, 1.5, 3.2)];
+    geo.creases = new Float32Array(40); geo.nf = L.creases.length;
+    L.creases.forEach((c, k) => { const a = px([c[0], c[1]]), b = px([c[2], c[3]]); geo.creases.set([a[0], a[1], b[0], b[1], c[4], c[5] * hs, c[6], c[7]], k * 8); });
+    drawPrint();
+    dirty = true;
   }
+
+  // ---- the ink: heading, names and the line, printed on the paper; drawn once into a picture of the box's size ----
+  let hideRect = null;
+  function drawPrint() {
+    if (!gl || !program || !inkCanvas || W < 2) return;
+    const dpr = canvas.width / W; inkCanvas.width = canvas.width; inkCanvas.height = canvas.height;
+    const g = inkG; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, inkCanvas.width, inkCanvas.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = '#0f0'; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    const narrow = W < 560; const sz = (px) => `800 ${px}px ${PRINT}`;
+    const words = String(titleEl ? titleEl.textContent : '').trim().toUpperCase().split(/\s+/).filter(Boolean);
+    // the heading: the largest size in which it fits its place, two or three lines, left
+    g.font = sz(100); const sp100 = g.measureText(' ').width; const cap100 = g.measureText('H').actualBoundingBoxAscent || 70;
+    const ww = words.map((w) => g.measureText(w).width);
+    const maxW = narrow ? W * 0.9 : W * 0.585; const maxH = narrow ? H * 0.36 : H * 0.47; const mx = narrow ? W * 0.05 : W * 0.046; const my = narrow ? H * 0.04 : H * 0.062;
+    const wrap = (fs) => { const lines = []; let cur = null; words.forEach((w, k) => { const wd = ww[k] * fs / 100; if (cur && cur.w + sp100 * fs / 100 + wd <= maxW) { cur.t += ` ${w}`; cur.w += sp100 * fs / 100 + wd; } else { cur = { t: w, w: wd }; lines.push(cur); } }); return lines; };
+    let fs = narrow ? W * 0.27 : H * 0.235; let lines = wrap(fs);
+    for (let k = 0; k < 60; k++) { const pitch = cap100 * fs / 100 * 1.13; if (lines.length * pitch - (pitch - cap100 * fs / 100) <= maxH && lines.every((l) => l.w <= maxW + 0.5)) break; fs *= 0.95; lines = wrap(fs); }
+    for (const f2 of [0.95, 0.9, 0.85, 0.8, 0.75]) { const l2 = wrap(fs * f2); if (l2.length < lines.length && l2.every((l) => l.w <= maxW + 0.5)) { fs *= f2; lines = l2; break; } }   // two lines at a slightly smaller size beat a lone word on a third
+    const cap = cap100 * fs / 100; const pitch = cap * 1.13; g.font = sz(fs);
+    lines.forEach((l, k) => g.fillText(l.t, mx - fs * 0.02, my + cap + k * pitch));
+    const head = { x: mx - 4, y: my - 4, w: Math.max(0, ...lines.map((l) => l.w)) + 8, h: lines.length ? (lines.length - 1) * pitch + cap + 8 : 0 };
+    const busy = [head];
+    g.fillStyle = '#f00';
+    // the line of sailing days: small, on its side at the right edge; in a narrow box under the heading
+    const fl = clamp(H * 0.021, 14, 19); g.font = `800 ${fl}px ${PRINT}`; const lt = String(textEl ? textEl.textContent : '').trim();
+    if (lt) {
+      const lsp = fl * 0.02; const wOf = (s) => Array.from(s).reduce((a, ch) => a + g.measureText(ch).width + lsp, 0) - lsp;
+      const room = narrow ? W - 2 * mx : H * 0.46; const rows = []; let cur = '';
+      for (const w of lt.split(/\s+/)) { const t = cur ? `${cur} ${w}` : w; if (cur && wOf(t) > room) { rows.push(cur); cur = w; } else cur = t; }
+      if (cur) rows.push(cur);
+      const put = (s, x, y) => { let px0 = x; for (const ch of Array.from(s)) { g.fillText(ch, px0, y); px0 += g.measureText(ch).width + lsp; } };
+      if (narrow) {
+        rows.forEach((s, k) => put(s, mx, head.y + head.h + fl * 1.9 + k * fl * 1.35));
+        busy.push({ x: mx - 4, y: head.y + head.h + fl * 0.6, w: W - 2 * mx, h: rows.length * fl * 1.4 + fl });
+      } else {
+        g.save(); const x0 = W - W * 0.03 - fl * 0.3; g.translate(x0, my + cap * 0.1); g.rotate(Math.PI / 2);
+        rows.forEach((s, k) => put(s, 0, -k * fl * 1.35)); g.restore();
+        busy.push({ x: x0 - rows.length * fl * 1.4 - 4, y: my - 4, w: rows.length * fl * 1.4 + 20, h: Math.max(...rows.map(wOf)) + 20 });
+      }
+    }
+    // the names: each is set round the edge of its seal, on the side where there is room
+    const fn = narrow ? clamp(W * 0.04, 12, 17) : clamp(H * 0.0285, 15, 28); g.font = sz(fn); const capN = g.measureText('H').actualBoundingBoxAscent || fn * 0.7; const lsn = fn * 0.08;
+    const placed = []; const C = (d) => (d * Math.PI) / 180;
+    const cands = [-135, -90, -45, -165, -15, -115, -65, -155, -30, 180];
+    seals.forEach((s) => {
+      const name = s.name.toUpperCase(); const chars = Array.from(name); const cw = chars.map((ch) => g.measureText(ch).width);
+      const total = cw.reduce((a, b) => a + b, 0) + lsn * (chars.length - 1); const rb = s.R * 1.12 + capN * 0.3 + 4; const span = total / rb; const hr = capN * 0.62 + 3;
+      const tg = s.tg; const dropC = [s.cx + s.drop[0] * s.drop[2] * s.R, s.cy + s.drop[1] * s.drop[2] * s.R]; const dropR = s.drop[3] * 1.4 * s.R;
+      const test = (cd) => {
+        let bad = 0; const steps = Math.max(6, Math.ceil(total / (fn * 0.5))); const pts = [];
+        for (let k = 0; k <= steps; k++) {
+          const a = C(cd) - span / 2 + (span * k) / steps; const rc = rb + capN * 0.5; const x = s.cx + Math.cos(a) * rc, y = s.cy + Math.sin(a) * rc; pts.push([x, y]);
+          if (x < hr + 2 || x > W - hr - 2 || y < hr + 2 || y > H - hr - 2) bad++;
+          for (const o2 of seals) if (o2 !== s && Math.hypot(x - o2.cx, y - o2.cy) < o2.R * 1.2 + hr + 3) bad++;
+          if (Math.hypot(x - dropC[0], y - dropC[1]) < dropR + hr + 4) bad++;
+          for (const t of tg) if (t[3] > 0) for (const m of [1.0, 1.0 + t[2] * 0.5, 1.0 + t[2]]) { if (Math.hypot(x - (s.cx + t[0] * m * s.R), y - (s.cy + t[1] * m * s.R)) < (t[3] * 1.4 + 0.05) * s.R + hr) bad++; }
+          for (const b of busy) if (x > b.x - hr && x < b.x + b.w + hr && y > b.y - hr && y < b.y + b.h + hr) bad++;
+          for (const p of placed) if (Math.hypot(x - p[0], y - p[1]) < fn * 0.9) bad++;
+        }
+        return { bad, pts };
+      };
+      let best = null; for (const cd of cands) { const r = test(cd); if (!best || r.bad < best.bad) best = { ...r, cd }; if (r.bad === 0) break; }
+      placed.push(...best.pts);
+      let cum = 0; chars.forEach((ch, k) => {
+        const a = C(best.cd) - span / 2 + (cum + cw[k] / 2) / rb; cum += cw[k] + lsn;
+        g.save(); g.translate(s.cx + Math.cos(a) * rb, s.cy + Math.sin(a) * rb); g.rotate(a + Math.PI / 2); g.fillText(ch, -cw[k] / 2, 0); g.restore();
+      });
+    });
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, inkTex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, inkCanvas); gl.activeTexture(gl.TEXTURE0);
+    dirty = true;
+  }
+  const needPrint = () => { const text = `${titleEl ? titleEl.textContent : ''} ${textEl ? textEl.textContent : ''} ${seals.map((s) => s.name).join(' ')}`; const face = `900 40px ${PRINT}`; if (document.fonts && !document.fonts.check(face, text)) document.fonts.load(face, text).then(() => { if (!destroyed && ready) { arrange(); kick(); } }); };
 
   // ---- building the list ----
   function build() {
@@ -602,6 +778,8 @@ export function mount(root, options = {}) {
     const v = getComputedStyle(root).getPropertyValue('--ground').trim() || '#251028';
     probe.canvas.width = probe.canvas.height = 1; probe.fillStyle = '#251028'; probe.fillStyle = v; probe.fillRect(0, 0, 1, 1);
     const d = probe.getImageData(0, 0, 1, 1).data; ground = [d[0], d[1], d[2]];
+    probe.fillStyle = '#101820'; probe.fillStyle = getComputedStyle(root).color || '#101820'; probe.fillRect(0, 0, 1, 1);
+    const e = probe.getImageData(0, 0, 1, 1).data; inkRgb = [e[0], e[1], e[2]];
   }
 
   // ---- press ----
@@ -643,6 +821,11 @@ export function mount(root, options = {}) {
     gl.uniform4fv(U.uS1, arr((s, p) => [p.T, p.P, p.z, p.cling]));
     gl.uniform4fv(U.uS2, arr((s, p) => [s.hasSign ? p.sign : 0, p.soft, p.pull, p.grow]));
     gl.uniform4fv(U.uS3, arr((s, p) => [p.stampA, p.scale, s.hov, p.ex]));
+    gl.uniform4fv(U.uMk, arr((s) => s.mk || [0, 0, 0, 1])); gl.uniform4fv(U.uMd, arr((s) => s.md || [0, 0, 0, 0]));
+    const fa = new Float32Array(20), fb = new Float32Array(20); for (let k = 0; k < 5; k++) { for (let m = 0; m < 4; m++) { fa[k * 4 + m] = geo.creases[k * 8 + m]; fb[k * 4 + m] = geo.creases[k * 8 + 4 + m]; } }
+    gl.uniform4fv(U.uFa, fa); gl.uniform4fv(U.uFb, fb); gl.uniform1i(U.uNF, geo.nf || 0); gl.uniform4f(U.uStr, ...geo.string);
+    gl.uniform3f(U.uInkC, ...lin(inkRgb).map(inv)); gl.uniform3f(U.uTw, ...lin(hexRgb(TWINE)).map(inv)); gl.uniform3f(U.uUnder, ...lin(hexRgb(WAX.Vermilion)).map(inv)); gl.uniform2f(U.uOff, H * 0.0045, H * 0.0036);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, inkTex); gl.uniform1i(U.uInk, 1);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlas); gl.uniform1i(U.uSign, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3); dirty = false;
   }
@@ -674,6 +857,7 @@ export function mount(root, options = {}) {
   if (document.fonts) document.fonts.ready.then(() => { if (!destroyed && ready) { arrange(); startSigns(); dirty = true; kick(); } });
   paperColour(); build(); needFace(); startSigns();
   if (size()) { ready = true; arrange(); }
+  needPrint();
   resize.observe(root); watch.observe(root);
 
   return {

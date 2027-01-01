@@ -10,15 +10,15 @@
     "motion",
     "colour"
   ],
-  "line": "Who you work with, as signs pressed into drops of sealing wax on dark paper. Press a seal and the stamp comes down again.",
-  "why": "A logo wall with real material in it. Each name gets its own drop of wax, its own mark and a stamp that takes a second and a half to do its work.",
+  "line": "The ports of a freight line as wax seals along the string and folds of an opened parcel. Press a seal and the stamp comes down again.",
+  "why": "A logo wall where every name is poured differently: one seal huge and cut by the frame, one tiny, one cracked, one with a thread pressed in, one smeared by an early pull.",
   "meantToBe": [
-    "Six drops of sealing wax lie on dark aubergine paper with a visible tooth, in clearly different sizes and colours, laid out like something somebody sealed: not a grid, not a row; the largest fills more than a third of the height",
-    "The wax is thick and glossy with an uneven rim, two or three tongues and one stray droplet; it is deeper in colour where thick and glows where thin; the stamp left a flat matt floor with a steep clean wall, and the sign stands on it as high as a coin",
-    "One lamp from the top left: a broad soft reflection along the upper left of each rim, one small sharp one, a coloured shadow to the lower right",
-    "Every sign is a different designed mark built from the first letter of its name; the names are real text under the seals in one pale hand",
-    "Pressing a seal, or Enter, softens it like honey, a brass stamp with a knurled edge comes down from above, presses, sticks, tears loose and leaves a sharper sign that dulls as it cools, in about 1.6 seconds; another seal can be pressed meanwhile",
-    "Four, six and eight names each have their own arrangement that fills the box; a narrow box gets two columns"
+    "A flat sheet of pale blue parcel paper with real creases: one long fold running up the right, a lower fold across, and two short folds that fade out; each panel catches the lamp a little differently",
+    "A string of hemp twine runs across the sheet in a shallow curve and disappears under the wax; the seals lie along the string and the long fold and get smaller the further they lie from the largest",
+    "The largest seal fills about a third of the height and is cut by the right and bottom edge of the box; the smallest is a tenth of its width; one is cracked from the stamp outward, one has the string pressed into the wax, one is smeared where the stamp was pulled away too early",
+    "The heading, the names and the line of days are printed into the paper in one heavy stencil face: the heading very large on the left, each name small and set along the edge of its seal, the line on its side at the right edge; folds and wax shadows run over the ink",
+    "One lamp from the top left: a broad soft reflection along the upper left of each rim, one small sharp one, a blue-grey shadow to the lower right",
+    "Pressing a seal, or Enter, softens it like honey, a brass stamp comes down, presses, sticks, tears loose and leaves a sharper sign that dulls as it cools, in about 1.6 seconds; another seal can be pressed meanwhile"
   ],
   "fit": "fill",
   "size": {
@@ -26,15 +26,13 @@
     "h": 7
   },
   "stage": {
-    "bg": "#251028",
-    "ink": "#f3e9f0"
+    "bg": "#a9c2d3",
+    "ink": "#101820"
   },
-  "settle": 1900,
+  "settle": 2600,
   "demoMs": 4800,
   "fonts": [
-    "Gloock",
-    "Newsreader",
-    "Pinyon Script",
+    "Big Shoulders",
     "Bodoni Moda"
   ],
   "deps": {},
@@ -43,21 +41,21 @@
       "key": "title",
       "label": "Heading, a few words",
       "type": "text",
-      "default": "Who we work with",
+      "default": "Ports we sail to",
       "target": "text"
     },
     {
       "key": "text",
-      "label": "Short text under the heading",
+      "label": "Small line, for example the sailing days",
       "type": "text",
-      "default": "These names are samples",
+      "default": "Sailings every Monday and Thursday",
       "target": "text"
     },
     {
       "key": "names",
       "label": "Four to eight names, separated by commas (the sign is made from the first letter)",
       "type": "text",
-      "default": "Anchor, Birch, Cedar, Dune, Ember, Fennel",
+      "default": "Antwerp, Bergen, Cadiz, Dover, Esbjerg, Faro",
       "target": "js"
     },
     {
@@ -80,7 +78,7 @@
       "key": "paper",
       "label": "Paper",
       "type": "color",
-      "default": "#251028"
+      "default": "#a9c2d3"
     },
     {
       "key": "image",
@@ -111,13 +109,13 @@
   "page": null,
   "preview": {
     "interactive": true,
-    "title": "Anything official goes under wax.",
-    "text": "Post that carries wax gets opened first.",
-    "action": "Order the wax"
+    "title": "Weekly freight by sea",
+    "text": "Goods are taken in at the quay until noon on the day before each sailing.",
+    "action": "See the timetable"
   },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap in sections: a logo wall is usually a grey row of company marks. Here every name is pressed into its own drop of sealing wax, drawn live with real height, gloss and one lamp."
+    "observation": "Fills a gap in sections: a logo wall is usually a grey row of company marks. Here every name is pressed into its own drop of sealing wax, drawn live with real height, gloss and one lamp, on folded paper with printed words."
   },
   "views": {
     "standout": "A brass stamp comes down on a softened seal, sticks, tears loose and leaves a sharper sign that dulls as the wax cools.",

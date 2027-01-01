@@ -1,0 +1,118 @@
+{
+  "slug": "hold-and-burst",
+  "name": "Hold and burst",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Hold to confirm",
+  "links": [
+    "type",
+    "buttons",
+    "motion"
+  ],
+  "line": "For what cannot be undone: hold, and the letters blow up until they burst. Let go in time and the air goes out again.",
+  "why": "Asking \"Are you sure?\" gets clicked away. Two seconds with your finger on a word that is about to burst does not.",
+  "meantToBe": [
+    "The letters swell for as long as the button is held, and shake shortly before the end",
+    "Let go too early and they go back to their size, nothing has happened",
+    "When they burst, the word for what has happened stands behind them",
+    "Works with the finger, the mouse and a held space or enter key",
+    "How long it takes and both words are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#f3e3c3",
+    "ink": "#d5261d"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Tilt Warp"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "before",
+      "label": "Before",
+      "type": "text",
+      "default": "Hold to delete",
+      "target": "js"
+    },
+    {
+      "key": "after",
+      "label": "Afterwards",
+      "type": "text",
+      "default": "Deleted",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "seconds",
+      "label": "How long to hold",
+      "type": "range",
+      "min": 0.6,
+      "max": 4,
+      "step": 0.2,
+      "default": 1.8,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "rubber",
+      "label": "Rubber",
+      "type": "color",
+      "default": "#d5261d",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#f4b73f",
+      "target": "css"
+    },
+    {
+      "key": "sound",
+      "label": "Bang",
+      "type": "toggle",
+      "default": true,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          700,
+          400
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "ms": 2300
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The moment before a balloon bursts, when everybody squints."
+  },
+  "views": {
+    "standout": "Holding it as long as you dare.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

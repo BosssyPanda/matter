@@ -1,0 +1,120 @@
+{
+  "slug": "flask-in-layers",
+  "name": "Taken apart",
+  "library": "sections",
+  "shelf": "stories",
+  "role": "story",
+  "std": "Exploded view on scroll",
+  "links": [
+    "imagery",
+    "motion",
+    "colour",
+    "interaction"
+  ],
+  "line": "A steel flask comes apart along its axis and runs out of the frame. Each piece is named as on a maker's spare parts sheet.",
+  "why": "Six renderings of one flask stand on one axis, so the page only has to slide them; the heavy pieces go last and slowest. The glass liner is silvered like a real vacuum flask.",
+  "meantToBe": [
+    "Six pieces (cup, stopper, seal, glass liner, steel shell, base) are rendered with their insides and wall thickness, from one camera under one lamp, and stand on one axis that rises to the right",
+    "When apart, the flask is larger than the frame: the cup runs out at the right edge and the base at the left, and the camera slides along the axis to get there",
+    "The glass liner is silvered like vacuum glass: a mirror between two clear walls, its edge ragged below the mouth",
+    "Three pieces are named with one word, three with a full line (material, size, what it does); the lines differ in length and direction, and one name is stamped into the steel itself",
+    "The name of the flask lies along the axis behind the pieces, which cover its top edge; one slider, drawn parallel to the flask, is also the button: pull the tab, click it, or press a key"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#bfd9cb",
+    "ink": "#0b0f0d"
+  },
+  "settle": 1900,
+  "demoMs": 2400,
+  "fonts": [
+    "Special Gothic Expanded One",
+    "Chivo Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name along the flask (up to five short words)",
+      "type": "text",
+      "default": "Flask 350 ml",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Line of measurements in the corner",
+      "type": "text",
+      "default": "256 mm high closed, 91 mm across the base. Holds 350 ml.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Word on the slider tab (click it to take the flask apart and back)",
+      "type": "text",
+      "default": "Take it apart",
+      "target": "text"
+    },
+    {
+      "key": "wall",
+      "label": "Wall behind the flask",
+      "type": "color",
+      "default": "#bfd9cb"
+    },
+    {
+      "key": "spread",
+      "label": "How far apart it goes",
+      "type": "range",
+      "min": 50,
+      "max": 130,
+      "step": 5,
+      "default": 100,
+      "unit": " %",
+      "target": "js"
+    },
+    {
+      "key": "notes",
+      "label": "Lines under the names",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "pace",
+      "label": "Length of the movement (seconds)",
+      "type": "range",
+      "min": 0.8,
+      "max": 4,
+      "step": 0.1,
+      "default": 1.6,
+      "unit": " s",
+      "acts": "motion",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-flask-in-layers__knob",
+      "ms": 2200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: a product exploded along its own axis on scroll, built from real renderings of each piece under one lamp, larger than its frame, with names in the words of a parts sheet and one control that is both scale and button."
+  },
+  "views": {
+    "standout": "The glass liner is silvered like real vacuum glass, the cup runs out of the frame, and the name of the flask lies along the axis behind the pieces, cut by them.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Steel flask, 0.35 litre",
+    "text": "Stainless steel shell, glass vacuum liner, silicone seal, plastic stopper, enamelled cup and base.",
+    "action": "Care and cleaning"
+  }
+}

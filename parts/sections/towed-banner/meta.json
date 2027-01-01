@@ -1,0 +1,126 @@
+{
+  "slug": "towed-banner",
+  "name": "Towed banner",
+  "library": "sections",
+  "std": "Announcement bar",
+  "links": [
+    "navigation",
+    "motion",
+    "type"
+  ],
+  "line": "A notice that a small plane tows across the top of the page on a long waving banner. Press the plane and it flies off.",
+  "why": "A thin strip with grey writing is overlooked. A plane with a banner is looked at on every beach in the world.",
+  "meantToBe": [
+    "The banner is as long as your sentence and waves from the front to the back",
+    "It comes round again and again, and stops as long as the pointer is on it",
+    "The whole banner is one link",
+    "Press the plane: it lets go of the page and is gone, and stays away",
+    "Without motion the banner stands across the page and can be read at once"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 3
+  },
+  "stage": {
+    "bg": "#9fd0e6",
+    "ink": "#d2321f"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Big Shoulders",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "continuous": true,
+  "controls": [
+    {
+      "key": "words",
+      "label": "Notice",
+      "type": "text",
+      "default": "Closed on Monday 12 January, open again on Tuesday at 9:00",
+      "target": "js"
+    },
+    {
+      "key": "link",
+      "label": "Where it leads",
+      "type": "text",
+      "default": "#hours",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "sky",
+      "label": "Sky",
+      "type": "color",
+      "default": "#9fd0e6",
+      "target": "css"
+    },
+    {
+      "key": "plane",
+      "label": "Plane",
+      "type": "color",
+      "default": "#d2321f",
+      "target": "css"
+    },
+    {
+      "key": "cloth",
+      "label": "Banner",
+      "type": "color",
+      "default": "#fff3d0",
+      "target": "css"
+    },
+    {
+      "key": "speed",
+      "label": "Speed",
+      "type": "range",
+      "min": 40,
+      "max": 320,
+      "step": 20,
+      "default": 140,
+      "unit": "px/s",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "wind",
+      "label": "Wind",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "wait": 1200
+    },
+    {
+      "hover": [
+        700,
+        120
+      ]
+    },
+    {
+      "wait": 800
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The yellow plane that flies along the beach in summer with an advertisement behind it."
+  },
+  "views": {
+    "standout": "Reading it while it flies past, then sending the plane away.",
+    "pattern": null
+  },
+  "role": "notice",
+  "preview": {
+    "interactive": true
+  }
+}

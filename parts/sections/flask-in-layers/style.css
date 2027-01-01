@@ -1,0 +1,79 @@
+.mt-flask-in-layers {
+  --ground: var(--mt-surface, var(--wall, #bfd9cb));
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.06, (.565 - l) * 100000, 1) 0 0));
+  --ink-soft: var(--mt-ink-2, color-mix(in oklab, var(--ink) 74%, var(--ground)));
+  --hit: var(--mt-accent, #c81f1a);
+  --on-hit: var(--mt-on-accent, #fff4ee);
+  --focus: var(--mt-focus, var(--ink));
+  --display: var(--mt-display, "Special Gothic Expanded One"), sans-serif;
+  --mono: var(--mt-mono, "Chivo Mono"), monospace;
+  --pad: clamp(16px, 2.6cqi, 44px);
+  --p: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  background: var(--mt-surface-image, none) var(--ground);
+  color: var(--ink);
+  font-family: var(--mono);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.mt-flask-in-layers[data-drag] { cursor: grabbing; }
+.mt-flask-in-layers > * { min-width: 0; min-height: 0; }
+
+/* the name of the flask is printed on the wall, along the axis, and the pieces stand in front of it: they cover its top edge */
+.mt-flask-in-layers__title { position: absolute; left: 0; top: 0; z-index: 0; margin: 0; width: 60cqi; transform-origin: 0 0; font-family: var(--display); font-weight: var(--mt-display-weight, 400); font-size: 64px; line-height: .86; letter-spacing: -.02em; overflow-wrap: normal; text-wrap: balance; pointer-events: none; will-change: transform; visibility: hidden; }
+.mt-flask-in-layers[data-ready] .mt-flask-in-layers__title { visibility: visible; }
+.mt-flask-in-layers__axis { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.mt-flask-in-layers__axis line { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 26 5 3 5; opacity: .42; }
+
+/* the shadow of every piece on the wall behind them: one canvas, laid on the wall (and the name on it) by multiplying */
+.mt-flask-in-layers__shade { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; mix-blend-mode: multiply; pointer-events: none; }
+.mt-flask-in-layers__stage { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.mt-flask-in-layers__pic { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; pointer-events: none; -webkit-user-drag: none; }
+
+.mt-flask-in-layers__leads { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
+.mt-flask-in-layers__leads polyline { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-linecap: butt; stroke-linejoin: miter; opacity: 0; }
+
+.mt-flask-in-layers__names { position: absolute; inset: 0; z-index: 5; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.mt-flask-in-layers__name { position: absolute; left: 0; top: 0; display: grid; gap: 4px; width: max-content; max-width: 30ch; margin: 0; padding: 0; opacity: 0; will-change: transform, opacity; text-align: left; justify-items: start; }
+.mt-flask-in-layers__name[data-al="r"] { text-align: right; justify-items: end; }
+.mt-flask-in-layers__nm { font-family: var(--display); font-weight: 400; font-size: clamp(12px, 1cqi, 17px); line-height: 1; letter-spacing: -.005em; overflow-wrap: anywhere; }
+.mt-flask-in-layers__note { font-size: clamp(10.5px, .8cqi, 12.5px); line-height: 1.4; color: var(--ink); max-width: 28ch; }
+.mt-flask-in-layers__name[data-piece="glass"] { max-width: 40ch; }
+.mt-flask-in-layers__name[data-piece="glass"] .mt-flask-in-layers__note { max-width: 40ch; }
+.mt-flask-in-layers__name[data-piece="seal"] .mt-flask-in-layers__note { max-width: 22ch; }
+/* the one name that is stamped into the steel itself */
+.mt-flask-in-layers__name[data-inside] { gap: 2px; transform-origin: 50% 50%; max-width: none; justify-items: start; text-align: left; opacity: .82; }
+.mt-flask-in-layers__name[data-inside] .mt-flask-in-layers__nm { font-size: var(--es, 13px); }
+.mt-flask-in-layers__name[data-inside] .mt-flask-in-layers__note { font-size: calc(var(--es, 13px) * .82); white-space: nowrap; max-width: none; color: var(--ink); }
+
+.mt-flask-in-layers__text { position: absolute; right: var(--pad); bottom: calc(var(--pad) * .9); z-index: 5; margin: 0; width: 25ch; max-width: 36cqi; font-size: clamp(11px, .88cqi, 13px); line-height: 1.5; text-align: left; pointer-events: none; }
+
+/* the one control: a scale drawn parallel to the flask, and the tab that slides on it. Pull the tab, click it, or press a key. */
+.mt-flask-in-layers__go { position: absolute; left: 0; top: 0; z-index: 6; height: 44px; transform-origin: 0 0; cursor: ew-resize; touch-action: none; outline: 0; will-change: transform; visibility: hidden; }
+.mt-flask-in-layers[data-ready] .mt-flask-in-layers__go { visibility: visible; }
+.mt-flask-in-layers__rail { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--ink); }
+.mt-flask-in-layers__fill { position: absolute; left: 0; top: 50%; height: 4px; margin-top: -2px; width: calc(var(--fw, 0) * 1px); background: var(--hit); }
+.mt-flask-in-layers__tick { position: absolute; top: 50%; width: 2px; height: 14px; margin: -7px 0 0 -1px; background: var(--ink); left: 0; }
+.mt-flask-in-layers__go::before, .mt-flask-in-layers__go::after { content: ""; position: absolute; top: 50%; width: 2px; height: 22px; margin-top: -11px; background: var(--ink); }
+.mt-flask-in-layers__go::before { left: 0; }
+.mt-flask-in-layers__go::after { right: 0; }
+.mt-flask-in-layers__knob { position: absolute; left: 0; top: 5px; height: 34px; display: inline-flex; align-items: center; max-width: 100%; padding: 0 14px; border-radius: 1px; background: var(--ink); color: var(--ground); font-family: var(--display); font-size: 12.5px; line-height: 1; letter-spacing: .005em; white-space: nowrap; will-change: transform; }
+.mt-flask-in-layers__word { overflow: hidden; text-overflow: ellipsis; }
+.mt-flask-in-layers__go:active .mt-flask-in-layers__knob { filter: brightness(1.18); }
+.mt-flask-in-layers__go:focus-visible .mt-flask-in-layers__knob { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+@container (max-width: 760px) { .mt-flask-in-layers__note { display: none; } .mt-flask-in-layers__name[data-inside] .mt-flask-in-layers__note { display: none; } .mt-flask-in-layers__text { display: none; } }
+@container (max-width: 520px) { .mt-flask-in-layers__knob { height: 30px; top: 7px; font-size: 11.5px; padding: 0 10px; } .mt-flask-in-layers__nm { font-size: 11.5px; } }
+@container (max-height: 420px) { .mt-flask-in-layers__note { display: none; } .mt-flask-in-layers__text { display: none; } }
+@container (max-height: 240px), (max-width: 340px) { .mt-flask-in-layers__names, .mt-flask-in-layers__leads { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .mt-flask-in-layers__go:active .mt-flask-in-layers__knob { filter: none; } }
+.mt-flask-in-layers[data-notes="0"] .mt-flask-in-layers__note { display: none; }

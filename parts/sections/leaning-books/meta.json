@@ -1,0 +1,108 @@
+{
+  "slug": "leaning-books",
+  "name": "Leaning books",
+  "library": "sections",
+  "std": "Blog post list",
+  "links": [
+    "navigation",
+    "type",
+    "interaction"
+  ],
+  "line": "Your articles as books on a shelf: the thicker the spine, the longer the read. Pull one out and it turns to show its cover.",
+  "why": "Three cards with a picture and a date tell you nothing about the reading. Here you see at a glance which one is the long one.",
+  "meantToBe": [
+    "The thickness of a spine is the reading time in minutes",
+    "Near the pointer the book comes forward out of the row",
+    "A press takes it off the shelf and turns it to its cover, a second one opens the article",
+    "One always leans, and one always lies on top of the others",
+    "Titles, minutes and month in one line each, up to nine articles"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#e7dcc3",
+    "ink": "#1c1b19"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Bodoni Moda",
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Articles (title, minutes, month; next one)",
+      "type": "text",
+      "default": "How a lock works, 14, March; Salt, 6, February; Reading tide tables, 9, February; The last telephone exchange, 22, January; Bridges that open, 11, December; Mending a net, 5, November; Night trains, 17, October",
+      "target": "js"
+    },
+    {
+      "key": "link",
+      "label": "Where it leads",
+      "type": "text",
+      "default": "#article",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#2f5d50",
+      "target": "css"
+    },
+    {
+      "key": "shelf",
+      "label": "Shelf",
+      "type": "color",
+      "default": "#c9733a",
+      "target": "css"
+    },
+    {
+      "key": "first",
+      "label": "First book",
+      "type": "color",
+      "default": "#e8b62f",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        420,
+        420
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": [
+        420,
+        420
+      ]
+    },
+    {
+      "wait": 1400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A shelf in a library where somebody has taken a book out, so that the next one leans into the gap."
+  },
+  "views": {
+    "standout": "Taking one book after the other off the shelf.",
+    "pattern": null
+  },
+  "role": "articles",
+  "preview": {
+    "interactive": true
+  }
+}

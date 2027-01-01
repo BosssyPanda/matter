@@ -1,0 +1,115 @@
+{
+  "slug": "big-mouth",
+  "name": "Big mouth",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Call to action button",
+  "links": [
+    "type",
+    "buttons",
+    "motion"
+  ],
+  "line": "A button that is a mouth, with your words on its teeth. It opens when the pointer comes near and bites when it is pressed.",
+  "why": "Order, eat, call, shout: for anything that has to do with a mouth, this button needs no picture beside it.",
+  "meantToBe": [
+    "Each letter stands on a tooth of its own, the first words above, the last below",
+    "A space between words is a gap in the teeth",
+    "The mouth opens for the pointer, and a press makes it bite",
+    "The number of gold teeth is up to you",
+    "It fills whatever box the button is given"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#79c2b0",
+    "ink": "#3b0a14"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Rubik Mono One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Words",
+      "type": "text",
+      "default": "Order lunch",
+      "target": "js"
+    },
+    {
+      "key": "link",
+      "label": "Where it leads",
+      "type": "text",
+      "default": "#order",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "face",
+      "label": "Face",
+      "type": "color",
+      "default": "#79c2b0",
+      "target": "css"
+    },
+    {
+      "key": "lips",
+      "label": "Lips",
+      "type": "color",
+      "default": "#d9202f",
+      "target": "css"
+    },
+    {
+      "key": "gold",
+      "label": "Gold teeth",
+      "type": "range",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "rest",
+      "label": "Open at rest",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 35,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-big-mouth a"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-big-mouth a"
+    },
+    {
+      "wait": 800
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The open mouth over the door of an ice cream kiosk at the fair."
+  },
+  "views": {
+    "standout": "Making it bite.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

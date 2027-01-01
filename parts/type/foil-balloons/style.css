@@ -1,7 +1,7 @@
 /* The balloons are drawn by the script. The heading is the real text, and the visible one wherever WebGL is missing. */
 .mt-foil-balloons {
-  --foil: #d9713c;
-  --wall: #0c3a44;
+  --foil: #86b4e4;
+  --wall: #767a4a;
   position: relative;
   width: 100%;
   height: 100%;
@@ -24,7 +24,7 @@
   font-family: var(--mt-display, "Bagel Fat One"), sans-serif;
   font-weight: var(--mt-display-weight, 400);
   font-stretch: var(--mt-display-stretch, 100%);
-  text-transform: var(--mt-display-case, none);
+  text-transform: uppercase;
   font-size: clamp(40px, 15cqi, 240px);
   line-height: .95;
   overflow-wrap: anywhere;

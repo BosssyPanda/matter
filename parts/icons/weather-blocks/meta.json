@@ -1,0 +1,102 @@
+{
+  "slug": "weather-blocks",
+  "name": "Weather blocks",
+  "library": "icons",
+  "std": "Weather icon set",
+  "links": [
+    "imagery",
+    "colour",
+    "motion"
+  ],
+  "line": "Fifteen weather icons cut from two flat colours each, drawn on one grid of a hundred units. Press one to copy it.",
+  "why": "Thin grey line icons look the same for rain and for snow. These can be told apart from across the street.",
+  "meantToBe": [
+    "Every icon is made of two colours and fills its field to the edge",
+    "Each moves in its own way under the pointer: rain falls, the sun turns, lightning flashes",
+    "The large field shows the weather you choose",
+    "A press copies the icon as SVG, ready to paste",
+    "Grounds and both colours can be changed for the whole set at once"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#153a5b",
+    "ink": "#fff1d0"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "now",
+      "label": "In the large field",
+      "type": "range",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "default": 6,
+      "target": "js"
+    },
+    {
+      "key": "day",
+      "label": "First ground",
+      "type": "color",
+      "default": "#153a5b",
+      "target": "css"
+    },
+    {
+      "key": "sky",
+      "label": "Second ground",
+      "type": "color",
+      "default": "#8cc4dd",
+      "target": "css"
+    },
+    {
+      "key": "sun",
+      "label": "Third ground",
+      "type": "color",
+      "default": "#f4b52e",
+      "target": "css"
+    },
+    {
+      "key": "names",
+      "label": "Names",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-weather-blocks button:nth-of-type(4)"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-weather-blocks button:nth-of-type(6)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The magnets a weather presenter used to stick on the map."
+  },
+  "views": {
+    "standout": "Running over the whole set so that one after another moves.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

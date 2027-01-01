@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.6,
+ "comparedWith": [
+  "Stripe Press",
+  "Why Zero",
+  "Lusion",
+  "Rauno Freiberg, Craft",
+  "Bruno Simon"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "The basket is the button, so the price grows while the fruit piles up under it.",
+ "open": [],
+ "day": "2027-01-02"
+}

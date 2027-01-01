@@ -1,0 +1,125 @@
+{
+  "slug": "abacus",
+  "name": "Abacus",
+  "library": "navigation",
+  "std": "Section marks",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A menu made of a walnut counting frame: one wire to each page, glazed clay beads that slide over to mark the page you are in.",
+  "why": "The page you are on is the row whose beads have been pushed across. They knock into each other and the end post, the wire shivers, and the rest wait at the other end.",
+  "meantToBe": [
+    "A real menu: the name of the website and up to five links, each a link to a page, the current one marked with aria-current and a heavier, underlined name",
+    "Beads are thick, round and glazed in cobalt, coral, ochre and white under one lamp at the top left; every bead has its own size and its own small fault (a speck, a bare patch where the tongs held it, a drip, a thin edge)",
+    "A click on a row pushes its beads across the wire one after the next; they knock into each other and the post, the wire shivers and the beads wobble, then everything rests",
+    "A bead can be grabbed and pushed along its wire with a finger or the pointer, and it pushes the beads in front of it; the rows find their places again a moment after you let go",
+    "Follows the scroll of the page: the row of the section you are reading is the one that is pushed across",
+    "Walnut frame cut by the edge of its box, stone table below it, each bead and wire throws a soft shadow down and to the right"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#b8c6ce",
+    "ink": "#2b1a12"
+  },
+  "settle": 1900,
+  "demoMs": 3400,
+  "fonts": [
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name of the website",
+      "type": "text",
+      "default": "School kitchen",
+      "target": "text"
+    },
+    {
+      "key": "links",
+      "label": "Links, up to five, separated by commas",
+      "type": "text",
+      "default": "Menu, Allergies, Term dates, Contact",
+      "target": "js"
+    },
+    {
+      "key": "current",
+      "label": "Page you are on, counted from the top",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2,
+      "target": "js"
+    },
+    {
+      "key": "beads",
+      "label": "Beads on each wire",
+      "type": "range",
+      "min": 3,
+      "max": 9,
+      "step": 1,
+      "default": 5,
+      "target": "js"
+    },
+    {
+      "key": "stone",
+      "label": "Table",
+      "type": "color",
+      "default": "#b8c6ce"
+    },
+    {
+      "key": "wood",
+      "label": "Frame",
+      "type": "color",
+      "default": "#2b1a12"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-abacus__row:nth-child(3) .mt-abacus__link",
+      "ms": 200
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "drag": [
+        [
+          760,
+          300
+        ],
+        [
+          260,
+          0
+        ]
+      ],
+      "ms": 420
+    },
+    {
+      "wait": 1400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: menus mark the current page with an underline or a pill. None of them is an object whose parts push and knock each other and can be pushed by hand."
+  },
+  "views": {
+    "standout": "The current page is a row of beads that has been pushed across a wire; pushing one bead pushes the ones in front of it.",
+    "pattern": null
+  },
+  "preview": {
+    "under": "dunes 50% 78%",
+    "interactive": true,
+    "title": "Term dates",
+    "text": "Autumn term starts on the first Monday of September.",
+    "action": "Read the menu"
+  }
+}

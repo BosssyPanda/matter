@@ -1,0 +1,112 @@
+{
+  "slug": "talking-heads",
+  "name": "Talking heads",
+  "library": "sections",
+  "std": "Testimonials",
+  "links": [
+    "people",
+    "type",
+    "motion"
+  ],
+  "line": "Two heads as large as the page take turns. Each sentence comes out of an open mouth, word by word.",
+  "why": "A quote in a card with five stars is read by nobody. Here somebody is visibly talking, and the other one listens.",
+  "meantToBe": [
+    "The mouth opens and closes with the words that come out of it",
+    "The one who listens keeps the mouth shut and blinks",
+    "Press a head and it says its next sentence",
+    "Any number of sentences, they are shared between the two",
+    "The sentences here are proverbs with their country, put your own in their place"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#f2b5c4",
+    "ink": "#1d1a24"
+  },
+  "settle": 2600,
+  "demoMs": 900,
+  "fonts": [
+    "Gloock",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "lines",
+      "label": "Sentences (words, who; next one)",
+      "type": "text",
+      "default": "Not my circus, not my monkeys | Polish proverb; Even monkeys fall from trees | Japanese proverb; There is no cow on the ice | Swedish proverb; Do not sell the skin before the bear | French proverb",
+      "target": "js"
+    },
+    {
+      "key": "left",
+      "label": "Left head",
+      "type": "color",
+      "default": "#d83a24",
+      "target": "css"
+    },
+    {
+      "key": "right",
+      "label": "Right head",
+      "type": "color",
+      "default": "#17605a",
+      "target": "css"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#f2b5c4",
+      "target": "css"
+    },
+    {
+      "key": "pace",
+      "label": "Speed of speaking",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 0.5,
+      "default": 3,
+      "unit": "/s",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": [
+        200,
+        500
+      ]
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": [
+        1240,
+        500
+      ]
+    },
+    {
+      "wait": 1800
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Two people at the next table in a cafe who never let each other finish."
+  },
+  "views": {
+    "standout": "Letting both of them answer in turns.",
+    "pattern": null
+  },
+  "role": "voices",
+  "preview": {
+    "interactive": true
+  }
+}

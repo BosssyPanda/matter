@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.5,
+ "comparedWith": [
+  "Stripe Press",
+  "Teenage Engineering",
+  "Shopify Renaissance Edition",
+  "SAKAZUKI",
+  "Linear"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "The row that has been pushed across is the page you are on, and the beads are chipped like real ones.",
+ "open": [],
+ "day": "2027-01-02"
+}

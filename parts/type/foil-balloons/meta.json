@@ -3,44 +3,130 @@
   "name": "Foil balloons",
   "library": "type",
   "std": "3D text",
-  "links": ["materials", "interaction"],
-  "line": "Your word in fat foil balloons on ribbons. Push one and it bumps the next; every crease at the seam catches the light.",
-  "why": "Each letter is blown up like a real membrane, so the belly is round without a ridge, and a drawn room with one window is mirrored in it. Let some air out and the creases run deep into the foil.",
+  "links": [
+    "materials",
+    "interaction"
+  ],
+  "line": "A name in foil letter balloons on ribbons, in a room with a corner and a window. One has lost gas, one has turned away, two share a weight.",
+  "why": "Each letter is blown up as a soap film inside its own outline, so the belly is round and the creases run in from the seam. No two letters share air, creases, hang or ribbon, and the sun through the window lays hard shadows of the letters and the ribbons on the wall.",
   "meantToBe": [
     "Every letter has a flat welded seam, short creases that start at the seam, and a smooth round belly between",
-    "The foil mirrors one room: a window at the top left, a warm floor below, and the picture bends over each belly",
-    "A pushed balloon turns, gives way and bumps its neighbours, then everything hangs still",
-    "With less air the letters get flatter and the creases longer",
+    "Every letter has its own creases, its own amount of air and its own hang: one has lost gas and sags lower with deeper wrinkles, one is turned half away",
+    "Each letter is tied to a weight on the floor; two share one weight, two ribbons cross, one ribbon is curled, none has the same length",
+    "The wall is a real wall: an inside corner, a skirting board, a floor, and the bars of a window cast across it, with a hard shadow of every letter in the sun",
+    "A pushed balloon turns, gives way and bumps its neighbours, then everything hangs as it did",
     "One to twenty letters in up to three rows, always readable"
   ],
   "fit": "fill",
-  "size": { "w": 10, "h": 6 },
-  "stage": { "bg": "#0c3a44", "ink": "#f5dcc8" },
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#767a4a",
+    "ink": "#dbe8f3"
+  },
   "settle": 2000,
   "demoMs": 1700,
-  "fonts": ["Bagel Fat One", "Schibsted Grotesk"],
+  "fonts": [
+    "Bagel Fat One",
+    "Schibsted Grotesk"
+  ],
   "deps": {},
   "controls": [
-    { "key": "title", "label": "Words (up to 20 letters)", "type": "text", "default": "Hooray", "target": "text" },
-    { "key": "foil", "label": "Foil", "type": "color", "default": "#d9713c", "target": "js" },
-    { "key": "wall", "label": "Wall", "type": "color", "default": "#0c3a44", "target": "js" },
-    { "key": "air", "label": "Air in the letters", "type": "range", "min": 30, "max": 100, "step": 1, "default": 92, "unit": "%", "target": "js" },
-    { "key": "crease", "label": "Creases at the seam", "type": "range", "min": 0, "max": 100, "step": 1, "default": 55, "unit": "%", "target": "js" },
-    { "key": "ribbons", "label": "Ribbons", "type": "toggle", "default": true, "target": "js" }
+    {
+      "key": "title",
+      "label": "Name or number (up to 20 letters)",
+      "type": "text",
+      "default": "Nadia",
+      "target": "text"
+    },
+    {
+      "key": "foil",
+      "label": "Foil",
+      "type": "color",
+      "default": "#86b4e4",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#767a4a",
+      "target": "js"
+    },
+    {
+      "key": "air",
+      "label": "Air in the letters",
+      "type": "range",
+      "min": 30,
+      "max": 100,
+      "step": 1,
+      "default": 92,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "crease",
+      "label": "Creases at the seam",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 55,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "ribbons",
+      "label": "Ribbons and weights",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
   ],
-  "demo": [{ "drag": [[260, 200], [620, 90]], "ms": 520 }, { "wait": 1100 }],
+  "demo": [
+    {
+      "drag": [
+        [
+          260,
+          200
+        ],
+        [
+          620,
+          90
+        ]
+      ],
+      "ms": 520
+    },
+    {
+      "wait": 1100
+    }
+  ],
   "slot": false,
   "page": {
     "tokens": {
-      "--mt-display": "\"Bagel Fat One\"", "--mt-display-weight": "400", "--mt-display-stretch": "100%", "--mt-display-spacing": "0em", "--mt-display-case": "none",
-      "--mt-text": "\"Schibsted Grotesk\"", "--mt-text-weight": "500"
+      "--mt-display": "\"Bagel Fat One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "0em",
+      "--mt-text": "\"Schibsted Grotesk\"",
+      "--mt-text-weight": "500"
     },
     "layer": false
   },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap in type: thick letters that are light instead of heavy, blown up from any typeface while the page is open, without a 3D model."
+    "observation": "Fills a gap in type: thick letters that are light instead of heavy, blown up from any typeface while the page is open, hanging in a real corner of a room without a 3D model."
   },
-  "views": { "standout": "The belly of every letter is solved like a soap film over its outline, so the mirrored window slides over it without a crease.", "pattern": null },
-  "preview": { "interactive": true, "title": "Hooray", "text": "Six letters, one helium bottle and a very patient neighbour. Push them about, they do not mind.", "action": "Order the cake" }
+  "views": {
+    "standout": "The belly of every letter is solved like a soap film over its outline, so the mirrored window slides over it without a crease, and every letter keeps its own air, creases and hang.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Foil balloon letters",
+    "text": "A name or a number in foil balloon letters, filled with helium and tied to weights, ready on the morning of the party.",
+    "action": "Choose your letters"
+  }
 }

@@ -2,21 +2,20 @@
   "slug": "shadow-board",
   "name": "Shadow board",
   "library": "sections",
-  "role": "details",
-  "std": "Feature section",
+  "std": "Job openings",
   "links": [
-    "materials",
     "interaction",
-    "imagery"
+    "type",
+    "buttons"
   ],
-  "line": "Up to six points as tools on a painted workshop wall. Take one down and its name and sentence stand where it hung.",
-  "why": "A feature section a stranger understands at once: each point is a real tool on its own outline, and choosing one shows what it is for.",
+  "line": "Every job you have open is a tool missing from the workshop wall: its painted outline is there, the hook is empty.",
+  "why": "Three lines with \"We are hiring\" look the same everywhere. A gap on a wall full of tools says what is missing.",
   "meantToBe": [
-    "A photographed-looking workshop wall in safety blue with six real rendered tools (forged steel, oiled wood, brass, one red lacquered handle), each on a cream outline a finger's width larger than it, hanging on steel pegs",
-    "One lamp at the top left; every tool throws a true shadow on the wall that shows how far it stands off, and the wall is lit by the same lamp",
-    "Choosing a tool (click, Enter, arrow keys) lifts it off its hooks towards you with weight, its shadow lets go and slides away, the empty outline and the two pegs stay, and its name and sentence stand large beside the place it left",
-    "Choosing another hangs the first back with a small settle on the hook; every name is readable from the start as a small painted word",
-    "Three to six points from one text control; with three the three largest tools are drawn larger so the wall looks as full as with six"
+    "Each open job leaves one painted outline empty, one to three of them",
+    "Come near an empty hook and its tool swings into place",
+    "Tools that hang there swing when the pointer brushes them",
+    "The name of the job is as wide as its place allows, hours and start stand below",
+    "Every outline is a link to the address you enter"
   ],
   "fit": "fill",
   "size": {
@@ -24,93 +23,95 @@
     "h": 7
   },
   "stage": {
-    "bg": "#1E4E8C",
-    "ink": "#EFE6CC"
+    "bg": "#0f4650",
+    "ink": "#f6c531"
   },
-  "settle": 1600,
-  "demoMs": 3200,
+  "settle": 900,
+  "demoMs": 900,
   "fonts": [
-    "Big Shoulders",
-    "Atkinson Hyperlegible Next"
+    "Big Shoulders Stencil",
+    "Hubot Sans"
   ],
   "deps": {},
   "controls": [
     {
-      "key": "title",
-      "label": "Heading (up to five words)",
+      "key": "jobs",
+      "label": "Open jobs (name, hours, start; next one)",
       "type": "text",
-      "default": "Everything in its place",
-      "target": "text"
+      "default": "Joiner, 38 hours, 1 March; Painter, 20 hours, 1 April; Fitter, 38 hours, 1 May",
+      "target": "js"
     },
     {
-      "key": "points",
-      "label": "Points, 3 to 6: Name: sentence | Name: sentence (names up to 12 letters, sentences up to 90 characters)",
+      "key": "link",
+      "label": "Where it leads",
       "type": "text",
-      "default": "Parts: Ready pieces of a website. | Words: Type your own and the part keeps its shape. | Sizes: Checked from a phone to a wide screen. | Surfaces: Steel, wood and paint under one lamp. | Edges: Cut to the pixel. | Colours: Takes the colours of your page.",
-      "target": "js"
-    },
-    {
-      "key": "taken",
-      "label": "Tool already taken down",
-      "type": "select",
-      "options": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "none"
-      ],
-      "default": "2",
-      "target": "js"
-    },
-    {
-      "key": "lift",
-      "label": "How far a tool lifts",
-      "type": "range",
-      "min": 50,
-      "max": 140,
-      "step": 5,
-      "default": 100,
-      "unit": "%",
-      "target": "js"
+      "default": "#apply",
+      "target": "js",
+      "acts": "motion"
     },
     {
       "key": "board",
-      "label": "Board paint",
+      "label": "Board",
       "type": "color",
-      "default": "#1E4E8C"
+      "default": "#0f4650",
+      "target": "css"
+    },
+    {
+      "key": "paint",
+      "label": "Painted outlines",
+      "type": "color",
+      "default": "#f6c531",
+      "target": "css"
+    },
+    {
+      "key": "grip",
+      "label": "Handles",
+      "type": "color",
+      "default": "#e0452c",
+      "target": "css"
     }
   ],
   "demo": [
     {
-      "click": ".mt-shadow-board__item:nth-child(4) .mt-shadow-board__pick"
+      "hover": [
+        230,
+        300
+      ]
     },
     {
-      "wait": 1100
+      "wait": 900
     },
     {
-      "click": ".mt-shadow-board__item:nth-child(1) .mt-shadow-board__pick"
+      "hover": [
+        700,
+        300
+      ]
     },
     {
-      "wait": 1200
+      "wait": 900
+    },
+    {
+      "hover": [
+        1180,
+        300
+      ]
+    },
+    {
+      "wait": 900
     }
   ],
   "slot": false,
   "page": null,
-  "preview": {
-    "interactive": true,
-    "title": "Before the doors open.",
-    "text": "A shop is ready when every tool is back where it belongs. Count them twice, then unlock.",
-    "action": "See the list"
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap in sections: a feature section that is a real object, a shadow board of rendered tools whose empty outlines carry the point you took down."
+    "observation": "The wall in a workshop where every tool has its outline painted behind it, so that everybody sees what is missing."
   },
   "views": {
-    "standout": "The tool lifts off its pegs with weight, its shadow lets go and slides away, and its name stands in the outline it left.",
+    "standout": "Running along the whole wall so that all the tools swing.",
     "pattern": null
+  },
+  "role": "jobs",
+  "preview": {
+    "interactive": true
   }
 }
