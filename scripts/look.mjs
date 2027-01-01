@@ -225,7 +225,7 @@ export async function runLook(part, args, browser = null) {
         // Accessibility rules by axe, then visible focus on the first three stops
         const { page, open, done } = await tab();
         try {
-          await open('/plain', 'plain copy', view, 500);
+          await open('/plain', 'plain copy', view, part.shelf === 'loading' ? settle : 500); // a loading screen has nothing to press until it is open
           const facts = await factsOf(page);
           await page.addScriptTag({ path: join(ROOT, 'node_modules/axe-core/axe.min.js') });
           const axe = await page.evaluate((c) => window.axe.run(document.querySelector(c), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }, rules: { 'target-size': { enabled: true } } }).then((r) => r.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.slice(0, 2).map((n) => `${n.target.join(' ')} ${n.any?.[0]?.message || ''}`).join(' | ')}`)), cls);

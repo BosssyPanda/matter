@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9.0,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "The same lines move to new places, nothing is swapped.",
+ "open": [],
+ "day": "2027-01-02"
+}

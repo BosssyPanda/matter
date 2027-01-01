@@ -1,0 +1,108 @@
+{
+  "slug": "film-leader",
+  "name": "Film leader",
+  "library": "motion",
+  "shelf": "loading",
+  "std": "Loading screen, countdown",
+  "links": [
+    "layout",
+    "sections",
+    "effects"
+  ],
+  "line": "The countdown from the start of a film reel: a hand sweeps round, five, four, three, and dust runs through the gate. Then the lamp goes on.",
+  "why": "This countdown was made to wait for a beginning. Nobody has to be told what it means.",
+  "meantToBe": [
+    "Each number stands for a fifth of what has to load, and the hand sweeps round once for each",
+    "The picture wobbles a little, as film does in the gate",
+    "Scratches and hairs are new on every frame, twelve frames a second",
+    "No flashing: the light changes by a few per cent only",
+    "The beam of the projector opens the page"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#b9b2a3",
+    "ink": "#17150f"
+  },
+  "settle": 6700,
+  "demoMs": 3000,
+  "fonts": [
+    "Mona Sans",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "seconds",
+      "label": "Seconds the sample takes",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "default": 5,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "film",
+      "label": "Film",
+      "type": "color",
+      "default": "#b9b2a3",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "from",
+      "label": "Count from",
+      "type": "range",
+      "min": 3,
+      "max": 9,
+      "step": 1,
+      "default": 5,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "dirt",
+      "label": "Scratches and hairs",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "again",
+      "label": "Key that shows it again",
+      "type": "text",
+      "default": "Load again",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-film-leader__again"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The leader strip that runs before the first picture of a film, with its clock hand and its two rings."
+  },
+  "views": {
+    "standout": "The hand passing over the last number while a hair gets stuck in the gate.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

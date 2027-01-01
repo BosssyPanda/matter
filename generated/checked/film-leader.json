@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.4,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "The countdown that was made for waiting.",
+ "open": [],
+ "day": "2027-01-02"
+}

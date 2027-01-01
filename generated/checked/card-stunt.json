@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.5,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "A stadium of cards turns from one page to the next, row by row.",
+ "open": [],
+ "day": "2027-01-02"
+}

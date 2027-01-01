@@ -1,0 +1,49 @@
+{
+  "slug": "opening-titles",
+  "name": "Opening titles",
+  "library": "sections",
+  "shelf": "openings",
+  "role": "opening",
+  "std": "Opening film",
+  "links": ["imagery", "motion", "type", "colour"],
+  "line": "A page that opens like a film: four held shots with credits, a letterbox that rolls away, then the title card, a sentence and a button.",
+  "why": "The first seconds of a site become a sequence with a pace you can change: pause it, step through it, skip it, and it always ends as a finished opening.",
+  "meantToBe": [
+    "Four wide shots, graded into teal shadow and tungsten light, each drifting very slowly inside a letterbox frame, then a hard cut to the last shot",
+    "Credits are printed on the cut, stay two to three seconds and are gone before the next cut",
+    "The bars roll away on the last shot and leave a full-frame title card: one huge headline, a sentence and a button, all readable on the picture",
+    "A strip of five frames shows where the film is; play and pause, shot to shot, skip, drag and arrow keys all move the same clock",
+    "Order, pace and grade change the film, and one short word and five long ones both fit the title card"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#071316", "ink": "#ece4d2" },
+  "settle": 1800,
+  "demoMs": 3900,
+  "continuous": true,
+  "fonts": ["Special Gothic Expanded One"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Headline (one to five words)", "type": "text", "default": "Lights up", "target": "text" },
+    { "key": "text", "label": "Sentence", "type": "text", "default": "Four shots, one lamp, and then the page begins.", "target": "text" },
+    { "key": "action", "label": "Button", "type": "text", "default": "Come inside", "target": "text" },
+    { "key": "image", "label": "Picture of the last shot", "type": "image", "default": "/assets/pictures/desk-lamp.webp", "target": "image" },
+    { "key": "order", "label": "Order of the four shots", "type": "select", "options": ["As shot", "Backwards", "Cold open", "Warm open"], "default": "As shot", "target": "js" },
+    { "key": "pace", "label": "Pace (slower to faster)", "type": "range", "min": 70, "max": 130, "step": 5, "default": 100, "unit": "%", "target": "js", "acts": "motion" },
+    { "key": "grade", "label": "Grade", "type": "select", "options": ["Teal and tungsten", "Night and sodium", "Green and brass", "Bleach bypass", "Silver"], "default": "Teal and tungsten", "target": "js" }
+  ],
+  "demo": [{ "click": ".mt-opening-titles__skip" }, { "wait": 3400 }],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: openings are a picture with a headline. This one is a timed film with credits, a letterbox that opens into the page and a transport you can use."
+  },
+  "views": { "standout": "The letterbox bars roll away on the last cut and the title card is printed onto the full frame, word by word.", "pattern": null },
+  "preview": {
+    "interactive": true,
+    "title": "What happens after the credits",
+    "text": "The next section starts where the film ends, with the same care.",
+    "action": "Read on"
+  }
+}

@@ -77,7 +77,8 @@ if (todo.length) {
         if (moved) await page.waitForTimeout(3200);
         // the camera waits until the page stands still, also on a busy computer; a part that never rests is taken after eight looks
         let png = await page.screenshot();
-        for (let i = 0; i < 8; i++) { await page.waitForTimeout(500); const next = await page.screenshot(), moved = await changed(png, next); png = next; if (moved < 0.05) break; }
+        const loads = shelfOf(parts.find((p) => p.slug === j.slug) ?? {}) === 'loading'; // a loading screen is taken while it loads
+        for (let i = 0; i < 8 && !loads; i++) { await page.waitForTimeout(500); const next = await page.screenshot(), moved = await changed(png, next); png = next; if (moved < 0.05) break; }
         if (j.small) {
           const small = j.near ? await page.screenshot({ clip: await page.evaluate(nearer, j.slug) }) : png;
           await sharp(small).resize(800, 500, { kernel: 'lanczos3' }).webp({ quality: 82 }).toFile(file(j.name));

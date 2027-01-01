@@ -1,0 +1,55 @@
+{
+  "slug": "big-wheel",
+  "name": "Big wheel",
+  "library": "imagery",
+  "std": "Pictures in a ring",
+  "links": ["interaction", "motion"],
+  "line": "Your pictures hang in the cabins of a fairground wheel. Turn it by hand, press a cabin to bring its picture to the front.",
+  "why": "A ring of pictures where weight is the whole point: the wheel runs on and settles into a notch, and every cabin swings from its pin by how hard the wheel is turned.",
+  "meantToBe": [
+    "At first sight a steel fairground wheel painted cream and red at dusk, with small matt lamps, never a carousel of thumbnails",
+    "Spokes, rim, lattice and axle are drawn live under one lamp at the top left, so each tube is bright on its lit side as it turns",
+    "Every picture hangs in a cabin from its own pin and stays upright; the cabins swing by how fast the wheel turns and swing a little when it stops",
+    "The wheel has weight: a flick runs on, slows and stops in a notch with one picture at the front",
+    "Pressing a picture turns the wheel until it is at the front, then it comes forward large; pressing again, Escape or pressing the sky sends it back",
+    "Five to ten cabins in red, yellow and green, any pictures, any title on the painted board"
+  ],
+  "fit": "fill",
+  "size": { "w": 11, "h": 8 },
+  "settle": 1800,
+  "demoMs": 3600,
+  "stage": { "bg": "#0e3b46", "ink": "#eadbb8" },
+  "fonts": ["Big Shoulders"],
+  "deps": {},
+  "controls": [
+    { "key": "image", "label": "First picture", "type": "image", "default": "/assets/pictures/enamel-pots-800.webp", "target": "image" },
+    { "key": "image2", "label": "Second picture", "type": "image", "default": "/assets/pictures/peaks-800.webp", "target": "image" },
+    { "key": "image3", "label": "Third picture", "type": "image", "default": "/assets/pictures/dahlia-800.webp", "target": "image" },
+    { "key": "title", "label": "Words on the painted board (up to five words)", "type": "text", "default": "Big wheel", "target": "text" },
+    { "key": "count", "label": "Cabins (5 to 10)", "type": "range", "min": 5, "max": 10, "step": 1, "default": 8, "target": "js" },
+    { "key": "sky", "label": "Sky", "type": "select", "options": ["Dusk", "Night", "Morning"], "default": "Dusk", "target": "js" },
+    { "key": "runon", "label": "How long it runs on after a flick", "type": "range", "min": 0, "max": 100, "step": 1, "default": 55, "unit": "%", "target": "js", "acts": "motion" }
+  ],
+  "demo": [
+    { "drag": [".mt-big-wheel__scene", [-180, 120]], "ms": 500 },
+    { "wait": 1400 },
+    { "click": ".mt-big-wheel__cab:nth-child(3) .mt-big-wheel__hit", "wait": 1200 }
+  ],
+  "slot": false,
+  "page": null,
+  "worn": { "title": "" },
+  "preview": {
+    "interactive": true,
+    "title": "Open until ten tonight.",
+    "text": "Turn the wheel with your hand and let go. Press a cabin to see its picture.",
+    "action": "See the pictures"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: picture rings are carousels that slide. This one is a fairground wheel with real weight, hung with cabins that swing as it turns."
+  },
+  "views": {
+    "standout": "Flick the wheel and the cabins swing out by its speed, then the wheel drops into a notch and they settle; press one and its picture comes forward.",
+    "pattern": null
+  }
+}

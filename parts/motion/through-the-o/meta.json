@@ -1,0 +1,104 @@
+{
+  "slug": "through-the-o",
+  "name": "Through the O",
+  "library": "motion",
+  "shelf": "changes",
+  "std": "Page change, zoom",
+  "links": [
+    "navigation",
+    "layout",
+    "interaction"
+  ],
+  "line": "The next page already lies behind the letter O. Press it and you fall through the letter until the new page is all around you.",
+  "why": "A page change needs a door. Every headline with an O already has one.",
+  "meantToBe": [
+    "The two O of the headline are holes, and the colour behind each is the page it leads to",
+    "You fall through the letter you pressed, or through the nearest one",
+    "The edge of the hole stays sharp however large it gets",
+    "The new page comes up from below and stops without a bounce",
+    "Every link on the page uses the same way"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0fa3a3",
+    "ink": "#04282e"
+  },
+  "settle": 700,
+  "demoMs": 1900,
+  "fonts": [
+    "Krona One",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pace",
+      "label": "How fast you fall",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "turn",
+      "label": "Turn while falling",
+      "type": "range",
+      "min": -90,
+      "max": 90,
+      "step": 5,
+      "default": 20,
+      "unit": "°",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "deep",
+      "label": "How deep the next page lies",
+      "type": "range",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "thick",
+      "label": "Weight of the O",
+      "type": "range",
+      "min": 10,
+      "max": 34,
+      "step": 1,
+      "default": 23,
+      "unit": "",
+      "target": "var"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-through-the-o__page[data-now] .mt-through-the-o__o:last-of-type"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The dive through a letter that film titles use, made from the page itself."
+  },
+  "views": {
+    "standout": "Halfway: the letter is as large as the screen and the next page looks through it.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

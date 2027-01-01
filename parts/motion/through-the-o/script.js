@@ -1,0 +1,24 @@
+/** Several pages in one place. A link to "#name" in them asks for the page of that name; `play` shows the change and calls set() as soon as the next page may stand there. Who wants less motion gets the next page at once. */
+function pages(root, play) {
+  let beat = 0, near = true; const eye = new IntersectionObserver(([e]) => { near = e.isIntersecting; }); eye.observe(root);
+  /** Runs f(seconds) for every picture until it returns true; out of sight it jumps to the end. */
+  const run = (f) => new Promise((done) => { const t0 = performance.now(), step = (ms) => { if (f(near ? Math.max(0, ms - t0) / 1000 : 99)) done(); else beat = requestAnimationFrame(step); }; beat = requestAnimationFrame(step); });
+  const all = [...root.querySelectorAll('[data-page]')], stop = new AbortController(); let now = Math.max(0, all.findIndex((p) => p.hasAttribute('data-now'))), busy = false, next = null;
+  const show = () => all.forEach((p, n) => { p.inert = n !== now; p.toggleAttribute('data-now', n === now); });
+  async function go(i, at, key) { if (busy) { next = [i, at, key]; return; } if (i === now || !all[i]) return; busy = true; const from = all[now], to = all[i], way = i > now ? 1 : -1, set = () => { if (now !== i) { now = i; show(); } }; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await play({ from, to, at, set, way, run }); if (stop.signal.aborted) return; set(); busy = false; root.querySelector('.mt-through-the-o__say').textContent = to.getAttribute('aria-label'); if (key) { const h = to.querySelector('h2') ?? to; h.tabIndex = -1; h.focus({ preventScroll: true }); } root.dispatchEvent(new CustomEvent('mt-change', { bubbles: true, detail: to.dataset.page })); if (next) { const n = next; next = null; go(...n); } }
+  root.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'), i = a ? all.findIndex((p) => p.dataset.page === a.hash.slice(1)) : -1; if (i < 0) return; e.preventDefault(); const r = root.getBoundingClientRect(), b = a.getBoundingClientRect(); go(i, e.detail ? [e.clientX - r.x, e.clientY - r.y] : [b.x + b.width / 2 - r.x, b.y + b.height / 2 - r.y], !e.detail); }, { signal: stop.signal }); show();
+  return { go, all, get now() { return now; }, destroy() { stop.abort(); cancelAnimationFrame(beat); eye.disconnect(); now = 0; all.forEach((p, n) => { p.inert = false; p.toggleAttribute('data-now', !n); }); } };
+}
+/** A canvas as sharp as the screen, in page pixels. */
+const sheet = (cv) => { const p = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight, g = cv.getContext('2d'); if (cv.width !== Math.round(w * p) || cv.height !== Math.round(h * p)) { cv.width = Math.round(w * p); cv.height = Math.round(h * p); } g.setTransform(p, 0, 0, p, 0, 0); g.clearRect(0, 0, w, h); return { g, w, h, p }; };
+const rnd = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }, ease = (t) => (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2), cut = (t) => Math.max(0, Math.min(1, t));
+
+export function mount(root, options = {}) {
+  let o = { pace: 100, turn: 20, deep: 45, ...options }; const clear = () => { for (const p of root.querySelectorAll('[data-page]')) p.removeAttribute('style'); };
+  const book = pages(root, async ({ from, to, at, set, run }) => {
+    const R = root.getBoundingClientRect(), W = R.width, H = R.height, holes = [...from.querySelectorAll('.mt-through-the-o__o')], near = (h) => { const r = h.getBoundingClientRect(); return Math.hypot(r.x + r.width / 2 - R.x - at[0], r.y + r.height / 2 - R.y - at[1]); }, want = holes.filter((h) => h.hash === `#${to.dataset.page}`), hole = (want.length ? want : holes).sort((a, b) => near(a) - near(b))[0], r = hole?.firstElementChild.getBoundingClientRect() ?? { x: R.x + at[0] - 4, y: R.y + at[1] - 4, width: 8, height: 8 };
+    const x = r.x + r.width / 2 - R.x, y = r.y + r.height / 2 - R.y, rx = r.width / 2, ry = r.height / 2, all = Math.hypot(Math.max(x, W - x) / rx, Math.max(y, H - y) / ry) * 1.04, T = .95 * 100 / o.pace, deep = 1 - o.deep / 100; to.style.cssText = 'visibility:visible;z-index:3;will-change:transform,clip-path'; from.style.willChange = 'transform'; from.style.transformOrigin = `${x}px ${y}px`; to.style.transformOrigin = `${x}px ${y}px`;
+    await run((t) => { const q = cut(t / T), e = q < .5 ? 4 * q ** 3 : 1 - (-2 * q + 2) ** 3 / 2, s = all ** e, z = deep + (1 - deep) * (1 - (1 - q) ** 3), a = o.turn * e * (1 - .0 * q); from.style.transform = `rotate(${a}deg) scale(${s})`; to.style.transform = `scale(${z})`; to.style.clipPath = `ellipse(${rx * s / z}px ${ry * s / z}px at ${x}px ${y}px)`; return q >= 1; }); set(); clear();
+  });
+  return { update(next) { o = { ...o, ...next }; if (next.thick !== undefined) root.style.setProperty('--thick', next.thick); }, destroy() { book.destroy(); clear(); root.style.removeProperty('--thick'); if (!root.getAttribute('style')) root.removeAttribute('style'); } };
+}

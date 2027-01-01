@@ -1,0 +1,113 @@
+{
+  "slug": "in-centimetres",
+  "name": "In centimetres",
+  "library": "interaction",
+  "shelf": "pointers",
+  "std": "Pointer that measures",
+  "links": [
+    "navigation",
+    "effects",
+    "type"
+  ],
+  "line": "Two lines cross at the pointer and run over the whole page. They lock onto the edge of a thing and say how wide and how high it is.",
+  "why": "Somebody who buys a chair wants to know whether it fits. Here the hand asks and the page answers, without a table.",
+  "meantToBe": [
+    "Two hair-thin lines from edge to edge, with a ruler along the sides that moves along",
+    "On a thing the lines snap to its outline and give its real size",
+    "Press and pull measures any stretch you like",
+    "The keyboard reaches every chair and gets the same numbers",
+    "Numbers stay readable on any colour"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ff5a3c",
+    "ink": "#1c0d07"
+  },
+  "settle": 900,
+  "demoMs": 1800,
+  "fonts": [
+    "Science Gothic",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "scale",
+      "label": "Centimetres of the whole width",
+      "type": "range",
+      "min": 260,
+      "max": 800,
+      "step": 10,
+      "default": 360,
+      "unit": "cm",
+      "target": "js"
+    },
+    {
+      "key": "snap",
+      "label": "How early the lines lock on",
+      "type": "range",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 18,
+      "unit": "px",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "line",
+      "label": "Lines",
+      "type": "color",
+      "default": "#1c0d07",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#ff5a3c"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "select",
+      "options": [
+        "cm",
+        "inches"
+      ],
+      "default": "cm",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "move": [
+        0.35,
+        0.5
+      ]
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The sliding gauge of a cabinet maker, and the two lines on a drawing board."
+  },
+  "views": {
+    "standout": "Move from the milking stool to the armchair and watch the frame jump to its new size.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

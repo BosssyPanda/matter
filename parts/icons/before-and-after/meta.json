@@ -1,0 +1,115 @@
+{
+  "slug": "before-and-after",
+  "name": "Before and after",
+  "library": "icons",
+  "std": "Icons that change",
+  "links": [
+    "buttons",
+    "media",
+    "choices"
+  ],
+  "line": "Twelve pairs of icons. Each one turns into its opposite when it is pressed: play into pause, day into night, a letter into an open one.",
+  "why": "An icon that jumps makes you look twice. One that turns into the next explains what just happened.",
+  "meantToBe": [
+    "No picture is swapped: the same lines move to their new places",
+    "They overshoot a little and settle, as if they had weight",
+    "Every one is a real button that says its state aloud",
+    "One thickness for all, and everything stays sharp at any size",
+    "Each works alone: take the one you need"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#8ec9f2",
+    "ink": "#101418"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "thick",
+      "label": "Line",
+      "type": "range",
+      "min": 5,
+      "max": 16,
+      "step": 1,
+      "default": 12,
+      "unit": "",
+      "target": "css"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#8ec9f2",
+      "target": "css"
+    },
+    {
+      "key": "hot",
+      "label": "Heart",
+      "type": "color",
+      "default": "#e5281e",
+      "target": "css"
+    },
+    {
+      "key": "swing",
+      "label": "How much they swing",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "ends",
+      "label": "Ends",
+      "type": "select",
+      "options": [
+        "Round",
+        "Cut"
+      ],
+      "default": "Cut",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": "[data-icon=\"menu\"]"
+    },
+    {
+      "wait": 200
+    },
+    {
+      "click": "[data-icon=\"eye\"]"
+    },
+    {
+      "wait": 200
+    },
+    {
+      "click": "[data-icon=\"lock\"]"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Road signs that fold over when the road is closed."
+  },
+  "views": {
+    "standout": "The sun whose rays go in while the moon grows out of it.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

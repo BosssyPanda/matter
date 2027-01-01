@@ -1,0 +1,113 @@
+{
+  "slug": "sky-of-the-day",
+  "name": "Sky of the day",
+  "library": "screens",
+  "std": "Weather",
+  "links": [
+    "dates",
+    "charts",
+    "media"
+  ],
+  "line": "The weather as the sky itself. Take the sun and move it along its path: light, rain and the lamps in the harbour houses follow.",
+  "why": "A cloud symbol says less than a look out of the window. So the screen is the window, and the forecast is what you see when you move the sun.",
+  "meantToBe": [
+    "The sky of that hour fills the screen, and it is never a stock gradient",
+    "The sun can be taken and moved, and after sunset it is the moon",
+    "The houses on the quay light their windows when it gets dark, and the water shows it all again",
+    "One large number and one plain sentence",
+    "Seven hours of the day stand below and can be pressed"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#7fb2d8",
+    "ink": "#0e1c2b"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Anybody",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "continuous": true,
+  "controls": [
+    {
+      "key": "place",
+      "label": "Place",
+      "type": "text",
+      "default": "Harbour",
+      "target": "text"
+    },
+    {
+      "key": "hours",
+      "label": "Hour temperature weather; …",
+      "type": "text",
+      "default": "0 4 clear; 6 3 fog; 9 7 clear; 12 11 clouds; 15 10 rain; 18 8 clouds; 21 5 clear",
+      "target": "js"
+    },
+    {
+      "key": "hour",
+      "label": "Hour",
+      "type": "range",
+      "min": 0,
+      "max": 23.5,
+      "step": 0.5,
+      "default": 18.5,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "up",
+      "label": "Sunrise",
+      "type": "range",
+      "min": 4,
+      "max": 9,
+      "step": 0.5,
+      "default": 6,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "down",
+      "label": "Sunset",
+      "type": "range",
+      "min": 16,
+      "max": 22,
+      "step": 0.5,
+      "default": 19,
+      "unit": "",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-sky-of-the-day__hours li:nth-child(4) button"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-sky-of-the-day__hours li:nth-child(7) button"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The sky as it changes over a day, with the sun on its path as a slider (ARIA Authoring Practices, slider)."
+  },
+  "views": {
+    "standout": "Take the sun and pull it down to the roofs: the sky burns and the first windows light up.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

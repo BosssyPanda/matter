@@ -1,0 +1,62 @@
+{
+  "slug": "cut-letters",
+  "name": "Cut from the paper",
+  "library": "type",
+  "std": "Letters cut from newspapers",
+  "links": ["interaction", "materials"],
+  "line": "A sentence pasted up from letters cut out of other pages: other face, other paper, other size. Press a letter and another goes on top.",
+  "why": "Type made of paper. Every letter is a real scrap with cut edges, a shadow and a torn corner, yet the line still reads as one sentence on flat pink.",
+  "meantToBe": [
+    "Every letter sits on its own hand-cut scrap: straight cuts that never quite agree, a snipped or torn corner here and there, never a wavy edge",
+    "Neighbouring letters differ in typeface, paper and size, and the sentence still reads as one line of type",
+    "Paper has thickness: pale edge towards the lamp at top left, dark edge away from it, a shadow on the ground, and a corner that stands up now and then",
+    "Press a letter: another scrap of the same letter drops onto it, lands hard and settles once",
+    "Up to thirty letters of real text; the words refit to the box and the big word stays the biggest"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 6 },
+  "stage": { "bg": "#F2738C", "ink": "#17111a" },
+  "fonts": ["Bodoni Moda", "Gloock", "Young Serif", "Newsreader", "Big Shoulders", "Gasoek One", "Anybody", "Krona One", "Dela Gothic One", "Schibsted Grotesk", "Tilt Warp", "Rubik Mono One"],
+  "deps": {},
+  "settle": 1400,
+  "demoMs": 1800,
+  "controls": [
+    { "key": "title", "label": "Words (30 letters at most)", "type": "text", "default": "Back in ten minutes", "target": "text" },
+    { "key": "ground", "label": "Ground", "type": "color", "default": "#F2738C" },
+    { "key": "crooked", "label": "How crooked", "type": "range", "min": 0, "max": 100, "step": 5, "default": 50, "target": "js" },
+    { "key": "spread", "label": "Size contrast", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
+    { "key": "papers", "label": "Papers", "type": "select", "options": ["Mixed", "Newsprint", "Bright", "Dark"], "default": "Mixed", "target": "js" },
+    { "key": "cut", "label": "Another cutting", "type": "range", "min": 1, "max": 12, "step": 1, "default": 3, "target": "js" },
+    { "key": "image", "label": "Photograph cut in", "type": "image", "default": { "src": "/assets/pictures/dunes.webp", "alt": "" }, "target": "image" }
+  ],
+  "demo": [{ "click": [500, 300] }, { "wait": 900 }],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{ground}",
+      "--mt-surface": "{ground}",
+      "--mt-ink": "oklch(from {ground} clamp(.06, (.565 - l) * 100000, 1) 0 0)",
+      "--mt-accent": "#151417",
+      "--mt-on-accent": "{ground}",
+      "--mt-display": "\"Schibsted Grotesk\"",
+      "--mt-display-weight": "900",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "-0.02em",
+      "--mt-display-case": "none",
+      "--mt-text": "\"Newsreader\"",
+      "--mt-text-weight": "500"
+    },
+    "layer": false
+  },
+  "preview": {
+    "interactive": true,
+    "title": "A sign for the shop door",
+    "text": "Every letter is cut from a different page. Press one and another goes on top of it.",
+    "action": "Print the sign"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: the type library has carved and printed letters, but no cut-and-paste lettering where each letter is its own scrap of paper."
+  },
+  "views": { "standout": "Each letter is a separate hand-cut scrap with thickness, a shadow and its own face, ink and paper.", "pattern": null }
+}

@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.1,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Filling up while it loads, drunk up to open.",
+ "open": [],
+ "day": "2027-01-02"
+}

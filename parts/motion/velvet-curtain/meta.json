@@ -1,0 +1,97 @@
+{
+  "slug": "velvet-curtain",
+  "name": "Velvet curtain",
+  "library": "motion",
+  "shelf": "changes",
+  "std": "Page change, curtain",
+  "links": [
+    "navigation",
+    "layout",
+    "interaction"
+  ],
+  "line": "Two halves of heavy velvet run together in front of the page, sway for a moment and open on the next one.",
+  "why": "A curtain is the oldest way to say: wait, something else comes now. It only works when the cloth has weight.",
+  "meantToBe": [
+    "Cloth with deep folds that get narrow when it is gathered and wide when it is drawn",
+    "The hem comes after the rail and swings on when the rail has stopped",
+    "Velvet: dark where you look straight at it, bright along the edge of a fold",
+    "A gold fringe at the bottom",
+    "The page lies in the shadow of the curtain next to it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#131a14",
+    "ink": "#ffe9b8"
+  },
+  "settle": 700,
+  "demoMs": 2600,
+  "fonts": [
+    "Gloock",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "cloth",
+      "label": "Velvet",
+      "type": "color",
+      "default": "#a3121c",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "gold",
+      "label": "Fringe",
+      "type": "color",
+      "default": "#d9a441",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "folds",
+      "label": "Folds in each half",
+      "type": "range",
+      "min": 5,
+      "max": 18,
+      "step": 1,
+      "default": 10,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "pace",
+      "label": "How fast it is pulled",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-velvet-curtain__page[data-now] .mt-velvet-curtain__nav a:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The curtain of a small theatre, pulled by hand: the rail stops, the hem does not."
+  },
+  "views": {
+    "standout": "The moment both halves meet and the hem still swings.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

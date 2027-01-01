@@ -2,6 +2,7 @@
   "slug": "blast-doors",
   "name": "Blast doors",
   "library": "motion",
+  "shelf": "changes",
   "links": [
     "interaction",
     "materials"

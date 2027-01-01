@@ -18,7 +18,7 @@
   {
    "id": "app",
    "name": "App",
-   "line": "Fourteen that make an app."
+   "line": "Fifteen that make an app."
   }
  ],
  "libraries": [
@@ -163,6 +163,30 @@
    "definition": "A whole look with a name: colours, type, edges, depth and keys that belong together. One style dresses a whole website."
   },
   {
+   "id": "loading",
+   "name": "Loading screens",
+   "group": "life",
+   "shelf": "motion",
+   "question": "What happens while I wait?",
+   "definition": "The first seconds of a website: a thing that shows honestly how far it is and then opens the page."
+  },
+  {
+   "id": "pointers",
+   "name": "Pointers",
+   "group": "life",
+   "shelf": "interaction",
+   "question": "What is at the end of my hand?",
+   "definition": "Pointers that are more than an arrow: they draw, measure, drag something along or leave something behind."
+  },
+  {
+   "id": "changes",
+   "name": "Page changes",
+   "group": "life",
+   "shelf": "motion",
+   "question": "How does one page become the next?",
+   "definition": "What happens between two pages: the old one goes, the new one comes, and the way there belongs to the website."
+  },
+  {
    "id": "openings",
    "name": "Openings",
    "group": "life",
@@ -275,6 +299,27 @@
    "group": "app",
    "question": "How do sound, film and pictures play?",
    "definition": "Players, pictures, clips, voice messages and calls."
+  },
+  {
+   "id": "screens",
+   "name": "Screens",
+   "group": "app",
+   "question": "What does a whole app look like?",
+   "definition": "Whole screens of an app that work: a timer, the weather, a player, a door. Each one has its own look."
+  },
+  {
+   "id": "icons",
+   "name": "Icons",
+   "group": "app",
+   "question": "What does a small picture say?",
+   "definition": "Families of small pictures, each drawn in one hand: things, signs, people, and pictures that change into their opposite."
+  },
+  {
+   "id": "sounds",
+   "name": "Sounds",
+   "group": "app",
+   "question": "What does an app sound like?",
+   "definition": "Short sounds made by code, without any file: presses, answers, notes, a switch for all of it, and the sound of a room."
   }
  ]
 }

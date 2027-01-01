@@ -1,0 +1,105 @@
+{
+  "slug": "card-stunt",
+  "name": "Card stunt",
+  "library": "motion",
+  "shelf": "changes",
+  "std": "Page change, tiles",
+  "links": [
+    "navigation",
+    "layout",
+    "interaction"
+  ],
+  "line": "A stand full of people holds up cards. They turn in a wave from where you pressed, spell the name of the next page and turn away again.",
+  "why": "Every page change covers the page for a moment. Here that moment says where you are going, in letters as high as the screen.",
+  "meantToBe": [
+    "Thousands of cards, each held a little crooked, as people hold them",
+    "The wave starts at the link that was pressed",
+    "For half a second the cards spell the name of the next page in its own colours",
+    "Then they turn on and the new page stands there",
+    "Works for pages of any kind, for the keyboard and for people who want less motion"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0d4f2b",
+    "ink": "#f6f2df"
+  },
+  "settle": 700,
+  "demoMs": 2600,
+  "fonts": [
+    "Jaro",
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "cards",
+      "label": "Cards in a row",
+      "type": "range",
+      "min": 40,
+      "max": 96,
+      "step": 4,
+      "default": 72,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "pace",
+      "label": "How fast the wave runs",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "hold",
+      "label": "How long the name stands",
+      "type": "range",
+      "min": 0,
+      "max": 1500,
+      "step": 100,
+      "default": 600,
+      "unit": "ms",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "order",
+      "label": "How well they practised",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 75,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-card-stunt__page[data-now] .mt-card-stunt__nav a:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The card stunts of football crowds: a whole stand turns coloured cards and becomes a picture."
+  },
+  "views": {
+    "standout": "The moment the whole screen is one word made of cards held by hand.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

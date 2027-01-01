@@ -5,39 +5,40 @@
   "role": "opening",
   "std": "Picture that opens wide",
   "links": ["imagery", "motion", "type"],
-  "line": "A headline as big as the screen is cut through the middle. Its halves slide apart and the picture behind them opens wide.",
-  "why": "Two colours trade places at the cut: what is ink above is ground below. The same movement answers to the scroll, the hand and the keyboard, so the first scroll on a page already does something big.",
+  "line": "A headline is cut on a slant. Its halves slide apart, the picture opens between them and the opening hours stand in the slit.",
+  "why": "The cut is placed by measuring the letters, so it never skims an edge, and one letter stays in front of the picture when the halves part. Scroll, drag and keys open it the same way.",
   "meantToBe": [
-    "The headline is cut exactly where the two halves meet, and is whole again when they close",
-    "Above the cut the letters are dark on colour, below it they are the colour on dark, with no seam",
-    "Scroll, drag, arrow keys and the grip all drive the same movement, forwards and backwards",
-    "The picture is uncovered and settles to its true size while it opens, it never jumps",
-    "Sentence and button stand on solid colour and can be read at every moment",
-    "One short word and five long ones both fill the screen"
+    "The cut runs a few degrees off level through the letters, and the headline is whole again when the halves close",
+    "Above the cut the letters are dark on colour, below it colour on dark, with no seam and no picture showing along the cut",
+    "One letter stays where it is when the halves part, in front of the picture, and changes colour at the same cut",
+    "The small words lie on the picture in the slit and can be read as soon as the lower half has left them",
+    "Scroll, drag and arrow keys drive the same movement, forwards and backwards, and the picture settles to its true size without a jump",
+    "One short word and five long ones both fit inside the part"
   ],
   "fit": "fill",
   "size": { "w": 12, "h": 8 },
-  "stage": { "bg": "#16100d", "ink": "#f4e9dc" },
+  "stage": { "bg": "#0d2a1f", "ink": "#d6ec2b" },
   "settle": 1700,
   "demoMs": 1900,
   "fonts": ["Gasoek One", "Familjen Grotesk"],
   "deps": {},
   "controls": [
-    { "key": "title", "label": "Headline (one to five words)", "type": "text", "default": "Wide open", "target": "text" },
-    { "key": "text", "label": "Sentence", "type": "text", "default": "Pots, pans and jugs in colours you can hear from the next room.", "target": "text" },
-    { "key": "action", "label": "Button", "type": "text", "default": "See all of them", "target": "text" },
-    { "key": "image", "label": "Picture", "type": "image", "default": "/assets/pictures/enamel-pots.webp", "target": "image" },
+    { "key": "title", "label": "Headline (one to five words)", "type": "text", "default": "Stair towers", "target": "text" },
+    { "key": "text", "label": "Small line 1, what and when", "type": "text", "default": "Exhibition, 9 January to 28 March", "target": "text" },
+    { "key": "hours", "label": "Small line 2, opening hours", "type": "text", "default": "Tuesday to Sunday, 10 to 18. Closed Mondays.", "target": "text" },
+    { "key": "address", "label": "Small line 3, street", "type": "text", "default": "14 Quay Street. Free entry.", "target": "text" },
+    { "key": "image", "label": "Picture", "type": "image", "default": "/assets/pictures/staircase.webp", "target": "image" },
     { "key": "stand", "label": "How far it stands open at first", "type": "range", "min": 0, "max": 100, "step": 1, "default": 34, "unit": "%", "target": "js" },
-    { "key": "ground", "label": "First colour", "type": "color", "default": "#e8391a", "target": "js" },
-    { "key": "second", "label": "Second colour", "type": "color", "default": "#16100d", "target": "js" }
+    { "key": "ground", "label": "First colour", "type": "color", "default": "#d6ec2b", "target": "js" },
+    { "key": "second", "label": "Second colour", "type": "color", "default": "#0d2a1f", "target": "js" }
   ],
   "demo": [{ "drag": [".mt-wide-open__grip", [0, 260]], "ms": 620 }, { "wait": 900 }],
   "slot": false,
   "page": null,
   "source": {
     "kind": "original",
-    "observation": "Fills a gap in sections: an opening whose headline is the door to the picture, done flat with two colours and one cut, without any shading."
+    "observation": "Fills a gap in sections: an opening that is one cut headline, with the opening hours set along the cut and the picture between the halves, in flat colour only."
   },
-  "views": { "standout": "The headline is cut through the middle and the picture opens between its halves.", "pattern": null },
-  "preview": { "interactive": true, "title": "Heavy, loud and dishwasher safe", "text": "Enamel on steel. It chips when you drop it, and then it looks even better.", "action": "Where to buy" }
+  "views": { "standout": "The headline is cut on a slant and the picture opens between its halves, with one letter left standing in front.", "pattern": null },
+  "preview": { "interactive": true, "title": "Stair towers, 9 January to 28 March", "text": "The exhibition is open Tuesday to Sunday and entry is free.", "action": "Opening hours" }
 }

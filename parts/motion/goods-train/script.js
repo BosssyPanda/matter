@@ -1,0 +1,24 @@
+/** Several pages in one place. A link to "#name" in them asks for the page of that name; `play` shows the change and calls set() as soon as the next page may stand there. Who wants less motion gets the next page at once. */
+function pages(root, play) {
+  let beat = 0, near = true; const eye = new IntersectionObserver(([e]) => { near = e.isIntersecting; }); eye.observe(root);
+  /** Runs f(seconds) for every picture until it returns true; out of sight it jumps to the end. */
+  const run = (f) => new Promise((done) => { const t0 = performance.now(), step = (ms) => { if (f(near ? Math.max(0, ms - t0) / 1000 : 99)) done(); else beat = requestAnimationFrame(step); }; beat = requestAnimationFrame(step); });
+  const all = [...root.querySelectorAll('[data-page]')], stop = new AbortController(); let now = Math.max(0, all.findIndex((p) => p.hasAttribute('data-now'))), busy = false, next = null;
+  const show = () => all.forEach((p, n) => { p.inert = n !== now; p.toggleAttribute('data-now', n === now); });
+  async function go(i, at, key) { if (busy) { next = [i, at, key]; return; } if (i === now || !all[i]) return; busy = true; const from = all[now], to = all[i], way = i > now ? 1 : -1, set = () => { if (now !== i) { now = i; show(); } }; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) await play({ from, to, at, set, way, run }); if (stop.signal.aborted) return; set(); busy = false; root.querySelector('.mt-goods-train__say').textContent = to.getAttribute('aria-label'); if (key) { const h = to.querySelector('h2') ?? to; h.tabIndex = -1; h.focus({ preventScroll: true }); } root.dispatchEvent(new CustomEvent('mt-change', { bubbles: true, detail: to.dataset.page })); if (next) { const n = next; next = null; go(...n); } }
+  root.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'), i = a ? all.findIndex((p) => p.dataset.page === a.hash.slice(1)) : -1; if (i < 0) return; e.preventDefault(); const r = root.getBoundingClientRect(), b = a.getBoundingClientRect(); go(i, e.detail ? [e.clientX - r.x, e.clientY - r.y] : [b.x + b.width / 2 - r.x, b.y + b.height / 2 - r.y], !e.detail); }, { signal: stop.signal }); show();
+  return { go, all, get now() { return now; }, destroy() { stop.abort(); cancelAnimationFrame(beat); eye.disconnect(); now = 0; all.forEach((p, n) => { p.inert = false; p.toggleAttribute('data-now', !n); }); } };
+}
+/** A canvas as sharp as the screen, in page pixels. */
+const sheet = (cv) => { const p = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight, g = cv.getContext('2d'); if (cv.width !== Math.round(w * p) || cv.height !== Math.round(h * p)) { cv.width = Math.round(w * p); cv.height = Math.round(h * p); } g.setTransform(p, 0, 0, p, 0, 0); g.clearRect(0, 0, w, h); return { g, w, h, p }; };
+const rnd = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }, ease = (t) => (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2), cut = (t) => Math.max(0, Math.min(1, t));
+
+export function mount(root, options = {}) {
+  let o = { pace: 100, shake: 40, load: 'Bananas', size: 108, ...options }; const c = '.mt-goods-train__', train = root.querySelector(`${c}train`), box = root.querySelector(`${c}pages`), word = root.querySelector(`${c}load`); const name = () => { word.textContent = o.load; word.removeAttribute('textLength'); word.removeAttribute('lengthAdjust'); word.setAttribute('font-size', Math.min(190, 1500 / Math.max(1, String(o.load).length))); }; name();
+  const clear = () => { train.removeAttribute('style'); box.removeAttribute('style'); for (const p of root.querySelectorAll('[data-page]')) p.removeAttribute('style'); };
+  const book = pages(root, async ({ to, set, run }) => {
+    const W = root.clientWidth, H = root.clientHeight, h = H * o.size / 100, s = h / 860, L = 5480 * s, line = 760 * s, v = (W + L) / (2.3 * 100 / o.pace) * (L > W * 2.2 ? 1 : .9), T = (W + L) / v, warn = .32; train.style.height = `${o.size}%`; to.style.cssText = `visibility:visible;clip-path:inset(0 0 0 ${W}px)`; let swapped = false;
+    await run((t) => { const u = Math.max(0, t - warn), x = W + 40 - u * v, near = Math.min(cut(t / warn), cut((warn + T - t) / .35)), q = o.shake / 100 * near * 5; box.style.transform = `translate(${(rnd(Math.floor(t * 40), 1) - .5) * q}px,${(rnd(Math.floor(t * 40), 2) - .5) * q * 1.6}px)`; train.style.visibility = u ? 'visible' : 'hidden'; train.style.transform = `translate(${x}px,${(rnd(Math.floor(t * 30), 4) - .5) * 3}px)`; train.style.setProperty('--spin', `${-u * v / (46 * s) * 57.3}deg`); if (!swapped) { to.style.clipPath = `inset(0 0 0 ${Math.max(0, x + line)}px)`; if (x + line < 0) { swapped = true; set(); } } return t > warn + T; }); clear();
+  });
+  return { update(next) { o = { ...o, ...next }; if ('load' in next) name(); }, destroy() { book.destroy(); clear(); word.textContent = 'Bananas'; word.setAttribute('font-size', 190); } };
+}

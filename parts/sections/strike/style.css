@@ -1,0 +1,73 @@
+.mt-strike {
+  --ground: var(--mt-surface, var(--hall, #0c2a20));
+  --red: var(--mt-accent, var(--enamel, #a5121b));
+  --on-red: var(--mt-on-accent, oklch(from var(--red) clamp(.1, (.64 - l) * 100000, .96) .01 90));
+  --ink: var(--mt-ink, oklch(from var(--ground) clamp(.06, (.565 - l) * 100000, 1) 0 0));
+  --focus: var(--mt-focus, var(--ink));
+  --bs: 120px;
+  --bx: -200px;
+  --by: -200px;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--mt-text, "Schibsted Grotesk"), sans-serif;
+  font-weight: var(--mt-text-weight, 500);
+}
+.mt-strike.mt-strike { min-height: 460px; }
+.mt-strike__stage { position: absolute; inset: 0; }
+.mt-strike__stage canvas { display: block; width: 100%; height: 100%; }
+
+.mt-strike__title, .mt-strike__how, .mt-strike__live {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.mt-strike[data-mode="flat"] .mt-strike__title {
+  width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal;
+  left: 5cqi; right: 5cqi; top: 14cqb; font-family: var(--mt-display, "Rubik Mono One"), sans-serif; font-weight: 400; font-size: clamp(40px, 11cqi, 150px); line-height: .96; text-transform: uppercase; color: #f3ecdb; text-shadow: 0 .07em 0 #a5121b;
+}
+
+.mt-strike__words {
+  position: absolute; z-index: 2; left: 0; bottom: clamp(20px, 9cqb, 84px);
+  display: grid; justify-items: start; gap: 22px; box-sizing: content-box; width: min(22cqi, 330px);
+  padding: 22px 30px 26px clamp(20px, 3.6cqi, 56px); background: var(--ground);
+}
+.mt-strike__text { margin: 0; font-size: 17px; line-height: 1.42; letter-spacing: -.005em; text-wrap: pretty; }
+.mt-strike__action {
+  appearance: none; border: 0; border-radius: 0; cursor: pointer;
+  padding: 17px 24px 16px; background: var(--red); color: var(--on-red);
+  font-family: var(--mt-display, "Rubik Mono One"), sans-serif; font-weight: 400; font-size: 14px; line-height: 1;
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--red) 52%, #000);
+  transition: translate .12s cubic-bezier(.3, .7, .2, 1), box-shadow .12s cubic-bezier(.3, .7, .2, 1);
+}
+.mt-strike__action:hover { background: color-mix(in oklab, var(--red) 88%, #fff); }
+.mt-strike__action:active { translate: 0 3px; box-shadow: 0 1px 0 color-mix(in oklab, var(--red) 52%, #000); }
+
+.mt-strike__ball {
+  position: absolute; z-index: 1; left: 0; top: 0; width: var(--bs); height: var(--bs); margin: 0; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  transform: translate(var(--bx), var(--by));
+}
+.mt-strike__ball:active { cursor: grabbing; }
+
+.mt-strike__skip {
+  position: absolute; z-index: 2; right: clamp(16px, 3cqi, 44px); top: clamp(14px, 3.4cqb, 40px);
+  appearance: none; margin: 0; padding: 11px 16px 10px; border: 2px solid currentColor; border-radius: 0; background: transparent; color: var(--ink); cursor: pointer;
+  font-family: var(--mt-display, "Rubik Mono One"), sans-serif; font-weight: 400; font-size: 12px; line-height: 1;
+  transition: background-color .12s cubic-bezier(.3, .7, .2, 1), color .12s cubic-bezier(.3, .7, .2, 1);
+}
+.mt-strike__skip:hover { background: var(--ink); color: var(--ground); }
+.mt-strike[data-done="true"] .mt-strike__skip { display: none; }
+
+.mt-strike__ball:focus-visible, .mt-strike__action:focus-visible, .mt-strike__skip:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+@container (max-width: 700px) {
+  .mt-strike__words { left: 0; right: 0; bottom: 0; width: auto; padding: 18px 20px 22px; gap: 16px; background: var(--ground); }
+  .mt-strike__text { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-strike__action, .mt-strike__skip { transition-duration: .01s; }
+}

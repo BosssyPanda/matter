@@ -1,0 +1,104 @@
+{
+  "slug": "xylophone",
+  "name": "Xylophone",
+  "library": "sounds",
+  "std": "Menu that sounds",
+  "links": [
+    "navigation",
+    "buttons",
+    "icons"
+  ],
+  "line": "The menu is a toy xylophone. Long bars sound low, short bars sound high, and running down the menu plays a scale.",
+  "why": "A menu is read from top to bottom, and so is a scale. All that was missing was the mallet.",
+  "meantToBe": [
+    "The length of a bar is its note, as on the real thing",
+    "The bar that was struck shakes on its two nails",
+    "Silent until somebody presses once, as it has to be on a website",
+    "Every bar is a link and works with the keyboard",
+    "The notes are chosen so that every order sounds good"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#fff1dc",
+    "ink": "#2a140c"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Bagel Fat One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "loud",
+      "label": "Loudness",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "key",
+      "label": "Key of the toy",
+      "type": "select",
+      "options": [
+        "Low",
+        "Middle",
+        "High"
+      ],
+      "default": "Middle",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "short",
+      "label": "Shortest bar",
+      "type": "range",
+      "min": 40,
+      "max": 90,
+      "step": 1,
+      "default": 52,
+      "unit": "%",
+      "target": "css"
+    },
+    {
+      "key": "floor",
+      "label": "Ground",
+      "type": "color",
+      "default": "#2a140c",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": "li:nth-child(4) a"
+    },
+    {
+      "wait": 260
+    },
+    {
+      "click": "li:nth-child(2) a"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A toy xylophone with painted metal bars on a wooden frame, two nails in every bar."
+  },
+  "views": {
+    "standout": "Run down the whole menu with the pointer after the first press.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

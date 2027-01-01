@@ -1,0 +1,116 @@
+{
+  "slug": "through-a-straw",
+  "name": "Through a straw",
+  "library": "motion",
+  "shelf": "loading",
+  "std": "Loading screen, filling up",
+  "links": [
+    "layout",
+    "sections",
+    "effects"
+  ],
+  "line": "The window is a glass. Lemonade is poured in while the page loads, ice floats on top, and at a hundred it is drunk up through a straw.",
+  "why": "Filling up is the simplest picture of waiting. Drinking it up again is the opening, and it makes people smile.",
+  "meantToBe": [
+    "The level in the glass is exactly the share that has loaded",
+    "The liquid sloshes where the stream falls in, and the ice rises and tips with it",
+    "Bubbles rise along the walls",
+    "At the end the straw empties the glass from the top, and the page stands behind it",
+    "The last sip gurgles: the level jumps a little"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f59a1b",
+    "ink": "#3b1503"
+  },
+  "settle": 7400,
+  "demoMs": 3000,
+  "fonts": [
+    "Tilt Warp",
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "seconds",
+      "label": "Seconds the sample takes",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "default": 5,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "drink",
+      "label": "Drink",
+      "type": "color",
+      "default": "#f59a1b",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "ice",
+      "label": "Ice cubes",
+      "type": "range",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "default": 5,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "slosh",
+      "label": "How much it sloshes",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "straw",
+      "label": "Straw",
+      "type": "color",
+      "default": "#e02f3c",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "again",
+      "label": "Key that shows it again",
+      "type": "text",
+      "default": "Load again",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-through-a-straw__again"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A glass of orange lemonade on a hot day, seen from very close."
+  },
+  "views": {
+    "standout": "The ice cubes lying crooked on the last finger of lemonade while the straw gurgles.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

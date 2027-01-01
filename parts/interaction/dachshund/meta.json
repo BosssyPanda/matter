@@ -1,0 +1,115 @@
+{
+  "slug": "dachshund",
+  "name": "Dachshund",
+  "library": "interaction",
+  "shelf": "pointers",
+  "std": "Pointer with a follower",
+  "links": [
+    "navigation",
+    "effects",
+    "type"
+  ],
+  "line": "A dachshund on a lead runs after the pointer, bends round every corner, sits down when you stop and barks when you press.",
+  "why": "People play with a pointer that lives. And nobody has ever left a page while a dog was following them.",
+  "meantToBe": [
+    "Seen from above: a long body that bends where the dog has walked",
+    "The paws step, the ears fly back, the tail wags faster the happier the dog is",
+    "The lead hangs loose when you are near and goes tight when you hurry",
+    "The dog sits down when the pointer rests and looks at you",
+    "Links work as always; the dog waits beside them"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#8fc46a",
+    "ink": "#12291a"
+  },
+  "settle": 900,
+  "demoMs": 2200,
+  "fonts": [
+    "Dela Gothic One",
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "coat",
+      "label": "Coat",
+      "type": "color",
+      "default": "#8a4320",
+      "target": "js"
+    },
+    {
+      "key": "lead",
+      "label": "Lead",
+      "type": "color",
+      "default": "#e0301e",
+      "target": "js"
+    },
+    {
+      "key": "long",
+      "label": "How long the dog is",
+      "type": "range",
+      "min": 60,
+      "max": 260,
+      "step": 5,
+      "default": 190,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "legs",
+      "label": "How fast it runs",
+      "type": "range",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "grass",
+      "label": "Grass",
+      "type": "color",
+      "default": "#8fc46a"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "move": [
+        0.7,
+        0.4
+      ]
+    },
+    {
+      "move": [
+        0.6,
+        0.7
+      ]
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A dachshund seen from a balcony: the front goes round the tree, the back still has to follow."
+  },
+  "views": {
+    "standout": "Draw a small circle and the dog bends into a ring.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

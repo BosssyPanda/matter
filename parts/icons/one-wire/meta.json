@@ -1,0 +1,111 @@
+{
+  "slug": "one-wire",
+  "name": "One wire",
+  "library": "icons",
+  "std": "Icon set",
+  "links": [
+    "buttons",
+    "frames",
+    "pieces"
+  ],
+  "line": "Twenty-four icons, each bent from a single piece of wire. Point at one and it goes straight and bends itself back. One press copies it.",
+  "why": "A family needs one rule. Here it is: one wire, never cut, never lifted.",
+  "meantToBe": [
+    "Every icon is one line from end to end, and you can follow it with a finger",
+    "The wire really bends: every corner opens and closes at the same time",
+    "Same wire, same size, same light in all of them",
+    "A press copies the icon as code, ready to paste",
+    "Thickness and metal are changed for all of them at once"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f4b6bf",
+    "ink": "#2b1216"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Gloock",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "thick",
+      "label": "Wire",
+      "type": "range",
+      "min": 3,
+      "max": 10,
+      "step": 0.5,
+      "default": 6,
+      "unit": "",
+      "target": "css"
+    },
+    {
+      "key": "metal",
+      "label": "Metal",
+      "type": "select",
+      "options": [
+        "Iron",
+        "Zinc",
+        "Copper",
+        "Brass"
+      ],
+      "default": "Iron",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#f4b6bf",
+      "target": "css"
+    },
+    {
+      "key": "shade",
+      "label": "Shadow",
+      "type": "range",
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "default": 5,
+      "unit": "",
+      "target": "css"
+    },
+    {
+      "key": "copy",
+      "label": "Key",
+      "type": "text",
+      "default": "Copy this icon",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "hover": "[data-icon=\"Umbrella\"]"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": "[data-icon=\"Cat\"]"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Figures bent from garden wire with flat pliers."
+  },
+  "views": {
+    "standout": "The cat, which opens into a straight piece of wire and comes back.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

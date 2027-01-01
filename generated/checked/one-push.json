@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.3,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Each stone is four per cent.",
+ "open": [],
+ "day": "2027-01-02"
+}

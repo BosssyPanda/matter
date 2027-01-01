@@ -1,0 +1,100 @@
+{
+  "slug": "turned-round",
+  "name": "Turned round",
+  "library": "motion",
+  "shelf": "changes",
+  "std": "Page change, flip",
+  "links": [
+    "navigation",
+    "layout",
+    "interaction"
+  ],
+  "line": "The page is the enamel sign in a shop door. Somebody lifts it off the glass, turns it round on its chain and lets it drop back with a clack.",
+  "why": "Flipped cards are paper thin. A sign has a back, an edge and a weight, and everybody has seen one being turned.",
+  "meantToBe": [
+    "The page is a thick enamel plate with two sides and a rim",
+    "It is lifted, turned on its chain and falls back against the glass",
+    "Light runs over the enamel while it turns",
+    "It turns to the side you are going to, forward or back",
+    "Behind it you see the door for a moment"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#d22c1f",
+    "ink": "#fff7e6"
+  },
+  "settle": 700,
+  "demoMs": 2000,
+  "fonts": [
+    "Boldonse",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pace",
+      "label": "How fast it is turned",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "thick",
+      "label": "Thickness of the plate",
+      "type": "range",
+      "min": 4,
+      "max": 60,
+      "step": 2,
+      "default": 22,
+      "unit": "px",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "swing",
+      "label": "How much it swings",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "door",
+      "label": "Door",
+      "type": "color",
+      "default": "#12312b",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-turned-round__page[data-now] .mt-turned-round__nav a:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The open and closed sign in a shop door, with its chain and its clack."
+  },
+  "views": {
+    "standout": "The plate edge-on in the door, with its rim towards you.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

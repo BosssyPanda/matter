@@ -1,0 +1,93 @@
+{
+  "slug": "two-inks",
+  "name": "Two inks",
+  "library": "icons",
+  "std": "Icon set, food",
+  "links": [
+    "shop",
+    "buttons",
+    "choices"
+  ],
+  "line": "Twelve kinds of food, printed with two inks that overlap. Point at one and the plates slip apart. A press picks it, as in a shop.",
+  "why": "Line icons all look alike. Two flat shapes and one overlap are enough for an apple that nobody mistakes for a lemon.",
+  "meantToBe": [
+    "Only two colours are used; the dark third one is where they lie on each other",
+    "The plates never fit exactly, as in a cheap and lovely print",
+    "Pointing pulls the two inks apart, pressing pushes them together",
+    "The chosen ones are kept, so the set works as a filter",
+    "Every picture also works alone"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffe27a",
+    "ink": "#1d1a4a"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Bagel Fat One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "one",
+      "label": "First ink",
+      "type": "color",
+      "default": "#ff5a3d",
+      "target": "css"
+    },
+    {
+      "key": "two",
+      "label": "Second ink",
+      "type": "color",
+      "default": "#2aa5c9",
+      "target": "css"
+    },
+    {
+      "key": "ground",
+      "label": "Paper",
+      "type": "color",
+      "default": "#ffe27a",
+      "target": "css"
+    },
+    {
+      "key": "off",
+      "label": "How badly the plates fit",
+      "type": "range",
+      "min": 0,
+      "max": 6,
+      "step": 0.5,
+      "default": 2,
+      "unit": "",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": "[data-food=\"Coffee\"]"
+    },
+    {
+      "wait": 250
+    },
+    {
+      "click": "[data-food=\"Coffee\"]"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Labels on fruit crates and matchboxes, printed with two inks because three were too dear."
+  },
+  "views": {
+    "standout": "The overlap: no third ink was used for the dark parts.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

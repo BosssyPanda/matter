@@ -1,0 +1,114 @@
+{
+  "slug": "wax-crayon",
+  "name": "Wax crayon",
+  "library": "interaction",
+  "shelf": "pointers",
+  "std": "Pointer that colours in",
+  "links": [
+    "navigation",
+    "effects",
+    "type"
+  ],
+  "line": "The pointer is a wax crayon. Hold it down and colour in the whole page, letters and all. The wax leaves the grain of the paper white.",
+  "why": "Give people a crayon and they stay. It is also the quickest way to let somebody mark what they like on a page.",
+  "meantToBe": [
+    "Wax on rough paper: full where you press, with the grain left white",
+    "The crayon is worn down a little at its tip and casts a shadow on the paper",
+    "Six colours lie at the edge and can be picked up, also with the keys 1 to 6",
+    "Two colours over each other mix as wax does",
+    "One key takes everything off again"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f7f3ea",
+    "ink": "#1a1a1a"
+  },
+  "settle": 900,
+  "demoMs": 2200,
+  "fonts": [
+    "Bagel Fat One",
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "colour",
+      "label": "Crayon in the hand",
+      "type": "color",
+      "default": "#e8371f",
+      "target": "js"
+    },
+    {
+      "key": "width",
+      "label": "How blunt the tip is",
+      "type": "range",
+      "min": 8,
+      "max": 60,
+      "step": 1,
+      "default": 24,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "grain",
+      "label": "Grain of the paper",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the crayon",
+      "type": "range",
+      "min": 60,
+      "max": 220,
+      "step": 5,
+      "default": 130,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Colour me in",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-wax-crayon__over",
+        [
+          240,
+          120
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "click": ".mt-wax-crayon__box button:nth-child(4)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A colouring book on a kitchen table, with the crayons that roll about beside it."
+  },
+  "views": {
+    "standout": "Colour across the headline: the letters fill up like a drawing.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

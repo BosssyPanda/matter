@@ -13,7 +13,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join } from 'node:path';
 import { APP, LIBRARIES, ROOT, lint, listParts, loadPart } from '../lib/parts.mjs';
 import { SHELVES, shelfOf } from '../lib/keys/kinds.mjs';
-import { build } from 'esbuild';
+import { build, transformSync } from 'esbuild';
 import { exportPreview } from '../lib/export.mjs';
 import { SAMPLE_VIEW, sampleDoc } from '../lib/sample.mjs';
 
@@ -51,7 +51,8 @@ for (const f of readdirSync(out)) if (!keep.has(f)) rmSync(join(out, f));
 
 // Local libraries, only the files that are really used.
 const copy = (from, to) => { if (existsSync(to)) return; mkdirSync(dirname(to), { recursive: true }); cpSync(from, to); };
-if (parts.some((p) => p.deps?.three)) for (const f of ['three.module.min.js', 'three.core.min.js']) copy(join(ROOT, 'node_modules/three/build', f), join(ROOT, 'public/vendor/three/build', f));
+// three ships no small files since 0.183, so they are made here; the small one keeps its old name too, because import maps ask for it.
+if (parts.some((p) => p.deps?.three)) for (const [from, to] of [['three.core.js', 'three.core.js'], ['three.module.js', 'three.module.js'], ['three.module.js', 'three.module.min.js']]) { const file = join(ROOT, 'public/vendor/three/build', to); if (existsSync(file)) continue; mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, transformSync(readFileSync(join(ROOT, 'node_modules/three/build', from), 'utf8'), { minify: true, format: 'esm', legalComments: 'inline' }).code); }
 const follow = (f) => { const src = join(ROOT, 'node_modules/three/examples/jsm', f); copy(src, join(ROOT, 'public/vendor/three/examples/jsm', f)); for (const m of readFileSync(src, 'utf8').matchAll(/from\s+['"](\.{1,2}\/[^'"]+)['"]/g)) { const next = join(dirname(f), m[1]); if (!existsSync(join(ROOT, 'public/vendor/three/examples/jsm', next))) follow(next); } };
 for (const a of addons) follow(a);
 if (parts.some((p) => p.deps?.gsap)) for (const f of readdirSync(join(ROOT, 'node_modules/gsap')).filter((x) => /\.js$/.test(x))) copy(join(ROOT, 'node_modules/gsap', f), join(ROOT, 'public/vendor/gsap', f));

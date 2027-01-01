@@ -1,0 +1,100 @@
+{
+  "slug": "wrapping-paper",
+  "name": "Wrapping paper",
+  "library": "motion",
+  "shelf": "changes",
+  "std": "Page change, tear",
+  "links": [
+    "navigation",
+    "layout",
+    "interaction"
+  ],
+  "line": "Every page is wrapped round the next one. It rips open from top to bottom where you pressed, and the two halves fall away.",
+  "why": "Nobody unwraps slowly. This page change has the one second of a present being torn open.",
+  "meantToBe": [
+    "A rip that runs down through the place you pressed",
+    "Torn edges with the white inside of the paper",
+    "The two halves hang together at the bottom until the last moment, then fall apart",
+    "No two rips are the same",
+    "The next page lies still underneath"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#e63b2e",
+    "ink": "#1b1030"
+  },
+  "settle": 700,
+  "demoMs": 1900,
+  "fonts": [
+    "Climate Crisis",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pace",
+      "label": "How fast it rips",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "rough",
+      "label": "How rough the edge is",
+      "type": "range",
+      "min": 5,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "inside",
+      "label": "Inside of the paper",
+      "type": "color",
+      "default": "#fffaf0",
+      "acts": "motion"
+    },
+    {
+      "key": "slant",
+      "label": "Slant",
+      "type": "range",
+      "min": -40,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-wrapping-paper__page[data-now] .mt-wrapping-paper__nav a:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A present being unwrapped by somebody who cannot wait."
+  },
+  "views": {
+    "standout": "The paper open down to the middle, with the next page in the gap.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

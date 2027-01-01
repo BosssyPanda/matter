@@ -2,6 +2,7 @@
   "slug": "torch",
   "name": "Torch",
   "library": "interaction",
+  "shelf": "pointers",
   "links": ["materials", "effects"],
   "line": "The pointer is a torch in a dark room. Its light rakes across raised letters and old brick, and every letter throws a shadow.",
   "why": "Spotlight effects are a flat hole in a dark layer. This one lights real relief, so shadows swing round the letters as the light moves and stretch when you hold the torch low.",

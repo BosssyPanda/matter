@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.5,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "A progress bar that gets shorter and ends with a bang.",
+ "open": [],
+ "day": "2027-01-02"
+}

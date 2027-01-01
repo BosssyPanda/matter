@@ -1,0 +1,120 @@
+{
+  "slug": "needle-and-thread",
+  "name": "Needle and thread",
+  "library": "interaction",
+  "shelf": "pointers",
+  "std": "Pointer that draws",
+  "links": [
+    "navigation",
+    "effects",
+    "type"
+  ],
+  "line": "The pointer is a needle. It sews a seam behind you over the whole page, goes in and out of the cloth, and a press sews a button on.",
+  "why": "A line behind the pointer is nothing new. A line that goes under the cloth and comes up again is.",
+  "meantToBe": [
+    "Real stitches: thread on top, a gap where it runs below, a small hole at each end",
+    "The thread hangs from the needle and is pulled tight into the seam",
+    "The cloth is woven and puckers a little along the seam",
+    "A press sews on a button with four holes",
+    "The oldest stitches are pulled out again when the thread is used up"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#1d3f73",
+    "ink": "#fff3d9"
+  },
+  "settle": 900,
+  "demoMs": 2200,
+  "fonts": [
+    "BBH Bartle",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "thread",
+      "label": "Thread",
+      "type": "color",
+      "default": "#ffb02e",
+      "target": "js"
+    },
+    {
+      "key": "cloth",
+      "label": "Cloth",
+      "type": "color",
+      "default": "#1d3f73",
+      "target": "js"
+    },
+    {
+      "key": "stitch",
+      "label": "Length of a stitch",
+      "type": "range",
+      "min": 8,
+      "max": 46,
+      "step": 1,
+      "default": 21,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "weight",
+      "label": "Thickness of the thread",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "default": 5,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "reel",
+      "label": "Stitches on the reel",
+      "type": "range",
+      "min": 40,
+      "max": 600,
+      "step": 20,
+      "default": 260,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        0.3,
+        0.2
+      ]
+    },
+    {
+      "move": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "move": [
+        0.7,
+        0.2
+      ]
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A running stitch in denim, sewn by hand: over, under, over."
+  },
+  "views": {
+    "standout": "Draw a loop and press: the seam closes round a button.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "kitchen-rail",
+  "name": "Kitchen rail",
+  "library": "sounds",
+  "std": "Sound set",
+  "links": [
+    "icons",
+    "buttons",
+    "messages"
+  ],
+  "line": "Twelve sounds for an app, hanging on a kitchen rail. Strike the ladle for news, the knife for delete. Every sound is made by code.",
+  "why": "Nobody can choose from a list called click 01 to click 12. Everybody knows what a fork on a rail sounds like.",
+  "meantToBe": [
+    "One family: everything here sounds like things from one kitchen",
+    "Short and quiet, because an app is heard a hundred times a day",
+    "The thing that was struck swings, and it knocks its neighbours",
+    "No sound files: a press copies a few lines of code",
+    "Nothing is heard before the first press"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#c62f1d",
+    "ink": "#fff2df"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Big Shoulders",
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "loud",
+      "label": "Loudness",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "swing",
+      "label": "How far they swing",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#c62f1d",
+      "target": "css"
+    },
+    {
+      "key": "top",
+      "label": "Worktop",
+      "type": "color",
+      "default": "#2a1110",
+      "target": "css"
+    },
+    {
+      "key": "copy",
+      "label": "Key",
+      "type": "text",
+      "default": "Copy this sound",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": "[data-thing=\"Ladle\"]"
+    },
+    {
+      "wait": 300
+    },
+    {
+      "click": "[data-thing=\"Whisk\"]"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A rail over a stove, with everything that hangs on it ringing when somebody reaches for the ladle."
+  },
+  "views": {
+    "standout": "Strike the ladle and watch its neighbours shiver.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

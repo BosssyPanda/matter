@@ -1,9 +1,8 @@
-/* Two flat colours and one cut. --one is the ground above the cut and the letters below it, --two the other way round. The script sets the cut and the gap. */
+/* Two flat colours and one slanted cut. --one is the ground above the cut and the letters below it, --two the other way round. The script measures the letters, places the cut, and sets everything that depends on it. */
 .mt-wide-open {
-  --one: var(--mt-surface, var(--one-set, #e8391a));
-  --two: var(--mt-ink, var(--two-set, #16100d));
-  --tab: #f6ead6;
-  --pad: clamp(16px, 2.6cqi, 40px);
+  --one: var(--mt-surface, var(--one-set, #d6ec2b));
+  --two: var(--mt-ink, var(--two-set, #0d2a1f));
+  --pad: clamp(14px, 2.2cqi, 34px);
   position: relative;
   width: 100%;
   height: 100%;
@@ -18,6 +17,7 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+  cursor: ns-resize;
 }
 .mt-wide-open[data-page="scrolls"] { touch-action: pan-y; }
 .mt-wide-open__title {
@@ -35,94 +35,56 @@
   letter-spacing: var(--mt-display-spacing, -.02em);
   text-transform: var(--mt-display-case, uppercase);
 }
-.mt-wide-open__view { position: absolute; inset: 0 0 auto; height: var(--floor, 80%); overflow: hidden; cursor: ns-resize; }
-.mt-wide-open__picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; -webkit-user-drag: none; pointer-events: none; }
-.mt-wide-open__half { position: absolute; left: 0; right: 0; overflow: hidden; will-change: transform; cursor: ns-resize; }
-.mt-wide-open__half--top { top: 0; height: var(--cut, 40%); background: var(--one); color: var(--two); }
-.mt-wide-open__half--low { top: var(--cut, 40%); height: calc(var(--floor, 80%) - var(--cut, 40%) + 1px); background: var(--two); color: var(--one); }
-.mt-wide-open__letters { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+.mt-wide-open__picture { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; display: block; will-change: transform; -webkit-user-drag: none; pointer-events: none; }
+/* The small words lie in the slit, on the picture, and the lower half uncovers them. The script sets where, and turns them to the cut. */
+.mt-wide-open__note {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: min(19em, 64cqi);
+  margin: 0;
+  transform-origin: 0 0;
+  color: var(--note, var(--one));
+  font-size: clamp(12px, 1.02cqi, 17px);
+  font-weight: 600;
+  line-height: 1.3;
+  pointer-events: none;
+  visibility: hidden;
+}
+.mt-wide-open__note[data-ready] { visibility: visible; }
+.mt-wide-open__note > span { display: block; overflow-wrap: anywhere; }
+.mt-wide-open__note > span:empty { display: none; }
+/* Where the picture cannot be measured, each line stands on a strip of the first colour. */
+.mt-wide-open__note[data-strip] > span { width: fit-content; padding: .08em .5em .12em; background: var(--one); color: var(--two); }
+.mt-wide-open__half { position: absolute; left: 0; display: block; pointer-events: none; }
+.mt-wide-open__half--low { z-index: 2; will-change: transform; }
+.mt-wide-open__half--top { z-index: 3; top: 0; will-change: transform; }
+.mt-wide-open__half--sole { z-index: 4; }
+/* A hand-sized target on the lower half's edge, with no drawing of its own: it holds the slider for keys and readers, and shows a ring only for the keyboard. */
 .mt-wide-open__grip {
   position: absolute;
-  z-index: 2;
-  right: var(--pad);
-  top: var(--cut, 40%);
-  width: clamp(44px, 4cqi, 60px);
-  height: clamp(44px, 4cqi, 60px);
+  z-index: 5;
+  left: 0;
+  top: 0;
+  width: clamp(48px, 4.4cqi, 64px);
+  height: clamp(48px, 4.4cqi, 64px);
   margin: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
-  display: grid;
-  place-items: center;
-  background: var(--tab);
-  color: #14100d;
+  background: none;
+  color: var(--one);
   cursor: grab;
   touch-action: none;
   will-change: transform;
 }
-.mt-wide-open__grip svg { height: 58%; fill: currentColor; transition: transform .22s cubic-bezier(.2, .9, .3, 1); }
-.mt-wide-open__grip:hover svg { transform: scaleY(1.16); }
 .mt-wide-open__grip:active { cursor: grabbing; }
-.mt-wide-open__plate {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(14px, 4cqi, 64px);
-  padding: clamp(14px, 2.2cqi, 32px) var(--pad) clamp(16px, 2.4cqi, 34px);
-  background: var(--two);
-  color: var(--one);
-  cursor: default;
-}
-.mt-wide-open__text { margin: 0; max-width: 27em; font-size: clamp(19px, 2.05cqi, 34px); font-weight: 700; line-height: 1.18; text-wrap: balance; overflow-wrap: anywhere; }
-.mt-wide-open__text:empty { display: none; }
-.mt-wide-open__action {
-  flex: none;
-  max-width: 100%;
-  margin: 0;
-  min-height: clamp(48px, 4.4cqi, 72px);
-  padding: .5em 1.15em;
-  border: 0;
-  border-radius: 0;
-  background: var(--mt-accent, var(--one));
-  color: var(--mt-on-accent, var(--two));
-  font: inherit;
-  font-size: clamp(19px, 1.5cqi, 24px);
-  font-weight: 700;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-  position: relative;
-  isolation: isolate;
-  transition: color .01s linear .07s;
-}
-/* The button opens the way the page does: from the middle, in the other colour. */
-.mt-wide-open__action::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 4px;
-  background: var(--two);
-  transform: scaleY(0);
-  transition: transform .2s cubic-bezier(.3, .9, .2, 1);
-}
-.mt-wide-open__action:hover { color: var(--mt-accent, var(--one)); }
-.mt-wide-open__action:hover::before { transform: none; }
-.mt-wide-open__action:active::before { transform: scaleY(.55); transition-duration: .05s; }
-.mt-wide-open__action:has(> span:empty) { display: none; }
-.mt-wide-open :focus-visible { outline: 3px solid var(--mt-focus, var(--mt-on-accent, var(--two))); outline-offset: -7px; }
+.mt-wide-open__grip:focus-visible { outline: 3px solid var(--mt-focus, var(--one)); outline-offset: -5px; box-shadow: inset 0 0 0 5px var(--two); }
 @container (max-width: 620px) {
-  .mt-wide-open__plate { flex-wrap: wrap; gap: 12px 20px; }
+  .mt-wide-open__note { max-width: 72cqi; }
 }
 @container (max-height: 320px) {
-  .mt-wide-open__plate { flex-wrap: nowrap; padding-block: 10px; }
-  .mt-wide-open__text { font-size: 16px; }
-  .mt-wide-open__action { min-height: 44px; font-size: 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mt-wide-open__grip svg, .mt-wide-open__action, .mt-wide-open__action::before { transition: none; }
+  .mt-wide-open__note { font-size: 12px; }
 }

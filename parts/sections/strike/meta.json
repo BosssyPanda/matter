@@ -1,0 +1,47 @@
+{
+  "slug": "strike",
+  "name": "Strike",
+  "library": "sections",
+  "shelf": "openings",
+  "role": "opening",
+  "std": "Opening that plays",
+  "links": ["type", "materials", "interaction", "motion"],
+  "line": "Your headline stands as heavy enamel letters at the end of a lacquered lane. Roll the ball, they fall, and the machine sets them up again.",
+  "why": "An opening that is a game for one throw: the letters have weight and knock into each other, and five seconds later the headline is readable again and the page carries on.",
+  "meantToBe": [
+    "The headline is built from solid, extruded letters with white enamel, two red bands and small chips, standing on the deck of a lane",
+    "Pull the ball back and let go, or focus it, aim with left and right and press Enter: the ball rolls, the letters fall with weight and knock into one another",
+    "The lane is maple boards under clear lacquer with a real reflection of the letters, the ball and the lamps above, worn in the ball track",
+    "Nothing moves at rest. After a throw a bar sweeps the deck and steel spindles set the letters down again, so the headline reads again within five seconds",
+    "The opening plays once by itself (lights, letters lowered, ball returned), can be skipped, and then hands over to the page: sentence and button stand in front of the lane"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#0c2a20", "ink": "#f3ead8" },
+  "settle": 1900,
+  "demoMs": 5600,
+  "fonts": ["Rubik Mono One", "Schibsted Grotesk"],
+  "deps": { "three": "0.188.0" },
+  "controls": [
+    { "key": "title", "label": "Headline (one to five words)", "type": "text", "default": "Bowling", "target": "text" },
+    { "key": "text", "label": "Sentence", "type": "text", "default": "Shoe hire at the desk, a kitchen until late and bumpers for the small ones. Walk in, or book a lane for the evening.", "target": "text" },
+    { "key": "action", "label": "Button", "type": "text", "default": "Book a lane", "target": "text" },
+    { "key": "lane", "label": "Wood of the lane", "type": "select", "options": ["Honey maple", "Dark walnut", "Pale ash"], "default": "Honey maple", "target": "js" },
+    { "key": "hall", "label": "Hall", "type": "color", "default": "#0c2a20" },
+    { "key": "enamel", "label": "Red of the bands and the ball", "type": "color", "default": "#a5121b" }
+  ],
+  "demo": [{ "click": ".mt-strike__ball" }, { "wait": 5000 }],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in openings: the first screen of a page as one physical game, with real weight and a reset that hands over to the page."
+  },
+  "views": { "standout": "The letters of the headline are the pins: a throw knocks them down with weight and a pinsetter stands them up again.", "pattern": null },
+  "preview": {
+    "interactive": true,
+    "title": "Pizza comes to the lane",
+    "text": "Order at the desk and it is brought to your lane. Menu and prices are samples.",
+    "action": "See the menu"
+  }
+}

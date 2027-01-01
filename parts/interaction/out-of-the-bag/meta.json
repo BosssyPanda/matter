@@ -1,0 +1,126 @@
+{
+  "slug": "out-of-the-bag",
+  "name": "Out of the bag",
+  "library": "interaction",
+  "shelf": "pointers",
+  "std": "Image trail",
+  "links": [
+    "navigation",
+    "effects",
+    "type"
+  ],
+  "line": "The pointer is a shopping bag with a hole in it. Apples, fish and bread drop out wherever it goes, roll about and pile up at the bottom.",
+  "why": "A trail of pictures is a known trick. Here the pictures have weight, and somebody has to pick them up again.",
+  "meantToBe": [
+    "The faster the bag moves, the more falls out of it",
+    "Everything drops, bounces, rolls and comes to rest on what lies there already",
+    "A press turns the bag upside down",
+    "The bag swings by its handles and gets thinner as it empties",
+    "Your own pictures can fall out instead"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f3b53f",
+    "ink": "#3a1608"
+  },
+  "settle": 900,
+  "demoMs": 2600,
+  "fonts": [
+    "Jaro",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "many",
+      "label": "How much falls out",
+      "type": "range",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 65,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "size",
+      "label": "Size of the things",
+      "type": "range",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "default": 104,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "floor",
+      "label": "Things on the floor at most",
+      "type": "range",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "default": 50,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "bounce",
+      "label": "How much they bounce",
+      "type": "range",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 30,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "paper",
+      "label": "Bag",
+      "type": "color",
+      "default": "#c98a4b",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "move": [
+        0.6,
+        0.25
+      ]
+    },
+    {
+      "move": [
+        0.8,
+        0.35
+      ]
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A wet paper bag on the way home from the market."
+  },
+  "views": {
+    "standout": "Press once: the bag turns over and everything comes out at the same time.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

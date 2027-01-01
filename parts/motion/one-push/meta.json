@@ -1,0 +1,112 @@
+{
+  "slug": "one-push",
+  "name": "One push",
+  "library": "motion",
+  "shelf": "loading",
+  "std": "Loading screen, steps",
+  "links": [
+    "layout",
+    "sections",
+    "effects"
+  ],
+  "line": "Twenty-five stones stand in a long curve, each larger than the one before. They fall one after another, and the last one lands on you.",
+  "why": "Loading goes in steps, one thing after another. Dominoes are exactly that, and everybody waits for the last one.",
+  "meantToBe": [
+    "Every stone is four per cent, with its number painted on it",
+    "They fall against each other and stay lying as stones do",
+    "They get larger towards you, from a matchbox to a door",
+    "The last stone falls flat, and the page lies on its back",
+    "If loading stops, the stones stop in mid-fall"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#e8b23a",
+    "ink": "#151b38"
+  },
+  "settle": 6500,
+  "demoMs": 3000,
+  "fonts": [
+    "Rubik Mono One",
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "seconds",
+      "label": "Seconds the sample takes",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "default": 5,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "table",
+      "label": "Floor",
+      "type": "color",
+      "default": "#e8b23a",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "one",
+      "label": "First colour",
+      "type": "color",
+      "default": "#e0402b",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "two",
+      "label": "Second colour",
+      "type": "color",
+      "default": "#fff3da",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "curve",
+      "label": "How much the row bends",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "again",
+      "label": "Key that shows it again",
+      "type": "text",
+      "default": "Load again",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-one-push__again"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A row of dominoes that grows: a small stone can push over one that is half as large again."
+  },
+  "views": {
+    "standout": "The last three stones, each as high as the window, coming towards you.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

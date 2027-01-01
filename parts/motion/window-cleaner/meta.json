@@ -1,0 +1,97 @@
+{
+  "slug": "window-cleaner",
+  "name": "Window cleaner",
+  "library": "motion",
+  "shelf": "changes",
+  "std": "Page change, wipe",
+  "links": [
+    "navigation",
+    "layout",
+    "interaction"
+  ],
+  "line": "The page is soaped in from where you pressed, then a brass squeegee pulls the foam off in two strokes and the next page is behind the glass.",
+  "why": "A wipe is the oldest page change there is. Here somebody really wipes: soap, blade, water and all.",
+  "meantToBe": [
+    "Foam of real bubbles, thick at the edge that is pushed",
+    "A brass squeegee with a rubber lip that leans into its stroke and turns at the end",
+    "It leaves thin water streaks that dry",
+    "The next page is only ever seen where the blade has been",
+    "Quick enough for a website that is used: one and a half seconds"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffcf1a",
+    "ink": "#14213a"
+  },
+  "settle": 700,
+  "demoMs": 2400,
+  "fonts": [
+    "Bagel Fat One",
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pace",
+      "label": "How fast it is wiped",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "foam",
+      "label": "Soap",
+      "type": "color",
+      "default": "#eef7fb",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "strokes",
+      "label": "Strokes",
+      "type": "range",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "brass",
+      "label": "Squeegee",
+      "type": "color",
+      "default": "#c8963c",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-window-cleaner__page[data-now] .mt-window-cleaner__nav a:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "How a window cleaner works: wet the glass from one corner, then pull the rubber across in an S without lifting it."
+  },
+  "views": {
+    "standout": "The turn at the end of a stroke, with the foam piled up in front of the rubber.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

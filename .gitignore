@@ -14,3 +14,6 @@ __pycache__
 .vercel
 .env*
 .DS_Store
+
+# made by the registry from node_modules
+public/vendor/

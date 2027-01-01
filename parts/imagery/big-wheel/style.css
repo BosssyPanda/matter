@@ -1,0 +1,189 @@
+.mt-big-wheel {
+  --sky: #0e3b46;
+  --cream: #eadbb8;
+  --red: #a6211d;
+  --focus: var(--mt-focus, #f4e9cb);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--sky);
+  font-family: var(--mt-display, "Big Shoulders"), sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+}
+.mt-big-wheel.is-drag { cursor: grabbing; }
+.mt-big-wheel__scene, .mt-big-wheel__wheel { position: absolute; display: block; pointer-events: none; }
+.mt-big-wheel__scene { inset: 0; width: 100%; height: 100%; }
+.mt-big-wheel__cabins { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+
+/* One cabin. Its origin is the middle of the picture frame; --q is the size of one unit of it in pixels. */
+.mt-big-wheel__cab {
+  --k: 1;
+  --q: calc(var(--u, 120px) * var(--k));
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 1;
+  will-change: transform;
+}
+.mt-big-wheel__cab.is-up { z-index: 6; }
+.mt-big-wheel__rod, .mt-big-wheel__roof, .mt-big-wheel__lip { position: absolute; pointer-events: none; }
+.mt-big-wheel__rod {
+  left: calc(var(--q) * -0.012);
+  width: calc(var(--q) * 0.024);
+  min-width: 2px;
+  top: calc(var(--q) * -0.47);
+  height: calc(var(--q) * 0.17);
+  background: var(--cream);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.45), inset -1px 0 0 rgba(0, 0, 0, 0.28);
+}
+.mt-big-wheel__rod::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--q) * -0.012);
+  width: calc(var(--q) * 0.06);
+  height: calc(var(--q) * 0.06);
+  min-width: 5px;
+  min-height: 5px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.5), inset -1.5px -1.5px 0 rgba(0, 0, 0, 0.3);
+}
+.mt-big-wheel__roof {
+  left: calc(var(--q) * -0.315);
+  width: calc(var(--q) * 0.63);
+  top: calc(var(--q) * -0.33);
+  height: calc(var(--q) * 0.105);
+  background: var(--paint);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: inset 1.5px 2px 0 rgba(255, 255, 255, 0.3), inset -2px 0 0 rgba(0, 0, 0, 0.22);
+}
+.mt-big-wheel__roof::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 52%, #ffe1a0 0 2.6px, transparent 3px),
+    radial-gradient(circle at 78% 52%, #ffe1a0 0 2.6px, transparent 3px);
+}
+.mt-big-wheel__roof::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 22%;
+  background: var(--cream);
+  opacity: 0.92;
+}
+.mt-big-wheel__frame {
+  position: absolute;
+  left: calc(var(--q) * -0.3);
+  top: calc(var(--q) * -0.23);
+  width: calc(var(--q) * 0.6);
+  height: calc(var(--q) * 0.46);
+  background: var(--paint);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.3), inset -2px -2px 0 rgba(0, 0, 0, 0.26), calc(var(--u, 100px) * 0.09 * var(--zs, 0)) calc(var(--u, 100px) * 0.13 * var(--zs, 0)) 0 rgba(3, 15, 19, calc(0.42 * var(--zs, 0)));
+  pointer-events: none;
+}
+.mt-big-wheel__pic {
+  position: absolute;
+  left: var(--bd, 4px);
+  top: var(--bd, 4px);
+  right: var(--bd, 4px);
+  bottom: var(--bd, 4px);
+  overflow: hidden;
+  background: #153a43;
+  box-shadow: inset calc(var(--bd, 4px) * 0.3) calc(var(--bd, 4px) * 0.34) 0 rgba(0, 0, 0, 0.55);
+}
+.mt-big-wheel__pic img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.mt-big-wheel__pic::after { content: ""; position: absolute; inset: 0; box-shadow: inset calc(var(--bd, 4px) * 0.34) calc(var(--bd, 4px) * 0.4) 0 rgba(0, 0, 0, 0.4); pointer-events: none; }
+.mt-big-wheel__lip {
+  left: calc(var(--q) * -0.32);
+  width: calc(var(--q) * 0.64);
+  top: calc(var(--q) * 0.23);
+  height: calc(var(--q) * 0.04);
+  background: var(--cream);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+}
+.mt-big-wheel__hit {
+  position: absolute;
+  left: calc(var(--q) * -0.3);
+  top: calc(var(--q) * -0.23);
+  width: calc(var(--q) * 0.6);
+  height: calc(var(--q) * 0.46);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  touch-action: pan-y;
+}
+.mt-big-wheel__hit:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 3px solid var(--focus);
+  box-shadow: 0 0 0 2px #0e2a31;
+  pointer-events: none;
+}
+
+/* The painted board on the ground. It is cut by hand and stands a little crooked. */
+.mt-big-wheel__sign {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--post, 52px) * 0.3) calc(var(--post, 52px) * 0.36) calc(var(--post, 52px) * 0.36);
+  background: var(--cream);
+  color: var(--red);
+  transform-origin: 0 100%;
+  transform: rotate(-1.4deg);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.5), inset -3px -3px 0 rgba(60, 35, 20, 0.22);
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+.mt-big-wheel__sign::before, .mt-big-wheel__sign::after {
+  content: "";
+  position: absolute;
+  bottom: calc(var(--post, 52px) * -0.5);
+  width: calc(var(--post, 52px) * 0.34);
+  height: calc(var(--post, 52px) * 0.6);
+  background: #0a2128;
+  z-index: -1;
+}
+.mt-big-wheel__sign::before { left: 16%; }
+.mt-big-wheel__sign::after { right: 14%; }
+.mt-big-wheel__title {
+  margin: 0;
+  width: 100%;
+  font-weight: 800;
+  font-stretch: 100%;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.mt-big-wheel__set { display: none; }
+.mt-big-wheel__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .mt-big-wheel__cab { will-change: auto; }
+}

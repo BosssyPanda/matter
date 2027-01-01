@@ -2,6 +2,7 @@
   "slug": "water-drop",
   "name": "Water drop",
   "library": "interaction",
+  "shelf": "pointers",
   "std": "Own pointer",
   "links": [
     "effects",

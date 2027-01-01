@@ -1,0 +1,128 @@
+{
+  "slug": "soft-or-hard",
+  "name": "Soft or hard",
+  "library": "screens",
+  "std": "Timer",
+  "links": [
+    "dates",
+    "controls",
+    "media"
+  ],
+  "line": "An egg timer that is the egg itself. Pull the yolk to choose how firm it should be, press start, and watch it set from the edge inwards.",
+  "why": "A timer shows a number, but what you want is a soft yolk. Here you choose the yolk and get the number for it.",
+  "meantToBe": [
+    "The whole screen is one egg, cut open",
+    "The yolk shows honestly how it will look after that many minutes, from runny to crumbly",
+    "While it cooks the white turns from clear to white and the yolk sets from its edge",
+    "One big number and one word for it",
+    "It rings at the end, and the key then stops the ringing"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#c9331f",
+    "ink": "#fff6e0"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Tilt Warp",
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "minutes",
+      "label": "Minutes",
+      "type": "range",
+      "min": 3,
+      "max": 13,
+      "step": 0.5,
+      "default": 6.5,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "egg",
+      "label": "Egg",
+      "type": "select",
+      "options": [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "default": "Medium",
+      "target": "js"
+    },
+    {
+      "key": "pace",
+      "label": "Clock",
+      "type": "select",
+      "options": [
+        "Real",
+        "Fast, to try it out"
+      ],
+      "default": "Real",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "done",
+      "label": "Cooked so far",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "plate",
+      "label": "Plate",
+      "type": "color",
+      "default": "#c9331f",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-soft-or-hard__yolk",
+        [
+          0,
+          -70
+        ]
+      ],
+      "ms": 600
+    },
+    {
+      "wait": 300
+    },
+    {
+      "click": ".mt-soft-or-hard__go"
+    },
+    {
+      "wait": 600
+    },
+    {
+      "click": ".mt-soft-or-hard__go"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The cooking charts for boiled eggs: soft after about five minutes, firm after ten. The yolk is a slider (ARIA Authoring Practices, slider)."
+  },
+  "views": {
+    "standout": "Pull the yolk down for runny and up for firm, and it changes under your finger.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

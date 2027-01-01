@@ -1,0 +1,101 @@
+{
+  "slug": "goods-train",
+  "name": "Goods train",
+  "library": "motion",
+  "shelf": "changes",
+  "std": "Page change, passing by",
+  "links": [
+    "navigation",
+    "layout",
+    "interaction"
+  ],
+  "line": "A goods train thunders past in front of the page: engine, bananas, logs, two giraffes. Behind the engine the next page already stands.",
+  "why": "Something large going by is the best moment to change the scene. Every film does it.",
+  "meantToBe": [
+    "The engine is taller than the screen, and the change hides behind it",
+    "You feel it coming: the page shakes before you see it",
+    "Between the wagons you already see the next page",
+    "The wheels really turn as fast as the train goes",
+    "After two seconds it is quiet again"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f4b62c",
+    "ink": "#2b1608"
+  },
+  "settle": 700,
+  "demoMs": 2600,
+  "fonts": [
+    "Gasoek One",
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pace",
+      "label": "How fast the train is",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "shake",
+      "label": "How much the page shakes",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "load",
+      "label": "Written on the wagon",
+      "type": "text",
+      "default": "Bananas",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "size",
+      "label": "How close it passes",
+      "type": "range",
+      "min": 100,
+      "max": 160,
+      "step": 5,
+      "default": 108,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-goods-train__page[data-now] .mt-goods-train__nav a:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Standing at the barrier while a long goods train goes by."
+  },
+  "views": {
+    "standout": "The giraffes looking over the edge of their wagon, with the new page behind them.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.3,
+ "comparedWith": [
+  "Stripe Press",
+  "Why Zero",
+  "Lusion",
+  "Rauno Freiberg, Craft",
+  "Bruno Simon"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "A crosshair that measures real things in centimetres.",
+ "open": [],
+ "day": "2027-01-02"
+}

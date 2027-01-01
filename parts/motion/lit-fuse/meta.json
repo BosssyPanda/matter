@@ -1,0 +1,108 @@
+{
+  "slug": "lit-fuse",
+  "name": "Lit fuse",
+  "library": "motion",
+  "shelf": "loading",
+  "std": "Loading screen",
+  "links": [
+    "layout",
+    "sections",
+    "effects"
+  ],
+  "line": "A fuse lies in loops over the page and burns down while the website loads. At a hundred there is a bang, and the page is there.",
+  "why": "A bar that fills is boring. A fuse that gets shorter is the same bar, and everybody holds their breath.",
+  "meantToBe": [
+    "The burnt piece is exactly the share that has loaded",
+    "Sparks that fly, fall and go out, and smoke behind them",
+    "The burnt fuse stays as grey ash on the ground",
+    "The bang is one short flash and not a flicker",
+    "It takes the real share from your page"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#b3162c",
+    "ink": "#ffe9c4"
+  },
+  "settle": 6700,
+  "demoMs": 3000,
+  "fonts": [
+    "Gasoek One",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "seconds",
+      "label": "Seconds the sample takes",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "default": 5,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "cord",
+      "label": "Fuse",
+      "type": "color",
+      "default": "#f4d9a0",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "loops",
+      "label": "Loops",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "sparks",
+      "label": "Sparks",
+      "type": "range",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "again",
+      "label": "Key that shows it again",
+      "type": "text",
+      "default": "Load again",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-lit-fuse__again"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A fuse on a red paper roll, watched from a safe distance."
+  },
+  "views": {
+    "standout": "The last loop, when the spark runs straight at the roll.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

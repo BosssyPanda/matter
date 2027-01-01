@@ -1,0 +1,99 @@
+{
+  "slug": "bar-people",
+  "name": "People made of bars",
+  "library": "icons",
+  "std": "Icon set, sports",
+  "links": [
+    "people",
+    "buttons",
+    "pieces"
+  ],
+  "line": "Twelve sports drawn with a circle and five bent bars. Point at one and it moves: the runner runs, the diver jumps, the archer lets go.",
+  "why": "A whole stadium can read them without one word. They are the best thing ever made out of ten straight lines.",
+  "meantToBe": [
+    "Every figure has the same head, the same bars and the same joints",
+    "Each one knows two moments, and the bars travel between them",
+    "They move only while somebody points at them or chooses them",
+    "The name of the sport stands large below",
+    "Made for timetables, doors, tickets and filters"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0f7a4b",
+    "ink": "#ffffff"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Familjen Grotesk",
+    "Big Shoulders"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "thick",
+      "label": "Bars",
+      "type": "range",
+      "min": 6,
+      "max": 12,
+      "step": 0.5,
+      "default": 9.5,
+      "unit": "",
+      "target": "css"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#0f7a4b",
+      "target": "css"
+    },
+    {
+      "key": "people",
+      "label": "People",
+      "type": "color",
+      "default": "#ffffff",
+      "target": "css"
+    },
+    {
+      "key": "pace",
+      "label": "Steps a second",
+      "type": "range",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.1,
+      "default": 1.6,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": "[data-sport=\"Running\"]"
+    },
+    {
+      "wait": 400
+    },
+    {
+      "hover": "[data-sport=\"Football\"]"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The pictograms of the great sports events of the sixties and seventies: signs of bars and dots, set on a grid of straight and slanted lines."
+  },
+  "views": {
+    "standout": "The cyclist, whose legs go round while the back stays still.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

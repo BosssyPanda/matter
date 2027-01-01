@@ -1,0 +1,111 @@
+{
+  "slug": "egg-box",
+  "name": "Egg box",
+  "library": "sounds",
+  "std": "Rhythm maker",
+  "links": [
+    "media",
+    "choices",
+    "dates"
+  ],
+  "line": "A rhythm made with eggs. Every hollow is a beat: put an egg in, take one out, and the whole box plays round and round.",
+  "why": "Music programs begin with a wall of grey squares. An egg box has the same grid, and everybody knows where the eggs go.",
+  "meantToBe": [
+    "Four rows are four sounds, eight hollows are eight beats",
+    "Eggs hop when it is their turn",
+    "The box is grey pulp with real hollows, and light falls from one side",
+    "Nothing plays before the key is pressed",
+    "Each hollow is a real button and can be reached with the arrow keys"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#2f6b4f",
+    "ink": "#fff4dd"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Bagel Fat One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pace",
+      "label": "Beats a minute",
+      "type": "range",
+      "min": 60,
+      "max": 180,
+      "step": 1,
+      "default": 112,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "swing",
+      "label": "Swing",
+      "type": "range",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 20,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "loud",
+      "label": "Loudness",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 65,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "box",
+      "label": "Box",
+      "type": "color",
+      "default": "#a8a59b",
+      "target": "css"
+    },
+    {
+      "key": "table",
+      "label": "Table",
+      "type": "color",
+      "default": "#2f6b4f",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-egg-box__play"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-egg-box__play"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A tray for thirty eggs from a market, and the step machines drummers use."
+  },
+  "views": {
+    "standout": "The blue eggs, which hop nearly all the time.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}
