@@ -148,5 +148,6 @@
   "stacked-echo": "echo text outline text stacked text repeated text retro text stripes text shadow layers",
   "foil-balloons": "3d text balloon text inflated letters foil letters puffy text bubble letters",
   "date-and-time": "date time picker datetime picker date and time input booking time appointment picker scheduler wheel picker drum picker",
-  "heat-table": "heat map heatmap table matrix day by hour grid punch card chart activity matrix conditional formatting"
+  "heat-table": "heat map heatmap table matrix day by hour grid punch card chart activity matrix conditional formatting",
+  "rubber-row": "carousel slider bending gallery curved carousel elastic gallery distortion slider infinite drag gallery velocity skew"
 }

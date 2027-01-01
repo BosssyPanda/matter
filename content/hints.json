@@ -298,5 +298,6 @@
   "stacked-echo": "Press the wall, the colours move outward.",
   "foil-balloons": "Push a letter into the next one.",
   "date-and-time": "Press a day, then roll the hour.",
-  "heat-table": "Point at a tile."
+  "heat-table": "Point at a tile.",
+  "rubber-row": "Pull the row sideways, or pluck it upwards."
 }

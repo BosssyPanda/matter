@@ -1,0 +1,129 @@
+{
+  "slug": "rubber-row",
+  "name": "Rubber row",
+  "library": "imagery",
+  "std": "Carousel that bends",
+  "links": [
+    "motion",
+    "interaction"
+  ],
+  "line": "A row of pictures printed on one band of rubber. Pull it and it stretches, leans and snaps back; pluck it and it swings.",
+  "why": "The bend is not a filter on top: thinner means longer, as in real rubber, so the pictures stretch exactly where the band gets narrow. It can be pulled along or plucked up and down.",
+  "meantToBe": [
+    "The band gets narrower where it is stretched, and the pictures get longer there by the same amount",
+    "The middle runs ahead, the edges lag behind, and everything overshoots once when it stops",
+    "Pulled up or down it gives way at the hand and swings out after letting go",
+    "It always stops with one picture in the middle, and the large name below belongs to that picture",
+    "Pictures stay sharp, touch each other without a gap, and the row never ends",
+    "The band has a thickness and throws a shadow"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#a8371f",
+    "ink": "#ffe6cd"
+  },
+  "settle": 1800,
+  "demoMs": 1700,
+  "fonts": [
+    "Anybody"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "First picture",
+      "type": "image",
+      "default": "/assets/pictures/enamel-pots-800.webp",
+      "target": "image"
+    },
+    {
+      "key": "image2",
+      "label": "Second picture",
+      "type": "image",
+      "default": "/assets/pictures/dahlia-800.webp",
+      "target": "image"
+    },
+    {
+      "key": "image3",
+      "label": "Third picture",
+      "type": "image",
+      "default": "/assets/pictures/staircase-800.webp",
+      "target": "image"
+    },
+    {
+      "key": "names",
+      "label": "Names of the pictures (separated by commas)",
+      "type": "text",
+      "default": "Enamel pots, Dahlia, Staircase, Radio, Citrus, Tube chair, Leaf shadow, Raw stack",
+      "target": "js"
+    },
+    {
+      "key": "tension",
+      "label": "Tension at rest",
+      "type": "range",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 26,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "give",
+      "label": "How much the rubber gives",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#a8371f",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          900,
+          200
+        ],
+        [
+          -620,
+          60
+        ]
+      ],
+      "ms": 420
+    },
+    {
+      "wait": 1300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in imagery: a row of pictures that bends by its own speed, done as one elastic band with a thickness and not as single cards that are distorted."
+  },
+  "views": {
+    "standout": "Pluck the row and the whole band of pictures swings like a rubber band.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stretch before use",
+    "text": "Eight pictures, one band, no glue. Pull it sideways to browse and upwards to annoy it.",
+    "action": "Give it a pull"
+  }
+}
