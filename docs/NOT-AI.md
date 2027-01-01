@@ -63,7 +63,9 @@ Four blind tests on 2 January, each with pictures nobody had seen, 0 = surely a 
 | the parts alone, as first built | 52 | 15 | 86 |
 | the parts on invented sample pages (own typeface, three arrangements, headline, menu, one sentence with a link) | **63** | 15 | 85 |
 | the same parts again, with nothing invented around them | **47** | 19 | 83 |
-| 24 other parts, alone, with plain words | 55 | about 15 | about 85 |
+| 24 other parts, alone, with plain words | 55 (one judge 71, one 52, one 41) | 17 | 83 |
+
+The last row is not worse work than the row above it: they are different parts, and the three judges differ by 30 points on ours while they agree on the winners and the AI pages. One of them gave 21 verdicts for 20 pictures; the numbers after the tenth were matched again by what the judge described. **Ours are still not below 40 on average.** The goal is not reached.
 
 An invented headline, three menu words and one underlined sentence were recognised in 22 of 24 pictures, whatever the typeface. So `lib/frames.mjs` gives a part the whole picture and nothing else. Only a menu or a notice stands on something: a picture, chosen with `"preview": { "under": "raw-stack 50% 50%" }`; `"preview": { "zoom": 1.9 }` shows a small thing larger. **Never bring back a sample headline, a sample menu or a sample sentence.**
 
