@@ -514,7 +514,7 @@ export function mount(root, options = {}) {
   on(closeBtn, 'click', () => release()); on(wBack, 'click', () => release()); on(wLink, 'click', (e) => e.preventDefault());
   on(document, 'keydown', (e) => { if (e.key === 'Escape' && act >= 0) { viaKey = true; release(); } });
   size.observe(root); sight.observe(root);
-  if (!o.stamps) o.stamps = '1 | Sample post | A sample stamp. | ';
+  if (!o.stamps) o.stamps = '1 | Postage | A sample stamp. | ';
 
   return {
     update(next) {

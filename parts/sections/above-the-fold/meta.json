@@ -47,7 +47,7 @@
       "key": "text",
       "label": "First sentence (sample text)",
       "type": "text",
-      "default": "By late afternoon the arches have handed the terrace over to their shadows, and what was a plain white colonnade at noon becomes a pattern of stripes that crosses the ground and climbs the wall.",
+      "default": "At noon the colonnade is plain white. From four o’clock the shadows of its columns lie across the terrace, and by six they have reached the wall of the café at the far end.",
       "target": "text"
     },
     {
@@ -61,7 +61,7 @@
       "key": "byline",
       "label": "Writer and date (sample)",
       "type": "text",
-      "default": "Sample writer, 27 December 2026",
+      "default": "Seen on 27 December 2026",
       "target": "text"
     },
     {

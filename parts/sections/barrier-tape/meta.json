@@ -37,7 +37,7 @@
       "key": "text",
       "label": "Message",
       "type": "text",
-      "default": "We are rebuilding until Monday.",
+      "default": "Rebuilding until Monday",
       "target": "text"
     },
     {
@@ -109,6 +109,7 @@
     }
   ],
   "preview": {
+  "under": "dunes 50% 78%",
     "interactive": true,
     "title": "Mind the notice.",
     "text": "It is up there for a reason. Close it and it goes the way tape goes, and the page moves up as if nothing had happened.",

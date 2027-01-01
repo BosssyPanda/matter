@@ -1,7 +1,7 @@
 const K = 0.82; // how much smaller the picture's wall looks than the slabs: it lies deeper
 const DEFAULT_PICS = ['dunes', 'enamel-pots', 'arcade', 'folded-cloth', 'brass-gears', 'peaks'];
 const DEFAULT_ALT = ['Sharp-crested sand dunes with fine wind ripples in low sun.', 'Three enamel pots in tomato red, leaf green and butter yellow on blue linen.', 'A long white arcade of round arches above the sea at evening.', 'Heavy vermilion wool folded into deep creases.', 'Meshing brass gears and steel shafts on a dark green plate.', 'A mountain range at first light in six layers of pale mist.'];
-const SAMPLE = '1: Sand room / Fine ripples and one low sun. Nothing here was drawn by hand. | 2: Enamel room / Three pots glazed in one afternoon. The blue stays. | 3: Arch room / Light from the left, shadow to the right, seen from the stairs. | 4: Wool room / Folds that remember how they were put away. | 5: Brass room / Small teeth, slow turning, a little oil. | 6: Sky room / Six layers of mist. The top floor has the best light.';
+const SAMPLE = '1: Sand room / Sand from three deserts, in trays you can rake. | 2: Enamel room / Pots, signs and a bath, 1920 to 1960. | 3: Arch room / Plaster casts of eleven doorways. | 4: Wool room / Felt, blankets and one very long scarf. | 5: Brass room / Clockwork. Some of it still runs. | 6: Sky room / Roof terrace, open when it is dry.';
 const MOST = 12;
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));

@@ -4,7 +4,7 @@ const TAU = Math.PI * 2;
 const PAD = 2, SP = 40, COL = 6, SIN = 0.21, N = 15;
 const CARDS = { Fairground: ['#EF7B5A', '#9AD1B8', '#F2CF5B'], Garden: ['#8CC176', '#F2A8B6', '#F3E08A'], Harbour: ['#7DB6E4', '#F28B4E', '#F1E3B4'] };
 const FACES = { Anybody: { w: 900, st: 'extra-expanded' }, 'Dela Gothic One': { w: 400, st: 'normal' }, 'Special Gothic Expanded One': { w: 400, st: 'normal' } };
-const DEFAULT_EVENTS = '2027-03-06 / Sample evening / Hall One / 19:30; 2027-03-13 / Sample screening / Room Two / 20:00; 2027-03-21 / Sample concert / The courtyard / 18:30; 2027-04-02 / Sample talk / Hall One / 19:00; 2027-04-11 / Sample market / Main square / 10:00; 2027-04-24 / Sample supper / Long table / 19:00';
+const DEFAULT_EVENTS = '2027-03-06 / Jazz in the yard / Hall One / 19:30; 2027-03-13 / Silent film, piano / Room Two / 20:00; 2027-03-21 / String quartet / The courtyard / 18:30; 2027-04-02 / How bells are cast / Hall One / 19:00; 2027-04-11 / Plant swap / Main square / 10:00; 2027-04-24 / Long table supper / Long table / 19:00';
 const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const PERCENT = { 'ultra-condensed': 50, 'extra-condensed': 62.5, condensed: 75, 'semi-condensed': 87.5, normal: 100, 'semi-expanded': 112.5, expanded: 125, 'extra-expanded': 150, 'ultra-expanded': 200 };
 const INK = [23, 20, 28], RED = [176, 34, 30], RIMC = [255, 249, 236];

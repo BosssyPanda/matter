@@ -54,7 +54,7 @@
       "key": "text",
       "label": "Small print",
       "type": "text",
-      "default": "Sample small print: terms, privacy and the rest of the fine detail.",
+      "default": "Sample small print",
       "target": "text"
     },
     {

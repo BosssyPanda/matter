@@ -26,7 +26,7 @@
     { "key": "bend", "label": "Bend", "type": "select", "options": ["Flipped", "Stretched", "Wide"], "default": "Flipped", "target": "js" },
     { "key": "tint", "label": "Glass tint", "type": "color", "default": "#8fe3c9" },
     { "key": "pos", "label": "Pane position", "type": "range", "min": 0, "max": 100, "step": 1, "default": 78, "unit": "%", "target": "js", "acts": "motion" },
-    { "key": "title", "label": "Heading (up to 40 characters)", "type": "text", "default": "Look through it.", "target": "text" }
+    { "key": "title", "label": "Heading (up to 40 characters)", "type": "text", "default": "Reeded glass", "target": "text" }
   ],
   "demo": [{ "drag": [".mt-reeded-glass__glass", [-340, 0]], "ms": 900 }],
   "preview": { "interactive": true, "title": "Ribbed, not frosted.", "text": "Fluted glass cuts a room into upright slices and keeps every one of them sharp.", "action": "Request a pane", "inside": "/assets/parts/reeded-glass/dahlia-room.webp" },

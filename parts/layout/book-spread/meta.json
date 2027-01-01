@@ -37,7 +37,7 @@
       "key": "spreads",
       "label": "The pages (title / text / picture)",
       "type": "text",
-      "default": "Shade is a guest / It comes in at eight, sits on the wall all morning and is gone by noon. It has never broken anything. / leaf-shadow | A chair at four / All day it does very little. At four in the afternoon it does one thing perfectly. / tube-chair | What wind writes / Every ridge is a line, corrected overnight. Walk across it and you are a typing error. / dunes | Nobody home / So many doors, and not one of them closes. The evening walks straight through. / arcade",
+      "default": "Leaf shadow / East wall, a little after eight. By noon the sun has gone round the corner and the wall is plain again. / leaf-shadow | Tube chair / Steel tube bent cold, 25 mm, with a leather seat. Photographed at four in the afternoon. / tube-chair | Dunes / The ridges move about ten metres a year, always to the south-west. / dunes | Arcade / Twenty arches above the sea. The café at the far end opens in May. / arcade",
       "target": "js"
     },
     {

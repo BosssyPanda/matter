@@ -22,7 +22,7 @@
   "deps": {},
   "controls": [
     { "key": "title", "label": "Words (one to five)", "type": "text", "default": "Cut in stone", "target": "text" },
-    { "key": "caption", "label": "Small line", "type": "text", "default": "Light follows your pointer", "target": "text" },
+    { "key": "caption", "label": "Small line", "type": "text", "default": "Stonemason, Mill Lane 3", "target": "text" },
     { "key": "kind", "label": "Stone", "type": "select", "options": ["Rosso Verona", "Honey travertine"], "default": "Rosso Verona", "target": "js" },
     { "key": "tint", "label": "Stone colour", "type": "color", "default": "#a63a2b" },
     { "key": "depth", "label": "Depth of the cut", "type": "range", "min": 40, "max": 160, "step": 5, "default": 100, "unit": "%", "target": "js" },

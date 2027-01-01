@@ -1,108 +1,247 @@
-// Going down. One number, how deep we are, drives everything. The shader looks up through the water at a real surface (light that hits it too flat is thrown back,
-// so the sky shrinks to a round window), then the day fades, and at the bottom a lamp lights the letters and their shadows in the water.
-const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
-const VERT = `#version 300 es
-in vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }`;
-const FRAG = `#version 300 es
-precision highp float;
-uniform sampler2D wreck; uniform vec2 size, lead; uniform vec3 water, cord; uniform vec4 bed; uniform float fine, deep, time, rough, sway, marks; out vec4 o;
-float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
-vec2 slope(vec2 p, float far) { // slope of the waves: long ones carry short ones, and far away only the long ones are left
-  vec2 s = vec2(0.); float a = .34, f = 1.15, w = 1.; vec2 d = vec2(.8, .6);
-  for (int i = 0; i < 7; i++) { float k = dot(p, d) * f + time * (1. + .5 * sqrt(f)) + s.x * .6; float c = cos(k); s += d * a * c * (1. + .5 * sin(k)) * smoothstep(60., 8., far * f); d = mat2(-.52, .854, -.854, -.52) * d; a *= .84; f *= 1.72; }
-  return s * rough;
+// Going down. One number, how deep we are (0 to 5, one step for every stop on the line), moves a world that is cut and painted by hand: water in flat layers,
+// the light of the surface as a few big pale shapes, the rays as dry brush strokes. The red line hangs from the top and passes in front of and behind the strokes
+// of the headlines. Every 150 ms the cut edges move by a pixel or two, the way paper moves under a hand.
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t), sst = (a, b, x) => ease(clamp((x - a) / (b - a), 0, 1));
+const rng = (s) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const hh = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+const STEP = .62, LH = .9;
+
+// ---- colour: layers are made in OKLCH from the one water colour ----
+const lin = (v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), gam = (v) => (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055);
+function toLch(c) { const [r, g, b] = c.map((v) => lin(v / 255)), l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b), A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, B = .0259040371 * l + .7827717662 * m - .808675766 * s; return [.2104542553 * l + .793617785 * m - .0040720468 * s, Math.hypot(A, B), Math.atan2(B, A)]; }
+function lchRgb(L, C, h) { const a = C * Math.cos(h), b = C * Math.sin(h), l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3; return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map((v) => Math.round(clamp(gam(clamp(v, 0, 1)), 0, 1) * 255)); }
+const css = (c, a = 1) => (a < 1 ? `rgba(${c[0]},${c[1]},${c[2]},${a})` : `rgb(${c[0]},${c[1]},${c[2]})`);
+const lum = (c) => { const [r, g, b] = c.map((v) => lin(v / 255)); return .2126 * r + .7152 * g + .0722 * b; }, ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const tint = (c, dL, k = 1, dh = 0) => { const [L, C, h] = toLch(c); return lchRgb(clamp(L + dL, .02, .97), C * k, h + dh); }, blend = (a, b, t) => a.map((v, i) => Math.round(mix(v, b[i], t)));
+
+// ---- the world. x in fractions of the width, y in heights of the part counted from the surface (one stop moves the world by STEP) ----
+const WINDOWS = [ // the light of the surface: three pale shapes, cut by hand
+  [[.36, -.1], [1.05, -.1], [1.05, .33], [.95, .3], [.87, .36], [.75, .27], [.64, .31], [.55, .2], [.43, .16]],
+  [[-.05, .4], [.13, .355], [.28, .39], [.235, .445], [.1, .465], [-.05, .5]],
+  [[.7, .62], [.82, .58], [.9, .62], [.88, .69], [.78, .665], [.7, .69]],
+];
+const RAYS = [ // dry brush: x, y of the top, dx = sideways run per unit of descent, len, widths (fractions of the width) at top and end, number of strokes
+  { x: .93, y: .3, dx: -.2, len: 2.0, w0: .05, w1: .17, n: 4 }, { x: .74, y: .24, dx: -.34, len: 2.2, w0: .04, w1: .14, n: 3 }, { x: .58, y: .2, dx: -.5, len: 1.7, w0: .03, w1: .12, n: 3 },
+];
+const CUTS = [{ at: 1.03, tilt: .05, amp: .022, seed: 11 }, { at: 2.13, tilt: -.07, amp: .028, seed: 12 }, { at: 2.9, tilt: .05, amp: .022, seed: 13 }], SAND = { at: 4.0, tilt: -.03, amp: .012, seed: 14 };
+const ROT = [-.11, .07, -.24, .04, .16, -.07, .2, -.14, .1, -.18], LOW = [.05, .11, .02, .13, .04, .09, .03, .1, .06, .12];
+// where the headline, the words and the figures of every stop stand (fractions of width and height), wide and narrow
+const WIDE = [
+  { h: { x: .04, y: .06, w: .92, hh: .3, n: 2, at: .58 }, b: { x: .05, y: .58, w: .34 } },
+  { h: { x: .47, y: .13, w: .5, hh: .22, n: 2, at: .3 }, b: { x: .05, y: .36, w: .32 } },
+  { h: { x: .06, y: .1, w: 1.04, hh: .42, n: 1, at: .44, crop: .965 }, b: { x: .67, y: .62, w: .3 } },
+  { h: { x: .05, y: .05, w: .6, hh: .3, n: 2, at: .62 }, b: { x: .62, y: .42, w: .32 } },
+  { h: { x: .09, y: .12, w: .3, hh: .1, n: 1, at: .55 }, b: { x: .56, y: .2, w: .34 } },
+  { h: { x: .38, y: .06, w: .58, hh: .26, n: 1, at: .55 }, b: { x: .04, y: .5, w: .3 } },
+], NARROW = [
+  { h: { x: .06, y: .05, w: .88, hh: .27, n: 3, at: .55 }, b: { x: .06, y: .62, w: .88 } }, { h: { x: .06, y: .07, w: .88, hh: .2, n: 3, at: .42 }, b: { x: .06, y: .62, w: .88 } },
+  { h: { x: .06, y: .08, w: .88, hh: .3, n: 2, at: .5 }, b: { x: .06, y: .62, w: .88 } }, { h: { x: .06, y: .05, w: .88, hh: .25, n: 3, at: .5 }, b: { x: .06, y: .62, w: .88 } },
+  { h: { x: .06, y: .08, w: .88, hh: .12, n: 2, at: .5 }, b: { x: .06, y: .62, w: .88 } }, { h: { x: .06, y: .06, w: .88, hh: .22, n: 2, at: .5 }, b: { x: .06, y: .62, w: .88 } },
+];
+
+/** A shape cut with scissors: straight edges that are not quite straight, the corners kept. */
+function cutPoly(pts, seed, amp = .006) {
+  const r = rng(seed), out = [];
+  pts.forEach((a, i) => { const b = pts[(i + 1) % pts.length], len = Math.hypot((b[0] - a[0]) * 1.8, b[1] - a[1]), n = Math.max(1, Math.round(len / .2)); out.push(a); for (let k = 1; k < n; k++) { const t = k / n, nx = -(b[1] - a[1]), ny = (b[0] - a[0]) * 1.8, l = Math.hypot(nx, ny) || 1, d = (r() - .5) * 2 * amp; out.push([a[0] + (b[0] - a[0]) * t + nx / l * d / 1.8, a[1] + (b[1] - a[1]) * t + ny / l * d]); } });
+  let area = 0; out.forEach((p, i) => { const b = out[(i + 1) % out.length]; area += p[0] * 1.8 * b[1] - b[0] * 1.8 * p[1]; });
+  return area < 0 ? out.reverse() : out;
 }
-vec3 scr(vec3 c) { c = c / (1. + max(0., max(c.r, max(c.g, c.b)) - .75) * .55); return mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c)); }
-float letters(vec2 q, float l) { vec2 u = (q - bed.xy) / bed.zw; if (u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1.) return 0.; return textureLod(wreck, u, l).r; }
-void main() {
-  vec2 q = vec2(gl_FragCoord.x, size.y * fine - gl_FragCoord.y) / fine / size.y; float wide = size.x / size.y; vec2 v = vec2(q.x - wide * .5, .5 - q.y);
-  float day = exp(-deep * .92), lamp = smoothstep(2.4, 3.9, deep);
-  vec3 near = water * 1.05, far = water * vec3(.16, .36, .33), tint = mix(near, far, smoothstep(.0, 3., deep)) * day, c = tint * (.72 + .55 * smoothstep(-.6, .7, v.y)) * (1. + .75 * smoothstep(.9, 0., deep)); c += vec3(.0008, .0035, .003);
-  // ---- The surface from below ----
-  float pitch = mix(.92, .12, smoothstep(0., 2.6, deep)), cp = cos(pitch), sp = sin(pitch); vec3 d = normalize(vec3(v.x * 1.15, v.y * 1.15, 1.)); d = vec3(d.x, d.y * cp + d.z * sp, d.z * cp - d.y * sp);
-  float over = .9 + deep * 2.1 + deep * deep * 1.2; vec3 sun = normalize(vec3(.24, 1., .42));
-  if (d.y > .015) {
-    float t = over / d.y; vec2 p = d.xz * t; vec2 s = slope(p * 1.5, t); vec3 n = normalize(vec3(-s.x, 1., -s.y)); float ci = clamp(dot(d, n), 0., 1.), k = 1. - 1.77 * (1. - ci * ci); vec3 up;
-    vec3 inner = water * vec3(.30, .55, .5) * (.55 + .5 * noise(p * .7 + 3.)); // thrown back: the sea sees itself
-    if (k > 0.) { vec3 r = normalize(d * 1.33 + n * (sqrt(k) - 1.33 * ci)); float g = max(0., dot(r, sun)), f = pow(1. - sqrt(k), 5.); vec3 sky = mix(vec3(.62, .93, .86), vec3(1., .97, .8), pow(g, 3.)) * 1.25; sky += vec3(1., .93, .72) * (pow(g, 90.) * 2.6 + pow(g, 900.) * 22.); sky *= mix(.1, 1., smoothstep(.06, .2, dot(water, vec3(.21, .72, .07)))); up = mix(sky, inner, clamp(f, 0., 1.)); /* dark water is the sea at night */ } else up = inner + water * .35 * smoothstep(-.25, 0., k);
-    float clear = exp(-t * .105 * (1. + deep * .25)); c = mix(c, up * mix(vec3(1.), water * 1.6, clamp(1. - exp(-t * .16), 0., 1.)) * mix(1., day, .55), clear);
-  }
-  // ---- Bars of sun, spreading from where the sun stands over the water ----
-  vec3 S = vec3(sun.x, sun.y * cp - sun.z * sp, sun.y * sp + sun.z * cp); vec2 sp2 = S.xy / max(.08, S.z) / 1.15; sp2 = vec2(sp2.x, max(sp2.y, .62)); vec2 a = v - sp2; float ang = atan(a.x, -a.y), r = length(a); ang += sway * .05;
-  float bars = noise(vec2(ang * 9. + time * .12, time * .21)) * .6 + noise(vec2(ang * 23. - time * .2, time * .3 + 7.)) * .4; bars = smoothstep(.46, .86, bars + .12 * noise(vec2(ang * 60., time * .4)));
-  c += (water * .55 + vec3(.3, .32, .2) * smoothstep(.03, .2, dot(water, vec3(.21, .72, .07)))) * bars * exp(-r * .95) * smoothstep(.0, .5, r) * day * 1.15 * smoothstep(-.1, .55, deep + .3);
-  // ---- The sea bed ----
-  float rise = smoothstep(3.9, 5., deep), line = mix(1.55, .855, rise); vec3 warm = vec3(1., .74, .42); vec2 L = lead + vec2(0., .146);
-  float lit = lamp * 1.15, glow = 0.; vec2 m = q - L; float R = length(m);
-  if (lamp > .01) { // light in the water, with the shadows of everything in its way
-    float shade = 1.; if (rise > .01) { float run = 0., j = hash(gl_FragCoord.xy + fract(time)); for (int i = 0; i < 20; i++) { float t = (float(i) + j) / 20.; run += letters(L + m * t, 1.5) * .1; } shade = exp(-run * 2.1); }
-    glow = lit * shade * (.085 / (R * R * 9. + .05) * exp(-R * 1.6)); c += (warm * .36 + water * .28) * glow * .34; c += warm * lit * 2.6 * exp(-R * R * 2600.) + warm * lit * .5 * exp(-R * 26.);
-  }
-  if (rise > .01) {
-    float a0 = letters(q, 0.); if (q.y < line + .03 && a0 > .01) {
-      float e = .004; vec2 g = vec2(letters(q + vec2(e, 0.), 2.6) - letters(q - vec2(e, 0.), 2.6), letters(q + vec2(0., e), 2.6) - letters(q - vec2(0., e), 2.6)) * 1.5 + vec2(letters(q + vec2(e * 2., 0.), 4.2) - letters(q - vec2(e * 2., 0.), 4.2), letters(q + vec2(0., e * 2.), 4.2) - letters(q - vec2(0., e * 2.), 4.2));
-      float crust = noise(q * 13.) * .4 + noise(q * 31. + 5.) * .3 + noise(q * 74. + 2.) * .2 + noise(q * 170.) * .1; g += (vec2(noise(q * 60. + 2.), noise(q * 60. + 9.)) - .5) * .3 + (vec2(noise(q * 150. + 2.), noise(q * 150. + 9.)) - .5) * .22; vec3 n = normalize(vec3(-g * 1.35, .62)); vec3 to = vec3(-m, .16); float D = length(to), face = max(0., dot(n, to / D)) * lit * .3 / (D * D + .035); vec3 skin = mix(vec3(.62, .5, .36), vec3(.34, .13, .07), smoothstep(.36, .7, crust)); skin = mix(skin, vec3(.2, .36, .28), smoothstep(.5, .85, noise(q * 9. + 4.) * .7 + crust * .3) * .8); skin *= .75 + .5 * crust;
-      c = mix(c, skin * (face * vec3(1., .8, .54) + .006), smoothstep(.35, .65, a0)); }
-    float hill = line + .022 * sin(q.x * 3.1 + 1.) + .012 * noise(vec2(q.x * 6., 2.)), under = smoothstep(-1., 1., (q.y - hill) * size.y * fine * .7);
-    if (under > 0.) { float z = (q.y - hill) / .15; float rip = sin(log(q.y - hill + .035) * 15. + sin(q.x * 5.3) * 1.6 + noise(vec2(q.x * 7., z * 3.)) * 6. + noise(vec2(q.x * 21., z * 9.)) * 1.6) * smoothstep(0., .25, z), grain = noise(q * size.y * .55); float near2 = lit / (.3 + 15. * (m.x * m.x + m.y * m.y * 1.6)); float shadow = 1. - .75 * smoothstep(.1, .9, letters(vec2(mix(q.x, L.x, .0), hill - .01 - (q.y - hill) * .5), 3.)); vec3 sand = vec3(.72, .6, .43) * (.78 + .16 * rip + .2 * grain); c = mix(c, sand * (near2 * vec3(1., .78, .5) * .3 * shadow + .004), under); }
-  }
-  // ---- Dust: three sheets of it, each at its own pace ----
-  for (int i = 0; i < 3; i++) { float z = 9. + float(i) * 8.; vec2 g = (q + vec2(time * .006 * float(i + 1), deep * (1.3 - float(i) * .3) - time * .008)) * z, id = floor(g); float h = hash(id + float(i) * 31.); if (h > .6) { vec2 f = fract(g) - .5 - (vec2(hash(id + 3.), hash(id + 8.)) - .5) * .7; float s = .03 + .05 * hash(id + 12.), spot = smoothstep(s, 0., length(f)) * (.35 + .65 * hash(id + 5.)); c += spot * ((water + .2) * day * .22 * smoothstep(.2, 1.5, deep) + warm * glow * .6 + warm * lit * .012); } }
-  // ---- The line and its lead ----
-  float top = lead.y - .101, hang = lead.x + sway * .05 * (1. - clamp(q.y / top, 0., 1.)) * (1. - clamp(q.y / top, 0., 1.)) * .0 - sway * .028 * sin(3.14159 * clamp(q.y / top, 0., 1.)), x = (q.x - hang) * size.y, rad = max(1.9, size.y * .0042), px = .6 / fine; float see = clamp(day * 1.25 + .05, 0., 1.);
-  float own = lit * .05 / (.02 + R * R * 1.4), all = see + own * .8;
-  if (q.y < top && abs(x) < rad + 1.5) { float t = x / rad, strand = .72 + .28 * sin(q.y * size.y * 1.05 + t * 2.2), round_ = sqrt(max(0., 1. - t * t)); c = mix(c, cord * (strand * (.25 + .85 * round_)) * all, smoothstep(rad + px, rad - px, abs(x))); }
-  // A tag at every stop, tied to the line: it goes up past you as you go down.
-  for (int i = 0; i < 6; i++) { float ty = top - .09 - (deep - float(i)) * marks; if (ty < -.06 || ty > top - .06) continue; float sx = hang; vec2 b = (q - vec2(sx, ty)) * size.y; float h = size.y * .021, w = size.y * .066; b.x -= rad; float cut = w - abs(b.y) * .55; float dd = max(abs(b.y) - h, max(-b.x, b.x - cut)); c = mix(c, cord * all * (1.02 + .1 * sin(b.x * .2)), smoothstep(px, -px, dd)); }
-  vec2 w = (q - lead) * size.y / (size.y * .15); float yy = w.y + .0; // the lead: a long drop with an eye at the top, 1 = its half height
-  float s01 = clamp((yy + .62) / 1.5, 0., 1.), body = .335 * pow(s01, .62) * sqrt(max(0., 1. - pow(s01, 7.))) * 1.06 + .055 * step(0., s01) * (1. - s01), dx = abs(w.x) - body; float inside = (yy > -.64 && yy < .88) ? smoothstep(.012, -.012, dx) : 0.;
-  float ring = abs(length(w - vec2(0., -.66)) - .062) - .02; inside = max(inside, smoothstep(.01, -.01, ring));
-  if (inside > 0.) { float t = clamp(w.x / max(body, .02), -1., 1.); vec3 n = normalize(vec3(t, mix(-.55, .7, smoothstep(-.5, .85, yy)), sqrt(max(.02, 1. - t * t)))); vec3 metal = vec3(.34, .37, .37) * (.9 + .2 * noise(w * 22.)); float sky = max(0., -n.y * .7 + .5), rim = pow(1. - n.z, 2.); vec3 k = metal * (water * 1.9 + .35) * (sky + rim * .7 + pow(max(0., dot(n, normalize(vec3(-.4, -.6, .7)))), 16.) * 2.4) * see; k += metal * warm * lit * smoothstep(-.1, .88, yy) * 1.9; if (abs(yy - .2) < .05) k = cord * (sky + .25) * all * (.7 + .5 * n.z); k += warm * lit * 3. * smoothstep(.2, .02, length(w - vec2(0., .87))); c = mix(c, k, inside); }
-  o = vec4(scr(c) + (hash(gl_FragCoord.xy + 5.) - .5) / 190., 1.);
-}`;
+const cutLine = (at, tilt, amp, seed) => { const r = rng(seed); return Array.from({ length: 10 }, (_, k) => { const x = -.06 + 1.12 * k / 9; return [x, at + tilt * (x - .5) + (r() - .5) * 2 * amp]; }); };
+
+const G = (() => {
+  const wins = WINDOWS.map((p, i) => { const pts = cutPoly(p, 100 + i), r = rng(150 + i), ys = pts.map((q) => q[1]), xs = pts.map((q) => q[0]), y0 = Math.min(...ys), y1 = Math.max(...ys), x0 = Math.min(...xs), x1 = Math.max(...xs); return { pts, marks: Array.from({ length: 8 }, () => { const a = x0 + r() * (x1 - x0) * .6; return { x0: a, x1: a + (.25 + r() * .5) * (x1 - x0), y: y0 + r() * (y1 - y0), th: .012 + r() * .02, lite: r() > .45 }; }) }; });
+  const rays = RAYS.map((r, i) => { const q = rng(200 + i); return { ...r, st: Array.from({ length: r.n }, (_, k) => ({ s: (k + .5) / r.n - .5, lk: .4 + .6 * q(), tone: q(), a: q(), b: q() })) }; });
+  const cuts = CUTS.map((c) => cutLine(c.at, c.tilt, c.amp, c.seed)), sand = cutLine(SAND.at, SAND.tilt, SAND.amp, SAND.seed);
+  const marks = [0, 1, 2, 3].map((j) => { const r = rng(300 + j), lo = j ? CUTS[j - 1].at : -.4, hi = j < 3 ? CUTS[j].at : 4.6; return Array.from({ length: Math.round((hi - lo) * 9) }, () => { const x0 = -.1 + r() * .85; return { x0, x1: x0 + .16 + r() * .5, y: lo + r() * (hi - lo), th: .014 + r() * .03, sl: (r() - .5) * .04, lite: r() > .5 }; }); });
+  const beam = (() => { const r = rng(400); return Array.from({ length: 9 }, (_, k) => ({ s: (k + .5) / 9 - .5, lk: .5 + .5 * r(), a: r() })); })();
+  return { wins, rays, cuts, sand, marks, beam };
+})();
+/** A stroke of the brush: long, a little fat in the middle, ragged at both ends. */
+const brush = (x0, y, x1, th, sl) => { const m = (x0 + x1) / 2, ln = x1 - x0; return [[x0, y + th * .55], [x0 + ln * .06, y + th * .05], [m, y - th * .06 + sl * .5], [x1 - ln * .05, y + sl], [x1, y + sl + th * .5], [x1 - ln * .08, y + sl + th * .96], [m, y + th + sl * .5], [x0 + ln * .04, y + th * .92]]; };
+const span = (pts) => [Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[1]))];
+G.cutSpan = G.cuts.map(span); G.sandSpan = span(G.sand);
 
 export function mount(root, options = {}) {
-  let o = { wreck: 'SEA BED', water: '#3fa58e', cord: '#f0421c', waves: 46, ...options };
-  const q = (n) => root.querySelector(`.mt-going-down__${n}`), stops = [...root.querySelectorAll('.mt-going-down__stop')], grip = q('lead'), action = q('action'), LAST = stops.length - 1, depths = stops.map((s) => +s.dataset.depth), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const old = q('sea'), canvas = old.cloneNode(false); old.replaceWith(canvas); const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  let o = { wreck: '40 M', water: '#587668', cord: '#e4391b', waves: 46, ...options };
+  const q = (n) => root.querySelector(`.mt-going-down__${n}`), stops = [...root.querySelectorAll('.mt-going-down__stop')], blocks = stops.map((s) => s.querySelector('.mt-going-down__block')), heads2 = stops.map((s) => s.querySelector('h2'));
+  const grip = q('lead'), action = q('action'), note = q('note'), LAST = stops.length - 1, depths = stops.map((s) => +s.dataset.depth), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const old = q('sea'), canvas = old.cloneNode(false); old.replaceWith(canvas); const ctx = canvas.getContext('2d');
   const probe = document.createElement('i'); probe.hidden = true; root.append(probe);
-  let U = {};
-  if (gl) {
-    const make = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); return s; }, p = gl.createProgram(); gl.attachShader(p, make(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, make(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p); gl.useProgram(p); for (const n of ['size', 'lead', 'water', 'cord', 'bed', 'fine', 'deep', 'time', 'rough', 'sway', 'marks']) U[n] = gl.getUniformLocation(p, n);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(gl.getAttribLocation(p, 'p'), 2, gl.FLOAT, false, 0, 0);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-  }
-  let W = 0, H = 0, fine = 1, deep = 0, goal = 0, sway = 0, vs = 0, push = 0, pull = 0, hold = null, frame = 0, last = 0, t0 = 0, seen = false, dead = false, shown = '', bed = [0, 0, 1, 1], tones = [[0, 0, 0], [0, 0, 0]], dark = true, turn = 0, turned = 0, face = '';
+  const pix = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); pix.canvas.width = pix.canvas.height = 1; const meas = document.createElement('canvas').getContext('2d');
+  const rgbOf = (c) => { probe.style.color = c; pix.clearRect(0, 0, 1, 1); pix.fillStyle = getComputedStyle(probe).color; pix.fillRect(0, 0, 1, 1); return [...pix.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  let W = 0, H = 0, fine = 1, deep = 0, goal = 0, sway = 0, vs = 0, push = 0, pull = 0, hold = null, frame = 0, last = 0, t0 = 0, seen = false, dead = false, shown = '', turn = 0, turned = 0, face = '', lastStep = -1, drawn = -1;
+  let P = null, heads = [], CX = [], letters = [], tall = false, rope = null;
 
-  const rgb = (c) => { probe.style.color = c; const k = document.createElement('canvas').getContext('2d'); k.canvas.width = k.canvas.height = 1; k.fillStyle = getComputedStyle(probe).color; k.fillRect(0, 0, 1, 1); return [...k.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => { const x = v / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); }, light = ([r, g, b]) => .2126 * r + .7152 * g + .0722 * b;
-  const tall = () => W < H, place = () => [(tall() ? .83 : .7) * W / H, mix(.5, tall() ? .6 : .5, clamp(deep - 4, 0, 1)) + pull];
-  /** The wreck: every letter fell in its own way and sank into the sand a little. */
-  function sink() {
-    if (!gl) return; const s = getComputedStyle(root.querySelector('h2')), word = [...String(o.wreck ?? '').slice(0, 10)], pen = document.createElement('canvas').getContext('2d'), high = tall() ? .2 : .42, full = (W / H) * (tall() ? 1 : .6); pen.canvas.width = Math.round(Math.min(2048, W * (tall() ? 1.6 : 1))); pen.canvas.height = Math.round(pen.canvas.width * (high * 1.25) / full); const w = pen.canvas.width, h = pen.canvas.height; pen.fillStyle = '#000'; pen.fillRect(0, 0, w, h); pen.fillStyle = '#fff'; pen.textBaseline = 'alphabetic';
-    const set = (px) => { pen.font = `${s.fontWeight} ${px}px ${s.fontFamily}`; }; set(100); const wide = word.reduce((a, c) => a + pen.measureText(c).width / 100 + .06, 0) || 1, size = Math.min(h * .98, (w * .93) / wide); let x = (w - wide * size) / 2;
-    word.forEach((c, i) => { set(size); const cw = pen.measureText(c).width, r = [-.13, .09, -.3, .05, .2, -.08, .26, -.17, .12, -.22][i], low = [.06, .13, .02, .16, .05, .1, .03, .12, .07, .14][i]; pen.save(); pen.translate(x + cw / 2, h * .8 + low * size); pen.rotate(r); pen.fillText(c, -cw / 2, 0); pen.restore(); x += cw + .06 * size; });
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pen.canvas); gl.generateMipmap(gl.TEXTURE_2D); bed = [tall() ? 0 : (W / H) * .4, .9 - high * 1.06, full, high * 1.25];
+  /** Colours of every layer, made from the water and the line. */
+  function palette() {
+    const w = rgbOf('var(--water)'), c = rgbOf('var(--cord)'), [L, C, h] = toLch(w);
+    const band = [w, lchRgb(clamp(L * .58, .16, .45), Math.max(C * 1.6, .05), h + .05), lchRgb(clamp(L * .32, .09, .26), Math.max(C * 1.3, .042), h + .1), lchRgb(clamp(L * .17, .04, .11), Math.max(C * .7, .018), h + .14)];
+    const pale = lchRgb(.95, .02, h), dark = lchRgb(.15, .028, h), win = lchRgb(clamp(L + .32, .86, .95), C * .55, h - .02), warm = [255, 232, 178], metal = lchRgb(.34, .018, h), dull = blend(c, [96, 70, 56], .78);
+    const b = band.map((x, j) => ({ rgb: x, css: css(x), y: lum(x), mis: css(tint(x, -.075, 1.1, .02)), lite: css(tint(x, .05), .3), shade: css(tint(x, -.05), .3), ray: [-.015, .03, .075].map((d) => css(tint(x, d + (j ? .07 : .12), .85))) }));
+    return { w, c, dull, b, pale, dark, win, winMis: css(tint(w, -.08, 1.15)), winLite: css(tint(win, .03), .5), winShade: css(tint(win, -.07, 1.2), .3), warm, metal, metalLit: css(tint(metal, .24, 1.2)), metalDark: css(tint(metal, -.08)), ink: css(dark), inkRgb: dark, paleRgb: pale, h, L, sand0: css(lchRgb(.2, .022, 1.5)), sand1: css(lchRgb(.38, .04, 1.5)), sand2: css(lchRgb(.68, .06, 1.5)), letter0: css(lchRgb(.4, .016, h)), letter1: css(lchRgb(.62, .03, 1.5)), letterEdge: css(lchRgb(.88, .05, 1.55)), shadow: 'rgba(8,8,6,.55)' };
   }
-  const count = (d) => { const i = clamp(Math.floor(d), 0, LAST - 1), f = clamp(d - i, 0, 1), a = depths[i], b = depths[i + 1]; return Math.round(a < 1 ? b * f : a * (b / a) ** f); };
+  const bandOf = (wy) => (wy < CUTS[0].at ? 0 : wy < CUTS[1].at ? 1 : wy < CUTS[2].at ? 2 : 3);
+  /** The ink for words lying on a place: whichever of the two reads better. */
+  const inkFor = (bg) => (ratio(P.paleRgb, bg) >= ratio(P.inkRgb, bg) ? P.paleRgb : P.inkRgb);
+  const font = () => { const s = getComputedStyle(heads2[0]); return { fam: s.fontFamily, wt: s.fontWeight, up: s.textTransform === 'uppercase', ls: (parseFloat(s.letterSpacing) || 0) / 100, px: (n) => `${s.fontWeight} ${n}px ${s.fontFamily}` }; };
+
+  /** A headline as lines and a size: as large as its box allows, in as many lines as it takes. */
+  function fitHead(text, sp, f) {
+    const words = (f.up ? text.toUpperCase() : text).split(/\s+/).filter(Boolean); if (!words.length) return null;
+    meas.font = f.px(100); if ('letterSpacing' in meas) meas.letterSpacing = `${f.ls * 100}px`;
+    const wd = words.map((w) => meas.measureText(w).width / 100), spw = meas.measureText(' ').width / 100, cap = (meas.measureText('H').actualBoundingBoxAscent / 100) || .7, m = words.length;
+    const span2 = (a, b) => { let s = 0; for (let k = a; k < b; k++) s += wd[k]; return s + (b - a - 1) * spw; };
+    let best = null;
+    for (let n = 1; n <= Math.min(sp.n, m); n++) {
+      const memo = new Map(), solve = (from, left) => { if (left === 1) return [span2(from, m), [m]]; const key = from * 9 + left; if (memo.has(key)) return memo.get(key); let bv = [Infinity, null]; for (let e = from + 1; e <= m - left + 1; e++) { const [rest, cuts] = solve(e, left - 1), v = Math.max(span2(from, e), rest); if (v < bv[0]) bv = [v, [e, ...cuts]]; } memo.set(key, bv); return bv; };
+      const [maxW, cuts] = solve(0, n), ls = []; let a = 0; for (const e of cuts) { ls.push([a, e]); a = e; }
+      const size = sp.crop ? (sp.crop * W) / maxW : Math.min((sp.w * W) / maxW, (sp.hh * H) / (cap + (n - 1) * LH));
+      if (!best || size > best.size * 1.05) best = { n, size, maxW, ls };
+    }
+    const size = Math.min(best.size, H * .66), lines = best.ls.map(([a, b]) => ({ t: words.slice(a, b).join(' '), w: span2(a, b) * size })), x0 = sp.x * W, wMax = best.maxW * size, first = sp.y * H + cap * size;
+    lines.forEach((l, k) => { l.y = first + k * LH * size; l.x = x0; });
+    return { lines, size, cap, font: f.px(size), ls: `${f.ls * size}px`, cx: x0 + sp.at * wMax, wMax, bottom: lines[lines.length - 1].y };
+  }
+  /** Where the line would cross the strokes of the letters: runs of ink in one column. */
+  function inkOf(h) {
+    const top = Math.floor(h.lines[0].y - h.size * (h.cap + .06)), bot = Math.ceil(h.bottom + h.size * .3), hg = Math.max(1, bot - top), w = Math.ceil(W), c = document.createElement('canvas'); c.width = w; c.height = hg;
+    const k = c.getContext('2d', { willReadFrequently: true }); k.font = h.font; if ('letterSpacing' in k) k.letterSpacing = h.ls; k.fillStyle = '#000'; k.translate(0, -top); for (const l of h.lines) k.fillText(l.t, l.x, l.y);
+    return { d: k.getImageData(0, 0, w, hg).data, w, hg, top };
+  }
+  const runsAt = (img, x) => { const xs = [-2, -1, 0, 1, 2].map((d) => clamp(Math.round(x) + d, 0, img.w - 1)), runs = []; let s = -1; for (let y = 0; y <= img.hg; y++) { const on = y < img.hg && xs.every((xx) => img.d[(y * img.w + xx) * 4 + 3] > 110); if (on && s < 0) s = y; if (!on && s >= 0) { if (y - s > 2) runs.push([img.top + s, img.top + y]); s = -1; } } return runs; };
+  function build() {
+    const f = font(), spec = tall ? NARROW : WIDE; heads = []; CX = [];
+    stops.forEach((s, i) => {
+      const sp = spec[i].h, h = fitHead(heads2[i].textContent || '', sp, f); heads[i] = h; if (!h) { CX[i] = W * .55; return; }
+      const img = inkOf(h); let cx = clamp(h.cx, W * .14, W * .86), runs = runsAt(img, cx), score = runs.length * 1000;
+      for (let dx = -h.wMax * .07; dx <= h.wMax * .07; dx += 3) { const x = clamp(h.cx + dx, W * .14, W * .86), r = runsAt(img, x), sc = Math.min(r.length, 4) * 1000 - Math.abs(x - h.cx); if (sc > score) { score = sc; cx = x; runs = r; } }
+      h.cx = cx; CX[i] = cx; h.runs = runs; h.front = runs.map((r, j) => ((j + i) % 2 ? [j ? (runs[j - 1][1] + r[0]) / 2 : r[0] - h.size * .3, j < runs.length - 1 ? (r[1] + runs[j + 1][0]) / 2 : r[1] + h.size * .3] : null)).filter(Boolean);
+      const wyMid = i * STEP + ((h.lines[0].y - h.cap * h.size) + h.bottom) / 2 / H, bg = P.b[bandOf(wyMid)].rgb; h.base = inkFor(bg); h.alt = h.base === P.paleRgb ? P.inkRgb : P.paleRgb; h.swap = bandOf(wyMid) === 0 && ratio(h.alt, P.win) >= 4.5;
+    });
+    // the words and the figures
+    stops.forEach((s, i) => {
+      const b = blocks[i], sp = spec[i].b; b.style.width = `${sp.w * W}px`; let y = sp.y * H; const hg = b.offsetHeight; if (y + hg > H - 10) y = Math.max(8, H - 10 - hg);
+      b.style.left = `${sp.x * W}px`; b.style.top = `${y}px`; const wy = i * STEP + (y + hg / 2) / H, bg = P.b[bandOf(wy)].rgb; s.style.setProperty('--say', css(inkFor(bg)));
+    });
+    // the depth marker on the sea bed
+    const word = [...String(o.wreck ?? '').slice(0, 10)]; letters = []; const hf = font(); meas.font = hf.px(100); if ('letterSpacing' in meas) meas.letterSpacing = '0px';
+    if (word.length) {
+      const em = word.map((c) => meas.measureText(c).width / 100 + .05), wide = em.reduce((a, c) => a + c, 0) || 1, cap = (meas.measureText('H').actualBoundingBoxAscent / 100) || .7, size = Math.min((tall ? .9 : .4) * W / wide, (tall ? .12 : .18) * H / cap), centre = clamp(CX[LAST] ?? W * .6, wide * size / 2 + 10, W - wide * size / 2 - 10);
+      let x = centre - wide * size / 2; word.forEach((c, i) => { letters.push({ c, x: x + em[i] * size / 2, r: ROT[i] * .8, low: LOW[i] * size * .6, size }); x += em[i] * size; });
+      letters.font = (n) => hf.px(n);
+    }
+  }
+  const nearOf = (d) => 1 - clamp((Math.abs(d) - .12) / .36, 0, 1);
+  const cxAt = (d) => { const i = Math.floor(clamp(d, 0, LAST - 1e-6)), f = d - i; return mix(CX[i], CX[i + 1], ease(clamp((f - .15) / .7, 0, 1))); };
+  const lyAt = (d) => (tall ? .47 : .6) - sst(3.2, 5, d) * (tall ? .03 : .08);
+  const count = (d) => { const i = clamp(Math.floor(d), 0, LAST - 1), f = clamp(d - i, 0, 1); return Math.round(mix(depths[i], depths[i + 1], f)); };
+
+  // ---- one picture ----
   function draw(now) {
-    if (!W) return; const [lx, ly] = place(); grip.style.setProperty('--x', `${(lx * H).toFixed(1)}px`); grip.style.setProperty('--y', `${(ly * H).toFixed(1)}px`);
-    stops.forEach((s, i) => { const d = i - deep, near = 1 - clamp((Math.abs(d) - .12) / .36, 0, 1); s.toggleAttribute('data-on', near > 0); if (near > 0) { s.style.setProperty('--near', near.toFixed(3)); s.style.setProperty('--off', d.toFixed(4)); } }); const i = clamp(Math.round(deep), 0, LAST), text = `${count(deep)} metres`; if (text !== shown) { shown = text; grip.setAttribute('aria-valuenow', i); grip.setAttribute('aria-valuetext', text); }
-    if (!gl) return; const cw = Math.round(W * fine), ch = Math.round(H * fine); if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; } gl.viewport(0, 0, cw, ch);
-    gl.uniform2f(U.size, W, H); gl.uniform2f(U.lead, lx + sway * .02, ly); gl.uniform3fv(U.water, tones[0]); gl.uniform3fv(U.cord, tones[1]); gl.uniform4f(U.bed, bed[0], bed[1] + (1 - ease(clamp((deep - 3.9) / 1.1, 0, 1))) * .7, bed[2], bed[3]); gl.uniform1f(U.fine, fine); gl.uniform1f(U.deep, deep); gl.uniform1f(U.time, still.matches ? 4 : 4 + ((now - t0) / 1000) % 4000); gl.uniform1f(U.rough, .25 + 1.15 * o.waves / 100); gl.uniform1f(U.sway, sway); gl.uniform1f(U.marks, .62);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!W || !P) return; const fr = still.matches ? 0 : Math.floor((now - t0) / 150), amp = still.matches ? 0 : (.35 + 2 * o.waves / 100) * clamp(H / 752, .7, 1.4), drift = still.matches ? 0 : (o.waves / 100) * .005 * W, oy = -deep * STEP * H;
+    const Jx = (i, s) => (hh(i * 3.17 + s, fr * 1.31 + s * .7) - .5) * 2 * amp, Jy = (i, s) => (hh(i * 5.31 + s + 17, fr * .93 + s * 1.9) - .5) * 2 * amp;
+    const poly = (pts, ox, y0, s, world = true) => { const p = new Path2D(); pts.forEach(([x, y], i) => { const px = (world ? x * W : x) + ox + Jx(i, s), py = (world ? y * H : y) + y0 + Jy(i, s); i ? p.lineTo(px, py) : p.moveTo(px, py); }); p.closePath(); return p; };
+    const quad = (pts, s) => poly(pts, 0, 0, s, false);
+    ctx.setTransform(fine, 0, 0, fine, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'miter'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    // positions of the line, the weight and the lamp
+    const lead = { x: cxAt(deep) + sway * .02 * H, y: (lyAt(deep) + pull) * H }, cordTop = lead.y - .1 * H, lit = sst(3, 4, deep), mis = .007 * H;
+    // rays as polygons of strokes
+    const rayPaths = []; const lightPath = new Path2D();
+    G.rays.forEach((r, ri) => r.st.forEach((st, k) => {
+      const c0x = r.x * W, c0y = r.y * H + oy, c1x = c0x + r.dx * r.len * H, c1y = c0y + r.len * H, at = (t) => [mix(c0x, c1x, t), mix(c0y, c1y, t)], wd = (t) => mix(r.w0, r.w1, t) * W, f = st.lk;
+      if (c1y < -20 || c0y > H + 20) return; const P2 = (t, side) => { const [x, y] = at(t); return [x + (st.s + side * .56 / r.n) * wd(t), y]; };
+      const pts = [P2(0, -1), P2(f * .5, -1), P2(f * .93, -1), P2(f, -.55), P2(f - .05 - st.a * .05, 0), P2(f, .55), P2(f * .93, 1), P2(f * .5, 1), P2(0, 1)], p = quad(pts, 40 + ri * 20 + k); rayPaths.push({ p, tone: st.tone < .33 ? 0 : st.tone < .66 ? 1 : 2 }); lightPath.addPath(p);
+    }));
+    // layers of water
+    let pathA = null;
+    for (let j = 0; j < 4; j++) {
+      const topPts = j ? G.cuts[j - 1] : [[-.06, -.7], [1.06, -.7]], botPts = j < 3 ? G.cuts[j] : [[-.06, 6], [1.06, 6]];
+      if (j < 3 && G.cutSpan[j][1] * H + oy < -30) continue; if (j && G.cutSpan[j - 1][0] * H + oy > H + 30) continue;
+      const ring = [...topPts, ...[...botPts].reverse()], B = P.b[j];
+      if (j) { ctx.fillStyle = B.mis; ctx.fill(poly(ring, -mis, oy - mis * 1.2, j * 7 + 3)); }
+      const path = poly(ring, 0, oy, j * 7); ctx.fillStyle = B.css; ctx.fill(path); if (!j) pathA = path;
+      ctx.save(); ctx.clip(path);
+      for (const m of G.marks[j]) { const y = m.y * H + oy; if (y < -40 || y > H + 40) continue; ctx.fillStyle = m.lite ? B.lite : B.shade; ctx.fill(quad(brush(m.x0 * W, y, m.x1 * W, m.th * H, m.sl * H), 0)); }
+      if (j < 3) for (const r of rayPaths) { ctx.fillStyle = B.ray[r.tone]; ctx.fill(r.p); }
+      ctx.restore();
+    }
+    // the light of the surface
+    const winPaths = G.wins.map((w, k) => { const ox = (hh(k * 9.1, fr) - .5) * 2 * drift; return { w, ox, path: poly(w.pts, ox, oy, 60 + k) }; });
+    winPaths.forEach(({ w, ox, path }, k) => {
+      if (w.pts[0][1] * H + oy > H * 3 || Math.max(...w.pts.map((p) => p[1])) * H + oy < -30) return;
+      ctx.fillStyle = P.winMis; ctx.fill(poly(w.pts, ox + mis * 1.1, oy + mis * 1.4, 60 + k)); ctx.fillStyle = css(P.win); ctx.fill(path); lightPath.addPath(path);
+      ctx.save(); ctx.clip(path); for (const m of w.marks) { const y = m.y * H + oy; ctx.fillStyle = m.lite ? P.winLite : P.winShade; ctx.fill(quad(brush(m.x0 * W + ox, y, m.x1 * W + ox, m.th * H, 3), 0)); } ctx.restore();
+    });
+    // the lamp's rays, brushed like the sun's; the sea bed and the marker in the sand, lit in three flat steps round the lamp
+    const lampX = lead.x, lampY = lead.y + .145 * H, beamEnd = H * 1.1, BR = .7, sandOn = G.sandSpan[0] * H + oy < H + 20, sandY = SAND.at * H + oy;
+    if (lit > .01) G.beam.forEach((st, k) => { const len = (beamEnd - lampY) * st.lk, ex = lampX + st.s * 2 * BR * len, ey = lampY + len, w = .045 * H * (.6 + .6 * st.a), mx = mix(lampX, ex, .5), my = mix(lampY, ey, .5); ctx.fillStyle = css(P.warm, (.5 - Math.abs(st.s) * .7) * (.55 + .45 * st.a) * lit); ctx.fill(quad([[lampX - .004 * H, lampY], [mx - w * .5, my], [ex - w, ey - len * .04 * st.a], [ex - w * .2, ey + .01 * H], [ex + w, ey - len * .06], [mx + w * .5, my], [lampX + .004 * H, lampY]], 120 + k)); });
+    if (sandOn) {
+      const pool = (rx, ry, s) => poly(Array.from({ length: 12 }, (_, k) => { const a = k / 12 * Math.PI * 2; return [lampX + Math.cos(a) * rx * (.93 + .07 * Math.sin(k * 2.7 + s)), lampY + .14 * H + Math.sin(a) * ry * (.93 + .07 * Math.cos(k * 1.9 + s))]; }), 0, 0, 80 + s, false);
+      const l1 = pool(.2 * H * lit, .2 * H * lit, 1), l2 = pool(.44 * H * lit, .42 * H * lit, 2), sandPath = poly([...G.sand, [1.06, 6], [-.06, 6]], 0, oy, 90), base = sandY;
+      const paint = (col, dx = 0, dy = 0) => { for (const l of letters) { ctx.save(); ctx.translate(l.x + dx, base + l.low + dy); ctx.rotate(l.r); ctx.font = letters.font(l.size); ctx.textAlign = 'center'; ctx.fillStyle = col; ctx.fillText(l.c, 0, 0); ctx.restore(); } };
+      paint(P.letter0); if (lit > .01) { ctx.save(); ctx.clip(l2); paint(P.letter1); ctx.restore(); ctx.save(); ctx.clip(l1); paint(P.letterEdge); ctx.restore(); }
+      ctx.fillStyle = P.sand0; ctx.fill(sandPath); ctx.save(); ctx.clip(sandPath);
+      if (lit > .01) { ctx.save(); ctx.clip(l2); ctx.fillStyle = P.sand1; ctx.fillRect(0, 0, W, H * 2); ctx.restore(); ctx.save(); ctx.clip(l1); ctx.fillStyle = P.sand2; ctx.fillRect(0, 0, W, H * 2); ctx.restore(); }
+      if (lit > .01) { ctx.save(); ctx.clip(l2); for (const l of letters) { ctx.save(); const away = (l.x - lampX) / (.3 * H); ctx.transform(1, 0, -clamp(away, -1.3, 1.3) * .8, -.28, l.x, base + l.low * .5); ctx.rotate(l.r); ctx.font = letters.font(l.size); ctx.textAlign = 'center'; ctx.fillStyle = P.shadow; ctx.fillText(l.c, 0, 0); ctx.restore(); } ctx.restore(); }
+      ctx.restore();
+    }
+    // headlines behind the line
+    const heads_ = (front) => stops.forEach((s, i) => {
+      const h = heads[i], near = nearOf(i - deep); if (!h || near <= 0) return; const hy = (i - deep) * STEP * H;
+      ctx.save(); if (front) { if (!h.front.length) { ctx.restore(); return; } const c = new Path2D(); for (const [a, b] of h.front) c.rect(0, a + hy, W, b - a); ctx.clip(c); }
+      ctx.globalAlpha = near; ctx.font = h.font; if ('letterSpacing' in ctx) ctx.letterSpacing = h.ls; ctx.textBaseline = 'alphabetic';
+      const all = () => { for (const l of h.lines) ctx.fillText(l.t, l.x, l.y + hy); };
+      ctx.fillStyle = css(h.base); all(); if (h.swap && pathA) for (const dx of [0, -3, 3, -6, 6]) { ctx.save(); ctx.clip(pathA); ctx.translate(dx, 0); ctx.clip(lightPath); ctx.translate(-dx, 0); ctx.fillStyle = css(h.alt); all(); ctx.restore(); } /* the brush gaps close up, so no hairline slivers show in the letters */
+      ctx.restore();
+    });
+    heads_(false);
+    // the line and its tags
+    const tone = sst(1.2, 3.6, deep), cordRgb = blend(P.c, P.dull, tone * .82), rad = Math.max(2.2, H * .0048), cordAt = (y) => { const t = clamp(y / cordTop, 0, 1); return lead.x - sway * .02 * H * (1 - t) + sway * .012 * H * Math.sin(Math.PI * t) * (1 - .3 * t) + .7 * Math.sin(y * .05 + 1.3); };
+    if (!rope) { const t = document.createElement('canvas'); t.width = Math.round(8 * 2); t.height = Math.round(10 * 2); const k = t.getContext('2d'); k.strokeStyle = 'rgba(0,0,0,.34)'; k.lineWidth = 2.6; k.beginPath(); k.moveTo(-2, 22); k.lineTo(18, 2); k.moveTo(-2, 12); k.lineTo(8, 2); k.moveTo(8, 22); k.lineTo(18, 12); k.stroke(); k.strokeStyle = 'rgba(255,255,255,.14)'; k.lineWidth = 1.2; k.beginPath(); k.moveTo(-2, 25); k.lineTo(20, 3); k.stroke(); rope = t; }
+    const ropeFill = ctx.createPattern(rope, 'repeat'); ropeFill.setTransform(new DOMMatrix().scale(.5));
+    ctx.save(); ctx.beginPath(); for (let k = 0; k <= 28; k++) { const y = -6 + (cordTop + 6) * k / 28; k ? ctx.lineTo(cordAt(y), y) : ctx.moveTo(cordAt(y), y); } ctx.lineCap = 'butt'; ctx.lineJoin = 'round'; ctx.lineWidth = rad * 2;
+    const lg = ctx.createLinearGradient(0, cordTop - .22 * H, 0, cordTop); lg.addColorStop(0, css(cordRgb)); lg.addColorStop(1, css(blend(cordRgb, P.c, lit))); ctx.strokeStyle = lg; ctx.stroke(); ctx.strokeStyle = ropeFill; ctx.stroke(); ctx.restore();
+    const tagFont = `800 ${Math.max(12, H * .03)}px ${font().fam}`;
+    stops.forEach((s, i) => {
+      const ty = cordTop - .058 * H - (deep - i) * STEP * H; if (ty < .03 * H || ty > cordTop - .03 * H) return; if (i === LAST && nearOf(i - deep) > 0) return; const x = cordAt(ty) + rad * .6, hgt = .022 * H, wd = .058 * H + String(depths[i]).length * .01 * H;
+      ctx.fillStyle = css(cordRgb); ctx.beginPath(); ctx.moveTo(x, ty - hgt); ctx.lineTo(x + wd, ty - hgt); ctx.lineTo(x + wd + hgt * .7, ty); ctx.lineTo(x + wd, ty + hgt); ctx.lineTo(x, ty + hgt); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = css(ratio(cordRgb, P.inkRgb) >= ratio(cordRgb, P.paleRgb) ? P.inkRgb : P.paleRgb); ctx.font = tagFont; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; ctx.fillText(String(depths[i]), x + .015 * H, ty + .001 * H);
+    });
+    heads_(true);
+    // the weight
+    { const x = lead.x, y = lead.y, u = H, top = y - .1 * u, bot = y + .125 * u, wm = .043 * u;
+      ctx.save(); ctx.beginPath(); ctx.moveTo(x, top); ctx.bezierCurveTo(x + .012 * u, top + .03 * u, x + wm, y - .01 * u, x + wm, y + .055 * u); ctx.bezierCurveTo(x + wm, y + .1 * u, x + .02 * u, bot, x, bot); ctx.bezierCurveTo(x - .02 * u, bot, x - wm, y + .1 * u, x - wm, y + .055 * u); ctx.bezierCurveTo(x - wm, y - .01 * u, x - .012 * u, top + .03 * u, x, top); ctx.closePath();
+      ctx.fillStyle = P.metalDark; ctx.fill(); ctx.clip(); ctx.fillStyle = P.metal ? css(P.metal) : '#444'; ctx.fillRect(x - wm - 2, top - 2, wm * 2 + 4, bot - top + 4);
+      ctx.fillStyle = P.metalLit; ctx.beginPath(); ctx.moveTo(x - wm - 2, top); ctx.lineTo(x - .006 * u, top); ctx.lineTo(x - .015 * u, bot + 2); ctx.lineTo(x - wm - 2, bot + 2); ctx.fill();
+      ctx.fillStyle = P.metalDark; ctx.beginPath(); ctx.moveTo(x + .02 * u, top); ctx.lineTo(x + wm + 2, top); ctx.lineTo(x + wm + 2, bot + 2); ctx.lineTo(x + .012 * u, bot + 2); ctx.fill();
+      ctx.fillStyle = css(cordRgb); ctx.fillRect(x - wm - 2, y + .014 * u, wm * 2 + 4, .017 * u); ctx.restore();
+      ctx.strokeStyle = P.metalLit; ctx.lineWidth = .0042 * u; ctx.beginPath(); ctx.arc(x, top - .003 * u, .0095 * u, 0, Math.PI * 2); ctx.stroke();
+      if (lit > .01) { ctx.fillStyle = css(P.warm, lit); ctx.beginPath(); ctx.ellipse(x, bot + .012 * u, .016 * u, .013 * u, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = css([255, 248, 226], lit); ctx.beginPath(); ctx.ellipse(x - .004 * u, bot + .009 * u, .006 * u, .005 * u, 0, 0, Math.PI * 2); ctx.fill(); } }
+    // the words move with the world
+    stops.forEach((s, i) => { const d = i - deep, near = nearOf(d); s.toggleAttribute('data-on', near > 0); if (near > 0) { s.style.setProperty('--near', near.toFixed(3)); s.style.setProperty('--off', `${(d * STEP * H).toFixed(1)}px`); } });
+    const nearLast = nearOf(LAST - deep); if (nearLast > 0) { const ty = cordTop - .058 * H, bh = action.offsetHeight || 46; action.style.left = `${cordAt(ty) + rad * .6 - 1}px`; action.style.top = `${ty - bh / 2}px`; }
+    grip.style.setProperty('--x', `${lead.x.toFixed(1)}px`); grip.style.setProperty('--y', `${(lead.y + .0125 * H).toFixed(1)}px`);
+    const i = clamp(Math.round(deep), 0, LAST), text = `${count(deep)} metres`; if (text !== shown) { shown = text; grip.setAttribute('aria-valuenow', i); grip.setAttribute('aria-valuetext', text); }
+    const nb = P.b[bandOf(deep * STEP + .9)].rgb; note.style.setProperty('--note', css(inkFor(nb)));
   }
   function tick(now) {
-    frame = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (still.matches) { deep = goal; sway = pull = 0; } else { const was = deep, far = goal - deep; deep += clamp(far * (1 - Math.exp(-dt * 3.4)), -dt * 1.9, dt * 1.9); if (Math.abs(goal - deep) < .0008) deep = goal; const speed = (deep - was) / dt; vs += ((push - speed * .25) * 26 - sway * 30 - vs * 3.2) * dt; sway += vs * dt; pull += ((hold ? hold.pull : 0) - pull) * (1 - Math.exp(-dt * (hold ? 24 : 7))); } draw(now);
+    frame = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let moved = false;
+    if (still.matches) { moved = deep !== goal || sway !== 0; deep = goal; sway = pull = 0; } else { const was = deep, far = goal - deep; deep += clamp(far * (1 - Math.exp(-dt * 3.4)), -dt * 1.9, dt * 1.9); if (Math.abs(goal - deep) < .0008) deep = goal; const speed = (deep - was) / dt; vs += ((push - speed * .25) * 26 - sway * 30 - vs * 3.2) * dt; sway += vs * dt; pull += ((hold ? hold.pull : 0) - pull) * (1 - Math.exp(-dt * (hold ? 24 : 7))); moved = deep !== was || Math.abs(vs) > .002 || Math.abs(sway) > .002 || Math.abs(pull) > .0005; }
+    const step = still.matches ? 0 : Math.floor((now - t0) / 150); if (moved || step !== drawn) { drawn = step; draw(now); }
     if (!still.matches || deep !== goal) run();
   }
   const run = () => { if (!frame && seen && !dead) { if (performance.now() - last > 80) last = performance.now(); frame = requestAnimationFrame(tick); } };
   const go = (d) => { goal = clamp(d, 0, LAST); run(); };
-  function lay() { const s = getComputedStyle(root), w = parseFloat(s.width) || root.offsetWidth, h = parseFloat(s.height) || root.offsetHeight; if (!w || !h || dead) return; W = w; H = h; fine = Math.min(1.5, devicePixelRatio || 1, 1500 / Math.max(W, H * .9)); fine = Math.max(fine, .75); root.style.setProperty('--water-set', o.water); root.style.setProperty('--cord-set', o.cord); tones = [rgb('var(--water)'), rgb('var(--cord)')]; dark = light(tones[0]) > .17; stops[0].style.setProperty('--say', dark ? '#04150f' : '#f1faee'); stops[1].style.setProperty('--say', '#f1faee'); root.style.setProperty('--on-cord', light(tones[1]) > .17 ? '#1a0500' : '#fff3ec'); sink(); draw(performance.now()); run(); }
+  function lay() {
+    const s = getComputedStyle(root), w = parseFloat(s.width) || root.offsetWidth, h = parseFloat(s.height) || root.offsetHeight; if (!w || !h || dead) return;
+    W = w; H = h; tall = W < H * 1.05; fine = clamp(Math.min(devicePixelRatio || 1, Math.sqrt(3.4e6 / (W * H))), .75, 2);
+    const cw = Math.round(W * fine), ch = Math.round(H * fine); if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    root.style.setProperty('--water-set', o.water); root.style.setProperty('--cord-set', o.cord); P = palette(); root.style.setProperty('--on-cord', lum(P.c) > .2 ? '#120804' : '#fff3ec'); build(); drawn = -1; draw(performance.now()); run();
+  }
 
-  // ---- The lead in your hand, keys, wheel and the page's scroll ----
+  // ---- the weight in your hand, keys, wheel and the page's scroll ----
   const down = (e) => { if (e.button) return; const r = root.getBoundingClientRect(); hold = { id: e.pointerId, y: e.clientY, from: deep, h: r.height, pull: 0 }; grip.setPointerCapture(e.pointerId); };
-  const move = (e) => { if (!hold || e.pointerId !== hold.id) return; const d = (e.clientY - hold.y) / hold.h; hold.pull = .16 * Math.tanh(d * 2.6); go(hold.from + d * 3.1); };
+  const move = (e) => { if (!hold || e.pointerId !== hold.id) return; const d = (e.clientY - hold.y) / hold.h; hold.pull = .05 * Math.tanh(d * 2.6); go(hold.from + d * 3.1); };
   const up = (e) => { if (!hold || e.pointerId !== hold.id) return; const d = goal - hold.from; hold = null; if (grip.hasPointerCapture(e.pointerId)) grip.releasePointerCapture(e.pointerId); go(Math.abs(d) < .03 ? Math.min(LAST, Math.round(deep) + 1) : Math.abs(d) > .18 && Math.abs(d) < .5 ? Math.round(deep - d + Math.sign(d)) : Math.round(goal)); };
   const over = (e) => { if (still.matches || (e.pointerType === 'touch' && !e.buttons)) return; const r = root.getBoundingClientRect(); push = ((e.clientX - r.left) / r.width - .5) * 1.1; }, leave = () => { push = 0; };
   const key = (e) => { const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (d) go(Math.round(goal) + d); else if (e.key === 'Home') go(0); else if (e.key === 'End') go(LAST); else return; e.preventDefault(); };
@@ -111,15 +250,15 @@ export function mount(root, options = {}) {
   const rest = (x) => { const i = Math.floor(x), f = x - i; return i + ease(clamp((f - .22) / .56, 0, 1)); }; // the page's scroll stays a while at every stop
   const scrolled = () => { if (hold || !W || !pages()) return; const p = document.scrollingElement, r = root.getBoundingClientRect(), y = p.scrollTop, left = p.scrollHeight - p.clientHeight - y, from = Math.min(innerHeight - r.height * .7, r.top + y), to = Math.min(from - 240, Math.max(-r.height * .45, r.top - left)); go(rest(clamp((from - r.top) / (from - to), 0, 1) * LAST)); };
   const air = () => { go(0); grip.focus({ preventScroll: true }); }, gone = (e) => e.preventDefault();
-  grip.addEventListener('pointerdown', down); grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up); grip.addEventListener('keydown', key); root.addEventListener('pointermove', over); root.addEventListener('pointerleave', leave); root.addEventListener('wheel', wheel, { passive: true }); addEventListener('scroll', scrolled, { passive: true }); action.addEventListener('click', air); canvas.addEventListener('webglcontextlost', gone);
+  grip.addEventListener('pointerdown', down); grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up); grip.addEventListener('keydown', key); root.addEventListener('pointermove', over); root.addEventListener('pointerleave', leave); root.addEventListener('wheel', wheel, { passive: true }); addEventListener('scroll', scrolled, { passive: true }); action.addEventListener('click', air);
   t0 = performance.now(); const size = new ResizeObserver(lay); size.observe(root); const eye = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) run(); }); eye.observe(root);
-  const load = () => { const s = getComputedStyle(root.querySelector('h2')), f = `${s.fontWeight} 60px ${s.fontFamily}`; if (f === face) return; face = f; if (!document.fonts.check(f)) document.fonts.load(f).then(() => { if (!dead) lay(); }, () => {}); }; load(); lay();
+  const load = () => { const s = getComputedStyle(heads2[0]), f = `${s.fontWeight} 60px ${s.fontFamily}`; if (f === face) return; face = f; if (!document.fonts.check(f)) document.fonts.load(f).then(() => { if (!dead) lay(); }, () => {}); }; load(); lay();
 
   return {
     update(next) { const was = o; o = { ...o, ...next }; load(); lay(); if ((next.wreck !== undefined && next.wreck !== was.wreck) || (next.action !== undefined && was.action !== undefined && next.action !== was.action)) go(LAST); },
     destroy() {
-      dead = true; cancelAnimationFrame(frame); size.disconnect(); eye.disconnect(); probe.remove(); grip.removeEventListener('pointerdown', down); grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up); grip.removeEventListener('keydown', key); root.removeEventListener('pointermove', over); root.removeEventListener('pointerleave', leave); root.removeEventListener('wheel', wheel); removeEventListener('scroll', scrolled); action.removeEventListener('click', air); canvas.removeEventListener('webglcontextlost', gone);
-      gl?.getExtension('WEBGL_lose_context')?.loseContext(); stops.forEach((s, i) => { s.toggleAttribute('data-on', !i); for (const k of ['--near', '--off', '--say']) s.style.removeProperty(k); if (!s.getAttribute('style')) s.removeAttribute('style'); }); for (const k of ['--x', '--y']) grip.style.removeProperty(k); if (!grip.getAttribute('style')) grip.removeAttribute('style'); grip.setAttribute('aria-valuenow', '0'); grip.setAttribute('aria-valuetext', '0 metres'); for (const k of ['--water-set', '--cord-set', '--on-cord']) root.style.removeProperty(k); if (!root.getAttribute('style')) root.removeAttribute('style'); canvas.removeAttribute('width'); canvas.removeAttribute('height');
+      dead = true; cancelAnimationFrame(frame); size.disconnect(); eye.disconnect(); probe.remove(); grip.removeEventListener('pointerdown', down); grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up); grip.removeEventListener('keydown', key); root.removeEventListener('pointermove', over); root.removeEventListener('pointerleave', leave); root.removeEventListener('wheel', wheel); removeEventListener('scroll', scrolled); action.removeEventListener('click', air);
+      stops.forEach((s, i) => { s.toggleAttribute('data-on', !i); for (const k of ['--near', '--off', '--say']) s.style.removeProperty(k); if (!s.getAttribute('style')) s.removeAttribute('style'); }); blocks.forEach((b) => b.removeAttribute('style')); action.removeAttribute('style'); note.removeAttribute('style'); for (const k of ['--x', '--y']) grip.style.removeProperty(k); if (!grip.getAttribute('style')) grip.removeAttribute('style'); grip.setAttribute('aria-valuenow', '0'); grip.setAttribute('aria-valuetext', '0 metres'); for (const k of ['--water-set', '--cord-set', '--on-cord']) root.style.removeProperty(k); if (!root.getAttribute('style')) root.removeAttribute('style'); canvas.removeAttribute('width'); canvas.removeAttribute('height');
     },
   };
 }

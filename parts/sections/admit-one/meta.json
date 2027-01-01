@@ -41,7 +41,7 @@
       "key": "events",
       "label": "Events: date / title / place / time, rows split by ;  (2 to 8)",
       "type": "text",
-      "default": "2027-03-06 / Sample evening / Hall One / 19:30; 2027-03-13 / Sample screening / Room Two / 20:00; 2027-03-21 / Sample concert / The courtyard / 18:30; 2027-04-02 / Sample talk / Hall One / 19:00; 2027-04-11 / Sample market / Main square / 10:00; 2027-04-24 / Sample supper / Long table / 19:00",
+      "default": "2027-03-06 / Jazz in the yard / Hall One / 19:30; 2027-03-13 / Silent film, piano / Room Two / 20:00; 2027-03-21 / String quartet / The courtyard / 18:30; 2027-04-02 / How bells are cast / Hall One / 19:00; 2027-04-11 / Plant swap / Main square / 10:00; 2027-04-24 / Long table supper / Long table / 19:00",
       "target": "js"
     },
     {

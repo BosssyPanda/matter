@@ -46,7 +46,7 @@
       "key": "text",
       "label": "First sentence",
       "type": "text",
-      "default": "Forty millimetres of steel, launched like a rocket.",
+      "default": "Steel, zinc plated, 40 mm",
       "target": "text"
     },
     {

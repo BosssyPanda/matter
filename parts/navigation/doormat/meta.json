@@ -114,6 +114,7 @@
     "floor": "From the page"
   },
   "preview": {
+  "under": "folded-cloth 50% 50%",
     "interactive": true,
     "title": "Wipe your feet, pick one.",
     "text": "Each language gets its own greeting, dyed into the fibres. Choosing one turns the mat over, which is rougher on the mat than it looks.",

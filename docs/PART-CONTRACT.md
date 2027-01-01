@@ -79,6 +79,7 @@ Banned because they read as machine-made or were rejected by the founder: froste
 - `fit`: `fill` stretches to its box (scenes, layouts, backgrounds, pictures). `hug` keeps its own size and is centred in its box (buttons, dials, inputs).
 - `size`: the box it wants on a 12-column grid. One column is about 100 px, one row 80 px, 16 px between them. `w` 3 to 12, `h` 1 to 10.
 - `stage`: the colour the preview puts behind a `hug` part.
+- `preview` (optional): `{ "under": "raw-stack 50% 40%" }` chooses the picture that lies under a menu or a notice, `{ "zoom": 1.9 }` shows a small part larger. The part is shown alone; there is no sample headline, menu or sentence (docs/NOT-AI.md).
 - `settle`: milliseconds until the opening movement is over (900 if left out). `demoMs`: length of the demo film (1100 if left out). `"continuous": true` only for things that never rest, such as water.
 - `sets` (on a `select`): one choice that stands for several settings, for example `"sets": { "Fresh": { "first": "#FFE600", "second": "#0078BF" } }`. The page colours use them unless the visitor gives those settings by name. A name that starts with `_` is no setting: it is a private number that only the page colours use (`colour/coloured-shadows`: which lamps reach the page).
 - `demo`: the one action that shows the part at its best. Start drags where a hand would grab.

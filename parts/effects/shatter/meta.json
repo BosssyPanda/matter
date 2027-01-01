@@ -25,10 +25,10 @@
     { "key": "material", "label": "Material", "type": "select", "options": ["Stone", "Glass", "Ice"], "default": "Stone", "target": "js", "acts": "motion" },
     { "key": "edge", "label": "Broken edge", "type": "color", "default": "#e8dfcc", "acts": "motion" },
     { "key": "auto", "label": "Repair by itself", "type": "toggle", "default": true, "target": "js", "acts": "motion" },
-    { "key": "title", "label": "Heading (up to 40 characters)", "type": "text", "default": "Handle with care.", "target": "text" }
+    { "key": "title", "label": "Heading (up to 40 characters)", "type": "text", "default": "Terracotta tower", "target": "text" }
   ],
   "demo": [{ "click": ".mt-shatter__key" }],
-  "preview": { "interactive": true, "title": "Handle with care.", "text": "A slab breaks where it is struck, and the smallest pieces are always at the blow. Then it all goes back, as if nothing happened.", "action": "Request a hammer", "inside": "/assets/pictures/staircase.webp" },
+  "preview": { "interactive": true, "title": "Terracotta tower", "text": "A slab breaks where it is struck, and the smallest pieces are always at the blow. Then it all goes back, as if nothing happened.", "action": "Request a hammer", "inside": "/assets/pictures/staircase.webp" },
   "slot": true,
   "page": null,
   "source": {

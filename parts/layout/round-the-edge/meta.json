@@ -32,14 +32,14 @@
       "key": "title",
       "label": "Sentence (20 to 160 letters)",
       "type": "text",
-      "default": "The middle belongs to the picture. The words walk round it and come home",
+      "default": "Open daily from nine to six. Glasshouses, café and plant shop",
       "target": "text"
     },
     {
       "key": "action",
       "label": "Button (24 letters)",
       "type": "text",
-      "default": "Step inside",
+      "default": "Plan a visit",
       "target": "text"
     },
     {
@@ -108,7 +108,7 @@
     "interactive": true,
     "title": "Go round once more.",
     "text": "Four corners, one sentence, and all the room in the middle.",
-    "action": "Step inside"
+    "action": "Plan a visit"
   },
   "slot": false,
   "page": null,

@@ -1,6 +1,6 @@
 // An open art book, seen from above. Every page is a bent sheet: steep at the fold, then a low hill. A leaf that turns is the same sheet with its outer edge ahead; its shadow is the true one of a window at the upper left. The words are laid out by the browser and printed onto the sheets.
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
-const SAMPLE = 'Shade is a guest / It comes in at eight, sits on the wall all morning and is gone by noon. It has never broken anything. / leaf-shadow | A chair at four / All day it does very little. At four in the afternoon it does one thing perfectly. / tube-chair | What wind writes / Every ridge is a line, corrected overnight. Walk across it and you are a typing error. / dunes | Nobody home / So many doors, and not one of them closes. The evening walks straight through. / arcade';
+const SAMPLE = 'Leaf shadow / East wall, a little after eight. By noon the sun has gone round the corner and the wall is plain again. / leaf-shadow | Tube chair / Steel tube bent cold, 25 mm, with a leather seat. Photographed at four in the afternoon. / tube-chair | Dunes / The ridges move about ten metres a year, always to the south-west. / dunes | Arcade / Twenty arches above the sea. The café at the far end opens in May. / arcade';
 const KINDS = ['across', 'plate', 'band'], N = 60, M = 16, LEAD = 0.55, REACH = 0.235, ALOFT = 0.8;
 const REST = (m) => 1.10 * Math.exp(-m / 0.045) + 0.25 * Math.exp(-m / 0.2) - 0.05;
 

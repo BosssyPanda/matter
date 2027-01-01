@@ -37,7 +37,7 @@
       "key": "floors",
       "label": "Floors, separated by | : Number: heading / text. Use the word page to take the page's own headings",
       "type": "text",
-      "default": "1: Sand room / Fine ripples and one low sun. Nothing here was drawn by hand. | 2: Enamel room / Three pots glazed in one afternoon. The blue stays. | 3: Arch room / Light from the left, shadow to the right, seen from the stairs. | 4: Wool room / Folds that remember how they were put away. | 5: Brass room / Small teeth, slow turning, a little oil. | 6: Sky room / Six layers of mist. The top floor has the best light.",
+      "default": "1: Sand room / Sand from three deserts, in trays you can rake. | 2: Enamel room / Pots, signs and a bath, 1920 to 1960. | 3: Arch room / Plaster casts of eleven doorways. | 4: Wool room / Felt, blankets and one very long scarf. | 5: Brass room / Clockwork. Some of it still runs. | 6: Sky room / Roof terrace, open when it is dry.",
       "target": "js"
     },
     {

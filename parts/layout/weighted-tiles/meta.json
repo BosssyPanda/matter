@@ -49,7 +49,7 @@
       "key": "text",
       "label": "Text (220 letters)",
       "type": "text",
-      "default": "Each piece gets the share of the page it is worth. Drag a number or an edge and the rest give way.",
+      "default": "Every tile has its share of the page. Drag a number or an edge to change it.",
       "target": "text"
     },
     {

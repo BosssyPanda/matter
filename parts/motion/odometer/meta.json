@@ -51,7 +51,7 @@
       "key": "label",
       "label": "Name in raised letters",
       "type": "text",
-      "default": "Sample kilometres",
+      "default": "Kilometres",
       "target": "js"
     },
     {

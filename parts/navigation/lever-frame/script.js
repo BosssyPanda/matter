@@ -44,7 +44,7 @@ function namesOf(text) {
 
 export function mount(root, options = {}) {
   const found = [...root.childNodes].map((nd) => nd.cloneNode(true));
-  let o = { links: 'Materials, Process, Journal, About', text: 'Cast iron, painted by hand and left to age.|Heavy at the bottom, light at the top.|Steel goes bright where hands go.|Two ends, two notches, nothing in between.', at: 2, ...options };
+  let o = { links: 'Materials, Process, Journal, About', text: 'Cast iron, brass and painted steel|Casting, grinding, painting|Notes from the workshop|Who works here', at: 2, ...options };
   const q = (s) => root.querySelector(`.mt-lever-frame__${s}`), all = (s) => [...root.querySelectorAll(`.mt-lever-frame__${s}`)];
   const layer = (n) => root.querySelector(`[data-layer="${n}"]`);
   const stage = q('stage'), titleEl = q('title'), doorsBox = q('doors'), tabsBox = q('tabs');

@@ -21,7 +21,7 @@
   "fonts": ["Krona One"],
   "deps": {},
   "controls": [
-    { "key": "title", "label": "Closing sentence", "type": "text", "default": "One push does the rest.", "target": "text" },
+    { "key": "title", "label": "Closing sentence", "type": "text", "default": "One push does the rest", "target": "text" },
     { "key": "text", "label": "Answer on the plate (a short line fits best)", "type": "text", "default": "Now it is your turn.", "target": "text" },
     { "key": "action", "label": "Button words", "type": "text", "default": "Push the first one", "target": "text" },
     { "key": "caption", "label": "Words after it has fallen", "type": "text", "default": "Stand them up again", "target": "text", "acts": "motion" },

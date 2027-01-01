@@ -44,7 +44,7 @@
       "key": "text",
       "label": "Words",
       "type": "text",
-      "default": "Brush it one way and it glows. Brush it back and it goes dark.",
+      "default": "Silk velvet, 140 cm wide",
       "target": "text"
     },
     {

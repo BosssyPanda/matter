@@ -40,14 +40,14 @@
       "key": "title",
       "label": "Headline, a few words",
       "type": "text",
-      "default": "Kind words, by post.",
+      "default": "Letters from customers",
       "target": "text"
     },
     {
       "key": "text",
       "label": "Short text under the headline",
       "type": "text",
-      "default": "Five postcards lie on the table. Pick one up to read it. Replace these samples with what your customers really wrote.",
+      "default": "These are samples. Put in what your customers really wrote.",
       "target": "text"
     },
     {

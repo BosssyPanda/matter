@@ -94,5 +94,6 @@
   "views": {
     "standout": "The detent curve: it resists, then jumps, so the choice is felt before it is read.",
     "pattern": null
-  }
+  },
+  "preview": { "zoom": 1.9 }
 }

@@ -50,7 +50,7 @@
       "key": "text",
       "label": "Short text under the heading",
       "type": "text",
-      "default": "These names are samples. Press a seal to stamp it again.",
+      "default": "These names are samples",
       "target": "text"
     },
     {

@@ -1,33 +1,35 @@
 {
   "slug": "stacked-echo",
-  "name": "Seven coats",
+  "name": "Printed echo",
   "library": "type",
   "std": "Echo text",
   "links": ["colour", "motion"],
-  "line": "A word painted again and again behind itself, each coat wider than the last, until the whole wall is stripes that remember it.",
-  "why": "Every stripe keeps exactly the distance to the letters that it should, round every corner, at any size. A press sends the colours outward like a sound, and the pointer tips the whole stack.",
+  "line": "Headline lettering printed as a screen print: coats of ink round the letters, each one a little off, with a line of small type set along one coat.",
+  "why": "Each coat is its own pass: its own width, a little crooked, printing a third colour where it overlaps its neighbour. A press sends the colours one coat outward.",
   "meantToBe": [
-    "Every stripe has the same width everywhere when the stack stands straight, with true round corners and no gaps",
-    "The stripes reach the edge of the wall, whatever the word is",
-    "The coats follow the pointer like a deck of cards: near ones a little, far ones a lot, and the far ones later",
-    "A press sends the colours one stripe outward, holding it keeps them running",
-    "It is flat sign paint: no shading, no blur, no glow",
-    "The word can be read at every moment, because a dark line always runs round the letters"
+    "Every coat keeps the exact shape of the letters round every corner, in widths that differ clearly: thin, fat, thin, very fat",
+    "Each ink sits a little off its neighbours, turned a degree or so and shifted a few pixels: paper shows on one side of a coat, a darker third colour where two inks overlap on the other",
+    "One ink was pulled: its coat runs on to the edge of the sheet in one direction only",
+    "The small line is set along the very fat coat, follows its curve and stays readable, or is left out when the coat is too small for it",
+    "Flat ink on paper with fibre: pin holes, ink a little thicker along the edges, no shading, no blur, no glow",
+    "The word can be read at every moment, because a dark line and an opaque letter colour always sit on top of the coats"
   ],
   "fit": "fill",
   "size": { "w": 10, "h": 6 },
-  "stage": { "bg": "#24100b", "ink": "#f3e3c0" },
+  "stage": { "bg": "#f3cdd0", "ink": "#1a1216" },
   "settle": 1900,
   "demoMs": 1500,
   "fonts": ["Bagel Fat One", "Familjen Grotesk"],
   "deps": {},
   "controls": [
-    { "key": "title", "label": "Words (one to five)", "type": "text", "default": "Say it loud", "target": "text" },
-    { "key": "set", "label": "Colours", "type": "select", "options": ["Kitchen", "Petrol station", "Cinema", "Ice cream van"], "default": "Kitchen", "target": "js" },
-    { "key": "letters", "label": "Letters", "type": "color", "default": "#f6e7c6", "target": "js" },
-    { "key": "band", "label": "Width of a stripe", "type": "range", "min": 8, "max": 60, "step": 1, "default": 24, "unit": "px", "target": "js" },
-    { "key": "lean", "label": "How far the stack tips", "type": "range", "min": 0, "max": 100, "step": 1, "default": 42, "unit": "%", "target": "js" },
-    { "key": "toward", "label": "Which way it tips", "type": "range", "min": 0, "max": 360, "step": 5, "default": 70, "unit": "deg", "target": "js" }
+    { "key": "title", "label": "Words (one to five)", "type": "text", "default": "Soul night", "target": "text" },
+    { "key": "note", "label": "Small line along a coat", "type": "text", "default": "Saturday 13 March, doors 9 pm, Town Hall, Todmorden", "target": "text" },
+    { "key": "set", "label": "Paper and inks", "type": "select", "options": ["Pink stock", "Yellow stock", "Green stock", "Blue stock"], "default": "Pink stock", "target": "js" },
+    { "key": "letters", "label": "Letters", "type": "color", "default": "#f6ecd4", "target": "js" },
+    { "key": "band", "label": "Width of a coat", "type": "range", "min": 10, "max": 50, "step": 1, "default": 26, "unit": "px", "target": "js" },
+    { "key": "off", "label": "How far the screens are off", "type": "range", "min": 0, "max": 100, "step": 1, "default": 60, "unit": "%", "target": "js" },
+    { "key": "pull", "label": "Where the pulled coat starts", "type": "range", "min": 0, "max": 100, "step": 1, "default": 55, "unit": "%", "target": "js" },
+    { "key": "lean", "label": "How far the stack tips", "type": "range", "min": 0, "max": 100, "step": 1, "default": 30, "unit": "%", "target": "js" }
   ],
   "demo": [{ "click": ".mt-stacked-echo__wall" }, { "wait": 1400 }],
   "slot": false,
@@ -40,8 +42,8 @@
   },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap in type: an echo of a word done as sign painters of the seventies did it, with true parallel stripes instead of copies that are shifted or scaled."
+    "observation": "Fills a gap in type: an echo of a word made as a screen print, with true parallel coats cut in separate screens that do not quite agree."
   },
-  "views": { "standout": "The stripes keep their exact distance to the letters all the way to the edge of the wall, so the word shapes the whole picture.", "pattern": null },
-  "preview": { "interactive": true, "title": "Say it loud", "text": "One word, painted until the wall ran out. Press it and the colours move out of the way.", "action": "Turn it up" }
+  "views": { "standout": "Every coat follows the letters exactly, and every coat is still a little off: the printing is in the lettering, not laid over it.", "pattern": null },
+  "preview": { "interactive": true, "title": "Soul night", "text": "Records on the Town Hall floor from nine until two.", "action": "Tickets on the door" }
 }

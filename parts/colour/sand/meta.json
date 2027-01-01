@@ -49,7 +49,7 @@
       "key": "text",
       "label": "Sentence",
       "type": "text",
-      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "default": "Steel desk lamp. The arm is 62 cm long, the foot weighs two kilos.",
       "target": "text"
     },
     {
@@ -148,7 +148,7 @@
   "preview": {
     "interactive": true,
     "title": "Stay up late",
-    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "text": "Steel desk lamp. The arm is 62 cm long, the foot weighs two kilos.",
     "action": "Order the lamp"
   }
 }

@@ -25,7 +25,7 @@
   "deps": {},
   "controls": [
     { "key": "title", "label": "Headline (one to five words)", "type": "text", "default": "Lights up", "target": "text" },
-    { "key": "text", "label": "Sentence", "type": "text", "default": "Four shots, one lamp, and then the page begins.", "target": "text" },
+    { "key": "text", "label": "Sentence", "type": "text", "default": "A film in four shots", "target": "text" },
     { "key": "action", "label": "Button", "type": "text", "default": "Come inside", "target": "text" },
     { "key": "image", "label": "Picture of the last shot", "type": "image", "default": "/assets/pictures/desk-lamp.webp", "target": "image" },
     { "key": "order", "label": "Order of the four shots", "type": "select", "options": ["As shot", "Backwards", "Cold open", "Warm open"], "default": "As shot", "target": "js" },

@@ -1,7 +1,8 @@
-/* The wall is drawn by the script. The heading is the real text, and the visible one wherever WebGL is missing. */
+/* The sheet is drawn by the script. The heading and the small line are the real text, and the visible ones wherever WebGL is missing. */
 .mt-stacked-echo {
-  --letters: #f6e7c6;
-  --wall: #24100b;
+  --letters: #f6ecd4;
+  --wall: #f3cdd0;
+  --key: #1a1216;
   position: relative;
   width: 100%;
   height: 100%;
@@ -21,6 +22,8 @@
   place-items: center;
   text-align: center;
   color: var(--letters);
+  -webkit-text-stroke: .09em var(--key);
+  paint-order: stroke fill;
   font-family: var(--mt-display, "Bagel Fat One"), sans-serif;
   font-weight: var(--mt-display-weight, 400);
   font-stretch: var(--mt-display-stretch, 100%);
@@ -30,6 +33,20 @@
   line-height: .95;
   overflow-wrap: anywhere;
 }
-.mt-stacked-echo[data-gl="on"] .mt-stacked-echo__words { inset: auto; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: 100px; }
+.mt-stacked-echo__note {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 5%;
+  margin: 0;
+  text-align: center;
+  color: var(--key);
+  font-family: var(--mt-text, "Familjen Grotesk"), sans-serif;
+  font-weight: var(--mt-text-weight, 600);
+  font-size: clamp(11px, 2.4cqi, 16px);
+  line-height: 1.2;
+}
+.mt-stacked-echo[data-gl="on"] .mt-stacked-echo__words { inset: auto; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: 100px; -webkit-text-stroke: 0; }
+.mt-stacked-echo[data-gl="on"] .mt-stacked-echo__note { inset: auto; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: 100px; }
 .mt-stacked-echo__wall { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.mt-stacked-echo__wall:focus-visible { outline: 5px solid var(--letters); outline-offset: -12px; }
+.mt-stacked-echo__wall:focus-visible { outline: 5px solid var(--key); outline-offset: -12px; }

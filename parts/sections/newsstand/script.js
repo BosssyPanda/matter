@@ -1,5 +1,5 @@
 const P = 'mt-newsstand';
-const SAMPLE = 'The Staircase Nobody Climbs / Places / staircase / # | Nobody Reads the Small Print, So We Wrote It Very Small, Twice / Words / folded-cloth / # | 3 Pots, One Stove, No Opinions / Kitchen / enamel-pots / # | The Chair That Wins Arguments / Objects / tube-chair / # | Dahlias Are Not Subtle / Gardens / dahlia / # | How to Read a Dune / Places / dunes / #';
+const SAMPLE = 'The Staircase Nobody Climbs / Places / staircase / # | How to Read a Contract You Never Asked For, Line by Line / Words / folded-cloth / # | 3 Pots That Do for Everything / Kitchen / enamel-pots / # | The Chair in Every Waiting Room / Objects / tube-chair / # | Dahlias Planted Late / Gardens / dahlia / # | How to Read a Dune / Places / dunes / #';
 const FACES = ['Anybody', 'Imbue', 'Rubik Mono One', 'Familjen Grotesk'];
 // Loud paper, fourteen pairs. g: the ground, i: the ink (4.5:1 or better on the ground), h: a small loud mark, k: the ink on that mark, l: how light the ground is
 const PALS = [

@@ -62,7 +62,7 @@
       "key": "text",
       "label": "Words on the doors, one per lever, separated by |",
       "type": "text",
-      "default": "Cast iron, painted by hand and left to age.|Heavy at the bottom, light at the top.|Steel goes bright where hands go.|Two ends, two notches, nothing in between.",
+      "default": "Cast iron, brass and painted steel|Casting, grinding, painting|Notes from the workshop|Who works here",
       "target": "js"
     },
     {
@@ -120,6 +120,7 @@
     "pattern": null
   },
   "preview": {
+  "under": "raw-stack 50% 50%",
     "interactive": true,
     "title": "Pull one. The rest let go.",
     "text": "Only one lever can be over at a time. The others are locked, and they let you know it.",

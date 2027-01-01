@@ -54,3 +54,19 @@ Three judges saw 54 pictures without names. 0 is surely a person, 100 is surely 
 - **Too perfect.** The same wrinkle, the same streak, the same stripe everywhere. So: every piece gets its own material, its own direction, its own small fault: colour printed a little beside its line, one thread that hangs lower, an edge cut by a hand, a label longer than the others, something cropped hard by the frame.
 - **No reason to be there.** An effect with nothing around it reads as a demo. So: make it do a job for somebody: a date, a place, a price list, an opening hour.
 - **Neat stories.** The same invented people, the same workshop, the same pictures. So: uneven, ordinary data, other names, other trades, other pictures in every part.
+
+## The pages parts are shown on: none
+Four blind tests on 2 January, each with pictures nobody had seen, 0 = surely a person, 100 = surely AI:
+
+| what the judges saw of ours | ours | winners | AI builders |
+|---|---|---|---|
+| the parts alone, as first built | 52 | 15 | 86 |
+| the parts on invented sample pages (own typeface, three arrangements, headline, menu, one sentence with a link) | **63** | 15 | 85 |
+| the same parts again, with nothing invented around them | **47** | 19 | 83 |
+| 24 other parts, alone, with plain words | 55 | about 15 | about 85 |
+
+An invented headline, three menu words and one underlined sentence were recognised in 22 of 24 pictures, whatever the typeface. So `lib/frames.mjs` gives a part the whole picture and nothing else. Only a menu or a notice stands on something: a picture, chosen with `"preview": { "under": "raw-stack 50% 50%" }`; `"preview": { "zoom": 1.9 }` shows a small thing larger. **Never bring back a sample headline, a sample menu or a sample sentence.**
+
+Words in parts: what would really be printed there. Sizes, times, places, prices of a shop, a name of a thing. No sentence that explains the effect, no instruction unless nobody could use the part without it, no full stop after a headline, no "X, not Y", no sentence answered by a second shorter one.
+
+What is left, said by all judges of the last two tests: **smooth rendered objects standing in the middle, and the same pictures again and again** (dahlia, enamel pots, citrus, terracotta tower, radio). So: crop hard, let something run out of the frame, one thing out of line, wear that differs from place to place, and do not use those five pictures in a new part. Real photographs would help most; they need the founder's yes.

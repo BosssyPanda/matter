@@ -44,7 +44,7 @@
       "key": "stamps",
       "label": "Stamps, separated by ; each: value | title | sentence | link words (the first one carries your picture, the last one is torn off, 4 to 9)",
       "type": "text",
-      "default": "5 | Sample post | A sample stamp. Swap the picture and it is engraved again. | Read on; 10 | Peaks | Six ridges of mist, and only one of them lit. | Read on; 20 | Stairs | Terracotta folded round a tower, noon on every side. | Read on; 35 | Gears | Small teeth, slow turning, a little oil. | Read on; 50 | Chair | Chrome tube and a leather sling, nothing spare. | Read on; 80 | Arcade | Round arches, long shadows and the sea behind. | Read on; 100 | Dunes | The wind wrote the ripples, the sun reads them aloud. | Read on",
+      "default": "5 | Postage | Swap the picture and it is engraved again. | Read on; 10 | Peaks | Six ridges in the morning mist. | Read on; 20 | Stairs | A terracotta tower at noon. | Read on; 35 | Gears | Brass gears, oiled. | Read on; 50 | Chair | Chrome tube and a leather seat. | Read on; 80 | Arcade | Round arches above the sea. | Read on; 100 | Dunes | Sand ripples in low sun. | Read on",
       "target": "js"
     },
     {

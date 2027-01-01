@@ -81,7 +81,7 @@ function atWidth(percent, work) {
 }
 
 export function mount(root, options = {}) {
-  let o = { value: '48261.7', from: '0', label: 'Sample kilometres', seconds: 1.5, ...options };
+  let o = { value: '48261.7', from: '0', label: 'Kilometres', seconds: 1.5, ...options };
   const off = new AbortController(), on = (t, n, f, more) => t.addEventListener(n, f, { signal: off.signal, ...more }), calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const number = root.querySelector('.mt-odometer__number'), label = root.querySelector('.mt-odometer__label'), hand = root.querySelector('.mt-odometer__hand'), first = [number.textContent, label.textContent], canvas = document.createElement('canvas'); canvas.className = 'mt-odometer__scene'; canvas.setAttribute('aria-hidden', 'true'); root.prepend(canvas);
   let gl = null, W = 0, H = 0, raf = 0, last = 0, dead = false, begun = false, back = 0, P = {}, T = {};

@@ -38,7 +38,7 @@
       "key": "line",
       "label": "Big line",
       "type": "text",
-      "default": "Nothing left but the hook.",
+      "default": "This page has been taken down",
       "target": "text"
     },
     {

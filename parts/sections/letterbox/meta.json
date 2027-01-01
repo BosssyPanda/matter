@@ -40,14 +40,14 @@
       "key": "title",
       "label": "Heading on the sheet",
       "type": "text",
-      "default": "Put it through the door.",
+      "default": "Write to us",
       "target": "text"
     },
     {
       "key": "text",
       "label": "Line under the heading",
       "type": "text",
-      "default": "Write a few lines and post them. Your letter goes in through the brass flap.",
+      "default": "We answer within two days.",
       "target": "text"
     },
     {

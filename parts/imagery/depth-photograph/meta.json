@@ -44,7 +44,7 @@
       "key": "caption",
       "label": "Caption (two lines, 70 characters at most)",
       "type": "text",
-      "default": "Three enamel pots on cobalt linen.",
+      "default": "Enamel pots, 2026",
       "target": "text"
     },
     {

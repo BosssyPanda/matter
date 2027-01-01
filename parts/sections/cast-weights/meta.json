@@ -40,14 +40,14 @@
       "key": "title",
       "label": "Heading",
       "type": "text",
-      "default": "Priced by the pound.",
+      "default": "Three plans",
       "target": "text"
     },
     {
       "key": "text",
       "label": "Text under the heading",
       "type": "text",
-      "default": "Three plans cast to size. The bigger the weight, the bigger the bill.",
+      "default": "Pay by the month and stop when you like.",
       "target": "text"
     },
     {

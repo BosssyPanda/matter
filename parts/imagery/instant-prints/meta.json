@@ -28,7 +28,7 @@
     { "key": "gap", "label": "Way between two prints", "type": "range", "min": 120, "max": 480, "step": 20, "default": 240, "unit": "px", "target": "js", "acts": "motion" },
     { "key": "develop", "label": "Time to develop", "type": "range", "min": 2, "max": 12, "step": 0.5, "default": 6, "unit": "s", "target": "js" },
     { "key": "bend", "label": "How much the prints curl", "type": "range", "min": 0, "max": 200, "step": 5, "default": 100, "unit": "%", "target": "js" },
-    { "key": "words", "label": "Words on one rim (up to 30 signs)", "type": "text", "default": "Left on the table", "target": "js" }
+    { "key": "words", "label": "Words on one rim (up to 30 signs)", "type": "text", "default": "Arcade, 6 pm", "target": "js" }
   ],
   "demo": [
     { "wait": 300 },

@@ -15,7 +15,7 @@ const WOODS = {
   Walnut: { heart: '#3E2417', sap: '#7B5236', pale: '#D2B88F', late: [0.7, 0.58, 0.48], pore: 0.55, ray: 0.4, sapAt: 0.72, bark: ['#2A2420', '#4C4037'], fiss: '#100B08', crackIn: '#2E170C' },
   Ash: { heart: '#B78C5B', sap: '#D8BB8C', pale: '#EDDBBA', late: [0.64, 0.5, 0.34], pore: 1.4, ray: 0.55, sapAt: 0.58, bark: ['#4F4A42', '#7A6F62'], fiss: '#1C1713', crackIn: '#4B2E18' },
 };
-const SAMPLE = '2012 / A bench and an idea / Sample year one. Two people, one bench and a plan that fits on a napkin. | 2015 / The first real order / Sample year two. Somebody paid, so the plan became a business. | 2018 / A bigger room / Sample year three. The bench moved out and the chairs stayed. | 2021 / Slower, on purpose / Sample year four. Fewer things, made better, and a shorter list. | 2024 / Still here / Sample year five. This is the newest ring. Swap these lines for your own years.';
+const SAMPLE = '2012 / A bench and an idea / Sample year one. Two people rent a garage and build the first bench. | 2015 / The first real order / Sample year two. Twelve chairs for a school. | 2018 / A bigger room / Sample year three. The workshop moves into the old dairy. | 2021 / A smaller range / Sample year four. We stop making tables. | 2024 / Five people / Sample year five. This is the newest ring. Swap these lines for your own years.';
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };

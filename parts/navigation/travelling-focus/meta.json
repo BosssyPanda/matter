@@ -25,7 +25,7 @@
   ],
   "demo": [{ "focus": ".mt-travelling-focus select" }, { "key": "Tab" }, { "wait": 520 }, { "key": "Tab" }, { "wait": 520 }, { "key": "Tab" }, { "wait": 520 }, { "key": "Enter" }, { "wait": 900 }],
   "worn": { "action": "{action}", "image": "{image}" },
-  "preview": { "interactive": true, "place": "around", "title": "You are here.", "text": "Press Tab. The frame flies to the next thing and waits for you there.", "action": "Try the keyboard" },
+  "preview": { "under": "staircase 50% 34%", "interactive": true, "place": "around", "title": "You are here.", "text": "Press Tab. The frame flies to the next thing and waits for you there.", "action": "Try the keyboard" },
   "slot": false, "own": true, "page": null,
   "mix": { "why": "Whoever uses the keyboard always knows where they are, and everybody else gets a form with the biggest letters on the page.", "feeling": "Looking through a camera that finds its subject by itself.", "fits": "Bookings, contact pages, shops, every page that wants to be usable without a mouse." },
   "source": { "kind": "original", "observation": "Most websites hide the keyboard focus because the usual ring looks bad." },

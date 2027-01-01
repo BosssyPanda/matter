@@ -40,14 +40,14 @@
       "key": "first",
       "label": "Huge plate: number | name | sentence",
       "type": "text",
-      "default": "4 | Sample number one | Say here what this number counts. One sentence, no drumroll.",
+      "default": "4 | Sample number one | Say here what this number counts. One sentence is enough.",
       "target": "js"
     },
     {
       "key": "second",
       "label": "Middle plate: number | name | sentence",
       "type": "text",
-      "default": "120 | Sample number two | A second sample. Plain words, one sentence, and true.",
+      "default": "120 | Sample number two | A second sample, with a little more to say about it than the first.",
       "target": "js"
     },
     {

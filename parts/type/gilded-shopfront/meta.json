@@ -22,7 +22,7 @@
   "deps": {},
   "controls": [
     { "key": "title", "label": "Name (one to five words)", "type": "text", "default": "Open late", "target": "text" },
-    { "key": "line", "label": "Line on the ribbon", "type": "text", "default": "Come in, the kettle is on", "target": "text" },
+    { "key": "line", "label": "Line on the ribbon", "type": "text", "default": "Bar and kitchen, until two", "target": "text" },
     { "key": "pane", "label": "Glass", "type": "color", "default": "#0b2019" },
     { "key": "paint", "label": "Shade and ribbon", "type": "color", "default": "#cf3a1f" },
     { "key": "second", "label": "Second tone of the shade", "type": "color", "default": "#1d3f7c" },

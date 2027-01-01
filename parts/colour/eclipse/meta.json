@@ -73,14 +73,14 @@
       "key": "text",
       "label": "Text",
       "type": "text",
-      "default": "Every colour on this page follows the moon. The ink changes sides once and never goes grey.",
+      "default": "Meet on the roof at eleven. Glasses are at the door.",
       "target": "text"
     },
     {
       "key": "action",
       "label": "Button",
       "type": "text",
-      "default": "Stay up late",
+      "default": "Save a place",
       "target": "text"
     }
   ],

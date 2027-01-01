@@ -20,7 +20,7 @@
   "deps": {},
   "controls": [
     { "key": "title", "label": "Title", "type": "text", "default": "Out of register", "target": "text" },
-    { "key": "text", "label": "Text", "type": "text", "default": "Two pictures sit on a grid of whole units. Drag one over the title and the letters change colour at its edge.", "target": "text" },
+    { "key": "text", "label": "Text", "type": "text", "default": "Two pictures on one grid. Drag one across the title.", "target": "text" },
     { "key": "image", "label": "First picture", "type": "image", "default": "/assets/pictures/enamel-pots.webp", "target": "image" },
     { "key": "image2", "label": "Second picture", "type": "image", "default": "/assets/pictures/staircase.webp", "target": "image" },
     { "key": "ground", "label": "Ground", "type": "color", "default": "#f1e400" },

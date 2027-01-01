@@ -33,14 +33,14 @@
       "key": "title",
       "label": "Heading painted on the board",
       "type": "text",
-      "default": "Mind your head.",
+      "default": "Mind your head",
       "target": "text"
     },
     {
       "key": "text",
       "label": "Line under it",
       "type": "text",
-      "default": "Sixty kilos of steel on two cables. Knock on it.",
+      "default": "Lift in use until Friday. Please take the stairs.",
       "target": "text"
     },
     {

@@ -317,7 +317,7 @@ export function mount(root, options = {}) {
   again.tabIndex = -1;
   fitText(); setPlates(); setFlap(0); layout();
   if (document.fonts && document.fonts.load) {
-    Promise.all([document.fonts.load('600 20px "Familjen Grotesk"', 'Sample Street 14'), document.fonts.load('400 30px "Young Serif"', 'Put it through the door.')]).then(() => { if (!gone) { setPlates(); fitText(); layout(); } }).catch(() => {});
+    Promise.all([document.fonts.load('600 20px "Familjen Grotesk"', 'Sample Street 14'), document.fonts.load('400 30px "Young Serif"', 'Write to us')]).then(() => { if (!gone) { setPlates(); fitText(); layout(); } }).catch(() => {});
   }
 
   return {

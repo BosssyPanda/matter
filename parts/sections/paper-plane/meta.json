@@ -22,10 +22,10 @@
   "fonts": ["Familjen Grotesk"],
   "deps": {},
   "controls": [
-    { "key": "title", "label": "Headline on the sheet", "type": "text", "default": "Send it flying.", "target": "text" },
-    { "key": "text", "label": "Words under the headline", "type": "text", "default": "One short letter a month. Nothing else.", "target": "text" },
+    { "key": "title", "label": "Headline on the sheet", "type": "text", "default": "One letter a month", "target": "text" },
+    { "key": "text", "label": "Words under the headline", "type": "text", "default": "New work, workshop dates and the odd sale of offcuts.", "target": "text" },
     { "key": "action", "label": "Button (about 8 letters fit best)", "type": "text", "default": "Send", "target": "text" },
-    { "key": "thanks", "label": "Thank-you after sending", "type": "text", "default": "Thank you.", "target": "text", "acts": "motion" },
+    { "key": "thanks", "label": "Thank-you after sending", "type": "text", "default": "Thank you", "target": "text", "acts": "motion" },
     { "key": "sky", "label": "Sky", "type": "color", "default": "#173FB5" },
     { "key": "edge", "label": "Back of the paper and button", "type": "color", "default": "#E5311D" },
     { "key": "tilt", "label": "Tilt of the sheet", "type": "range", "min": -8, "max": 8, "step": 0.5, "default": -4, "unit": "°", "target": "js" },

@@ -182,7 +182,7 @@ void main(){
 
 // ---------------------------------------------------------------- the part
 export function mount(root, options = {}) {
-  let o = { size: 100, gap: 240, develop: 6, bend: 100, words: 'Left on the table', ...options };
+  let o = { size: 100, gap: 240, develop: 6, bend: 100, words: 'Arcade, 6 pm', ...options };
   const off = new AbortController(), on = (t, n, f, more) => t.addEventListener(n, f, { signal: off.signal, ...more });
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, find = (c) => root.querySelector(`.mt-instant-prints__${c}`);
   const num = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);

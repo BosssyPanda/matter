@@ -20,7 +20,7 @@
   "fonts": ["Familjen Grotesk"],
   "deps": {},
   "controls": [
-    { "key": "title", "label": "Heading", "type": "text", "default": "One strip, two walls.", "target": "text" },
+    { "key": "title", "label": "Heading", "type": "text", "default": "One strip, two walls", "target": "text" },
     { "key": "left", "label": "Left wall", "type": "color", "default": "#3b1a66", "target": "js" },
     { "key": "strip", "label": "Strip", "type": "color", "default": "#7d772e", "target": "js" },
     { "key": "right", "label": "Right wall", "type": "color", "default": "#d9a51f", "target": "js" },

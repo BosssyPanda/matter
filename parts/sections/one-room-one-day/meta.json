@@ -21,10 +21,10 @@
   "fonts": ["Newsreader", "Reddit Sans Condensed"],
   "deps": {},
   "controls": [
-    { "key": "title", "label": "Heading of the first hour", "type": "text", "default": "Nothing here has moved", "target": "text" },
-    { "key": "text", "label": "Text of the first hour", "type": "text", "default": "A jug, a bowl, three books. One table, one window, and a whole day to get through.", "target": "text" },
-    { "key": "action", "label": "Button beside the lamp", "type": "text", "default": "Come back tomorrow", "acts": "motion", "target": "text" },
-    { "key": "caption", "label": "Line in the bar (about 100 letters)", "type": "text", "default": "Same table, same window. Only the light changes.", "target": "text" },
+    { "key": "title", "label": "Heading of the first hour", "type": "text", "default": "The kitchen table", "target": "text" },
+    { "key": "text", "label": "Text of the first hour", "type": "text", "default": "One day by the window, from ten past six in the morning until midnight.", "target": "text" },
+    { "key": "action", "label": "Button beside the lamp", "type": "text", "default": "See the other rooms", "acts": "motion", "target": "text" },
+    { "key": "caption", "label": "Line in the bar (about 100 letters)", "type": "text", "default": "Kitchen, facing east", "target": "text" },
     { "key": "names", "label": "Names of the six hours (separated by commas, 24 letters at most each)", "type": "text", "default": "Dawn, Morning, Noon, Afternoon, Evening, Night", "target": "js" },
     { "key": "order", "label": "Order of the four middle chapters", "type": "select", "options": ["As written", "Reversed", "Make first", "Fix first"], "default": "As written", "acts": "motion", "target": "js" },
     { "key": "daylen", "label": "Pace of the day (seconds for a whole played day)", "type": "range", "min": 8, "max": 120, "step": 1, "default": 40, "unit": " s", "acts": "motion", "target": "js" }

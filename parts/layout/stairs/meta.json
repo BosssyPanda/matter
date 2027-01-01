@@ -36,7 +36,7 @@
       "key": "steps",
       "label": "Steps, separated by | : words / a line of text. The word page takes the page's own headings",
       "type": "text",
-      "default": "Bring an idea / A napkin will do. So will half a sentence. | Draw it / Large first, then right. Never the other way round. | Build it / One room at a time, with the lights on. | Live in it / A week of walking about shows what is missing.",
+      "default": "Bring an idea / A sketch, a photo or half a sentence. | Draw it / Two drafts within a week. | Build it / You see it every Friday. | Live in it / After a month we come back and fix what is missing.",
       "target": "js"
     },
     {

@@ -46,7 +46,7 @@
       "key": "points",
       "label": "Points, 3 to 6: Name: sentence | Name: sentence (names up to 12 letters, sentences up to 90 characters)",
       "type": "text",
-      "default": "Parts: Real pieces of a website, made one at a time and lit by hand. | Words: Type your own words in and the part keeps its shape around them. | Sizes: Checked from a phone to a wide screen, so it fits wherever it lands. | Surfaces: Steel, wood and paint are rendered, not faked, and catch one lamp. | Edges: Every edge is cut to the pixel, so nothing is cropped by accident. | Colours: Hand it your page colours and the whole part tightens to them.",
+      "default": "Parts: Ready pieces of a website. | Words: Type your own and the part keeps its shape. | Sizes: Checked from a phone to a wide screen. | Surfaces: Steel, wood and paint under one lamp. | Edges: Cut to the pixel. | Colours: Takes the colours of your page.",
       "target": "js"
     },
     {

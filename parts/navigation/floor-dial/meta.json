@@ -111,6 +111,7 @@
     "pattern": null
   },
   "preview": {
+  "under": "tube-chair 50% 40%",
     "interactive": true,
     "title": "Going up, slowly.",
     "text": "Press a floor and the arrow takes its time. It overshoots by a hair, then the lamp comes on.",

@@ -6,8 +6,8 @@ const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t
 function rng(seed) { let a = seed | 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 const DEFAULTS = {
-  first: '4 | Sample number one | Say here what this number counts. One sentence, no drumroll.',
-  second: '120 | Sample number two | A second sample. Plain words, one sentence, and true.',
+  first: '4 | Sample number one | Say here what this number counts. One sentence is enough.',
+  second: '120 | Sample number two | A second sample, with a little more to say about it than the first.',
   third: '98.6 % | Sample number three | A third sample. The plate is small, so keep the number short.',
   sun: 30,
   leaves: 60,
