@@ -1,0 +1,42 @@
+{
+  "slug": "cut-outs",
+  "name": "Scissor cut-outs",
+  "library": "sections", "shelf": "stories",
+  "role": "story",
+  "std": "Story in shapes",
+  "links": ["imagery", "motion", "colour"],
+  "line": "A story in five pictures cut from painted paper. Every piece that leaves one picture is cut anew and used again in the next.",
+  "why": "Nothing fades in or out: the cat becomes the window, then a whale, then a bird, then a tree. The eye follows a piece of paper and is already in the next chapter.",
+  "meantToBe": [
+    "The same seventeen pieces make all five pictures, each keeps its own colour from beginning to end",
+    "Shapes are cut with scissors: long sure curves, small facets where the blade turned",
+    "The paper is painted by hand: streaks of the brush turn with the piece, the edge is lit, the shadow grows while a piece is in the air",
+    "The orange is in every picture, and the eye finds it at once",
+    "One sentence for each picture, always on a calm sheet of paper"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#1c3a9e", "ink": "#fff3e2" },
+  "settle": 1900,
+  "demoMs": 1750,
+  "fonts": ["Bagel Fat One"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "First sentence", "type": "text", "default": "One orange was left in the bowl.", "target": "text" },
+    { "key": "story", "label": "The other four sentences (with / between them)", "type": "text", "default": "Somebody threw it out of the window. / It floated for eleven days. / A bird took the best part. / Come in June and bring a ladder.", "target": "js", "acts": "motion" },
+    { "key": "action", "label": "Button at the end", "type": "text", "default": "Pick an orange", "target": "text", "acts": "motion" },
+    { "key": "wall", "label": "Wall paper", "type": "color", "default": "#f29cb2", "target": "js" },
+    { "key": "sea", "label": "Sea paper", "type": "color", "default": "#1f3fb0", "target": "js" },
+    { "key": "leaf", "label": "Leaf paper", "type": "color", "default": "#2e8b3d", "target": "js" },
+    { "key": "fruit", "label": "Fruit paper", "type": "color", "default": "#f0601b", "target": "js" }
+  ],
+  "demo": [{ "focus": ".mt-cut-outs__stage" }, { "key": "ArrowRight" }, { "wait": 1900 }, { "key": "ArrowRight" }, { "wait": 1900 }],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: a story where the chapters are not separate pictures, but one set of paper pieces that is re-cut from scene to scene."
+  },
+  "views": { "standout": "The cat turns into a window, the window into a whale, the whale into a bird: one piece of black paper, cut anew for every sentence.", "pattern": null },
+  "preview": { "interactive": true, "title": "Left over, then all over", "text": "Five pictures, one orange, seventeen pieces of paper. Nothing was thrown away. Well, one thing.", "action": "Start with the bowl" }
+}

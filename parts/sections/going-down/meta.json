@@ -1,0 +1,43 @@
+{
+  "slug": "going-down",
+  "name": "Going down",
+  "library": "sections", "shelf": "stories",
+  "role": "story",
+  "std": "Story told by depth",
+  "links": ["backgrounds", "motion", "colour"],
+  "line": "The page is the sea. A red line leads from the sunny surface down through six chapters to one lamp on a wreck of letters.",
+  "why": "Depth is something everybody understands without a word: it gets greener, quieter, darker. The light does the chapter headings' work, and the red line makes sure nobody gets lost.",
+  "meantToBe": [
+    "The surface seen from below is real water: the sky is squeezed into a bright round window, outside of it the sea reflects itself",
+    "The light really fades: bars of sun at the top, dust in the middle, nothing below",
+    "A heavy lead on a red line goes down with you, with a mark and a figure for every chapter",
+    "The lamp lights the letters on the sea bed, and every letter throws its shadow through the water",
+    "Six chapters with depth, heading and two lines, readable at every depth"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#07211d", "ink": "#e4f3e2" },
+  "settle": 1800,
+  "continuous": true,
+  "demoMs": 2100,
+  "fonts": ["Big Shoulders", "Atkinson Hyperlegible Next"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "First heading", "type": "text", "default": "Hold the line", "target": "text" },
+    { "key": "text", "label": "First two lines", "type": "text", "default": "Take one good breath. The red cord goes all the way down, and so do we.", "target": "text" },
+    { "key": "wreck", "label": "Letters on the sea bed (up to ten)", "type": "text", "default": "SEA BED", "target": "js", "acts": "motion" },
+    { "key": "action", "label": "Button at the bottom", "type": "text", "default": "Back up for air", "target": "text", "acts": "motion" },
+    { "key": "water", "label": "Water", "type": "color", "default": "#3fa58e", "target": "js" },
+    { "key": "cord", "label": "Line", "type": "color", "default": "#f0421c", "target": "js" },
+    { "key": "waves", "label": "How rough the surface is", "type": "range", "min": 10, "max": 100, "step": 1, "default": 46, "unit": "%", "target": "js" }
+  ],
+  "demo": [{ "focus": ".mt-going-down__lead" }, { "key": "ArrowDown" }, { "wait": 1900 }, { "key": "End" }, { "wait": 2600 }],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: a story where the scroll is a dive, with water, light and lamp worked out for every depth and one line that ties the chapters together."
+  },
+  "views": { "standout": "One scroll takes you from the sun in the waves to a single lamp on the sea bed, lighting a wreck of letters.", "pattern": null },
+  "preview": { "interactive": true, "title": "It gets better further down", "text": "Six stops on one red line. Ears may pop. Please do not feed the letters.", "action": "Put on the weights" }
+}
