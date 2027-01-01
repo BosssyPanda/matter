@@ -1,0 +1,154 @@
+{
+  "slug": "line-printer",
+  "name": "Line printer",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "ASCII art",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "ASCII art on endless computer paper: lamp, light and headline are only typed signs. Every change is printed again, line by line.",
+  "why": "Long before screens had pictures, people printed them with the signs on a typing machine. The green bars, the holes and the slow line by line belong to it, so nothing on this page is decoration.",
+  "meantToBe": [
+    "There is no picture, only letters and signs, thick ones for dark and thin ones for light",
+    "The headline is built from its own letters",
+    "A change of light runs down the paper like a new print",
+    "Green bars and holes at both edges, as on the real paper",
+    "The keys stand on the next sheet, below the line where it is torn off"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f8faee",
+    "ink": "#2b2540"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Martian Mono"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/line-printer/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "ribbon",
+      "label": "Ribbon",
+      "type": "color",
+      "default": "#2b2540",
+      "target": "js"
+    },
+    {
+      "key": "bars",
+      "label": "Bars",
+      "type": "color",
+      "default": "#c9e6c6",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the signs",
+      "type": "range",
+      "min": 7,
+      "max": 26,
+      "step": 1,
+      "default": 11,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "signs",
+      "label": "Signs",
+      "type": "select",
+      "options": [
+        "Mixed",
+        "Dots",
+        "Numbers"
+      ],
+      "default": "Mixed",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-line-printer__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-line-printer__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-line-printer__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "#f8faee",
+      "--mt-surface": "{bars}",
+      "--mt-ink": "{ribbon}",
+      "--mt-accent": "{ribbon}",
+      "--mt-line": "{ribbon}",
+      "--mt-display": "\"Martian Mono\"",
+      "--mt-display-weight": "800",
+      "--mt-display-spacing": "-.08em",
+      "--mt-text": "\"Martian Mono\"",
+      "--mt-text-weight": "480"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "The pale green bars help the eye to stay in its line, and the worn violet black of the ribbon is softer than real black.",
+    "feeling": "Dry, busy and honest, like a machine room in 1972.",
+    "fits": "Programmers, archives, data, music, events. Not for fashion or food."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Pictures printed by line printers in the 1960s and 70s on green-barred paper with holes along the edges."
+  },
+  "views": {
+    "standout": "Touch the dimmer and the printer starts: the new picture comes down the page line by line.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

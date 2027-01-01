@@ -1,0 +1,99 @@
+{
+  "slug": "checklist",
+  "name": "Checklist",
+  "library": "tables",
+  "std": "Checklist",
+  "links": [],
+  "line": "Tasks with steps under them: drag to sort, a groove shows how far you are, ticked ones sink to the bottom, Undo takes a step back.",
+  "why": "A list you can reorder and undo is one you dare to tick; the groove says how much is left without counting.",
+  "meantToBe": [
+    "Ticking the last step ticks the task, ticking a task ticks all its steps, and a half-done task shows a dash",
+    "Ticked ones sink below the open ones and come back to their own place when unticked",
+    "Drag the grip to sort, also steps from one task to another; Alt with the arrow keys does it without a pointer",
+    "The groove counts steps, not tasks, so a task with three steps weighs three",
+    "Undo takes back the last change, also with Control or Command and Z"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Moving day",
+      "target": "text"
+    },
+    {
+      "key": "tasks",
+      "label": "Task; - step; … (done)",
+      "type": "text",
+      "default": "Pack the kitchen; - Wrap the plates (done); - Label the boxes; Empty the cellar; - Carry the bikes up; - Sweep the floor; Hand over the old flat; - Read the meters; - Give back both keys; Book the van (done); Tell the neighbours (done)",
+      "target": "js"
+    },
+    {
+      "key": "done",
+      "label": "Ticked ones",
+      "type": "select",
+      "options": [
+        "Sink to the bottom",
+        "Stay in place",
+        "Hide"
+      ],
+      "default": "Sink to the bottom",
+      "target": "js"
+    },
+    {
+      "key": "groove",
+      "label": "Progress groove",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "add",
+      "label": "Box for new tasks",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "focus": ".mt-checklist__check"
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "key": "Space"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "room": "22px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The to-do lists of task apps. Keyboard: the checkboxes are one roving stop (ARIA Authoring Practices, checkbox, with the arrow keys as in a listbox): Space ticks, Alt with Up or Down moves, N adds a step, Delete removes, Control or Command with Z undoes. The grip is for the pointer. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

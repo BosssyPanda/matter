@@ -1,0 +1,157 @@
+{
+  "slug": "mirror-metal",
+  "name": "Mirror metal",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Chrome, Y2K",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Chrome as on a car badge: a polished lamp and a headline of poured metal on matte red. Letters and lamp mirror the same room.",
+  "why": "Chrome has no colour of its own either, it only repeats the room. So the room is made first, a white sky, a dark horizon and a red floor, and everything polished shows that room.",
+  "meantToBe": [
+    "Matte ground against a perfect mirror, and nothing in between",
+    "A dark line of horizon runs through every letter",
+    "The red of the wall comes back in the lower half of each letter",
+    "The mirror turns a little when the pointer moves",
+    "Keys are turned metal knobs with one lit edge"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#c3141f",
+    "ink": "#ffffff"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Climate Crisis",
+    "Saira"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/mirror-metal/lamp.webp",
+    "/assets/parts/mirror-metal/chrome.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#cf1724",
+      "target": "js"
+    },
+    {
+      "key": "sky",
+      "label": "Sky in the mirror",
+      "type": "color",
+      "default": "#dcebfa",
+      "target": "js"
+    },
+    {
+      "key": "swell",
+      "label": "How thick",
+      "type": "range",
+      "min": 4,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "wave",
+      "label": "How wavy",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 36,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-mirror-metal__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-mirror-metal__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-mirror-metal__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{wall}",
+      "--mt-surface": "color-mix(in oklab, {wall} 86%, #000)",
+      "--mt-ink": "#ffffff",
+      "--mt-accent": "#e9eef3",
+      "--mt-on-accent": "#1a0a0c",
+      "--mt-display": "\"Climate Crisis\"",
+      "--mt-display-weight": "400",
+      "--mt-display-spacing": "-.03em",
+      "--mt-text": "\"Saira\"",
+      "--mt-text-weight": "600",
+      "--mt-key-edge": "1px solid #fff",
+      "--mt-key-shadow": "inset 0 -14px 12px -8px #5b6470, inset 0 10px 10px -4px #fff, 0 6px 10px rgb(0 0 0 / .4)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "One strong matte red and bare metal. The metal takes up the red, so the two belong together without a third colour.",
+    "feeling": "Fast, polished and a bit vain.",
+    "fits": "Cars, music, sport, club nights, sunglasses, a product start. Not for calm or public pages."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Chromed car badges of the 1950s and the metal lettering of record covers and game boxes around 2000."
+  },
+  "views": {
+    "standout": "Move the pointer across the page and the horizon slides through every letter.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

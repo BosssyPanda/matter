@@ -1,0 +1,96 @@
+{
+  "slug": "stories",
+  "name": "Stories",
+  "library": "media",
+  "std": "Stories",
+  "links": [],
+  "line": "A row of round pictures. Press one and it opens full size, moves on by itself, stops while you hold, and skips with a tap left or right.",
+  "why": "Short things are watched, not browsed. The round says who, the bar says how far, and a hold is the fastest pause there is.",
+  "meantToBe": [
+    "The round has a ring: light while there is something new, dark once it was seen",
+    "Yellow bars fill one by one, a hold stops them, a tap on the left third goes back, anywhere else goes on",
+    "Escape, the close key or the last picture bring you back to the row"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "From the flea market",
+      "target": "text"
+    },
+    {
+      "key": "stories",
+      "label": "Stories: \"Name: picture = line | picture = line\", separated by semicolons",
+      "type": "text",
+      "default": "Glass: bottles = Green bottles, sold as six | raw-stack = The stall at the end | crystals = A box of crystals; Kitchen: citrus = Oranges for the way | dahlia = Flowers from the gate | enamel-pots = Enamel pots, blue; Lamps: desk-lamp = Desk lamp, working | pocket-radio = Pocket radio, with strap; Outside: pebbles = Stones from the river | folded-cloth = Orange cloth, two metres | brass-gears = Gears from a clock; Home: staircase = Up to the third floor | tube-chair = The chair I kept",
+      "target": "js"
+    },
+    {
+      "key": "seen",
+      "label": "Stories already seen",
+      "type": "range",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the rounds",
+      "type": "range",
+      "min": 56,
+      "max": 120,
+      "step": 2,
+      "default": 88,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Viewer open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-stories__tray li:nth-child(2) button"
+    },
+    {
+      "wait": 2200
+    },
+    {
+      "key": "ArrowRight"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "at": "center",
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A modal dialog (native dialog element, ARIA Authoring Practices dialog pattern) opened from a list of buttons; progress is decorative, every move is also a key. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

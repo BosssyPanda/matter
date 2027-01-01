@@ -1,5 +1,7 @@
 # How an app part is made
 
+**First read `docs/NOT-AI.md`. Nothing may look made by AI: count, swap and blind check every part before you hand it in.**
+
 App parts are the working parts of an app: fields, choices, dates, buttons, tables, dialogs, messages, frames, pieces, charts, chat, shop. Each one is built once, solid, in the look **Keys**, which the founder picked from three rendered looks. All parts wear the same style at the same time, so a whole app fits together. Finished example, read it completely first: `parts/choices/select`.
 
 A part is the same folder of four files as every part (`docs/PART-CONTRACT.md` counts, except what is said here). What differs:

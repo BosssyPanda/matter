@@ -1,0 +1,156 @@
+{
+  "slug": "inlaid-rays",
+  "name": "Inlaid rays",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Art Deco",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Art Deco as a cabinet maker would do it: rays of light laid in two woods with brass between them. They light up one by one.",
+  "why": "The style is mostly shown as thin gold lines on black. The real thing was made of wood, brass and lacquer, cut and laid in by hand, and it is far warmer than that.",
+  "meantToBe": [
+    "The light is a fan of wooden rays, and the grain of each one runs outwards",
+    "A thin strip of brass lies between every two pieces",
+    "The lamp is cut from black lacquer with a brass edge",
+    "The more light, the more rays are lit, from the middle outwards",
+    "Letters are brass, set into a black board"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#a8703a",
+    "ink": "#f3dfb6"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "BBH Bartle",
+    "Gloock"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/inlaid-rays/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "wood",
+      "label": "Light wood",
+      "type": "color",
+      "default": "#c88a47",
+      "target": "js"
+    },
+    {
+      "key": "dark",
+      "label": "Dark wood",
+      "type": "color",
+      "default": "#64290f",
+      "target": "js"
+    },
+    {
+      "key": "rays",
+      "label": "Rays",
+      "type": "range",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "default": 26,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "brass",
+      "label": "Width of the brass",
+      "type": "range",
+      "min": 0,
+      "max": 8,
+      "step": 0.5,
+      "default": 4,
+      "unit": "px",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-inlaid-rays__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-inlaid-rays__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-inlaid-rays__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{dark}",
+      "--mt-surface": "#14100d",
+      "--mt-ink": "#f6e3ba",
+      "--mt-accent": "#e0b25a",
+      "--mt-on-accent": "#1a1008",
+      "--mt-line": "#c9974a",
+      "--mt-display": "\"BBH Bartle\"",
+      "--mt-display-weight": "400",
+      "--mt-display-spacing": "-.01em",
+      "--mt-text": "\"Gloock\"",
+      "--mt-text-weight": "400",
+      "--mt-key-edge": "2px solid #e0b25a"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Two woods from the same family, one light and one red, then black and brass. All of them are warm, so the white of the light stays the brightest thing.",
+    "feeling": "Festive, warm and expensive.",
+    "fits": "Hotels, theatres, cinemas, bars, watches, chocolate, a gala. Not for a tool that is used all day."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Inlaid cabinets, cinema doors and ocean liners of the 1920s and 30s: veneer, brass and black lacquer."
+  },
+  "views": {
+    "standout": "Turn up the brightness slowly and the rays catch the light one after the other.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

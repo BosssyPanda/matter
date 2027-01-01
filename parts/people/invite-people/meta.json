@@ -1,0 +1,110 @@
+{
+  "slug": "invite-people",
+  "name": "Invite people",
+  "library": "people",
+  "std": "Invite people dialog",
+  "links": [],
+  "line": "Type or paste addresses and each becomes a piece with a check. Give each a role, share a link, and change who is already in.",
+  "why": "Inviting a team is mostly pasting a list. Every address is checked on its own, gets its own role, and a wrong one says what to fix.",
+  "meantToBe": [
+    "Pasted addresses split into pieces at once, good ones with a green check, wrong ones with a red sign and a sentence",
+    "Each piece and each member has a role key that opens a menu",
+    "One yellow key sends the invitations; the link has its own copy key",
+    "Taking somebody out can be undone, and the order is kept for the keyboard"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Invite people",
+      "target": "text"
+    },
+    {
+      "key": "members",
+      "label": "Already in: Name / address / role / invited; …",
+      "type": "text",
+      "default": "Marta / marta@example.com / Owner; Ivo / ivo@example.com / Can decide; Selma / selma@example.com / Can write; Piet / piet@example.com / Can write; Ruth / ruth@example.com / Can look / invited",
+      "target": "js"
+    },
+    {
+      "key": "draft",
+      "label": "Addresses waiting to be sent",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "role",
+      "label": "New people can",
+      "type": "select",
+      "options": [
+        "Can look",
+        "Can write",
+        "Can decide"
+      ],
+      "default": "Can write",
+      "target": "js"
+    },
+    {
+      "key": "links",
+      "label": "Share a link",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "Ready",
+        "Sending",
+        "Switched off"
+      ],
+      "default": "Ready",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-invite-people__role[data-role=\"Can look\"]"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 17,
+    "at": "center",
+    "room": "34px",
+    "values": {
+      "draft": "nils@example.com, omar@example.com, greta@example.com",
+      "members": "Marta / marta@example.com / Owner; Ivo / ivo@example.com / Can decide; Selma / selma@example.com / Can write; Ruth / ruth@example.com / Can look / invited"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "An address field that turns text into pieces, the way the invite dialogs of team tools do, with the radio group pattern for the new role and the menu button pattern for each person's role. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,29 @@
+<section class="mt-file-manager" data-view="List" aria-label="Files">
+  <header class="mt-file-manager__bar">
+    <nav class="mt-file-manager__crumbs" aria-label="Where you are"><ol class="mt-file-manager__trail"></ol></nav>
+    <div class="mt-file-manager__views" role="radiogroup" aria-label="Show as">
+      <button class="mt-file-manager__view" type="button" role="radio" aria-checked="true" aria-label="List" title="List" data-view="List">{{icon:list}}</button>
+      <button class="mt-file-manager__view" type="button" role="radio" aria-checked="false" aria-label="Tiles" title="Tiles" data-view="Tiles">{{icon:grid}}</button>
+    </div>
+  </header>
+  <div class="mt-file-manager__tools">
+    <button class="mt-file-manager__new" type="button">{{icon:plus}}<span>New folder</span></button>
+    <button class="mt-file-manager__rename" type="button" aria-disabled="true">{{icon:pencil}}<span>Rename</span></button>
+    <button class="mt-file-manager__moveto" type="button" aria-disabled="true" aria-haspopup="menu" aria-expanded="false">{{icon:folder}}<span>Move to</span></button>
+    <button class="mt-file-manager__delete" type="button" aria-disabled="true">{{icon:trash}}<span>Delete</span></button>
+  </div>
+  <div class="mt-file-manager__window">
+    <div class="mt-file-manager__head">
+      <button class="mt-file-manager__sort" type="button" data-sort="Name"><span>Name</span>{{icon:down}}</button>
+      <button class="mt-file-manager__sort" type="button" data-sort="Size"><span>Size</span>{{icon:down}}</button>
+      <button class="mt-file-manager__sort" type="button" data-sort="Modified"><span>Modified</span>{{icon:down}}</button>
+    </div>
+    <ul class="mt-file-manager__items" role="listbox" aria-multiselectable="true" aria-label="Files"></ul>
+    <p class="mt-file-manager__none" hidden>This folder is empty.</p>
+  </div>
+  <footer class="mt-file-manager__foot">
+    <p class="mt-file-manager__count" aria-live="polite"></p>
+    <p class="mt-file-manager__space"><span class="mt-file-manager__free"></span><span class="mt-file-manager__groove" role="meter" aria-label="Space used" aria-valuemin="0"><i></i></span></p>
+  </footer>
+  <p class="mt-file-manager__note" role="status" hidden></p>
+</section>

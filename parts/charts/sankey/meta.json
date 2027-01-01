@@ -1,0 +1,110 @@
+{
+  "slug": "sankey",
+  "name": "Sankey",
+  "library": "charts",
+  "std": "Sankey diagram",
+  "links": [],
+  "line": "Amounts split and join from left to right in bands as thick as the amount. Press a block and its whole route lights up.",
+  "why": "A table says Rent is 1,400; this shows that Rent comes out of all four ways of earning at once, and how much each way paid for it.",
+  "meantToBe": [
+    "A band is exactly as thick as its amount, so two bands can be compared by eye",
+    "Pointing at a block or a band shows what went in and what came out",
+    "Pressing a block lights the whole route through every split and join, and the rest steps back",
+    "Arrow keys walk from block to block, Enter follows the route, Escape lets go",
+    "The same flows are there as a table for screen readers"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Where January's money went",
+      "target": "text"
+    },
+    {
+      "key": "flows",
+      "label": "From > To: amount; …",
+      "type": "text",
+      "default": "Hall hire > Takings: 2400; Tickets > Takings: 3100; Popcorn > Takings: 1500; Club cards > Takings: 1200; Takings > Films: 1900; Takings > Heating: 900; Takings > Wages: 3300; Takings > Rent: 1400; Takings > Left over: 700; Films > New films: 1300; Films > Old films: 600; Left over > Saved: 500; Left over > New seats: 200",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "$",
+      "target": "js"
+    },
+    {
+      "key": "colour",
+      "label": "Colour",
+      "type": "select",
+      "options": [
+        "Where it starts",
+        "Where it ends",
+        "One colour"
+      ],
+      "default": "Where it starts",
+      "target": "js"
+    },
+    {
+      "key": "bend",
+      "label": "How round the bands bend",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "target": "js"
+    },
+    {
+      "key": "numbers",
+      "label": "Numbers beside names",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "follow",
+      "label": "Route lit at the start",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-sankey__view"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "room": "22px",
+    "values": {
+      "follow": "Tickets"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A small cinema's January money, from four ways of earning to what it paid for. Keyboard: the chart is one slider-style stop; arrow keys walk from block to block, Enter or Space follows the route of a block, Escape lets go; the same flows sit in a table behind the toggle. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

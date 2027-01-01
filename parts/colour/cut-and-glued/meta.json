@@ -1,0 +1,162 @@
+{
+  "slug": "cut-and-glued",
+  "name": "Cut and glued",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Punk collage",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Punk collage: a photocopied lamp, torn paper and a headline of letters cut from ten newspapers. Push the letters around.",
+  "why": "Posters for bands were made in one night with scissors, glue and a copying machine. Torn edges, black specks and letters that do not match are what that work looks like.",
+  "meantToBe": [
+    "Every letter comes from another page, cut out by hand and glued down crooked",
+    "The lamp is a bad photocopy, black and white only, with specks",
+    "Torn paper shows its white inside at the edge",
+    "The light is a torn piece of yellow paper, pushed further out for more light",
+    "Two loud papers, the rest is black, white and newsprint"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ff3b7f",
+    "ink": "#111111"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Gasoek One",
+    "Young Serif",
+    "Rubik Mono One",
+    "Jacquard 24",
+    "Boldonse",
+    "Bodoni Moda",
+    "Big Shoulders",
+    "Newsreader",
+    "Krona One",
+    "Anybody"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/cut-and-glued/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "sheet",
+      "label": "Torn sheet",
+      "type": "color",
+      "default": "#ff3b7f",
+      "target": "js"
+    },
+    {
+      "key": "beam",
+      "label": "Light paper",
+      "type": "color",
+      "default": "#ffe600",
+      "target": "js"
+    },
+    {
+      "key": "copy",
+      "label": "How bad the copy is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 52,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "crooked",
+      "label": "How crooked",
+      "type": "range",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 8,
+      "unit": "deg",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-cut-and-glued__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-cut-and-glued__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-cut-and-glued__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{sheet}",
+      "--mt-surface": "#ffffff",
+      "--mt-ink": "#111111",
+      "--mt-accent": "{beam}",
+      "--mt-line": "#111111",
+      "--mt-display": "\"Gasoek One\"",
+      "--mt-display-weight": "400",
+      "--mt-text": "\"Newsreader\"",
+      "--mt-text-weight": "600",
+      "--mt-key-shadow": "3px 4px 0 rgb(0 0 0 / .8)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Loud pink and yellow are the two papers that copy shops always had. Black toner holds them together.",
+    "feeling": "Angry, fast and funny.",
+    "fits": "Bands, protest, festivals, skating, zines, a shop with an opinion. Not for a bank and not for a hospital."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Band posters and fanzines from 1976 on, made with scissors, glue and a photocopier."
+  },
+  "views": {
+    "standout": "Take a letter and push it somewhere else, or press it until you like its paper.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

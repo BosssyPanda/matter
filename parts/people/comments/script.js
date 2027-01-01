@@ -4,7 +4,7 @@ const TONES = ['#e3e0d8', '#6fb488', '#e0694e', '#5ea7ab', '#d29a72', '#b9c27a']
 const tone = (n) => TONES[[...n].reduce((h, s) => (h * 15 + s.codePointAt(0)) % 9973, 28) % TONES.length];
 const few = (n) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${Math.floor(n / 100) / 10}k` : n ? String(n) : '');
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-/** "Edda / 2 h / Words of the comment / 6; > Cleo / 1 h / An answer / 4; >> Edda / 58 min / An answer to the answer". A > in front for every step. Likes at the end are optional. Returns the top ones, each with .kids */
+/** "Nora / 2 h / Words of the comment / 6; > Ravi / 1 h / An answer / 4; >> Nora / 58 min / An answer to the answer". A > in front for every step. Likes at the end are optional. Returns the top ones, each with .kids */
 function read(text) {
   const roots = [], stack = []; let order = 0;
   for (const s of String(text ?? '').split(';').slice(0, 400)) {

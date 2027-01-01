@@ -2,7 +2,7 @@ import { calm, names, parts, say, typed, unit } from 'keys';
 
 const TONES = ['#e3e0d8', '#6fb488', '#e0694e', '#5ea7ab', '#d29a72', '#b9c27a'], tone = (n) => TONES[[...n].reduce((h, s) => (h * 15 + s.codePointAt(0)) % 9973, 28) % TONES.length], vacant = (n) => /^open seat$/i.test(n.name);
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-/** "Edda / Workshop lead; > Cleo / Kiln master; >> Dan / Firing". A > in front for every step down. "Open seat" is an empty place. */
+/** "Amina / Captain; > Jonas / First mate; >> Petra / Deck". A > in front for every step down. "Open seat" is an empty place. */
 function read(text) {
   const top = []; const stack = [];
   for (const s of String(text ?? '').split(';').slice(0, 600)) {

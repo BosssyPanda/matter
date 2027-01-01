@@ -1,0 +1,154 @@
+{
+  "slug": "sand",
+  "name": "Sand",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Particles",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Particles: a lamp of a hundred thousand grains. Its light is sand that pours from the shade and piles up, a new layer for every bulb.",
+  "why": "Loose dots on a screen usually float about and mean nothing. Sand has weight: it falls, it piles up and it remembers which colour came first.",
+  "meantToBe": [
+    "Everything you see is made of single grains, the headline too",
+    "Light is sand that falls out of the shade and lands on the table",
+    "Another bulb pours another colour, and the heap shows the layers",
+    "Grains make way for the pointer and trickle back",
+    "One clear table edge holds the whole picture"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#a5d0e6",
+    "ink": "#3d0c1e"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Jaro",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/sand/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "grain",
+      "label": "Lamp sand",
+      "type": "color",
+      "default": "#3d0c1e",
+      "target": "js"
+    },
+    {
+      "key": "air",
+      "label": "Air",
+      "type": "color",
+      "default": "#a5d0e6",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of a grain",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 2.1,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "pour",
+      "label": "How fast it pours",
+      "type": "range",
+      "min": 20,
+      "max": 240,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-sand__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-sand__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-sand__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "continuous": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{air}",
+      "--mt-surface": "color-mix(in oklab, {air} 74%, #fff)",
+      "--mt-ink": "{grain}",
+      "--mt-accent": "#ffc814",
+      "--mt-display": "\"Jaro\"",
+      "--mt-display-weight": "400",
+      "--mt-display-spacing": "-.02em",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "650"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Dark wine sand on pale blue air gives clear shapes, and the strong yellow is kept for one thing only, the light.",
+    "feeling": "Dry, warm and playful.",
+    "fits": "Science, museums, games, music, a start page that wants to be touched. Not for pages full of small text."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Particle pictures, where a shape is built from thousands of points. Here the points are sand, as in an hourglass."
+  },
+  "views": {
+    "standout": "Change the bulb while it pours and the heap on the table gets a stripe in the new colour.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

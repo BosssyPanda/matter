@@ -1,0 +1,161 @@
+{
+  "slug": "working-drawing",
+  "name": "Working drawing",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Blueprint",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Blueprint: the lamp as a white line drawing on blue sun paper. The page measures itself, and every number is the true size on your screen.",
+  "why": "Most blueprints on the web have made-up numbers and a grid for show. These numbers are measured while you look, and the controls are the circuit that feeds the lamp.",
+  "meantToBe": [
+    "One white line on blue paper, the same width everywhere",
+    "The paper was brushed by hand, so its edges are uneven, and it was folded",
+    "Every number is measured on the page and changes with it",
+    "Switch, dimmer and bulbs are drawn as in a wiring plan and joined by one wire",
+    "Light is shown by rays, more of them the brighter it gets"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0f4c86",
+    "ink": "#f2f7fb"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Big Shoulders",
+    "Saira"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/working-drawing/lines.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "blue",
+      "label": "Sun paper",
+      "type": "color",
+      "default": "#0e4a84",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Line",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 0.5,
+      "default": 2,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "fold",
+      "label": "How used",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 55,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "sizes",
+      "label": "Show the sizes",
+      "type": "select",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "default": "Yes",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-working-drawing__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-working-drawing__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-working-drawing__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "continuous": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{blue}",
+      "--mt-surface": "color-mix(in oklab, {blue} 88%, #fff)",
+      "--mt-ink": "#f2f7fb",
+      "--mt-accent": "#f2f7fb",
+      "--mt-on-accent": "{blue}",
+      "--mt-line": "#f2f7fb",
+      "--mt-display": "\"Big Shoulders\"",
+      "--mt-display-weight": "800",
+      "--mt-display-spacing": "-.01em",
+      "--mt-text": "\"Saira\"",
+      "--mt-text-weight": "500",
+      "--mt-key-edge": "2px solid #f2f7fb"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "One deep blue and the bare white of the paper. Everything else is made by how close the lines stand.",
+    "feeling": "Exact, patient and a little proud of the work.",
+    "fits": "Makers, builders, engineers, workshops, tools, an explanation of how something works. Not for fashion or food."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Cyanotypes, the blue sun prints used for building plans from the 1870s on, and the signs of a wiring plan."
+  },
+  "views": {
+    "standout": "Close the switch and the current runs along the wire, up to the lamp, and the rays are drawn.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

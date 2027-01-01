@@ -29,7 +29,7 @@
       "key": "comments",
       "label": "Comments: \"who / when / text / likes\", a > in front for every step of answer, separated by semicolons",
       "type": "text",
-      "default": "Edda / 2 h / The celadon on the tall bottle came out greener than on the tile. Did you fire them together? / 6; > Cleo / 1 h / Same kiln, but the bottle stood on the top shelf and got the hotter end. / 4; >> Edda / 58 min / That explains it. I will move the next one down a shelf. / 1; >> Dan / 40 min / Put a cone next to it and you will see the difference. / 3; > Gus / 35 min / I saw the same at the last firing. / 0; Bo / 1 h / Can somebody bring clay on Thursday? We are nearly out of the white. / 3; > Hana / 50 min / I can. I will be there at eight. / 2; Finn / 20 min / Thank you for the notes, the recipe card helped a lot. / 5",
+      "default": "Nora / 2 h / The path along the canal is closed behind the lock. Is there a way around it? / 6; > Ravi / 1 h / Yes. Take the small bridge and follow the gardens, it is ten minutes longer. / 4; >> Nora / 58 min / Thank you, I will go that way on Sunday. / 1; >> Paul / 40 min / There are steps at the end, you have to carry the bike. / 3; > June / 35 min / It should be open again on Monday. / 0; Paul / 1 h / Has anybody got a spare inner tube, 28 inch? I leave on Friday. / 3; > Lena / 50 min / I have two. I can bring one on Thursday. / 2; Theo / 20 min / Thank you for the map, we rode the whole round. / 5",
       "target": "js"
     },
     {

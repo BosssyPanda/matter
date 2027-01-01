@@ -1,0 +1,156 @@
+{
+  "slug": "bent-lines",
+  "name": "Bent lines",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Op art",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Op art: nothing but stripes. Where the lamp stands they bend, where light falls they swell, and the headline is a turn in the lines.",
+  "why": "Nothing is drawn here, no edge and no shape. The eye makes the lamp up by itself from the way the lines run, and that is why it seems to move.",
+  "meantToBe": [
+    "Only stripes, from one edge of the page to the other",
+    "The lamp is the place where the stripes bend",
+    "Light makes the white stripes fat and the black ones thin",
+    "The headline is the same stripes, turned around",
+    "The stripes sway when the pointer passes"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffffff",
+    "ink": "#0c0c0c"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Dela Gothic One",
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/bent-lines/lamp.webp",
+    "/assets/parts/bent-lines/deep.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "dark",
+      "label": "Dark stripe",
+      "type": "color",
+      "default": "#0c0c0c",
+      "target": "js"
+    },
+    {
+      "key": "light",
+      "label": "Light stripe",
+      "type": "color",
+      "default": "#f7f7f4",
+      "target": "js"
+    },
+    {
+      "key": "step",
+      "label": "Distance",
+      "type": "range",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "default": 15,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "bend",
+      "label": "How much they bend",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 55,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-bent-lines__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-bent-lines__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-bent-lines__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{light}",
+      "--mt-surface": "{light}",
+      "--mt-ink": "{dark}",
+      "--mt-accent": "#ff3d00",
+      "--mt-line": "{dark}",
+      "--mt-display": "\"Dela Gothic One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-spacing": "-.04em",
+      "--mt-text": "\"Schibsted Grotesk\"",
+      "--mt-text-weight": "700",
+      "--mt-key-edge": "5px solid {dark}"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Black and white in equal parts flicker, and that is wanted here. One orange red marks the only thing that can be ordered.",
+    "feeling": "Awake, dizzy and very sure of itself.",
+    "fits": "Music, dance, exhibitions, posters, a shop that wants to be remembered. Not for reading, and not for people who get dizzy easily."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Op art of the 1960s, where painters made flat stripes swell and move without drawing a thing."
+  },
+  "views": {
+    "standout": "Turn the brightness up and watch the white stripes grow fat in the beam.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

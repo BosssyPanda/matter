@@ -1,5 +1,7 @@
 # The quality bar
 
+**First read `docs/NOT-AI.md`. Nothing may look made by AI: count, swap and blind check every part before you hand it in.**
+
 Every part is judged beside real award-winning websites, at the same size. `content/bar/bar.json` names five for each library and says what each does better than a template. One picture of all five: `.cache/bar/<library>.jpg`. `node scripts/look.mjs <library>/<slug> --close` puts your part among them.
 
 ## The question

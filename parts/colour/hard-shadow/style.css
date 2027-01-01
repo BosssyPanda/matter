@@ -1,0 +1,59 @@
+/* The pieces every style is shown with. What makes the style, and where the pieces stand, comes after them. */
+.mt-hard-shadow { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; --lv: .8; --tint: #ffbd6b; }
+.mt-hard-shadow :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.mt-hard-shadow :is(button, label) { cursor: pointer; }
+.mt-hard-shadow__title { margin: 0; font-family: var(--mt-display, "Special Gothic Expanded One"), sans-serif; font-weight: var(--mt-display-weight, 700); font-stretch: var(--mt-display-stretch, 100%); letter-spacing: var(--mt-display-spacing, -.02em); text-transform: var(--mt-display-case, none); overflow-wrap: anywhere; }
+.mt-hard-shadow__text { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+.mt-hard-shadow :is(.mt-hard-shadow__text, .mt-hard-shadow__title):empty, .mt-hard-shadow :is(.mt-hard-shadow__action):has(> span:empty) { display: none; }
+.mt-hard-shadow__nav { display: flex; }
+.mt-hard-shadow__nav a { color: inherit; text-decoration: none; }
+.mt-hard-shadow__action { overflow-wrap: anywhere; }
+.mt-hard-shadow__said { margin: 0; }
+.mt-hard-shadow__bulb { display: flex; }
+.mt-hard-shadow__bulb label { position: relative; display: grid; }
+.mt-hard-shadow :is(.mt-hard-shadow__bulb, .mt-hard-shadow__sw) input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 1; }
+.mt-hard-shadow__sw { position: relative; }
+.mt-hard-shadow__sw i { position: relative; display: block; }
+.mt-hard-shadow__dim input { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; cursor: grab; }
+.mt-hard-shadow__dim input:active { cursor: grabbing; }
+.mt-hard-shadow__dim input::-webkit-slider-runnable-track { height: var(--track, 10px); background: var(--run, currentColor); border: var(--track-edge, 0); border-radius: var(--track-round, 0); box-shadow: var(--track-shadow, none); box-sizing: border-box; }
+.mt-hard-shadow__dim input::-moz-range-track { height: var(--track, 10px); background: var(--run, currentColor); border: var(--track-edge, 0); border-radius: var(--track-round, 0); box-shadow: var(--track-shadow, none); box-sizing: border-box; }
+.mt-hard-shadow__dim input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: var(--tw, 28px); height: var(--th, 28px); margin-top: calc((var(--track, 10px) - var(--th, 28px)) / 2 - var(--track-line, 0px)); background: var(--thumb, currentColor); border: var(--thumb-edge, 0); border-radius: var(--thumb-round, 0); box-shadow: var(--thumb-shadow, none); box-sizing: border-box; }
+.mt-hard-shadow__dim input::-moz-range-thumb { width: var(--tw, 28px); height: var(--th, 28px); background: var(--thumb, currentColor); border: var(--thumb-edge, 0); border-radius: var(--thumb-round, 0); box-shadow: var(--thumb-shadow, none); box-sizing: border-box; }
+.mt-hard-shadow :is(a, button, input):focus-visible, .mt-hard-shadow :is(.mt-hard-shadow__bulb, .mt-hard-shadow__sw) input:focus-visible ~ * { outline: 3px solid var(--mt-focus, var(--ring, currentColor)); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .mt-hard-shadow *, .mt-hard-shadow *::before, .mt-hard-shadow *::after { transition: none !important; animation: none !important; } }
+.mt-hard-shadow { --room: #0a5343; --beam: #ffd91a; --table: #ff5a36; --edge: 5px; --drop: 9px; --ink: #0d0b09; --e: var(--edge) solid var(--ink); --on-beam: oklch(from var(--beam) clamp(.14, (.58 - l) * 1000, .98) .03 h); --on-table: oklch(from var(--table) clamp(.14, (.58 - l) * 1000, .98) .03 h); --out: oklch(from var(--room) clamp(.3, (.62 - l) * 1000, .86) calc(c + .03) h); font-family: var(--mt-text, "Familjen Grotesk"), sans-serif; font-weight: var(--mt-text-weight, 600); background: var(--room); color: var(--ink); }
+/* the lamp stands at the right; --lx and --ly are the point its light comes from */
+.mt-hard-shadow > * { --tb: clamp(176px, 27cqb, 230px); --lh: min(calc(100cqb - var(--tb) - 20px), 62cqi); --lw: calc(var(--lh) * 1.0883); --lr: 3.4cqi; --lx: calc(100cqi - var(--lr) - var(--lw) * .4855); --ly: calc(100cqb - var(--tb) - var(--lh) * .9322); --light: color-mix(in srgb, color-mix(in srgb, var(--beam), var(--tint) 34%) calc(min(1, var(--lv) * 1.6) * 100%), var(--room)); }
+.mt-hard-shadow__room { position: absolute; inset: 0; z-index: -2; background: conic-gradient(from 184.4deg at var(--lx) var(--ly), var(--light) 0 59.2deg, color-mix(in oklab, var(--room), #000 calc(var(--lv) * 24%)) 59.2deg); }
+.mt-hard-shadow__nav { position: absolute; z-index: 2; left: 2.6cqi; top: 0; gap: 0; font-size: clamp(16px, 1.35cqi, 20px); font-weight: 700; }
+.mt-hard-shadow__nav a { min-height: 46px; display: grid; place-items: center; padding: 0 1em; background: #fff; border: var(--e); border-top: 0; margin-right: calc(var(--edge) * -1); }
+.mt-hard-shadow__nav a[aria-current] { background: var(--ink); color: #fff; }
+.mt-hard-shadow__title { position: absolute; inset: 0; z-index: -1; padding: calc(46px + 3.4cqb) 30cqi 0 2.4cqi; font-size: calc(var(--fit, 1) * min(15.4cqi, 27.5cqb)); line-height: .84; font-weight: var(--mt-display-weight, 400); letter-spacing: var(--mt-display-spacing, -.05em); color: transparent; background: conic-gradient(from 184.4deg at var(--lx) var(--ly), color-mix(in srgb, var(--on-beam) calc(min(1, var(--lv) * 1.6) * 100%), var(--out)) 0 59.2deg, var(--out) 59.2deg); -webkit-background-clip: text; background-clip: text; text-wrap: balance; }
+.mt-hard-shadow__lamp { position: absolute !important; right: var(--lr); bottom: calc(var(--tb) - var(--lh) * .022); height: var(--lh); aspect-ratio: 690 / 634; }
+.mt-hard-shadow__lamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mt-hard-shadow__lamp path, .mt-hard-shadow__lamp circle { stroke: var(--ink); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; fill: none; vector-effect: none; }
+.mt-hard-shadow__paint { fill: #ff9fc6 !important; } .mt-hard-shadow__ink { fill: var(--ink) !important; }
+.mt-hard-shadow__rod { stroke-width: 30 !important; } .mt-hard-shadow__rod-in { stroke: #fff !important; stroke-width: 12 !important; }
+.mt-hard-shadow__shine { fill: #fff !important; stroke: none !important; }
+.mt-hard-shadow__bulb-glass { fill: color-mix(in srgb, color-mix(in srgb, #fff 60%, var(--tint)) calc(var(--lv) * 100%), #5c6b64) !important; }
+.mt-hard-shadow__cast path { fill: var(--ink); stroke: none; translate: 14px 0; }
+.mt-hard-shadow__table { position: absolute; inset: auto 0 0; height: var(--tb); display: grid; grid-template: "text sw dim bulb go" 1fr / minmax(0, 1.15fr) auto minmax(130px, .8fr) auto auto; align-items: center; gap: clamp(16px, 2.6cqi, 44px); padding: 0 calc(2.4cqi + var(--drop)) 0 2.6cqi; border-top: var(--e); background: conic-gradient(from 184.4deg at var(--lx) calc(var(--ly) - 100cqb + var(--tb)), color-mix(in srgb, color-mix(in srgb, var(--table), #fff 34%) calc(min(1, var(--lv) * 1.6) * 100%), var(--table)) 0 59.2deg, var(--table) 59.2deg); color: var(--on-table); }
+.mt-hard-shadow__text { font-size: clamp(16px, 1.42cqi, 22px); line-height: 1.24; max-width: 23em; font-weight: 700; }
+.mt-hard-shadow__sw { display: grid; gap: 8px; } .mt-hard-shadow__dim { display: grid; gap: 4px; }
+.mt-hard-shadow :is(.mt-hard-shadow__sw, .mt-hard-shadow__dim) > span { font-weight: 700; font-size: clamp(15px, 1.15cqi, 17px); }
+.mt-hard-shadow__sw i { width: 92px; height: 50px; border: var(--e); background: #fff; box-shadow: var(--drop) var(--drop) 0 var(--ink); }
+.mt-hard-shadow__sw i::after { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--ink); transition: translate .12s steps(3); }
+.mt-hard-shadow__sw input:checked + i { background: var(--beam); } .mt-hard-shadow__sw input:checked + i::after { translate: 100% 0; }
+.mt-hard-shadow__dim input { --track: 22px; --tw: 30px; --th: 48px; --track-line: var(--edge); --track-edge: var(--e); --thumb-edge: var(--e); --thumb: #ff9fc6; --run: linear-gradient(90deg, var(--ink) calc(var(--d, .8) * 100%), #fff calc(var(--d, .8) * 100%)); height: 50px; }
+.mt-hard-shadow__bulb { gap: calc(var(--drop) + 4px); align-self: center; }
+.mt-hard-shadow__bulb span { display: grid; place-items: center; width: clamp(58px, 5.2cqi, 78px); aspect-ratio: 1; border: var(--e); border-radius: 50%; background: #ffb52e; color: var(--ink); box-shadow: var(--drop) var(--drop) 0 var(--ink); font-size: clamp(15px, 1.15cqi, 17px); font-weight: 700; transition: translate .08s, box-shadow .08s; }
+.mt-hard-shadow__bulb label:nth-child(2) span { background: #fff; } .mt-hard-shadow__bulb label:nth-child(3) span { background: #e3262e; color: #fff; }
+.mt-hard-shadow__bulb input:checked + span { translate: var(--drop) var(--drop); box-shadow: 0 0 0 var(--ink); }
+.mt-hard-shadow__action { min-height: 76px; max-width: 13em; padding: 0 1.1em !important; border: var(--e) !important; background: var(--beam) !important; color: var(--on-beam) !important; box-shadow: var(--drop) var(--drop) 0 var(--ink); font-family: var(--mt-display, "Special Gothic Expanded One"), sans-serif; font-size: clamp(17px, 1.6cqi, 25px) !important; line-height: 1.05; transition: translate .08s, box-shadow .08s; }
+.mt-hard-shadow__action:active { translate: var(--drop) var(--drop); box-shadow: 0 0 0 var(--ink); }
+.mt-hard-shadow__said { position: absolute; right: calc(2.4cqi + var(--drop)); bottom: 8px; font-size: 15px; font-weight: 700; }
+@container (max-width: 1040px) { .mt-hard-shadow__text { display: none; } .mt-hard-shadow__table { grid-template: "sw dim bulb go" 1fr / auto minmax(110px, 1fr) auto auto; } }
+@container (max-width: 760px) { .mt-hard-shadow > * { --tb: 236px; --lh: min(calc(100cqb - var(--tb) - 190px), 74cqi); --lr: -4cqi; } .mt-hard-shadow__title { padding-right: 2cqi; font-size: calc(var(--fit, 1) * min(25cqi, 21cqb)); } .mt-hard-shadow__table { grid-template: "sw dim" auto "bulb go" auto / auto minmax(0, 1fr); align-content: center; gap: 20px 22px; padding-bottom: 12px; } .mt-hard-shadow__bulb span { width: 52px; font-size: 14px; } .mt-hard-shadow__action { min-height: 56px; font-size: 16px !important; } .mt-hard-shadow__nav a { padding: 0 .7em; } .mt-hard-shadow__said { bottom: 4px; } }
+@container (max-width: 420px) { .mt-hard-shadow__bulb { gap: 8px; } .mt-hard-shadow__bulb span { width: 44px; font-size: 13px; border-width: 3px; } .mt-hard-shadow__action { padding: 0 .6em !important; } }
+@container (max-height: 460px) { .mt-hard-shadow > * { --tb: 96px; } .mt-hard-shadow__nav { display: none; } .mt-hard-shadow__title { padding-top: 14px; } .mt-hard-shadow :is(.mt-hard-shadow__sw, .mt-hard-shadow__dim) > span { display: none; } .mt-hard-shadow__action { min-height: 56px; } }

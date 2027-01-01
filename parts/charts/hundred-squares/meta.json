@@ -1,0 +1,95 @@
+{
+  "slug": "hundred-squares",
+  "name": "Hundred squares",
+  "library": "charts",
+  "std": "Waffle chart",
+  "links": [],
+  "line": "One hundred squares, shared out between two to five groups. Press a group and its squares stand up while the count rolls to its number.",
+  "why": "A share is easier to feel as 44 squares out of 100 than as a slice of a circle, and each square is one you can count.",
+  "meantToBe": [
+    "There are always exactly one hundred squares and every group with something in it has at least one",
+    "Pressing a group stands its squares up in a wave and the rest step back",
+    "The big number rolls from the old group's amount to the new one, with its unit",
+    "Arrow keys step from group to group, Enter or Space stands one up",
+    "The same numbers are there as a table for screen readers"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Where the bikes were left",
+      "target": "text"
+    },
+    {
+      "key": "groups",
+      "label": "Name: amount; …",
+      "type": "text",
+      "default": "Station: 512; Harbour: 318; University: 190; Park: 140",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "bikes",
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Group standing at the start",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "fill",
+      "label": "The squares fill",
+      "type": "select",
+      "options": [
+        "Down the columns",
+        "Along the rows"
+      ],
+      "default": "Down the columns",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-hundred-squares__view"
+    },
+    {
+      "click": ".mt-hundred-squares__groups li:nth-child(2) button"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "room": "22px",
+    "values": {
+      "picked": "Station"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The waffle chart of the data-journalism desks. Keyboard: the chart is one slider-style stop, arrow keys step from group to group, Enter or Space stands a group up, and the groups are also plain toggle keys beside it; the same numbers are in a table behind the toggle. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,43 @@
+<section class="mt-conversations" aria-labelledby="{{uid}}-title" data-pane="list">
+  <div class="mt-conversations__side">
+    <header class="mt-conversations__top">
+      <div class="mt-conversations__words"><h2 class="mt-conversations__title" id="{{uid}}-title" data-text="title">Inbox</h2><p class="mt-conversations__sum" aria-live="polite"></p></div>
+      <div class="mt-conversations__views" role="radiogroup" aria-label="Show">
+        <button class="mt-conversations__view" type="button" role="radio" aria-checked="true" data-view="Inbox"><span>Inbox</span><b></b></button>
+        <button class="mt-conversations__view" type="button" role="radio" aria-checked="false" data-view="Snoozed"><span>Snoozed</span><b></b></button>
+        <button class="mt-conversations__view" type="button" role="radio" aria-checked="false" data-view="Done"><span>Done</span><b></b></button>
+      </div>
+    </header>
+    <div class="mt-conversations__well">
+      {{icon:search}}
+      <input class="mt-conversations__search" type="search" placeholder="Search" aria-label="Search the conversations" autocomplete="off" spellcheck="false">
+      <button class="mt-conversations__clear" type="button" aria-label="Clear the search" hidden>{{icon:close}}</button>
+    </div>
+    <div class="mt-conversations__window">
+      <ul class="mt-conversations__items" role="listbox" aria-label="Conversations"></ul>
+      <p class="mt-conversations__none" hidden></p>
+    </div>
+    <p class="mt-conversations__hint">Up and down open the next. E is done, S snoozes, U is unread.</p>
+  </div>
+  <div class="mt-conversations__main">
+    <p class="mt-conversations__blank">Pick a conversation.</p>
+    <article class="mt-conversations__talk" hidden aria-labelledby="{{uid}}-subject">
+      <header class="mt-conversations__head">
+        <button class="mt-conversations__back" type="button" aria-label="Back to the list">{{icon:left}}</button>
+        <div class="mt-conversations__what"><h3 class="mt-conversations__subject" id="{{uid}}-subject" tabindex="-1"></h3><p class="mt-conversations__from"></p></div>
+        <div class="mt-conversations__do">
+          <button class="mt-conversations__unread" type="button" aria-label="Mark as unread" title="Mark as unread">{{icon:mail}}</button>
+          <button class="mt-conversations__snooze" type="button" aria-haspopup="menu" aria-expanded="false">{{icon:clock}}<span>Snooze</span></button>
+          <button class="mt-conversations__done" type="button">{{icon:check}}<span>Done</span></button>
+        </div>
+      </header>
+      <div class="mt-conversations__window mt-conversations__scroll" tabindex="0" role="region" aria-label="Messages"><ol class="mt-conversations__thread"></ol></div>
+      <form class="mt-conversations__reply">
+        <label class="mt-conversations__hide" for="{{uid}}-reply">Your reply</label>
+        <textarea class="mt-conversations__text" id="{{uid}}-reply" rows="2" placeholder="Write a reply"></textarea>
+        <button class="mt-conversations__send" type="submit" aria-disabled="true">Send</button>
+      </form>
+    </article>
+  </div>
+  <p class="mt-conversations__note" role="status" hidden></p>
+</section>

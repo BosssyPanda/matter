@@ -1,0 +1,154 @@
+{
+  "slug": "swiss-poster",
+  "name": "Swiss poster",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Swiss Style",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Swiss Style: one hard black and white photograph, one line of white letters set on its side, and small words on a strict grid.",
+  "why": "The posters from Basel in the 1950s used one picture, one typeface and nothing that was not needed. Turning the headline on its side gives it the full height of the page without touching the lamp.",
+  "meantToBe": [
+    "Black and white only, with hardly any grey between them",
+    "The headline is turned a quarter and runs from the lower edge to the upper edge",
+    "All small words begin on the same four lines from top to bottom",
+    "No box, no frame and no round corner",
+    "Keys are plain words that are crossed out or underlined"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0a0a0a",
+    "ink": "#ffffff"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/swiss-poster/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "dark",
+      "label": "Black",
+      "type": "color",
+      "default": "#0b0b0c",
+      "target": "js"
+    },
+    {
+      "key": "light",
+      "label": "White",
+      "type": "color",
+      "default": "#f6f6f2",
+      "target": "js"
+    },
+    {
+      "key": "hard",
+      "label": "How hard the picture is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 64,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "side",
+      "label": "Headline",
+      "type": "select",
+      "options": [
+        "On its side",
+        "Upright"
+      ],
+      "default": "On its side",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-swiss-poster__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-swiss-poster__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-swiss-poster__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{dark}",
+      "--mt-surface": "color-mix(in oklab, {dark} 88%, #fff)",
+      "--mt-ink": "{light}",
+      "--mt-accent": "{light}",
+      "--mt-on-accent": "{dark}",
+      "--mt-line": "{light}",
+      "--mt-display": "\"Schibsted Grotesk\"",
+      "--mt-display-weight": "800",
+      "--mt-display-spacing": "-.065em",
+      "--mt-text": "\"Schibsted Grotesk\"",
+      "--mt-text-weight": "560"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Only black and white, in very unequal parts: about four fifths are black, so the lamp and the letters are all the light there is.",
+    "feeling": "Still, exact and sure of itself.",
+    "fits": "Theatres, architects, museums, music, studios. Not for shops with many small offers or for children."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Posters by Armin Hofmann and others in Basel, late 1950s: one photograph, one turned word."
+  },
+  "views": {
+    "standout": "Switch the lamp off and the picture sinks into the black until only the turned headline is left.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

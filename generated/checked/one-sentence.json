@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.2,
+ "comparedWith": [
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "ERA Residence",
+  "SAKAZUKI",
+  "Bruno Simon"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "The page is one huge sentence, and its underlined words are the switches.",
+ "open": [],
+ "day": "2027-01-02"
+}

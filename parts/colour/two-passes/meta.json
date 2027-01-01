@@ -1,0 +1,160 @@
+{
+  "slug": "two-passes",
+  "name": "Two passes",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Risograph print",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Risograph print: the lamp goes through the machine twice, once in each ink, the second time upside down. Where they cross, a third appears.",
+  "why": "A risograph prints one soft, grainy ink at a time and never hits the same place twice. The picture is built for that: two lamps, two inks, like the two halves of a playing card.",
+  "meantToBe": [
+    "Two inks and the paper, and a third colour only where the inks lie over each other",
+    "The ink is grainy and a little uneven, as it comes out of the drum",
+    "The second pass sits a few pixels beside the first, and this can be set",
+    "Seen upside down the page is nearly the same picture in the other colour"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f4ecc8",
+    "ink": "#123c3a"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Dela Gothic One",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/two-passes/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "one",
+      "label": "First ink",
+      "type": "color",
+      "default": "#0d7a6b",
+      "target": "js"
+    },
+    {
+      "key": "two",
+      "label": "Second ink",
+      "type": "color",
+      "default": "#ff5a3c",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#f3e7a6",
+      "target": "js"
+    },
+    {
+      "key": "off",
+      "label": "How far beside",
+      "type": "range",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 7,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "grain",
+      "label": "Grain",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-two-passes__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-two-passes__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-two-passes__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{paper}",
+      "--mt-surface": "color-mix(in oklab, {paper} 80%, #fff)",
+      "--mt-ink": "oklch(from {one} min(l, .34) c h)",
+      "--mt-accent": "{two}",
+      "--mt-display": "\"Dela Gothic One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-spacing": "-.04em",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "650",
+      "--mt-key-shadow": "5px 4px 0 {one}"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Warm red and a cold green cover each other to a deep brown, and the yellow paper warms both, so two drums of ink give five colours.",
+    "feeling": "Handmade, quick and cheerful.",
+    "fits": "Magazines, festivals, small printers, book fairs, menus. Not for pictures that must show exact colours."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Risograph zines and gig posters: spot inks, grain, pictures that do not quite meet."
+  },
+  "views": {
+    "standout": "Dim the lamp and both prints change at once: one gets lighter at the top, the other at the bottom.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

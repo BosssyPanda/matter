@@ -1,0 +1,16 @@
+<article class="mt-post-card" aria-labelledby="{{uid}}-who">
+  <header class="mt-post-card__head">
+    <span class="mt-post-card__face" aria-hidden="true"></span>
+    <div class="mt-post-card__who"><h3 class="mt-post-card__name" id="{{uid}}-who"></h3><p class="mt-post-card__when"></p></div>
+  </header>
+  <p class="mt-post-card__text" data-text="text"></p>
+  <figure class="mt-post-card__picture" hidden><img class="mt-post-card__img" src="/assets/pictures/enamel-pots-800.webp" alt="" draggable="false"><svg class="mt-post-card__burst" viewBox="0 0 24 24" aria-hidden="true"></svg></figure>
+  <div class="mt-post-card__row" role="group" aria-label="Reactions">
+    <button class="mt-post-card__like" type="button" aria-pressed="false"><span class="mt-post-card__heart"></span><span class="mt-post-card__verb">Like</span><span class="mt-post-card__count" aria-hidden="true"></span></button>
+    <button class="mt-post-card__answer" type="button" aria-expanded="false" aria-controls="{{uid}}-form">{{icon:chat}}<span>Answer</span><span class="mt-post-card__tally"></span></button>
+    <button class="mt-post-card__share" type="button">{{icon:link}}<span>Share</span></button>
+    <p class="mt-post-card__note" aria-hidden="true"></p>
+  </div>
+  <form class="mt-post-card__form" id="{{uid}}-form" hidden><label class="mt-post-card__field"><span class="mt-post-card__hidden">Your answer</span><input class="mt-post-card__in" type="text" maxlength="280" autocomplete="off" placeholder="Write an answer"></label><button class="mt-post-card__send" type="submit">Send</button></form>
+  <blockquote class="mt-post-card__mine" hidden><b>You</b><span></span></blockquote>
+</article>

@@ -1,0 +1,155 @@
+{
+  "slug": "one-bit",
+  "name": "One bit",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Dithering",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Dithering: a whole lit room drawn with one single colour. Every square is on or off, and the light comes only from how many are on.",
+  "why": "The first home computers could show a dot or no dot, and people drew whole worlds with that. Here the pattern is worked out live, so the squares run over the wall when the lamp is dimmed.",
+  "meantToBe": [
+    "Two colours in the whole page, and no square is ever half on",
+    "Light and shade come from the pattern of squares, which changes while the lamp is dimmed",
+    "Letters and keys are built on the same grid of squares",
+    "What is pressed turns to its opposite: blue becomes white, white becomes blue"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#e9edea",
+    "ink": "#1c2fd6"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Handjet"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/one-bit/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "ink",
+      "label": "On",
+      "type": "color",
+      "default": "#1c2fd6",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Off",
+      "type": "color",
+      "default": "#e6efe6",
+      "target": "js"
+    },
+    {
+      "key": "px",
+      "label": "Square",
+      "type": "range",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "pattern",
+      "label": "Pattern",
+      "type": "select",
+      "options": [
+        "Woven",
+        "Sand",
+        "Lines"
+      ],
+      "default": "Woven",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-one-bit__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-one-bit__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-one-bit__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{paper}",
+      "--mt-surface": "{paper}",
+      "--mt-ink": "{ink}",
+      "--mt-accent": "{ink}",
+      "--mt-on-accent": "{paper}",
+      "--mt-line": "{ink}",
+      "--mt-display": "\"Handjet\"",
+      "--mt-display-weight": "760",
+      "--mt-display-spacing": "-.01em",
+      "--mt-text": "\"Handjet\"",
+      "--mt-text-weight": "560",
+      "--mt-key-edge": "4px solid {ink}"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "One strong blue and a cool, slightly green white. With only two colours nothing can clash, so all the feeling comes from the pattern.",
+    "feeling": "Patient and clever, like a game on an old screen.",
+    "fits": "Games, programmers, music, archives, events. Not for photographs that have to show true colours or for long texts."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Ordered dithering as on the first Macintosh and on handheld games of the 1980s and 90s."
+  },
+  "views": {
+    "standout": "Pull the brightness slowly: the squares do not fade, they switch, and the light crawls over the wall.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

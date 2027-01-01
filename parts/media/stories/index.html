@@ -1,0 +1,22 @@
+<section class="mt-stories" aria-labelledby="{{uid}}-title">
+  <header class="mt-stories__top">
+    <h2 class="mt-stories__title" id="{{uid}}-title" data-text="title">Studio stories</h2>
+    <button class="mt-stories__all" type="button">{{icon:play}}<span>Play all</span></button>
+  </header>
+  <ul class="mt-stories__tray" aria-label="Stories"></ul>
+  <dialog class="mt-stories__viewer" aria-labelledby="{{uid}}-vname">
+    <div class="mt-stories__deck">
+      <button class="mt-stories__edge" type="button" data-dir="-1" aria-label="Previous">{{icon:left}}</button>
+      <div class="mt-stories__frame" tabindex="-1">
+        <img class="mt-stories__shot" src="/assets/pictures/bottles-800.webp" alt="" draggable="false">
+        <div class="mt-stories__head">
+          <div class="mt-stories__bars" aria-hidden="true"></div>
+          <div class="mt-stories__who"><span class="mt-stories__face" aria-hidden="true"></span><div class="mt-stories__ident"><b class="mt-stories__vname" id="{{uid}}-vname"></b><span class="mt-stories__vsub"></span></div><button class="mt-stories__pause" type="button" aria-pressed="false" aria-label="Hold still">{{icon:pause}}</button><button class="mt-stories__close" type="button" aria-label="Close">{{icon:close}}</button></div>
+        </div>
+        <p class="mt-stories__caption"></p>
+        <b class="mt-stories__held" aria-hidden="true">Held</b>
+      </div>
+      <button class="mt-stories__edge" type="button" data-dir="1" aria-label="Next">{{icon:right}}</button>
+    </div>
+  </dialog>
+</section>

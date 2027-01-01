@@ -1,0 +1,157 @@
+{
+  "slug": "clay",
+  "name": "Clay",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Claymorphism",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Claymorphism: a small room made of modelling clay. Crooked lamp, lumpy letters on the wall, balls to squash and a rolled snake as a slider.",
+  "why": "Most pages in this style are puffy pastel cards. Here everything is modelled as a child would do it, with dents, a crooked rim and colours straight from the packet, and all of it stands in the same light.",
+  "meantToBe": [
+    "Everything is modelled: no straight edge, no even surface, a dent wherever a thumb has been",
+    "Colours straight from the packet, one per piece, never mixed into pastels",
+    "Letters, balls and slabs have a lit side at the top left and a shadow on the wall, like the lamp",
+    "A key squashes flat under the finger and comes back a little too far",
+    "When the lamp is on, the room goes dark around it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#b9405f",
+    "ink": "#fff3dc"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Bagel Fat One",
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/clay/day.webp",
+    "/assets/parts/clay/bulb.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "letters",
+      "label": "Letters",
+      "type": "color",
+      "default": "#f7e3bb",
+      "target": "css"
+    },
+    {
+      "key": "slab",
+      "label": "Big key",
+      "type": "color",
+      "default": "#3f93c9",
+      "target": "css"
+    },
+    {
+      "key": "crooked",
+      "label": "How crooked",
+      "type": "range",
+      "min": 0,
+      "max": 14,
+      "step": 1,
+      "default": 5,
+      "unit": "deg",
+      "target": "css"
+    },
+    {
+      "key": "night",
+      "label": "How dark the room gets",
+      "type": "range",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "default": 62,
+      "unit": "%",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-clay__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-clay__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-clay__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "#c9506d",
+      "--mt-surface": "#b9405f",
+      "--mt-ink": "{letters}",
+      "--mt-ink-2": "color-mix(in oklab, {letters} 84%, #c9506d)",
+      "--mt-accent": "{slab}",
+      "--mt-display": "\"Bagel Fat One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-spacing": "-.02em",
+      "--mt-text": "\"Schibsted Grotesk\"",
+      "--mt-text-weight": "650",
+      "--mt-corner": "22px 27px 20px 29px",
+      "--mt-key-shadow": "inset 0 -9px 12px -3px rgb(0 0 0 / .26), inset 0 6px 8px rgb(255 255 255 / .42), 5px 8px 9px rgb(60 7 22 / .5)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Pink, yellow, green, blue and red as they come out of the packet are all equally strong; the cream letters are the only calm colour, so they are read first.",
+    "feeling": "A rainy afternoon at the kitchen table.",
+    "fits": "Children, learning, food, animals, first steps in an app. Not for long tables or serious news."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Claymorphism since 2022: inflated cards with inner shadows. Taken back to what the name says: the lamp is modelled and lit as clay, and the page pieces get the same lumps and light."
+  },
+  "views": {
+    "standout": "Press a ball of clay and it squashes flat under your finger, and the crooked lamp throws that colour across the whole room.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

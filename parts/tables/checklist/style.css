@@ -1,0 +1,58 @@
+.mt-checklist :where(.mt-checklist__undo) { @keys key, quiet, small; gap: calc(8 * var(--u)); }
+.mt-checklist { @keys part, panel; display: flex; flex-direction: column; gap: calc(16 * var(--u)); width: 100%; height: 100%; min-height: calc(420 * var(--u)); padding: calc(24 * var(--u)) calc(26 * var(--u)) calc(22 * var(--u)); border-radius: calc(28 * var(--u)); }
+.mt-checklist__top { display: grid; gap: calc(14 * var(--u)); }
+.mt-checklist__title { @keys title; margin: 0; font-size: calc(28 * var(--u)); overflow-wrap: anywhere; }
+.mt-checklist__meter { display: flex; flex-wrap: wrap; align-items: center; gap: calc(10 * var(--u)) calc(16 * var(--u)); }
+.mt-checklist__sum { @keys help; flex: none; min-width: calc(92 * var(--u)); margin: 0; color: var(--ink); font-size: calc(18 * var(--u)); font-weight: 600; }
+.mt-checklist__groove { @keys slot; position: relative; flex: 1 1 calc(120 * var(--u)); height: calc(14 * var(--u)); border-radius: calc(7 * var(--u)); overflow: hidden; }
+.mt-checklist__groove[hidden] { display: none; }
+.mt-checklist__groove i { position: absolute; inset: 0; border-radius: inherit; background: var(--mark); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform .4s var(--go); }
+.mt-checklist__undo svg, .mt-checklist__addstep svg, .mt-checklist__del svg, .mt-checklist__go svg { @keys icon; width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
+.mt-checklist__scroll { flex: 1 1 0px; min-height: 0; margin: 0 calc(-8 * var(--u)); padding: 0 calc(8 * var(--u)); overflow: auto; overscroll-behavior: contain; outline: 0; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+.mt-checklist__tasks, .mt-checklist__steps { margin: 0; padding: 0; list-style: none; }
+.mt-checklist__task { position: relative; }
+.mt-checklist__task + .mt-checklist__task { @keys line; margin-top: calc(6 * var(--u)); padding-top: calc(6 * var(--u)); }
+.mt-checklist__steps { margin-left: calc(54 * var(--u)); }
+.mt-checklist__steps[hidden], .mt-checklist__stepform[hidden], .mt-checklist__none[hidden] { display: none; }
+.mt-checklist__line { display: flex; align-items: center; gap: calc(10 * var(--u)); min-height: calc(50 * var(--u)); padding: 0 calc(4 * var(--u)) 0 0; border-radius: calc(12 * var(--u)); }
+.mt-checklist__step .mt-checklist__line { min-height: calc(42 * var(--u)); }
+.mt-checklist__line:hover { background: rgb(255 255 255 / .05); }
+.mt-checklist__grip { appearance: none; display: grid; place-items: center; flex: none; width: calc(28 * var(--u)); height: calc(40 * var(--u)); margin: 0; padding: 0; border: 0; background: none; color: var(--faint); cursor: grab; touch-action: none; }
+.mt-checklist__grip svg { @keys icon; width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+.mt-checklist__line:hover .mt-checklist__grip { color: var(--soft); }
+.mt-checklist__check { @keys key, quiet, small; flex: none; width: calc(36 * var(--u)); min-height: calc(36 * var(--u)); padding: 0; border-radius: calc(10 * var(--u)); }
+.mt-checklist__check svg { @keys icon; width: calc(20 * var(--u)); height: calc(20 * var(--u)); opacity: 0; color: var(--good); stroke-width: 3; }
+.mt-checklist__check[aria-checked="true"] svg, .mt-checklist__check[aria-checked="mixed"] svg { opacity: 1; }
+.mt-checklist__check[aria-checked="mixed"] svg { color: var(--ink); }
+.mt-checklist__text { flex: 1; min-width: 0; font-size: calc(18 * var(--u)); font-weight: 600; overflow-wrap: anywhere; }
+.mt-checklist__step .mt-checklist__text { font-weight: 500; }
+.mt-checklist__count { flex: none; color: var(--soft); font-size: calc(15 * var(--u)); font-weight: 500; white-space: nowrap; }
+.mt-checklist [data-done] > .mt-checklist__line .mt-checklist__text { color: var(--soft); text-decoration: line-through; text-decoration-thickness: calc(2 * var(--u)); text-decoration-color: var(--faint); }
+.mt-checklist__addstep, .mt-checklist__del { appearance: none; display: grid; place-items: center; flex: none; width: calc(38 * var(--u)); height: calc(38 * var(--u)); margin: 0; padding: 0; border: 0; border-radius: calc(10 * var(--u)); background: none; color: var(--soft); cursor: pointer; opacity: 0; }
+.mt-checklist__line:hover :is(.mt-checklist__addstep, .mt-checklist__del), .mt-checklist__line:focus-within :is(.mt-checklist__addstep, .mt-checklist__del) { opacity: 1; }
+.mt-checklist__addstep:hover, .mt-checklist__del:hover { background: rgb(255 255 255 / .1); color: var(--ink); }
+.mt-checklist__addstep:focus-visible, .mt-checklist__del:focus-visible { opacity: 1; outline: calc(3 * var(--u)) solid var(--focus); }
+@media (hover: none) { .mt-checklist__addstep, .mt-checklist__del { opacity: 1; } }
+.mt-checklist__stepform { margin: calc(2 * var(--u)) 0 calc(6 * var(--u)) calc(54 * var(--u)); }
+.mt-checklist__stepin { @keys input; min-height: calc(42 * var(--u)); padding: 0 calc(14 * var(--u)); border-radius: calc(10 * var(--u)); background: var(--well); box-shadow: var(--sunk); font-size: calc(18 * var(--u)); font-weight: 500; }
+.mt-checklist__stepin:focus-visible { box-shadow: var(--sunk), 0 0 0 calc(3 * var(--u)) var(--focus); }
+.mt-checklist__task[data-held], .mt-checklist__step[data-held] { opacity: .35; }
+.mt-checklist__task[data-lift], .mt-checklist__step[data-lift] { @keys pop; border-radius: calc(14 * var(--u)); }
+.mt-checklist__none { @keys help; margin: 0; padding: calc(28 * var(--u)) calc(4 * var(--u)); font-size: calc(18 * var(--u)); }
+.mt-checklist__add { margin: 0; }
+.mt-checklist__well { @keys well; gap: calc(10 * var(--u)); min-height: calc(54 * var(--u)); padding: 0 calc(8 * var(--u)) 0 calc(18 * var(--u)); }
+.mt-checklist__new { @keys input; font-size: calc(18 * var(--u)); }
+.mt-checklist__go { @keys key, quiet, small; flex: none; width: calc(40 * var(--u)); min-height: calc(40 * var(--u)); padding: 0; }
+.mt-checklist__add[hidden] { display: none; }
+.mt-checklist__hide { @keys hidden; }
+.mt-checklist__hint { @keys help; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .mt-checklist__groove i { transition: none; } }
+
+.mt-checklist[data-narrow] { padding: calc(20 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u)); }
+.mt-checklist[data-narrow] .mt-checklist__line { gap: calc(6 * var(--u)); }
+.mt-checklist[data-narrow] .mt-checklist__count { display: none; }
+.mt-checklist[data-narrow] :is(.mt-checklist__addstep, .mt-checklist__del) { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.mt-checklist[data-narrow] .mt-checklist__steps, .mt-checklist[data-narrow] .mt-checklist__stepform { margin-left: calc(34 * var(--u)); }
+.mt-checklist[data-narrow] .mt-checklist__grip { width: calc(22 * var(--u)); }
+.mt-checklist[data-narrow] .mt-checklist__hint { display: none; }
+.mt-checklist[data-narrow] .mt-checklist__text { flex-basis: calc(60 * var(--u)); }

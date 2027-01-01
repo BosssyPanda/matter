@@ -1,0 +1,152 @@
+{
+  "slug": "big-dots",
+  "name": "Big dots",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Halftone",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Halftone: one photograph, blown up until the page is only dots. Turn the lamp brighter and every dot on the page shrinks.",
+  "why": "A newspaper picture under a magnifying glass. The dots are not a pattern behind something: they are the picture, the light and the edge of the page, so there is nothing else to look at.",
+  "meantToBe": [
+    "One photograph, printed in one ink with dots so large that they can be counted",
+    "From three steps back it is a lamp, from near it is a field of dots",
+    "Dimming the lamp changes the size of every dot at once",
+    "The words stand on a clean strip that the printer left free, pasted on a little crooked"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#86d3c0",
+    "ink": "#6b0d2f"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Gasoek One",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/big-dots/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "ink",
+      "label": "Ink",
+      "type": "color",
+      "default": "#6b0d2f",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#86d3c0",
+      "target": "js"
+    },
+    {
+      "key": "dot",
+      "label": "Dot size",
+      "type": "range",
+      "min": 7,
+      "max": 44,
+      "step": 1,
+      "default": 18,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "turn",
+      "label": "Screen angle",
+      "type": "range",
+      "min": 0,
+      "max": 45,
+      "step": 1,
+      "default": 22,
+      "unit": "deg",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-big-dots__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-big-dots__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-big-dots__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{paper}",
+      "--mt-surface": "color-mix(in oklab, {paper} 86%, #fff)",
+      "--mt-ink": "{ink}",
+      "--mt-accent": "{ink}",
+      "--mt-display": "\"Gasoek One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-spacing": "-.02em",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "650"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Dark wine red on a cool mint: the two are opposites, so where small dots and small gaps mix in the eye they make a soft grey that neither of them is.",
+    "feeling": "Loud from afar, calm from near.",
+    "fits": "Posters, music, magazines, museums. Not for pages whose pictures have to show fine detail."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The halftone screen of newspapers and of pop art in the 1960s: one ink, one grid of dots, turned a few degrees."
+  },
+  "views": {
+    "standout": "The brightness slider does not fade a picture, it changes the size of several hundred dots.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

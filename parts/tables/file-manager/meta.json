@@ -1,0 +1,130 @@
+{
+  "slug": "file-manager",
+  "name": "File manager",
+  "library": "tables",
+  "std": "File manager",
+  "links": [],
+  "line": "Folders and files as a list or as tiles: pick several, drag them into a folder, rename in place, see the space left.",
+  "why": "Moving ten files should not take ten dialogs; dragging onto a folder or onto a name in the trail does it in one go, with Undo.",
+  "meantToBe": [
+    "Click picks one, Shift picks a run, Command or Control adds or removes one",
+    "Dragging the picked files onto a folder or onto a name in the trail moves them",
+    "Rename happens inside the row; the name is picked without its ending",
+    "Everything also works with the keyboard, and Move to does what dragging does",
+    "Free space sits at the bottom and changes when files are deleted or restored"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "root",
+      "label": "Name of the top folder",
+      "type": "text",
+      "default": "School play",
+      "target": "js"
+    },
+    {
+      "key": "files",
+      "label": "path / KB / day; …",
+      "type": "text",
+      "default": "Scripts/act-one.txt / 2 / 4; Scripts/act-two.pdf / 1840 / 9; Scripts/changes.txt / 1 / 12; Light/front-row.csv / 38 / 20; Light/back-wall.csv / 41 / 20; Costumes/king.pdf / 212 / 5; Costumes/queen.pdf / 198 / 8; Costumes/ghost.pdf / 230 / 13; Costumes/crowd.pdf / 205 / 19; Costumes/sizes.pdf / 96 / 2; Photos/first-reading.jpg / 3200 / 3; Photos/back-wall.jpg / 2700 / 10; Photos/masks.jpg / 4100 / 15; Photos/ghost.jpg / 1900 / 22; Photos/Old/last-year.jpg / 2400 / 1; seats.txt / 1 / 6; helpers.txt / 3 / 7; tickets-jan.csv / 24 / 27",
+      "target": "js"
+    },
+    {
+      "key": "view",
+      "label": "Show as",
+      "type": "select",
+      "options": [
+        "List",
+        "Tiles"
+      ],
+      "default": "List",
+      "target": "js"
+    },
+    {
+      "key": "sort",
+      "label": "Sorted by",
+      "type": "select",
+      "options": [
+        "Name",
+        "Size",
+        "Modified"
+      ],
+      "default": "Name",
+      "target": "js"
+    },
+    {
+      "key": "space",
+      "label": "Disk size, MB",
+      "type": "range",
+      "min": 14,
+      "max": 60,
+      "step": 1,
+      "default": 24,
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Folder open at the start",
+      "type": "select",
+      "default": "Top",
+      "target": "js",
+      "options": [
+        "Top",
+        "Scripts",
+        "Light",
+        "Costumes",
+        "Photos"
+      ]
+    },
+    {
+      "key": "picked",
+      "label": "Names picked at the start",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "focus": ".mt-file-manager__row"
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "key": "Shift+ArrowDown"
+    },
+    {
+      "wait": 400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 18,
+    "room": "26px",
+    "values": {
+      "picked": "Costumes, helpers.txt"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The file browsers of desktops and cloud drives. The list is a multi-select listbox (ARIA Authoring Practices, listbox): arrow keys move and pick, Shift extends, Control or Command moves without picking, Space toggles, Control+A picks all, Enter opens, F2 renames, Delete deletes, Backspace goes up. Drag is for the pointer; Move to is the same thing for keys and touch. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

@@ -1,0 +1,22 @@
+<section class="mt-checklist" aria-labelledby="{{uid}}-title">
+  <header class="mt-checklist__top">
+    <h2 class="mt-checklist__title" id="{{uid}}-title" data-text="title">Moving day</h2>
+    <div class="mt-checklist__meter">
+      <p class="mt-checklist__sum" aria-live="polite"></p>
+      <span class="mt-checklist__groove" role="progressbar" aria-label="Done" aria-valuemin="0" aria-valuemax="100"><i></i></span>
+      <button class="mt-checklist__undo" type="button" aria-disabled="true">{{icon:undo}}<span>Undo</span></button>
+    </div>
+  </header>
+  <div class="mt-checklist__scroll" tabindex="-1">
+    <ol class="mt-checklist__tasks"></ol>
+    <p class="mt-checklist__none" hidden>Nothing to do. Add the first task below.</p>
+  </div>
+  <form class="mt-checklist__add">
+    <label class="mt-checklist__hide" for="{{uid}}-new">New task</label>
+    <div class="mt-checklist__well">
+      <input class="mt-checklist__new" id="{{uid}}-new" type="text" placeholder="Add a task" autocomplete="off" spellcheck="false">
+      <button class="mt-checklist__go" type="submit" aria-label="Add the task">{{icon:plus}}</button>
+    </div>
+  </form>
+  <p class="mt-checklist__hint">Space ticks. Alt with the arrows moves. N adds a step. Delete removes.</p>
+</section>

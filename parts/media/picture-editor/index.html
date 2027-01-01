@@ -1,0 +1,21 @@
+<section class="mt-picture-editor" aria-labelledby="{{uid}}-title">
+  <header class="mt-picture-editor__top">
+    <h2 class="mt-picture-editor__title" id="{{uid}}-title">Edit the picture</h2>
+    <div class="mt-picture-editor__history" role="group" aria-label="Steps">
+      <button class="mt-picture-editor__undo" type="button" aria-label="Undo" disabled>{{icon:undo}}</button>
+      <button class="mt-picture-editor__redo" type="button" aria-label="Redo" disabled>{{icon:redo}}</button>
+    </div>
+  </header>
+  <div class="mt-picture-editor__stage">
+    <div class="mt-picture-editor__well"><div class="mt-picture-editor__frame"><img class="mt-picture-editor__img" src="/assets/pictures/staircase-800.webp" alt="" draggable="false"><b class="mt-picture-editor__tag" aria-hidden="true">Before</b></div></div>
+    <button class="mt-picture-editor__before" type="button" aria-pressed="false">Hold for before</button>
+  </div>
+  <div class="mt-picture-editor__tools">
+    <div class="mt-picture-editor__tool mt-picture-editor__tool--turn"><span class="mt-picture-editor__label" id="{{uid}}-turn">Turn</span><div class="mt-picture-editor__pair" role="group" aria-labelledby="{{uid}}-turn"><button class="mt-picture-editor__turn" type="button" data-dir="-1" aria-label="Turn left">{{icon:refresh}}</button><button class="mt-picture-editor__turn" type="button" data-dir="1" aria-label="Turn right">{{icon:refresh}}</button></div></div>
+    <div class="mt-picture-editor__tool"><span class="mt-picture-editor__label" id="{{uid}}-shape">Crop shape</span><div class="mt-picture-editor__shapes" role="radiogroup" aria-labelledby="{{uid}}-shape"></div></div>
+    <div class="mt-picture-editor__tool mt-picture-editor__tool--dial"><span class="mt-picture-editor__label" id="{{uid}}-dial">Straighten</span><div class="mt-picture-editor__dialrow"><div class="mt-picture-editor__dialbox"><div class="mt-picture-editor__ticks" aria-hidden="true"></div><div class="mt-picture-editor__dial" role="slider" tabindex="0" aria-labelledby="{{uid}}-dial"><i aria-hidden="true"></i></div></div><div class="mt-picture-editor__read"><output class="mt-picture-editor__deg"></output><button class="mt-picture-editor__level" type="button">Level</button></div></div></div>
+    <div class="mt-picture-editor__tool"><div class="mt-picture-editor__head"><span class="mt-picture-editor__label" id="{{uid}}-light">Light</span><output class="mt-picture-editor__val" data-for="light"></output></div><div class="mt-picture-editor__track" data-for="light"><div class="mt-picture-editor__slot"><i class="mt-picture-editor__fill"></i></div><div class="mt-picture-editor__grip" role="slider" tabindex="0" aria-labelledby="{{uid}}-light"></div></div></div>
+    <div class="mt-picture-editor__tool"><div class="mt-picture-editor__head"><span class="mt-picture-editor__label" id="{{uid}}-contrast">Contrast</span><output class="mt-picture-editor__val" data-for="contrast"></output></div><div class="mt-picture-editor__track" data-for="contrast"><div class="mt-picture-editor__slot"><i class="mt-picture-editor__fill"></i></div><div class="mt-picture-editor__grip" role="slider" tabindex="0" aria-labelledby="{{uid}}-contrast"></div></div></div>
+  </div>
+  <footer class="mt-picture-editor__foot"><p class="mt-picture-editor__note" aria-hidden="true"></p><button class="mt-picture-editor__save" type="button" disabled>Save</button></footer>
+</section>

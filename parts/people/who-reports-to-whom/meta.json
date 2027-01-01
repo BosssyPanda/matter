@@ -12,28 +12,89 @@
     "The branch you open grows around the plate you pressed and the plate stays where it is"
   ],
   "fit": "fill",
-  "size": { "w": 12, "h": 7 },
-  "stage": { "bg": "#222326", "ink": "#ebe8df" },
-  "fonts": ["Schibsted Grotesk"],
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
   "deps": {},
   "controls": [
-    { "key": "people", "label": "People: \"name / what they do\", a > in front for every step down, separated by semicolons", "type": "text", "default": "Edda / Workshop lead; > Cleo / Kiln master; >> Dan / Firing crew; >> Hana / Glaze lab; >>> Open seat / Glaze assistant; > Bo / Studio lead; >> Finn / Throwing; >> Gus / Trimming; >>> Ada / Apprentice; > Open seat / Deliveries", "target": "js" },
-    { "key": "title", "label": "Title", "type": "text", "default": "Who reports to whom", "target": "text" },
-    { "key": "levels", "label": "Levels open", "type": "range", "min": 1, "max": 5, "step": 1, "default": 3, "target": "js" },
-    { "key": "picked", "label": "Picked person", "type": "text", "default": "Cleo", "target": "js" },
-    { "key": "view", "label": "Start as", "type": "select", "options": ["Fit", "Full size"], "default": "Fit", "target": "js" },
-    { "key": "keys", "label": "Keys for zoom", "type": "toggle", "default": true, "target": "js" }
+    {
+      "key": "people",
+      "label": "People: \"name / what they do\", a > in front for every step down, separated by semicolons",
+      "type": "text",
+      "default": "Amina / Captain; > Jonas / First mate; >> Petra / Deck; >> Sam / Ropes and ramp; >>> Open seat / Deckhand; > Ruth / Engineer; >> Oleg / Engine room; >> Kofi / Fuel and oil; >>> Milo / Apprentice; > Open seat / Ticket office",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Who reports to whom",
+      "target": "text"
+    },
+    {
+      "key": "levels",
+      "label": "Levels open",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "picked",
+      "label": "Picked person",
+      "type": "text",
+      "default": "Jonas",
+      "target": "js"
+    },
+    {
+      "key": "view",
+      "label": "Start as",
+      "type": "select",
+      "options": [
+        "Fit",
+        "Full size"
+      ],
+      "default": "Fit",
+      "target": "js"
+    },
+    {
+      "key": "keys",
+      "label": "Keys for zoom",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
   ],
   "demo": [
-    { "click": ".mt-who-reports-to-whom__branch" },
-    { "wait": 700 }
+    {
+      "click": ".mt-who-reports-to-whom__branch"
+    },
+    {
+      "wait": 700
+    }
   ],
   "slot": false,
   "page": null,
-  "preview": { "size": 17, "room": "30px" },
+  "preview": {
+    "size": 17,
+    "room": "30px"
+  },
   "source": {
     "kind": "original",
     "observation": "The tree view pattern of the ARIA Authoring Practices (arrow keys open, close and walk the branches), drawn as a chart that can be moved and zoomed. Made for MATTER in the Keys look."
   },
-  "views": { "standout": null, "pattern": null }
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
 }

@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.3,
+ "comparedWith": [
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "ERA Residence",
+  "SAKAZUKI",
+  "Bruno Simon"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "The drawing measures itself in the real pixels of the screen, and the controls are the circuit that feeds the lamp.",
+ "open": [],
+ "day": "2027-01-02"
+}

@@ -1,0 +1,160 @@
+{
+  "slug": "hard-shadow",
+  "name": "Hard shadow",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Neubrutalism",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Neubrutalism: flat loud colours, thick black lines, shadows without any blur. The lamp throws one hard wedge of yellow across the page.",
+  "why": "Nothing is soft and nothing is hidden, so everybody sees what can be pressed. The light is treated the same way: it has an edge like a knife, and letters change colour exactly where it cuts them.",
+  "meantToBe": [
+    "One black line of the same thickness around every thing, and one hard shadow to the lower right",
+    "The light of the lamp is a flat wedge; words inside it are black, words outside it are mint",
+    "A key moves exactly as far as its shadow is long",
+    "Without light the room is flat and dark, and the lamp is still the loudest thing in it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0a5343",
+    "ink": "#eafff4"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Special Gothic Expanded One",
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "room",
+      "label": "Room",
+      "type": "color",
+      "default": "#0a5343",
+      "target": "css"
+    },
+    {
+      "key": "beam",
+      "label": "Light",
+      "type": "color",
+      "default": "#ffd91a",
+      "target": "css"
+    },
+    {
+      "key": "table",
+      "label": "Table",
+      "type": "color",
+      "default": "#ff5a36",
+      "target": "css"
+    },
+    {
+      "key": "edge",
+      "label": "Line",
+      "type": "range",
+      "min": 2,
+      "max": 9,
+      "step": 1,
+      "default": 5,
+      "unit": "px",
+      "target": "css"
+    },
+    {
+      "key": "drop",
+      "label": "Shadow",
+      "type": "range",
+      "min": 2,
+      "max": 18,
+      "step": 1,
+      "default": 9,
+      "unit": "px",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-hard-shadow__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-hard-shadow__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-hard-shadow__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{room}",
+      "--mt-surface": "color-mix(in oklab, {room} 82%, #000)",
+      "--mt-ink": "oklch(from {room} clamp(.14, (.62 - l) * 1000, .96) .04 h)",
+      "--mt-accent": "{beam}",
+      "--mt-on-accent": "oklch(from {beam} clamp(.14, (.62 - l) * 1000, .98) .03 h)",
+      "--mt-line": "#0d0b09",
+      "--mt-display": "\"Special Gothic Expanded One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-spacing": "-.03em",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "600",
+      "--mt-key-edge": "{edge} solid #0d0b09",
+      "--mt-key-shadow": "{drop} {drop} 0 #0d0b09"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Deep green, yellow and tomato are about as strong as each other, so none of them steps back; the black line keeps them from running together and carries the drawing.",
+    "feeling": "Loud, honest and wide awake.",
+    "fits": "Young shops, tools for makers, festivals, magazines. Not for banks, doctors or anything that has to calm people down."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Neubrutalism of the 2020s: conventional pages in flat colours with black outlines and offset shadows. Here the offset shadow idea is taken to the light itself."
+  },
+  "views": {
+    "standout": "The wedge of light cuts the headline: each letter is black in the light and mint in the dark, and a press on the lamp takes the wedge away.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

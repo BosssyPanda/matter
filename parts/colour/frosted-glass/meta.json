@@ -1,0 +1,154 @@
+{
+  "slug": "frosted-glass",
+  "name": "Frosted glass",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Glassmorphism",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Glassmorphism: a tall sheet of frosted glass stands in front of a lit lamp. The headline is left clear in the frost. Push the sheet.",
+  "why": "Glass is only worth it when there is a light behind it. So the lamp comes first, and one big sheet stands before it instead of ten small blurred cards. The letters are the places that were never frosted.",
+  "meantToBe": [
+    "One sheet of glass from the top edge to the bottom edge, with a real thickness and lit edges",
+    "Everything behind it is soft and milky, and the bulb behind it is a big soft glow",
+    "The headline is clear glass: the room is sharp behind the letters",
+    "Keys are thick drops and slabs of clear glass that lie on the sheet",
+    "The sheet can be pushed across the light by hand or with the arrow keys"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#232a0e",
+    "ink": "#fbf6e8"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Mona Sans"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/frosted-glass/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#55631f",
+      "target": "js"
+    },
+    {
+      "key": "paint",
+      "label": "Lamp",
+      "type": "color",
+      "default": "#f09ab0",
+      "target": "js"
+    },
+    {
+      "key": "frost",
+      "label": "Frost",
+      "type": "range",
+      "min": 4,
+      "max": 70,
+      "step": 1,
+      "default": 34,
+      "target": "js"
+    },
+    {
+      "key": "sheet",
+      "label": "Where the glass stands",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 38,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-frosted-glass__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-frosted-glass__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-frosted-glass__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "color-mix(in oklab, {wall} 62%, #000)",
+      "--mt-surface": "color-mix(in oklab, {wall} 74%, #fff)",
+      "--mt-accent": "{paint}",
+      "--mt-display": "\"Mona Sans\"",
+      "--mt-display-weight": "760",
+      "--mt-display-stretch": "125%",
+      "--mt-display-spacing": "-.045em",
+      "--mt-text": "\"Mona Sans\"",
+      "--mt-text-weight": "520",
+      "--mt-corner": "16px",
+      "--mt-key-edge": "1px solid rgb(255 255 255 / .5)",
+      "--mt-key-shadow": "inset 0 2px 3px rgb(255 255 255 / .6), 0 10px 24px -8px rgb(0 0 0 / .5)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Moss green and a sweet pink sit opposite each other; the warm light turns the green golden and leaves the pink almost white, so the lamp is found at once, even through the glass.",
+    "feeling": "A quiet room in the evening, warm and a little damp.",
+    "fits": "Music, hotels, restaurants, perfume and light; anything with one strong picture. Not for long reading."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Glassmorphism as people know it since macOS Big Sur: blur, a light edge, a thin fill. Here the blur is worked out like real frosted glass, with scattered light and clear letters."
+  },
+  "views": {
+    "standout": "The headline is the clear part of a frosted sheet: push the sheet and the lamp slides past sharp inside the letters and soft everywhere else.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

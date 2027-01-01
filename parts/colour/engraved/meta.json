@@ -1,0 +1,149 @@
+{
+  "slug": "engraved",
+  "name": "Engraved",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Banknote engraving",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Engraving as on a banknote: lamp, light and ground are nothing but fine lines. Brighter light makes each line thinner.",
+  "why": "An engraver has no grey, only a line that can swell and shrink. The whole page follows that one rule, down to the rosette that closes when the light goes out.",
+  "meantToBe": [
+    "Every shade is made by the width of a line, never by a flat grey",
+    "Lines bend over round things, so the lamp has a body",
+    "A rosette of fine loops stands behind the words, as on money",
+    "Two inks: a deep green for the plate and a rust red for the numbers and keys"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#e9d9cf",
+    "ink": "#0c3a30"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Texturina",
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/engraved/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "plate",
+      "label": "Plate ink",
+      "type": "color",
+      "default": "#0c4034",
+      "target": "js"
+    },
+    {
+      "key": "second",
+      "label": "Second ink",
+      "type": "color",
+      "default": "#b23a1e",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#d3e0cf",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Distance of the lines",
+      "type": "range",
+      "min": 3,
+      "max": 12,
+      "step": 0.5,
+      "default": 5,
+      "unit": "px",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-engraved__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-engraved__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-engraved__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{paper}",
+      "--mt-surface": "color-mix(in oklab, {paper} 84%, #fff)",
+      "--mt-ink": "{plate}",
+      "--mt-accent": "{second}",
+      "--mt-display": "\"Texturina\"",
+      "--mt-display-weight": "800",
+      "--mt-display-spacing": "-.03em",
+      "--mt-text": "\"Texturina\"",
+      "--mt-text-weight": "560",
+      "--mt-key-edge": "3px double {plate}"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Deep green on a greenish paper is calm and official; a little rust red against it marks what can be pressed.",
+    "feeling": "Patient and trustworthy, like paper that is worth something.",
+    "fits": "Insurance, wine, museums, certificates, clubs with a long history. Not for anything that has to feel quick or young."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Steel engraving on banknotes and share certificates: swelling lines, guilloche rosettes, numbers in a second ink."
+  },
+  "views": {
+    "standout": "Dim the lamp and thousands of lines swell until the page is nearly solid green.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

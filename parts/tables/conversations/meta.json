@@ -1,0 +1,116 @@
+{
+  "slug": "conversations",
+  "name": "Conversations",
+  "library": "tables",
+  "std": "Inbox",
+  "links": [],
+  "line": "An inbox: the conversations that are left on one side, the open one on the other. Unread marks, search, keys, done and snooze.",
+  "why": "An inbox is used all day. Up and down open the next one, E says done, S snoozes, and a phone shows one pane at a time.",
+  "meantToBe": [
+    "An unread conversation has a yellow lamp and bold words; the open one is an ivory key",
+    "Up and down move and open; Enter, E (done), S (snooze) and U (unread) work in the list",
+    "Done and snoozed ones leave the inbox and can be taken back",
+    "Narrow, one pane shows at a time and a key leads back to the list"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Inbox",
+      "target": "text"
+    },
+    {
+      "key": "items",
+      "label": "Conversations: Who / Subject / When / new, done or snoozed / message | Me: answer | message; …",
+      "type": "text",
+      "default": "Mirjam / Two bikes on the 9:40 / 9:12 / new / Hello, is there room for two bikes on the 9:40 on Saturday? | Me: Yes, for two. Be at the ramp ten minutes before. | Good. One of them is a cargo bike, does it still fit?; Tarek / Ramp two is slippery / 8:40 / new / There is ice on ramp two this morning. Shall I send everybody to ramp one?; Lou / Lost glove, upper deck / Yesterday / - / I left a grey glove on the upper deck on Friday, left side. Did somebody find it? | Me: Yes, it is in the ticket office. | Great, I will come by tomorrow.; Piet / Delivery for the kiosk / Yesterday / new / The coffee comes with the first boat tomorrow. Can somebody help me carry?; Solveig / Salt for the ramps / Dec 30 / - / We are down to four bags of salt. Shall I order twenty? | Me: Order thirty, it will stay cold.; Ahmed / New timetable, to check / Dec 29 / - / The new timetable is in the shared folder. The last boat on Sundays looks wrong to me.; Noor / Bench on deck one / Dec 28 / snoozed / The bench by the stairs is loose again. I put a rope around it.; Kees / School trip in March / Dec 27 / done / We are 28 children and 3 adults. Is there a group ticket? | Me: Yes, I have sent you the form.",
+      "target": "js"
+    },
+    {
+      "key": "view",
+      "label": "Shows",
+      "type": "select",
+      "options": [
+        "Inbox",
+        "Snoozed",
+        "Done"
+      ],
+      "default": "Inbox",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "At the start",
+      "type": "select",
+      "default": "Automatic",
+      "target": "js",
+      "options": [
+        "Automatic",
+        "First one open",
+        "Nothing open"
+      ]
+    },
+    {
+      "key": "reply",
+      "label": "Reply box",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "draft",
+      "label": "Reply written so far",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "focus": ".mt-conversations__row[aria-selected=\"true\"]"
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 17,
+    "room": "34px",
+    "values": {
+      "draft": "A cargo bike fits if you come first. I will keep the place by the ramp for you."
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The list and detail layout of mail and support inboxes. The list is a listbox where the selection follows the focus (ARIA Authoring Practices, listbox); done and snooze are keys for the open one and shortcuts in the list. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

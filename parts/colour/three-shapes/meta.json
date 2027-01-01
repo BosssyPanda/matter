@@ -1,0 +1,148 @@
+{
+  "slug": "three-shapes",
+  "name": "Three shapes",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Bauhaus",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Bauhaus: a lamp made of a circle, a triangle and bars. Take it by the head and push it: the arm bends and the light cuts through the words.",
+  "why": "The school in Dessau built lamps exactly like this one. So the shapes are not decoration in a corner, they are the lamp, and the largest triangle on the page is its light.",
+  "meantToBe": [
+    "Circle, triangle and bar, and each of them is a working part of the lamp",
+    "The light is a flat triangle that changes the colour of whatever it crosses",
+    "Words are written small, without capitals, as the school demanded",
+    "Nothing is in the middle; the weight hangs on the diagonal of the arm",
+    "The arm really bends, in its two joints, when you push the head"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#d3dad6",
+    "ink": "#14130f"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Krona One",
+    "Stack Sans Notch"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#cfd8d3",
+      "target": "js"
+    },
+    {
+      "key": "black",
+      "label": "Bars",
+      "type": "color",
+      "default": "#14130f",
+      "target": "js"
+    },
+    {
+      "key": "head",
+      "label": "Shade",
+      "type": "color",
+      "default": "#d9301a",
+      "target": "js"
+    },
+    {
+      "key": "wide",
+      "label": "How wide the light is",
+      "type": "range",
+      "min": 14,
+      "max": 110,
+      "step": 1,
+      "default": 58,
+      "unit": "deg",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-three-shapes__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-three-shapes__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-three-shapes__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{ground}",
+      "--mt-surface": "color-mix(in oklab, {ground} 74%, #fff)",
+      "--mt-ink": "{black}",
+      "--mt-accent": "{head}",
+      "--mt-line": "{black}",
+      "--mt-display": "\"Krona One\"",
+      "--mt-display-weight": "400",
+      "--mt-display-spacing": "-.07em",
+      "--mt-display-case": "lowercase",
+      "--mt-text": "\"Stack Sans Notch\"",
+      "--mt-text-weight": "560"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Black carries, red points, yellow shines. The cool grey ground belongs to none of them and lets all three work.",
+    "feeling": "Clear, strict and cheerful at the same time.",
+    "fits": "Schools, architects, furniture, exhibitions, a shop with few and good things. Not for soft or dreamy subjects."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The Bauhaus in Weimar and Dessau, 1919 to 1932: its lamps, its posters and its alphabet without capitals."
+  },
+  "views": {
+    "standout": "Push the lamp over the headline and the letters in its light turn from black to red.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

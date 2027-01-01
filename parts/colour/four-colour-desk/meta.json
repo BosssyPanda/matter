@@ -1,0 +1,152 @@
+{
+  "slug": "four-colour-desk",
+  "name": "Four-colour desk",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Retro desktop",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Retro desktop: a home computer of 1985 with four colours in all. Windows can be dragged, put on top of each other and rolled up like blinds.",
+  "why": "Home computers once had four colours and had to draw everything with them: shadows, pictures, buttons. Four is enough, as long as every window has a real job.",
+  "meantToBe": [
+    "Four colours in the whole page, mixed only by checkering",
+    "Each window holds one thing and can be dragged by its striped bar",
+    "The window you touch comes to the front",
+    "A press on the square at the left rolls a window up to its bar",
+    "The picture of the lamp is drawn with the same four colours"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ee8fb1",
+    "ink": "#1a1038"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Young Serif",
+    "Handjet"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/four-colour-desk/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "desk",
+      "label": "Desk",
+      "type": "color",
+      "default": "#ee8fb1",
+      "target": "js"
+    },
+    {
+      "key": "dark",
+      "label": "Dark",
+      "type": "color",
+      "default": "#1a1038",
+      "target": "js"
+    },
+    {
+      "key": "strong",
+      "label": "Strong",
+      "type": "color",
+      "default": "#ffd400",
+      "target": "js"
+    },
+    {
+      "key": "dot",
+      "label": "Dot",
+      "type": "range",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 3,
+      "unit": "px",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-four-colour-desk__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-four-colour-desk__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-four-colour-desk__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{desk}",
+      "--mt-surface": "#fffaf0",
+      "--mt-ink": "{dark}",
+      "--mt-accent": "{strong}",
+      "--mt-line": "{dark}",
+      "--mt-display": "\"Young Serif\"",
+      "--mt-display-weight": "400",
+      "--mt-display-spacing": "-.03em",
+      "--mt-text": "\"Handjet\"",
+      "--mt-text-weight": "600",
+      "--mt-key-edge": "3px solid {dark}",
+      "--mt-key-shadow": "6px 6px 0 {dark}"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Pink, yellow, white and a nearly black violet stand far enough apart to be told from each other even as single dots.",
+    "feeling": "Curious, a little clumsy, and full of things to try.",
+    "fits": "Games, programmers, a portfolio, a music page, an event. Not for a bank and not for long reading."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The first window systems for home computers in 1984 and 1985, with two or four colours and striped title bars."
+  },
+  "views": {
+    "standout": "Drag the windows apart, roll one up, put the lamp on top: it is a small working desk.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

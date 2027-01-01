@@ -1,0 +1,42 @@
+<section class="mt-invite-people" aria-labelledby="{{uid}}-title" data-state="ready">
+  <header class="mt-invite-people__top">
+    <h2 class="mt-invite-people__title" id="{{uid}}-title" data-text="title">Invite people</h2>
+  </header>
+  <div class="mt-invite-people__add">
+    <label class="mt-invite-people__sub" for="{{uid}}-in">Invite by email</label>
+    <div class="mt-invite-people__well">
+      <input class="mt-invite-people__in" id="{{uid}}-in" type="text" inputmode="email" autocomplete="off" spellcheck="false" placeholder="nils@example.com, ivo@example.com" aria-describedby="{{uid}}-help">
+    </div>
+    <p class="mt-invite-people__help" id="{{uid}}-help">Type or paste. Split them with a comma, a space or a new line.</p>
+    <div class="mt-invite-people__roles">
+      <span class="mt-invite-people__label" id="{{uid}}-as">New people can</span>
+      <div class="mt-invite-people__slot" role="radiogroup" aria-labelledby="{{uid}}-as">
+        <button class="mt-invite-people__role" type="button" role="radio" aria-checked="false" data-role="Can look">Look</button>
+        <button class="mt-invite-people__role" type="button" role="radio" aria-checked="false" data-role="Can write">Write</button>
+        <button class="mt-invite-people__role" type="button" role="radio" aria-checked="false" data-role="Can decide">Decide</button>
+      </div>
+      <p class="mt-invite-people__what"></p>
+    </div>
+    <ul class="mt-invite-people__pieces" aria-label="Waiting to be invited"></ul>
+    <p class="mt-invite-people__empty">Nobody added yet.</p>
+    <div class="mt-invite-people__send">
+      <p class="mt-invite-people__count" aria-live="polite"></p>
+      <button class="mt-invite-people__go" type="button"></button>
+    </div>
+  </div>
+  <div class="mt-invite-people__side">
+  <div class="mt-invite-people__link">
+    <span class="mt-invite-people__sub" id="{{uid}}-link">Or share a link</span>
+    <div class="mt-invite-people__address">
+      <span class="mt-invite-people__url" aria-labelledby="{{uid}}-link"></span>
+      <button class="mt-invite-people__copy" type="button">{{icon:copy}}<span>Copy</span></button>
+    </div>
+    <p class="mt-invite-people__who">Anyone with the link <button class="mt-invite-people__linkrole" type="button" aria-haspopup="menu" aria-expanded="false"></button></p>
+  </div>
+  <div class="mt-invite-people__in-list">
+    <h3 class="mt-invite-people__sub">Already in <span class="mt-invite-people__n"></span></h3>
+    <ul class="mt-invite-people__members" aria-label="People who are in"></ul>
+  </div>
+  </div>
+  <p class="mt-invite-people__note" role="status" hidden></p>
+</section>

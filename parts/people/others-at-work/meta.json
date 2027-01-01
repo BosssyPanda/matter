@@ -1,0 +1,100 @@
+{
+  "slug": "others-at-work",
+  "name": "Others at work",
+  "library": "people",
+  "std": "Live cursors",
+  "links": [],
+  "line": "Coloured pointers with names move over a shared plan. Press a name and the page follows that person, zoomed in, until you stop.",
+  "why": "In a shared document you want to see where the others are, and sometimes go where one of them goes. Press the name, the page goes with them.",
+  "meantToBe": [
+    "Every person has a pointer with a name flag, and the block they rest on gets a ring in their colour",
+    "Following is a pressed yellow key with the name, and the page zooms and glides with that pointer",
+    "Escape, the Stop key or a touch on the page ends it"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title of the page",
+      "type": "text",
+      "default": "Street party, week 3",
+      "target": "text"
+    },
+    {
+      "key": "people",
+      "label": "People on the page, separated by commas",
+      "type": "text",
+      "default": "Mira, Tom, Sana, Luis",
+      "target": "js"
+    },
+    {
+      "key": "blocks",
+      "label": "Blocks of the plan: \"title / line\", separated by semicolons",
+      "type": "text",
+      "default": "Ask the town hall / Mon, form 8; Borrow tables / Tue, from school; Lamps over the road / Tue, 12 chains; Music, sound check / Wed, evening; Chairs arrive / Thu, 7:30; Cakes, who bakes / Thu, 40 plates; First aid box / Fri, check; Road closed / Sat, 10 to 16",
+      "target": "js"
+    },
+    {
+      "key": "follow",
+      "label": "Page follows",
+      "type": "select",
+      "options": [
+        "Nobody",
+        "Mira",
+        "Tom",
+        "Sana",
+        "Luis"
+      ],
+      "default": "Nobody",
+      "target": "js"
+    },
+    {
+      "key": "flags",
+      "label": "Names at the pointers",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-others-at-work__who-list li:nth-child(2) button"
+    },
+    {
+      "wait": 2600
+    },
+    {
+      "key": "Escape"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 22,
+    "at": "center",
+    "room": "40px",
+    "values": {
+      "follow": "Tom"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Toggle buttons (ARIA Authoring Practices, button pattern with aria-pressed) for following, a live status for the change. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

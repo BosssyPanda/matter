@@ -1,0 +1,13 @@
+@sheet chart;
+.mt-sankey { @keys part, panel; --tall: 420; width: min(calc(1000 * var(--u)), 100%); }
+.mt-sankey__svg [data-k="band"] { fill: var(--c); fill-opacity: .4; }
+.mt-sankey__svg [data-k="band"][data-hot] { fill-opacity: .74; }
+.mt-sankey__svg [data-k="path"] { fill: var(--c1); fill-opacity: .58; }
+.mt-sankey__svg [data-k="block"] { fill: var(--c); stroke: none; }
+.mt-sankey__svg [data-k="block"][data-hot] { stroke: var(--ink); stroke-width: calc(2.6 * var(--u)); }
+.mt-sankey__svg [data-k="lit"] { fill: var(--c1); }
+.mt-sankey__svg [data-k="shine"] { fill: #fff; opacity: .34; }
+.mt-sankey__svg [data-k="plate"] { fill: #242326; pointer-events: none; }
+.mt-sankey__svg [data-k="label"] { paint-order: stroke; stroke: rgb(24 24 26 / .62); stroke-width: calc(4 * var(--u)); stroke-linejoin: round; }
+.mt-sankey__svg [data-k="hint"] { fill: var(--soft); font-size: calc(15 * var(--u)); }
+.mt-sankey__svg [data-k="hint"][data-following] { fill: var(--ink); font-weight: 600; }

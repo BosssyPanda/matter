@@ -1,0 +1,122 @@
+{
+  "slug": "post-card",
+  "name": "Post card",
+  "library": "people",
+  "std": "Social post",
+  "links": [],
+  "line": "A post with its author, text and picture. The heart is a key with a rolling count, answer opens a field in the card, share copies the link.",
+  "why": "A post is read in a glance and answered in a press. Like, answer and share sit in one row, each with a word, and each says what happened.",
+  "meantToBe": [
+    "The like key goes down, turns yellow and its number rolls to the next one, a double press on the picture likes too",
+    "Answer opens a field inside the card and puts your line under the post",
+    "Share copies the link and says so in words next to the key"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 6,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "author",
+      "label": "Author",
+      "type": "text",
+      "default": "Ingrid",
+      "target": "js"
+    },
+    {
+      "key": "text",
+      "label": "Text",
+      "type": "text",
+      "default": "First swim of the year, and the water had four degrees. Nobody spoke before the second cup of tea.",
+      "target": "text"
+    },
+    {
+      "key": "picture",
+      "label": "Picture",
+      "type": "select",
+      "options": [
+        "None",
+        "enamel-pots",
+        "bottles",
+        "pebbles",
+        "ammonite",
+        "crystals"
+      ],
+      "default": "pebbles",
+      "target": "js"
+    },
+    {
+      "key": "likes",
+      "label": "Likes",
+      "type": "range",
+      "min": 0,
+      "max": 5000,
+      "step": 1,
+      "default": 128,
+      "target": "js"
+    },
+    {
+      "key": "liked",
+      "label": "You liked it",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "answers",
+      "label": "Answers",
+      "type": "range",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "default": 9,
+      "target": "js"
+    },
+    {
+      "key": "compose",
+      "label": "Answer field open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-post-card__like"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-post-card__answer"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 21,
+    "at": "center",
+    "room": "40px",
+    "values": {
+      "liked": true,
+      "likes": 129
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Toggle button pattern of the ARIA Authoring Practices for Like (aria-pressed), a disclosure for the answer field. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

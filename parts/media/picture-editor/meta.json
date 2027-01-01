@@ -1,0 +1,135 @@
+{
+  "slug": "picture-editor",
+  "name": "Picture editor",
+  "library": "media",
+  "std": "Image editor",
+  "links": [],
+  "line": "Turn a picture, level it with a heavy dial, set light and contrast, choose a crop shape, hold to see the before, and undo any step.",
+  "why": "A small edit needs few tools and no guessing. Every step can be undone, and the before is one press away.",
+  "meantToBe": [
+    "The dial is a knurled knob with a scale, one degree of the picture is eight degrees of the knob",
+    "Holding Before shows the untouched picture and lets go the moment you do",
+    "Undo and Redo walk through the steps, Save is the one yellow key and only lights up when something changed"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "picture",
+      "label": "Picture",
+      "type": "select",
+      "options": [
+        "staircase",
+        "enamel-pots",
+        "ammonite",
+        "bottles",
+        "citrus",
+        "dahlia",
+        "pebbles"
+      ],
+      "default": "staircase",
+      "target": "js"
+    },
+    {
+      "key": "shape",
+      "label": "Crop shape",
+      "type": "select",
+      "options": [
+        "Original",
+        "Square",
+        "4:3",
+        "16:9",
+        "Round"
+      ],
+      "default": "4:3",
+      "target": "js"
+    },
+    {
+      "key": "turn",
+      "label": "Turned by degrees",
+      "type": "select",
+      "options": [
+        "0",
+        "90",
+        "180",
+        "270"
+      ],
+      "default": "0",
+      "target": "js"
+    },
+    {
+      "key": "angle",
+      "label": "Straighten, degrees",
+      "type": "range",
+      "min": -15,
+      "max": 15,
+      "step": 0.5,
+      "default": 3.5,
+      "target": "js"
+    },
+    {
+      "key": "light",
+      "label": "Light",
+      "type": "range",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "default": 10,
+      "target": "js"
+    },
+    {
+      "key": "contrast",
+      "label": "Contrast",
+      "type": "range",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "default": 18,
+      "target": "js"
+    },
+    {
+      "key": "compare",
+      "label": "Show the before",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-picture-editor__turn[data-dir=\"1\"]"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "key": "ArrowRight"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 15,
+    "at": "center",
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Slider pattern of the ARIA Authoring Practices for the dial, light and contrast; radio group for the crop shape. Made for MATTER in the Keys look. Edits are CSS filters and transforms, so they look the same in Safari."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

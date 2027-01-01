@@ -3,12 +3,12 @@ import { calm, parts, say } from 'keys';
 const TONES = ['#e3e0d8', '#6fb488', '#e0694e', '#5ea7ab', '#d29a72', '#b9c27a'], STANDS = { here: ['Here now', 'var(--good)'], busy: ['Busy', '#d8412a'], away: ['Away', '#6a6b70'] }, WORDS = { going: 'Going', next: 'Next', done: 'Done' }, LAMPS = { going: 'var(--mark)', next: '#6a6b70', done: 'var(--good)' };
 const tone = (n) => TONES[[...n].reduce((h, s) => (h * 15 + s.codePointAt(0)) % 9973, 28) % TONES.length];
 const few = (n) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(Math.floor(n / 100) / 10).toString()}k` : String(n));
-/** "Celadon test tiles [going]; Schedule for the second kiln [next]; Recipe cards [done]" */
+/** "Painting the gate [going]; Grease for the winch [next]; New bulbs [done]" */
 const read = (t) => String(t ?? '').split(';').map((s) => /^\s*(.*?)\s*(?:\[\s*(going|next|done)\s*\])?\s*$/.exec(s)).filter((m) => m?.[1]).slice(0, 12).map((m) => ({ text: m[1], is: m[2] || 'next' }));
 
 /** mt-change says 'follow', 'unfollow' or 'write', with e.detail.name; 'write' also has e.detail.message. The count you give in `followers` is the count before the person's own press: add one for a follow, take one for an unfollow, and really count on the server. `send(message)` may return a promise; while it waits the key is busy, when it fails the field says so and keeps the words. */
 export function mount(root, options = {}) {
-  let o = { name: 'Cleo', now: '', status: 'here', followers: 0, following: false, compose: false, send: null, ...options }, shown = null, busy = false, timer = 0; const c = 'mt-profile-card__', $ = (s) => root.querySelector(`.${c}${s}`), off = new AbortController(), on = { signal: off.signal };
+  let o = { name: 'Yusuf', now: '', status: 'here', followers: 0, following: false, compose: false, send: null, ...options }, shown = null, busy = false, timer = 0; const c = 'mt-profile-card__', $ = (s) => root.querySelector(`.${c}${s}`), off = new AbortController(), on = { signal: off.signal };
   const write = $('write'), follow = $('follow'), form = $('field'), field = $('in'), sent = $('sent'), num = () => Math.max(0, Math.round(Number(o.followers)) || 0), who = () => String(o.name ?? '').trim() || 'This person';
   function roll(text, dir) {
     const el = $('count'), was = [...el.children]; if (was.at(-1)?.textContent === text) return; if (calm() || !was.length) { el.replaceChildren(parts('span', {}, text)); return; }

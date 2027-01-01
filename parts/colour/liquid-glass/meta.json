@@ -1,0 +1,155 @@
+{
+  "slug": "liquid-glass",
+  "name": "Liquid glass",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Liquid glass",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Liquid glass: keys like thick drops of clear glass. The big letters behind them bend at every edge, and one drop can be pushed about.",
+  "why": "Clear glass has no colour of its own, so it only shows when something strong stands behind it. Here that is a headline as large as the wall, and every key bends it like a lens.",
+  "meantToBe": [
+    "Keys are clear and thick: nothing is blurred, everything behind them is bent at the edge",
+    "A bright line at the top left of each drop and its light gathered at the lower right",
+    "The headline is so large and dark that the bending can be seen from far away",
+    "The lamp stands between the letters and the glass",
+    "One round drop can be pushed about by hand or with the arrow keys and works like a magnifying glass"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#d79d10",
+    "ink": "#17130a"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/liquid-glass/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#eab32a",
+      "target": "js"
+    },
+    {
+      "key": "paint",
+      "label": "Lamp",
+      "type": "color",
+      "default": "#2149d6",
+      "target": "js"
+    },
+    {
+      "key": "bend",
+      "label": "How much it bends",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 58,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "drop",
+      "label": "Size of the drop",
+      "type": "range",
+      "min": 90,
+      "max": 340,
+      "step": 2,
+      "default": 236,
+      "unit": "px",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-liquid-glass__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-liquid-glass__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-liquid-glass__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{wall}",
+      "--mt-surface": "color-mix(in oklab, {wall} 82%, #fff)",
+      "--mt-ink": "oklch(from {wall} clamp(.16, (.62 - l) * 1000, .98) .03 h)",
+      "--mt-accent": "{paint}",
+      "--mt-display": "\"Hubot Sans\"",
+      "--mt-display-weight": "860",
+      "--mt-display-spacing": "-.055em",
+      "--mt-text": "\"Hubot Sans\"",
+      "--mt-text-weight": "600",
+      "--mt-corner": "34px",
+      "--mt-key-edge": "1px solid rgb(255 255 255 / .6)",
+      "--mt-key-shadow": "inset 2px 2px 2px rgb(255 255 255 / .85), inset -3px -4px 8px rgb(255 255 255 / .35), 0 12px 22px -8px rgb(0 0 0 / .4)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Mustard, black and one strong blue are three steps from light to dark, so the bent edges show hard stripes of all three.",
+    "feeling": "Bright, wet and exact.",
+    "fits": "Players, maps, cameras, product pages with one big picture. Not for long forms or for quiet reading pages."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The glass of iOS 26 and macOS Tahoe: a lens instead of a blur. Here every key is worked out as a lens over a real scene."
+  },
+  "views": {
+    "standout": "Push the drop over the headline: the letters swell, bend and split into thin colours at its rim.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "slug": "one-sentence",
+  "name": "One sentence",
+  "library": "colour",
+  "shelf": "styles",
+  "std": "Brutalism",
+  "links": [
+    "type",
+    "materials",
+    "controls"
+  ],
+  "line": "Brutalism: one size of type, one colour, no boxes. The page is a single huge sentence, and its underlined words are the switches.",
+  "why": "Brutalism leaves out everything that only looks nice. If all that is left is a sentence, the sentence has to do the work, so its words are the controls.",
+  "meantToBe": [
+    "One size of type for everything, from the headline to the key",
+    "The whole page is filled with the light of the lamp, flat and without a gradient",
+    "Underlined words can be changed, all others are only read",
+    "The photograph is put in raw, without a frame or a shadow",
+    "When the lamp is off the page is black"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffb54a",
+    "ink": "#000000"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Familjen Grotesk"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/parts/one-sentence/lamp.webp"
+  ],
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Stay up late",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Sentence",
+      "type": "text",
+      "default": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Big key",
+      "type": "text",
+      "default": "Order the lamp",
+      "target": "text"
+    },
+    {
+      "key": "size",
+      "label": "Size of the sentence",
+      "type": "range",
+      "min": 40,
+      "max": 120,
+      "step": 1,
+      "default": 100,
+      "unit": "",
+      "target": "css"
+    },
+    {
+      "key": "flat",
+      "label": "Light",
+      "type": "color",
+      "default": "#ffb02e",
+      "target": "js"
+    },
+    {
+      "key": "photo",
+      "label": "Photograph",
+      "type": "select",
+      "options": [
+        "Printed into the page",
+        "Left out"
+      ],
+      "default": "Printed into the page",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-one-sentence__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-one-sentence__sw"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-one-sentence__bulb label:nth-child(3)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{flat}",
+      "--mt-surface": "{flat}",
+      "--mt-ink": "#000000",
+      "--mt-accent": "#000000",
+      "--mt-on-accent": "{flat}",
+      "--mt-line": "#000000",
+      "--mt-display": "\"Familjen Grotesk\"",
+      "--mt-display-weight": "600",
+      "--mt-display-spacing": "-.055em",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "600",
+      "--mt-key-edge": "0"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "The ground is the light itself: orange for warm, white for day, red for red and black for off. The letters take whatever colour is left.",
+    "feeling": "Blunt, funny and very clear.",
+    "fits": "Studios, portfolios, bands, small shops with one product. Not for pages with many things on them."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Brutalist websites: raw type, raw pictures, no decoration. Here the controls are part of the running text."
+  },
+  "views": {
+    "standout": "Press the word \"on\" and the whole page goes dark with the lamp.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true,
+    "title": "Stay up late",
+    "text": "A steel desk lamp with a long arm and a heavy foot. It stays where you push it.",
+    "action": "Order the lamp"
+  }
+}

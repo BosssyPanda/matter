@@ -155,6 +155,14 @@
    "fits": "Connect input to a component, scene, effect or motion. Preserve the goal across relevant input methods."
   },
   {
+   "id": "styles",
+   "name": "Styles",
+   "group": "look",
+   "shelf": "colour",
+   "question": "What is the whole look?",
+   "definition": "A whole look with a name: colours, type, edges, depth and keys that belong together. One style dresses a whole website."
+  },
+  {
    "id": "openings",
    "name": "Openings",
    "group": "life",
