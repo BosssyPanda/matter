@@ -1,0 +1,104 @@
+{
+  "slug": "comments",
+  "name": "Comments",
+  "library": "people",
+  "std": "Comment thread",
+  "links": [],
+  "line": "Comments with answers under answers. Like one and the number rolls. Press the groove beside a branch to fold it. Best or newest first.",
+  "why": "A long thread is only readable when you can shut what you are not following and find the good answers first.",
+  "meantToBe": [
+    "The groove beside a branch is a real key: it lights when pointed at and folds the whole branch",
+    "A like presses the key down and the number rolls up by one",
+    "A new comment or answer is found at once: it is scrolled to and shines for a moment"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 7,
+    "h": 9
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "comments",
+      "label": "Comments: \"who / when / text / likes\", a > in front for every step of answer, separated by semicolons",
+      "type": "text",
+      "default": "Edda / 2 h / The celadon on the tall bottle came out greener than on the tile. Did you fire them together? / 6; > Cleo / 1 h / Same kiln, but the bottle stood on the top shelf and got the hotter end. / 4; >> Edda / 58 min / That explains it. I will move the next one down a shelf. / 1; >> Dan / 40 min / Put a cone next to it and you will see the difference. / 3; > Gus / 35 min / I saw the same at the last firing. / 0; Bo / 1 h / Can somebody bring clay on Thursday? We are nearly out of the white. / 3; > Hana / 50 min / I can. I will be there at eight. / 2; Finn / 20 min / Thank you for the notes, the recipe card helped a lot. / 5",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Comments",
+      "target": "text"
+    },
+    {
+      "key": "sort",
+      "label": "First",
+      "type": "select",
+      "options": [
+        "Best",
+        "Newest"
+      ],
+      "default": "Best",
+      "target": "js"
+    },
+    {
+      "key": "write",
+      "label": "Field to write a comment",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "answers",
+      "label": "Answers allowed",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "fold",
+      "label": "Fold the first branch",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-comments__like"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-comments__rail"
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 19,
+    "at": "center",
+    "room": "40px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Threaded comments as nested lists; a disclosure button (ARIA Authoring Practices disclosure pattern) folds each branch, toggle buttons for like and for the sort. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

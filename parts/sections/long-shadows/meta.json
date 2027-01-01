@@ -1,0 +1,42 @@
+{
+  "slug": "long-shadows",
+  "name": "Long shadows",
+  "library": "sections", "shelf": "openings",
+  "role": "opening",
+  "std": "Hero with a 3D headline",
+  "links": ["type", "interaction"],
+  "line": "Your headline is a town of plaster blocks seen from above. The low sun follows the pointer and long shadows sweep over the ground.",
+  "why": "The shadows are worked out from the height of every letter, so they fall over steps and roofs as real ones do. One colour and one light carry the whole picture, whatever the words are.",
+  "meantToBe": [
+    "Every shadow comes from the height of its letter: hard at the foot, softer the further it reaches, bent where it climbs a step",
+    "The sun goes round with the pointer, lower means longer shadows and warmer light",
+    "It is one material: letters and ground are the same plaster, only light tells them apart",
+    "One short word and five words both fill the town",
+    "Sentence and button stand on solid ground below the town and are always readable"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#2c1319", "ink": "#f6d9bd" },
+  "settle": 2200,
+  "demoMs": 1900,
+  "fonts": ["BBH Hegarty", "Schibsted Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Headline (one to five words)", "type": "text", "default": "Good morning", "target": "text" },
+    { "key": "text", "label": "Sentence", "type": "text", "default": "Rooms with thick walls, small windows and the right kind of shade.", "target": "text" },
+    { "key": "action", "label": "Button", "type": "text", "default": "Find a room", "target": "text" },
+    { "key": "ground", "label": "Plaster", "type": "color", "default": "#e9b488", "target": "js" },
+    { "key": "hour", "label": "Where the sun stands at first (left to right)", "type": "range", "min": 0, "max": 100, "step": 1, "default": 20, "unit": "%", "target": "js" },
+    { "key": "tall", "label": "How tall the letters are", "type": "range", "min": 15, "max": 100, "step": 1, "default": 62, "unit": "%", "target": "js" },
+    { "key": "flag", "label": "Flag on the roof", "type": "color", "default": "#d5301e", "target": "js" }
+  ],
+  "demo": [{ "hover": [200, 160] }, { "drag": [[260, 200], [820, -90]], "ms": 900 }, { "wait": 700 }],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: an opening whose whole effect is sunlight on one material, with the headline as the thing that throws the shadow."
+  },
+  "views": { "standout": "The pointer is the sun: the shadows of the whole headline sweep over the town, over steps and roofs.", "pattern": null },
+  "preview": { "interactive": true, "title": "Shade is included", "text": "Breakfast on the east side, supper on the west. The sun does the rest.", "action": "See the house" }
+}

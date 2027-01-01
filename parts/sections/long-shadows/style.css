@@ -1,0 +1,80 @@
+/* The town is drawn by the script; the street below it is the page. Everything is one plaster, lit or in the shade. */
+.mt-long-shadows {
+  --plaster: var(--mt-surface, var(--ground-set, #e9b488));
+  --shade: oklch(from var(--plaster) .225 calc(c * .45 + .02) calc(h - 32));
+  --lit: oklch(from var(--plaster) max(l, .84) c h);
+  --button: var(--mt-accent, var(--lit));
+  --on-button: var(--mt-on-accent, oklch(from var(--lit) .2 .05 calc(h - 32)));
+  --pad: clamp(18px, 3cqi, 46px);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  background: var(--shade);
+  color: var(--lit);
+  font-family: var(--mt-text, "Schibsted Grotesk"), sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-long-shadows__town { position: absolute; inset: 0 0 auto; width: 100%; height: var(--edge, 78%); display: block; }
+.mt-long-shadows__title {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 12%;
+  margin: 0;
+  font-family: var(--mt-display, "BBH Hegarty"), sans-serif;
+  font-weight: var(--mt-display-weight, 400);
+  font-stretch: var(--mt-display-stretch, 100%);
+  letter-spacing: var(--mt-display-spacing, 0em);
+  text-transform: var(--mt-display-case, none);
+  font-size: clamp(36px, 11cqi, 170px);
+  line-height: .95;
+  overflow-wrap: anywhere;
+}
+.mt-long-shadows[data-gl="on"] .mt-long-shadows__title { left: 0; top: 0; right: auto; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: 100px; }
+.mt-long-shadows__sun { position: absolute; inset: 0 0 auto; height: var(--edge, 78%); cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.mt-long-shadows__sun:focus-visible { outline: 3px solid var(--mt-focus, var(--shade)); outline-offset: -10px; }
+.mt-long-shadows__street {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 4cqi, 60px);
+  padding: clamp(16px, 2.3cqi, 34px) var(--pad) clamp(18px, 2.5cqi, 36px);
+}
+.mt-long-shadows__text { margin: 0; max-width: 30em; font-size: clamp(16px, 1.75cqi, 28px); font-weight: var(--mt-text-weight, 500); line-height: 1.28; text-wrap: balance; overflow-wrap: anywhere; }
+.mt-long-shadows__text:empty { display: none; }
+/* The button is a block of the same plaster: lit top, shaded side. Pressing pushes it down into the street. */
+.mt-long-shadows__action {
+  --side: oklch(from var(--button) calc(l * .58) c calc(h - 12));
+  flex: none;
+  max-width: 100%;
+  min-height: 52px;
+  margin: 0 0 8px;
+  padding: .6em 1.3em;
+  border: 0;
+  border-radius: 0;
+  background: var(--button);
+  color: var(--on-button);
+  font: inherit;
+  font-size: clamp(16px, 1.35cqi, 21px);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  box-shadow: 0 9px 0 var(--side), 12px 21px 0 -3px oklch(from var(--shade) calc(l * .6) c h);
+  transition: transform .16s cubic-bezier(.2, .9, .3, 1), box-shadow .16s cubic-bezier(.2, .9, .3, 1);
+}
+.mt-long-shadows__action:hover { transform: translateY(3px); box-shadow: 0 6px 0 var(--side), 8px 14px 0 -3px oklch(from var(--shade) calc(l * .6) c h); }
+.mt-long-shadows__action:active { transform: translateY(9px); box-shadow: 0 0 0 var(--side), 0 0 0 0 oklch(from var(--shade) calc(l * .6) c h); transition-duration: .05s; }
+.mt-long-shadows__action:focus-visible { outline: 3px solid var(--mt-focus, var(--lit)); outline-offset: 5px; }
+.mt-long-shadows__action:has(> span:empty) { display: none; }
+@container (max-width: 620px) { .mt-long-shadows__street { flex-wrap: wrap; gap: 14px 20px; } }
+@container (max-height: 330px) { .mt-long-shadows__street { flex-wrap: nowrap; padding-block: 10px; } .mt-long-shadows__action { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .mt-long-shadows__action { transition: none; } }

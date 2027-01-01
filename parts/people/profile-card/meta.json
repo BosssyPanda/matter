@@ -1,0 +1,41 @@
+{
+  "slug": "profile-card",
+  "name": "Profile card",
+  "library": "people",
+  "std": "Profile card",
+  "links": [],
+  "line": "A face on a ridged ring, a name, what they do, and what they are working on now. Two keys: write to them, or follow them.",
+  "why": "In an app a person is met in one place, for one reason: to write to them or to keep up with them. Both keys are there, nothing else competes.",
+  "meantToBe": [
+    "The face is a heavy enamel disc in a ridged ring, with its status lamp next to the role",
+    "Write opens a small field in the card and says when the message has gone",
+    "Follow stays pressed down and its number rolls by one"
+  ],
+  "fit": "hug",
+  "size": { "w": 5, "h": 7 },
+  "stage": { "bg": "#222326", "ink": "#ebe8df" },
+  "fonts": ["Schibsted Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "name", "label": "Name", "type": "text", "default": "Cleo", "target": "js" },
+    { "key": "role", "label": "What they do", "type": "text", "default": "Kiln master, workshop one", "target": "text" },
+    { "key": "now", "label": "Working on: \"line [going, next or done]\", separated by semicolons", "type": "text", "default": "Celadon test tiles for order 1042 [going]; Schedule for the second kiln [next]; Recipe cards for the glaze shelf [done]", "target": "js" },
+    { "key": "status", "label": "Stands", "type": "select", "options": ["here", "busy", "away"], "default": "here", "target": "js" },
+    { "key": "followers", "label": "Followers", "type": "range", "min": 0, "max": 1500, "step": 1, "default": 24, "target": "js" },
+    { "key": "following", "label": "Followed", "type": "toggle", "default": false, "target": "js" },
+    { "key": "compose", "label": "Message field open", "type": "toggle", "default": false, "target": "js" }
+  ],
+  "demo": [
+    { "click": ".mt-profile-card__follow" },
+    { "wait": 500 },
+    { "click": ".mt-profile-card__write" }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": { "size": 24, "at": "center", "room": "40px", "values": { "following": true, "followers": 25 } },
+  "source": {
+    "kind": "original",
+    "observation": "The toggle button pattern of the ARIA Authoring Practices for Follow, a disclosure for the message field. Made for MATTER in the Keys look."
+  },
+  "views": { "standout": null, "pattern": null }
+}

@@ -149,5 +149,11 @@
   "foil-balloons": "3d text balloon text inflated letters foil letters puffy text bubble letters",
   "date-and-time": "date time picker datetime picker date and time input booking time appointment picker scheduler wheel picker drum picker",
   "heat-table": "heat map heatmap table matrix day by hour grid punch card chart activity matrix conditional formatting",
-  "rubber-row": "carousel slider bending gallery curved carousel elastic gallery distortion slider infinite drag gallery velocity skew"
+  "rubber-row": "carousel slider bending gallery curved carousel elastic gallery distortion slider infinite drag gallery velocity skew",
+  "profile-card": "user card contact card member card person card hover card about user",
+  "comments": "comment thread discussion replies nested comments reactions threaded conversation github comments",
+  "voice-message": "voice note audio message voice recorder waveform player audio recorder whatsapp voice",
+  "who-reports-to-whom": "org chart organization chart organigram hierarchy tree reporting lines team structure",
+  "trim-a-clip": "video trimmer clip editor range trimmer audio trim timeline cut video",
+  "long-shadows": "hero section 3d text long shadow text shadow sun light cursor light hero extruded headline isometric text"
 }

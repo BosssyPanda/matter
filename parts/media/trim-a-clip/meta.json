@@ -1,0 +1,40 @@
+{
+  "slug": "trim-a-clip",
+  "name": "Trim a clip",
+  "library": "media",
+  "std": "Video trimmer",
+  "links": [],
+  "line": "A strip of pictures with two heavy grips. Pull them to cut the start and the end, see the frame under them, and read the length in numbers.",
+  "why": "Cutting a clip is a matter of seeing where. The frame under the grip, the length in numbers and the keyboard make it exact.",
+  "meantToBe": [
+    "The two grips are ridged, stand at the inner edges of the cut and stop each other",
+    "What is cut away goes dark, what stays is framed in yellow",
+    "The frame above always shows the place of the play line, and of the grip you are pulling"
+  ],
+  "fit": "hug",
+  "size": { "w": 8, "h": 6 },
+  "stage": { "bg": "#222326", "ink": "#ebe8df" },
+  "fonts": ["Schibsted Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Title", "type": "text", "default": "Kiln loading, take two", "target": "text" },
+    { "key": "frames", "label": "Pictures of the clip, names from the picture library, separated by commas", "type": "text", "default": "bottles, enamel-pots, raw-stack, pebbles, ammonite, crystals, citrus, dahlia, desk-lamp, pocket-radio, folded-cloth, brass-gears", "target": "js" },
+    { "key": "strip", "label": "Strip of", "type": "select", "options": ["Pictures", "Wave"], "default": "Pictures", "target": "js" },
+    { "key": "length", "label": "Length of the clip in seconds", "type": "range", "min": 6, "max": 180, "step": 1, "default": 32, "target": "js" },
+    { "key": "start", "label": "Cut starts at, per cent", "type": "range", "min": 0, "max": 90, "step": 1, "default": 14, "target": "js" },
+    { "key": "end", "label": "Cut ends at, per cent", "type": "range", "min": 10, "max": 100, "step": 1, "default": 68, "target": "js" },
+    { "key": "monitor", "label": "Picture above the strip", "type": "toggle", "default": true, "target": "js" }
+  ],
+  "demo": [
+    { "drag": [".mt-trim-a-clip__grip[data-end]", [-120, 0]], "ms": 600 },
+    { "wait": 300 }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": { "size": 22, "at": "center", "room": "40px" },
+  "source": {
+    "kind": "original",
+    "observation": "The slider pattern of the ARIA Authoring Practices for each grip and for the play line, with a monitor that follows the one being moved. Made for MATTER in the Keys look."
+  },
+  "views": { "standout": null, "pattern": null }
+}

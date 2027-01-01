@@ -1,0 +1,22 @@
+<section class="mt-voice-message" aria-labelledby="{{uid}}-title" data-state="ready" data-send="true">
+  <header class="mt-voice-message__top">
+    <h2 class="mt-voice-message__title" id="{{uid}}-title" data-text="title">Voice message from Cleo</h2>
+    <p class="mt-voice-message__clock" aria-hidden="true"><b class="mt-voice-message__now">0:00</b><span class="mt-voice-message__of"> / 0:24</span></p>
+  </header>
+  <div class="mt-voice-message__deck">
+    <button class="mt-voice-message__rec" type="button" aria-label="Record a voice message">{{icon:mic}}{{icon:stop}}</button>
+    <button class="mt-voice-message__play" type="button" aria-label="Play">{{icon:play}}</button>
+    <div class="mt-voice-message__wave" role="slider" tabindex="0" aria-label="Place in the message" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" aria-valuetext="0:00 of 0:24">
+      <div class="mt-voice-message__bars" aria-hidden="true"><div class="mt-voice-message__run"></div><i class="mt-voice-message__needle"></i></div>
+      <p class="mt-voice-message__hint"><strong>Hold the key to record</strong><span></span></p>
+    </div>
+  </div>
+  <div class="mt-voice-message__foot">
+    <p class="mt-voice-message__live" aria-hidden="true"><i class="mt-voice-message__lamp"></i>Recording</p>
+    <button class="mt-voice-message__speed" type="button" aria-label="Speed">1x</button>
+    <button class="mt-voice-message__del" type="button" aria-label="Delete this recording">{{icon:trash}}</button>
+    <p class="mt-voice-message__note" role="status"></p>
+    <button class="mt-voice-message__send" type="button">Send{{icon:send}}</button>
+  </div>
+  <audio class="mt-voice-message__sound" preload="auto"></audio>
+</section>

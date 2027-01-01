@@ -1,0 +1,48 @@
+.mt-who-reports-to-whom { @keys part, panel; --cw: 216; --gap: 22; --h: linear-gradient(var(--cut) 0 calc(3 * var(--u)), var(--lip) calc(3 * var(--u)) calc(4 * var(--u))); --v: linear-gradient(90deg, var(--cut) 0 calc(3 * var(--u)), var(--lip) calc(3 * var(--u)) calc(4 * var(--u))); display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: calc(14 * var(--u)); width: 100%; height: 100%; min-height: calc(460 * var(--u)); padding: calc(16 * var(--u)); border-radius: calc(26 * var(--u)); }
+.mt-who-reports-to-whom__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(10 * var(--u)) calc(16 * var(--u)); padding: calc(6 * var(--u)) calc(8 * var(--u)) 0 calc(12 * var(--u)); }
+.mt-who-reports-to-whom__words { display: grid; gap: calc(2 * var(--u)); min-width: 0; }
+.mt-who-reports-to-whom__title { @keys name; margin: 0; font-size: calc(24 * var(--u)); overflow-wrap: anywhere; }
+.mt-who-reports-to-whom__title:empty, .mt-who-reports-to-whom__sum[hidden] { display: none; }
+.mt-who-reports-to-whom__sum { @keys help; margin: 0; }
+.mt-who-reports-to-whom__zoom { @keys slot; display: flex; align-items: center; gap: calc(4 * var(--u)); padding: calc(4 * var(--u)); border-radius: calc(14 * var(--u)); }
+.mt-who-reports-to-whom[data-keys="false"] .mt-who-reports-to-whom__zoom { display: none; }
+.mt-who-reports-to-whom__zoom button { @keys key, quiet, small; min-height: calc(42 * var(--u)); padding: 0 calc(16 * var(--u)); border-radius: calc(10 * var(--u)); }
+.mt-who-reports-to-whom :is(.mt-who-reports-to-whom__in, .mt-who-reports-to-whom__out) { width: calc(44 * var(--u)); padding: 0; }
+.mt-who-reports-to-whom__zoom svg { @keys icon; width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
+.mt-who-reports-to-whom__level { @keys number; min-width: calc(58 * var(--u)); color: var(--soft); font-size: calc(16 * var(--u)); text-align: center; }
+.mt-who-reports-to-whom__view { @keys window; --soft: var(--k-soft, #a3a4a9); position: relative; min-height: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mt-who-reports-to-whom__view[data-pan] { cursor: grabbing; }
+.mt-who-reports-to-whom__stage { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; will-change: transform; }
+.mt-who-reports-to-whom__stage[data-glide] { transition: transform .26s var(--go); }
+.mt-who-reports-to-whom :is(.mt-who-reports-to-whom__tree, .mt-who-reports-to-whom__group) { display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.mt-who-reports-to-whom .mt-who-reports-to-whom__group { position: relative; padding-top: calc(var(--gap) * var(--u)); }
+.mt-who-reports-to-whom__group[hidden] { display: none; }
+.mt-who-reports-to-whom__group::before { content: ""; position: absolute; top: 0; left: calc(50% - 2 * var(--u)); width: calc(4 * var(--u)); height: calc(var(--gap) * var(--u)); background: var(--v); }
+.mt-who-reports-to-whom__node { position: relative; display: flex; flex-direction: column; align-items: center; padding: calc(var(--gap) * var(--u)) calc(10 * var(--u)) 0; outline: 0; }
+.mt-who-reports-to-whom__tree > .mt-who-reports-to-whom__node { padding-top: 0; }
+.mt-who-reports-to-whom__group > .mt-who-reports-to-whom__node::before, .mt-who-reports-to-whom__group > .mt-who-reports-to-whom__node::after { content: ""; position: absolute; top: 0; width: calc(50% + 2 * var(--u)); height: calc(var(--gap) * var(--u)); }
+.mt-who-reports-to-whom__group > .mt-who-reports-to-whom__node::before { right: calc(50% - 2 * var(--u)); background: var(--h) top / 100% calc(4 * var(--u)) no-repeat; }
+.mt-who-reports-to-whom__group > .mt-who-reports-to-whom__node::after { left: calc(50% - 2 * var(--u)); background: var(--h) top / 100% calc(4 * var(--u)) no-repeat, var(--v) left / calc(4 * var(--u)) 100% no-repeat; }
+.mt-who-reports-to-whom__group > .mt-who-reports-to-whom__node:first-child::before { display: none; }
+.mt-who-reports-to-whom__group > .mt-who-reports-to-whom__node:last-child::after { background: var(--v) left / calc(4 * var(--u)) 100% no-repeat; }
+.mt-who-reports-to-whom__card { @keys key, quiet; --soft: #dcdad3; justify-content: flex-start; gap: calc(13 * var(--u)); width: calc(var(--cw) * var(--u)); min-height: calc(92 * var(--u)); padding: calc(10 * var(--u)) calc(14 * var(--u)) calc(24 * var(--u)); text-align: start; font-weight: 500; }
+.mt-who-reports-to-whom__node[aria-selected="true"] > .mt-who-reports-to-whom__card { @keys picked; --soft: #55565a; justify-content: flex-start; }
+.mt-who-reports-to-whom__node:focus-visible > .mt-who-reports-to-whom__card { outline: calc(3 * var(--u)) solid var(--focus); outline-offset: calc(4 * var(--u)); }
+.mt-who-reports-to-whom__face { display: grid; place-items: center; flex: none; width: calc(46 * var(--u)); height: calc(46 * var(--u)); border-radius: 50%; background: radial-gradient(circle at 32% 20%, color-mix(in oklab, var(--tone) 72%, #fff) 0, var(--tone) 46%, color-mix(in oklab, var(--tone) 86%, #000) 100%); box-shadow: 0 0 0 calc(2 * var(--u)) #0a0a0b, 0 0 0 calc(3 * var(--u)) rgb(255 255 255 / .1), calc(2 * var(--u)) calc(3 * var(--u)) calc(5 * var(--u)) rgb(0 0 0 / .4); color: #17181a; font-size: calc(18 * var(--u)); font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.mt-who-reports-to-whom__who { display: grid; gap: calc(1 * var(--u)); min-width: 0; }
+.mt-who-reports-to-whom__name { font-size: calc(18 * var(--u)); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.mt-who-reports-to-whom__role { color: var(--soft); font-size: calc(15 * var(--u)); line-height: 1.25; overflow-wrap: anywhere; }
+.mt-who-reports-to-whom__role:empty { display: none; }
+.mt-who-reports-to-whom__node[data-vacant] > .mt-who-reports-to-whom__card { background: color-mix(in oklab, var(--well) 90%, #000); box-shadow: var(--sunk); color: var(--soft); --soft: #b0b1b6; }
+.mt-who-reports-to-whom__node[data-vacant] > .mt-who-reports-to-whom__card:hover { --lift: 0%; }
+.mt-who-reports-to-whom__node[data-vacant][aria-selected="true"] > .mt-who-reports-to-whom__card { @keys picked; --soft: #55565a; }
+.mt-who-reports-to-whom__node[data-vacant] .mt-who-reports-to-whom__face { background: #37383b; color: var(--soft); box-shadow: 0 0 0 calc(2 * var(--u)) #0a0a0b, 0 0 0 calc(3 * var(--u)) rgb(255 255 255 / .08); }
+.mt-who-reports-to-whom__face svg { @keys icon; width: 54%; height: 54%; }
+.mt-who-reports-to-whom__branch { @keys key, small; position: absolute; left: 50%; bottom: calc(-19 * var(--u)); z-index: 1; gap: calc(6 * var(--u)); min-height: calc(38 * var(--u)); padding: 0 calc(11 * var(--u)) 0 calc(13 * var(--u)); translate: -50% 0; border-radius: calc(10 * var(--u)); font-size: calc(16 * var(--u)); }
+.mt-who-reports-to-whom__branch:active { translate: -50% calc(1.5 * var(--u)); }
+.mt-who-reports-to-whom__node[aria-selected="true"] > .mt-who-reports-to-whom__card .mt-who-reports-to-whom__branch { --face: #2c2d30; --on: var(--key); }
+.mt-who-reports-to-whom__branch b { @keys number; }
+.mt-who-reports-to-whom__chev { display: grid; transition: transform var(--calm) var(--go); }
+.mt-who-reports-to-whom__chev svg { @keys icon; width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
+.mt-who-reports-to-whom__node[aria-expanded="true"] > .mt-who-reports-to-whom__card .mt-who-reports-to-whom__chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .mt-who-reports-to-whom__stage[data-glide] { transition: none; } .mt-who-reports-to-whom__chev { transition: none; } }

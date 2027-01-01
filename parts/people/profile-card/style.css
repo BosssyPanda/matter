@@ -1,0 +1,43 @@
+.mt-profile-card { @keys part, panel; --tone: var(--key); display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(22 * var(--u)); width: min(calc(420 * var(--u)), 100%); padding: calc(28 * var(--u)) calc(26 * var(--u)) calc(26 * var(--u)); border-radius: calc(28 * var(--u)); }
+.mt-profile-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(16 * var(--u)) calc(22 * var(--u)); min-width: 0; }
+/* the ring is knurled like the edge of a dial, the face is enamel set into it */
+.mt-profile-card__ring { position: relative; flex: none; display: grid; place-items: center; width: calc(118 * var(--u)); height: calc(118 * var(--u)); border-radius: 50%; background: radial-gradient(circle, transparent 0 66%, rgb(0 0 0 / .3) 67% 100%), repeating-conic-gradient(from 0deg, #8d8e93 0 1.6deg, #45464a 1.6deg 3.2deg), #6a6b70; box-shadow: inset calc(1.4 * var(--u)) calc(1.8 * var(--u)) calc(2 * var(--u)) rgb(255 255 255 / .34), inset calc(-2 * var(--u)) calc(-3 * var(--u)) calc(4 * var(--u)) rgb(0 0 0 / .4), 0 0 0 calc(1.7 * var(--u)) #050506, calc(4 * var(--u)) calc(7 * var(--u)) calc(10 * var(--u)) rgb(0 0 0 / .45); }
+.mt-profile-card__face { display: grid; place-items: center; width: 80%; height: 80%; border-radius: 50%; background: radial-gradient(circle at 32% 20%, color-mix(in oklab, var(--tone) 72%, #fff) 0, var(--tone) 46%, color-mix(in oklab, var(--tone) 86%, #000) 100%); box-shadow: 0 0 0 calc(2.2 * var(--u)) #0a0a0b, inset calc(1.5 * var(--u)) calc(2 * var(--u)) calc(3 * var(--u)) rgb(255 255 255 / .35), inset calc(-2 * var(--u)) calc(-3 * var(--u)) calc(5 * var(--u)) rgb(0 0 0 / .25); color: #17181a; font-size: calc(43 * var(--u)); font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+.mt-profile-card__badge { @keys lamp; --lamp: var(--stand, var(--good)); position: absolute; right: calc(2 * var(--u)); bottom: calc(5 * var(--u)); width: calc(24 * var(--u)); height: calc(24 * var(--u)); box-shadow: 0 0 0 calc(3.5 * var(--u)) var(--panel), 0 0 0 calc(5 * var(--u)) #050506, calc(2 * var(--u)) calc(3 * var(--u)) calc(4 * var(--u)) rgb(0 0 0 / .4); }
+.mt-profile-card__who { display: grid; flex: 1 1 calc(160 * var(--u)); gap: calc(5 * var(--u)); min-width: 0; }
+.mt-profile-card__name { @keys title; margin: 0; font-size: calc(36 * var(--u)); line-height: 1.04; overflow-wrap: anywhere; }
+.mt-profile-card__role { margin: 0; color: var(--soft); font-size: calc(18 * var(--u)); line-height: 1.3; overflow-wrap: anywhere; }
+.mt-profile-card__role:empty { display: none; }
+.mt-profile-card__stands { margin: calc(5 * var(--u)) 0 0; color: var(--ink); font-size: calc(16 * var(--u)); font-weight: 600; }
+.mt-profile-card__now { @keys window; --soft: var(--k-soft, #a3a4a9); padding: calc(16 * var(--u)) calc(18 * var(--u)) calc(8 * var(--u)); border-radius: calc(18 * var(--u)); }
+.mt-profile-card__now[hidden] { display: none; }
+.mt-profile-card__label { @keys label; margin: 0 0 calc(4 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 600; letter-spacing: .02em; }
+.mt-profile-card__list { display: grid; margin: 0; padding: 0; list-style: none; }
+.mt-profile-card__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: calc(13 * var(--u)); padding: calc(13 * var(--u)) 0; font-size: calc(17 * var(--u)); line-height: 1.3; }
+.mt-profile-card__item + .mt-profile-card__item { @keys line; }
+.mt-profile-card__item .mt-profile-card__lamp { @keys lamp; align-self: center; width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+.mt-profile-card__text { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.mt-profile-card__is { color: var(--soft); font-size: calc(15 * var(--u)); font-weight: 600; }
+.mt-profile-card__keys { display: flex; flex-wrap: wrap; gap: calc(14 * var(--u)); }
+.mt-profile-card__keys > button { min-width: 0; padding-inline: calc(14 * var(--u)); }
+.mt-profile-card__write { @keys key, strong; flex: 1 1 calc(150 * var(--u)); min-height: calc(58 * var(--u)); font-size: calc(18 * var(--u)); }
+.mt-profile-card__write[aria-expanded="true"] { translate: 0 calc(1.5 * var(--u)); box-shadow: var(--down); }
+.mt-profile-card__write svg { @keys icon; }
+.mt-profile-card__follow { @keys key, quiet; flex: 1 1 calc(150 * var(--u)); min-height: calc(58 * var(--u)); gap: calc(11 * var(--u)); font-size: calc(18 * var(--u)); }
+.mt-profile-card__light { @keys lamp; --lamp: #37383b; width: calc(12 * var(--u)); height: calc(12 * var(--u)); transition: background var(--calm) var(--go); }
+.mt-profile-card__follow[aria-pressed="true"] .mt-profile-card__light { --lamp: var(--good); }
+.mt-profile-card__count { display: inline-grid; overflow: hidden; min-width: calc(22 * var(--u)); padding: calc(2 * var(--u)) calc(9 * var(--u)); border-radius: calc(8 * var(--u)); background: rgb(0 0 0 / .32); box-shadow: inset 0 calc(1.5 * var(--u)) calc(2.5 * var(--u)) rgb(0 0 0 / .45); color: var(--quiet-ink); font-size: calc(16 * var(--u)); font-weight: 700; line-height: 1.35; text-align: center; }
+.mt-profile-card__count > span { grid-area: 1 / 1; }
+.mt-profile-card__field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(10 * var(--u)) calc(12 * var(--u)); }
+.mt-profile-card__field[hidden] { display: none; }
+.mt-profile-card__well { @keys well; min-height: calc(56 * var(--u)); }
+.mt-profile-card__in { @keys input; font-size: calc(18 * var(--u)); }
+.mt-profile-card__send { @keys key, strong, small; width: calc(56 * var(--u)); min-height: calc(56 * var(--u)); padding: 0; }
+.mt-profile-card__send svg { @keys icon; }
+.mt-profile-card__sent { grid-column: 1 / -1; margin: 0; font-size: calc(15 * var(--u)); font-weight: 600; color: var(--soft); }
+.mt-profile-card__sent:empty { display: none; }
+.mt-profile-card__field[data-sent="good"] .mt-profile-card__sent { color: var(--good); }
+.mt-profile-card__field[data-sent="wrong"] .mt-profile-card__sent { color: var(--bad); }
+.mt-profile-card__hidden { @keys hidden; }
+@media (max-width: 400px) { .mt-profile-card__head { gap: calc(16 * var(--u)); } .mt-profile-card__ring { width: calc(96 * var(--u)); height: calc(96 * var(--u)); } .mt-profile-card__face { font-size: calc(35 * var(--u)); } .mt-profile-card__name { font-size: calc(30 * var(--u)); } }
+@media (prefers-reduced-motion: reduce) { .mt-profile-card__light { transition: none; } }

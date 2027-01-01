@@ -1,0 +1,42 @@
+{
+  "slug": "voice-message",
+  "name": "Voice message",
+  "library": "media",
+  "std": "Voice message",
+  "links": [],
+  "line": "Hold the key to record, or press once to start and once to stop. See the wave, play at 1x, 1.5x or 2x, and drag in the wave to jump.",
+  "why": "A spoken message is only useful when you can see how long it is, skip to the part you want and hear it faster.",
+  "meantToBe": [
+    "The key is one heavy yellow disc: it records, and while it records it turns red",
+    "The wave grows while one speaks and stays as the picture of the message",
+    "A needle runs through the wave; pull it anywhere, or use the arrow keys"
+  ],
+  "fit": "hug",
+  "size": { "w": 7, "h": 3 },
+  "stage": { "bg": "#222326", "ink": "#ebe8df" },
+  "fonts": ["Schibsted Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Title", "type": "text", "default": "Voice message from Cleo", "target": "text" },
+    { "key": "take", "label": "Has a recording", "type": "toggle", "default": true, "target": "js" },
+    { "key": "wave", "label": "How loud, one digit from 0 to 9 for each moment", "type": "text", "default": "2457875332357899875324456888642135688975543246789985432134577764322466789886532", "target": "js" },
+    { "key": "seconds", "label": "Length in seconds", "type": "range", "min": 3, "max": 180, "step": 1, "default": 24, "target": "js" },
+    { "key": "place", "label": "Place in the message, per cent", "type": "range", "min": 0, "max": 100, "step": 1, "default": 0, "target": "js" },
+    { "key": "speed", "label": "Speed", "type": "select", "options": ["1x", "1.5x", "2x"], "default": "1x", "target": "js" },
+    { "key": "send", "label": "Key to send", "type": "toggle", "default": true, "target": "js" }
+  ],
+  "demo": [
+    { "click": ".mt-voice-message__play" },
+    { "wait": 1800 },
+    { "click": ".mt-voice-message__speed" },
+    { "wait": 700 }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": { "size": 26, "at": "center", "room": "40px", "values": { "place": 38 } },
+  "source": {
+    "kind": "original",
+    "observation": "The slider pattern of the ARIA Authoring Practices for the place in the message, toggle buttons for recording. Made for MATTER in the Keys look."
+  },
+  "views": { "standout": null, "pattern": null }
+}
