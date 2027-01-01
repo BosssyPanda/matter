@@ -1,0 +1,47 @@
+{
+  "slug": "stacked-echo",
+  "name": "Seven coats",
+  "library": "type",
+  "std": "Echo text",
+  "links": ["colour", "motion"],
+  "line": "A word painted again and again behind itself, each coat wider than the last, until the whole wall is stripes that remember it.",
+  "why": "Every stripe keeps exactly the distance to the letters that it should, round every corner, at any size. A press sends the colours outward like a sound, and the pointer tips the whole stack.",
+  "meantToBe": [
+    "Every stripe has the same width everywhere when the stack stands straight, with true round corners and no gaps",
+    "The stripes reach the edge of the wall, whatever the word is",
+    "The coats follow the pointer like a deck of cards: near ones a little, far ones a lot, and the far ones later",
+    "A press sends the colours one stripe outward, holding it keeps them running",
+    "It is flat sign paint: no shading, no blur, no glow",
+    "The word can be read at every moment, because a dark line always runs round the letters"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 6 },
+  "stage": { "bg": "#24100b", "ink": "#f3e3c0" },
+  "settle": 1900,
+  "demoMs": 1500,
+  "fonts": ["Bagel Fat One", "Familjen Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Words (one to five)", "type": "text", "default": "Say it loud", "target": "text" },
+    { "key": "set", "label": "Colours", "type": "select", "options": ["Kitchen", "Petrol station", "Cinema", "Ice cream van"], "default": "Kitchen", "target": "js" },
+    { "key": "letters", "label": "Letters", "type": "color", "default": "#f6e7c6", "target": "js" },
+    { "key": "band", "label": "Width of a stripe", "type": "range", "min": 8, "max": 60, "step": 1, "default": 24, "unit": "px", "target": "js" },
+    { "key": "lean", "label": "How far the stack tips", "type": "range", "min": 0, "max": 100, "step": 1, "default": 42, "unit": "%", "target": "js" },
+    { "key": "toward", "label": "Which way it tips", "type": "range", "min": 0, "max": 360, "step": 5, "default": 70, "unit": "deg", "target": "js" }
+  ],
+  "demo": [{ "click": ".mt-stacked-echo__wall" }, { "wait": 1400 }],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Bagel Fat One\"", "--mt-display-weight": "400", "--mt-display-stretch": "100%", "--mt-display-spacing": "-0.01em", "--mt-display-case": "none",
+      "--mt-text": "\"Familjen Grotesk\"", "--mt-text-weight": "500"
+    },
+    "layer": false
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in type: an echo of a word done as sign painters of the seventies did it, with true parallel stripes instead of copies that are shifted or scaled."
+  },
+  "views": { "standout": "The stripes keep their exact distance to the letters all the way to the edge of the wall, so the word shapes the whole picture.", "pattern": null },
+  "preview": { "interactive": true, "title": "Say it loud", "text": "One word, painted until the wall ran out. Press it and the colours move out of the way.", "action": "Turn it up" }
+}

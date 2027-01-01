@@ -1,0 +1,100 @@
+{
+  "slug": "heat-table",
+  "name": "Heat table",
+  "library": "charts",
+  "std": "Heat table",
+  "links": [],
+  "line": "Rows and columns of glazed tiles: the stronger the colour, the more. Point at one and its row and column come up as keys.",
+  "why": "A table of numbers hides the pattern; tinted tiles show the busy hours at a glance and the numbers stay in reach.",
+  "meantToBe": [
+    "The busiest tile is the strongest colour, the quietest is nearly dark",
+    "Pointing at a tile raises the labels of its row and column",
+    "Numbers in the tiles stay readable on light and on dark tints",
+    "The same numbers are there as a real table for screen readers"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Orders packed, by day and hour",
+      "target": "text"
+    },
+    {
+      "key": "values",
+      "label": "Columns; row: values; \u2026",
+      "type": "text",
+      "default": "8am, 9am, 10am, 11am, 12pm, 1pm, 2pm, 3pm, 4pm, 5pm, 6pm, 7pm; Mon: 1, 3, 5, 6, 4, 2, 5, 7, 6, 4, 2, 1; Tue: 1, 2, 4, 7, 6, 3, 6, 8, 7, 5, 2, 1; Wed: 1, 3, 6, 8, 7, 4, 7, 9, 8, 5, 3, 1; Thu: 2, 4, 7, 9, 8, 5, 8, 11, 9, 6, 3, 1; Fri: 2, 5, 8, 10, 9, 6, 9, 12, 10, 7, 4, 2; Sat: 1, 3, 9, 13, 14, 10, 11, 12, 8, 5, 2, 1; Sun: 1, 1, 2, 3, 4, 3, 4, 3, 2, 1, 1, 1",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "orders",
+      "target": "js"
+    },
+    {
+      "key": "tone",
+      "label": "Colour",
+      "type": "select",
+      "options": [
+        "Yellow",
+        "Green",
+        "Ivory"
+      ],
+      "default": "Yellow",
+      "target": "js"
+    },
+    {
+      "key": "from",
+      "label": "Colour starts at",
+      "type": "select",
+      "options": [
+        "Zero",
+        "Lowest value"
+      ],
+      "default": "Zero",
+      "target": "js"
+    },
+    {
+      "key": "numbers",
+      "label": "Numbers in the tiles",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-heat-table__view"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 20,
+    "room": "22px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A kiln room's packing board, as a table of glazed tiles. Keyboard: the chart is one slider-style stop, arrow keys step through the tiles, with the same numbers as a table behind the toggle. Made for MATTER in the Keys look."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

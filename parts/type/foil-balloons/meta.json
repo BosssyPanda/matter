@@ -1,0 +1,46 @@
+{
+  "slug": "foil-balloons",
+  "name": "Foil balloons",
+  "library": "type",
+  "std": "3D text",
+  "links": ["materials", "interaction"],
+  "line": "Your word in fat foil balloons on ribbons. Push one and it bumps the next; every crease at the seam catches the light.",
+  "why": "Each letter is blown up like a real membrane, so the belly is round without a ridge, and a drawn room with one window is mirrored in it. Let some air out and the creases run deep into the foil.",
+  "meantToBe": [
+    "Every letter has a flat welded seam, short creases that start at the seam, and a smooth round belly between",
+    "The foil mirrors one room: a window at the top left, a warm floor below, and the picture bends over each belly",
+    "A pushed balloon turns, gives way and bumps its neighbours, then everything hangs still",
+    "With less air the letters get flatter and the creases longer",
+    "One to twenty letters in up to three rows, always readable"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 6 },
+  "stage": { "bg": "#0c3a44", "ink": "#f5dcc8" },
+  "settle": 2000,
+  "demoMs": 1700,
+  "fonts": ["Bagel Fat One", "Schibsted Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Words (up to 20 letters)", "type": "text", "default": "Hooray", "target": "text" },
+    { "key": "foil", "label": "Foil", "type": "color", "default": "#d9713c", "target": "js" },
+    { "key": "wall", "label": "Wall", "type": "color", "default": "#0c3a44", "target": "js" },
+    { "key": "air", "label": "Air in the letters", "type": "range", "min": 30, "max": 100, "step": 1, "default": 92, "unit": "%", "target": "js" },
+    { "key": "crease", "label": "Creases at the seam", "type": "range", "min": 0, "max": 100, "step": 1, "default": 55, "unit": "%", "target": "js" },
+    { "key": "ribbons", "label": "Ribbons", "type": "toggle", "default": true, "target": "js" }
+  ],
+  "demo": [{ "drag": [[260, 200], [620, 90]], "ms": 520 }, { "wait": 1100 }],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-display": "\"Bagel Fat One\"", "--mt-display-weight": "400", "--mt-display-stretch": "100%", "--mt-display-spacing": "0em", "--mt-display-case": "none",
+      "--mt-text": "\"Schibsted Grotesk\"", "--mt-text-weight": "500"
+    },
+    "layer": false
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in type: thick letters that are light instead of heavy, blown up from any typeface while the page is open, without a 3D model."
+  },
+  "views": { "standout": "The belly of every letter is solved like a soap film over its outline, so the mirrored window slides over it without a crease.", "pattern": null },
+  "preview": { "interactive": true, "title": "Hooray", "text": "Six letters, one helium bottle and a very patient neighbour. Push them about, they do not mind.", "action": "Order the cake" }
+}

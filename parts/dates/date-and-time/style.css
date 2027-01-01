@@ -1,0 +1,37 @@
+.mt-date-and-time { @keys part, panel; display: inline-grid; grid-template-columns: minmax(0, 1fr); gap: calc(18 * var(--u)); width: min(calc(700 * var(--u)), 100%); padding: calc(24 * var(--u)); border-radius: calc(28 * var(--u)); }
+@sheet field;
+@sheet month;
+.mt-date-and-time .mt-date-and-time__top { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: calc(9 * var(--u)); }
+.mt-date-and-time__label { font-size: calc(16 * var(--u)); }
+.mt-date-and-time__label:empty { display: none; }
+.mt-date-and-time .mt-date-and-time__well { min-height: calc(60 * var(--u)); padding-right: calc(20 * var(--u)); border-radius: calc(15 * var(--u)); }
+.mt-date-and-time__in { font-size: calc(21 * var(--u)); text-overflow: ellipsis; }
+.mt-date-and-time__help { min-height: 0; }
+.mt-date-and-time__help:empty { display: none; }
+.mt-date-and-time[data-state="good"] .mt-date-and-time__help { color: var(--soft); }
+.mt-date-and-time__body { display: flex; flex-wrap: wrap; align-items: stretch; gap: calc(22 * var(--u)) calc(28 * var(--u)); }
+.mt-date-and-time__cal { --cell: 54; flex: 1 1 calc(330 * var(--u)); min-width: 0; }
+.mt-date-and-time__month { font-size: calc(22 * var(--u)); }
+.mt-date-and-time__day[aria-selected="true"] { @keys picked; display: grid; padding: 0; min-height: 0; }
+.mt-date-and-time__day[aria-selected="true"]:hover { filter: none; }
+.mt-date-and-time__time { display: grid; align-content: space-between; gap: calc(16 * var(--u)); flex: 0 0 auto; width: calc(262 * var(--u)); max-width: 100%; margin-inline: auto; }
+.mt-date-and-time__drums { display: flex; align-items: center; gap: calc(6 * var(--u)); }
+.mt-date-and-time__drum { @keys window; position: relative; flex: 1; min-width: 0; height: calc(282 * var(--u)); overflow: hidden; outline: 0; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mt-date-and-time__drum::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(var(--well) 0, rgb(38 38 38 / .35) 22%, transparent 38%, transparent 62%, rgb(38 38 38 / .35) 78%, var(--well) 100%), repeating-linear-gradient(0deg, rgb(0 0 0 / .13) 0, rgb(0 0 0 / .13) 1px, transparent 1px, transparent calc(5 * var(--u))); box-shadow: var(--sunk); pointer-events: none; }
+.mt-date-and-time__drum:focus-visible::after { box-shadow: var(--sunk), 0 0 0 calc(3 * var(--u)) var(--focus); }
+.mt-date-and-time__strip, .mt-date-and-time__band { position: absolute; left: 0; right: 0; }
+.mt-date-and-time__strip { top: 0; bottom: 0; }
+.mt-date-and-time__band { @keys picked; z-index: 1; left: calc(7 * var(--u)); right: calc(7 * var(--u)); top: 50%; height: calc(62 * var(--u)); margin-top: calc(-31 * var(--u)); overflow: hidden; border-radius: calc(12 * var(--u)); box-shadow: var(--up); }
+.mt-date-and-time__drum::after { z-index: 2; }
+.mt-date-and-time__num { @keys number; position: absolute; left: 0; right: 0; top: 50%; display: grid; place-items: center; height: calc(58 * var(--u)); margin-top: calc(-29 * var(--u)); font-size: calc(46 * var(--u)); line-height: 1; letter-spacing: -.03em; will-change: transform; color: var(--ink); }
+.mt-date-and-time__band .mt-date-and-time__num { color: var(--key-ink); }
+.mt-date-and-time__colon { font-size: calc(40 * var(--u)); font-weight: 700; color: var(--soft); line-height: 1; padding-bottom: calc(6 * var(--u)); }
+.mt-date-and-time__half { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); }
+.mt-date-and-time__half[hidden] { display: none; }
+.mt-date-and-time :is(.mt-date-and-time__am, .mt-date-and-time__pm) { @keys key, quiet, small; }
+.mt-date-and-time :is(.mt-date-and-time__am, .mt-date-and-time__pm)[aria-pressed="true"] { --face: var(--key); --on: var(--key-ink); }
+.mt-date-and-time__keys { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(12 * var(--u)); }
+.mt-date-and-time__now { @keys key, quiet; }
+.mt-date-and-time__set { @keys key, strong; min-height: calc(60 * var(--u)); font-size: calc(19 * var(--u)); }
+.mt-date-and-time__oops { margin: 0; }
+@media (max-width: 480px) { .mt-date-and-time__month { font-size: calc(19 * var(--u)); padding-inline: calc(4 * var(--u)); } .mt-date-and-time__cal { --cell: 44; } }

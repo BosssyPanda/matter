@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 8.8,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "One field for day and time that can be typed, pressed or rolled, and says why a day is closed.",
+ "open": [],
+ "day": "2027-01-02"
+}

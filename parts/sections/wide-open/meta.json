@@ -1,0 +1,43 @@
+{
+  "slug": "wide-open",
+  "name": "Wide open",
+  "library": "sections", "shelf": "openings",
+  "role": "opening",
+  "std": "Picture that opens wide",
+  "links": ["imagery", "motion", "type"],
+  "line": "A headline as big as the screen is cut through the middle. Its halves slide apart and the picture behind them opens wide.",
+  "why": "Two colours trade places at the cut: what is ink above is ground below. The same movement answers to the scroll, the hand and the keyboard, so the first scroll on a page already does something big.",
+  "meantToBe": [
+    "The headline is cut exactly where the two halves meet, and is whole again when they close",
+    "Above the cut the letters are dark on colour, below it they are the colour on dark, with no seam",
+    "Scroll, drag, arrow keys and the grip all drive the same movement, forwards and backwards",
+    "The picture is uncovered and settles to its true size while it opens, it never jumps",
+    "Sentence and button stand on solid colour and can be read at every moment",
+    "One short word and five long ones both fill the screen"
+  ],
+  "fit": "fill",
+  "size": { "w": 12, "h": 8 },
+  "stage": { "bg": "#16100d", "ink": "#f4e9dc" },
+  "settle": 1700,
+  "demoMs": 1900,
+  "fonts": ["Gasoek One", "Familjen Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Headline (one to five words)", "type": "text", "default": "Wide open", "target": "text" },
+    { "key": "text", "label": "Sentence", "type": "text", "default": "Pots, pans and jugs in colours you can hear from the next room.", "target": "text" },
+    { "key": "action", "label": "Button", "type": "text", "default": "See all of them", "target": "text" },
+    { "key": "image", "label": "Picture", "type": "image", "default": "/assets/pictures/enamel-pots.webp", "target": "image" },
+    { "key": "stand", "label": "How far it stands open at first", "type": "range", "min": 0, "max": 100, "step": 1, "default": 34, "unit": "%", "target": "js" },
+    { "key": "ground", "label": "First colour", "type": "color", "default": "#e8391a", "target": "js" },
+    { "key": "second", "label": "Second colour", "type": "color", "default": "#16100d", "target": "js" }
+  ],
+  "demo": [{ "drag": [".mt-wide-open__grip", [0, 260]], "ms": 620 }, { "wait": 900 }],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap in sections: an opening whose headline is the door to the picture, done flat with two colours and one cut, without any shading."
+  },
+  "views": { "standout": "The headline is cut through the middle and the picture opens between its halves.", "pattern": null },
+  "preview": { "interactive": true, "title": "Heavy, loud and dishwasher safe", "text": "Enamel on steel. It chips when you drop it, and then it looks even better.", "action": "Where to buy" }
+}

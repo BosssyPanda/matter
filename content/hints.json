@@ -293,5 +293,10 @@
   "film-player": "Press the yellow key.",
   "fold-out": "Press a question.",
   "sound-player": "Press the yellow key, it makes sound.",
-  "cart-drawer": "Open the cart and change how many."
+  "cart-drawer": "Open the cart and change how many.",
+  "wide-open": "Pull the small tab down.",
+  "stacked-echo": "Press the wall, the colours move outward.",
+  "foil-balloons": "Push a letter into the next one.",
+  "date-and-time": "Press a day, then roll the hour.",
+  "heat-table": "Point at a tile."
 }

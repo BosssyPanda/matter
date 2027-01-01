@@ -1,0 +1,19 @@
+@sheet chart;
+.mt-heat-table { @keys part, panel; --tall: 340; --lit: var(--mark); width: min(calc(860 * var(--u)), 100%); }
+.mt-heat-table[data-tone="Green"] { --lit: #52c48a; }
+.mt-heat-table[data-tone="Ivory"] { --lit: #f1eee6; }
+.mt-heat-table__svg [data-k="tile"] { stroke: none; }
+.mt-heat-table__svg [data-k="tile"][data-on] { stroke: var(--ink); stroke-width: calc(2.6 * var(--u)); }
+.mt-heat-table__svg [data-k="hole"] { fill: rgb(0 0 0 / .3); stroke: rgb(255 255 255 / .07); stroke-width: 1; }
+.mt-heat-table__svg [data-k="hole"][data-on] { stroke: var(--ink); stroke-width: calc(2.6 * var(--u)); }
+.mt-heat-table__svg [data-k="shine"] { fill: #fff; opacity: .38; }
+.mt-heat-table__svg [data-k="under"] { fill: #000; opacity: .22; }
+.mt-heat-table__svg [data-k="lane"] { fill: rgb(255 255 255 / .075); opacity: 0; transition: opacity var(--quick) var(--go); }
+.mt-heat-table__svg [data-k="plate"] { fill: var(--key); opacity: 0; transition: opacity var(--quick) var(--go); }
+.mt-heat-table__svg [data-k="lane"][data-hot], .mt-heat-table__svg [data-k="plate"][data-hot] { opacity: 1; }
+.mt-heat-table__svg [data-k="label"][data-skip] { opacity: 0; }
+.mt-heat-table__svg [data-k="label"][data-hot] { opacity: 1; fill: var(--key-ink); font-weight: 700; }
+.mt-heat-table__svg [data-k="count"] { font-weight: 700; text-anchor: middle; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mt-heat-table__svg [data-k="lane"], .mt-heat-table__svg [data-k="plate"] { transition: none; }
+}
