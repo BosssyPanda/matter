@@ -1,0 +1,126 @@
+{
+  "slug": "pulled-bow",
+  "name": "Pulled bow",
+  "library": "sections",
+  "std": "Gift card",
+  "links": [
+    "shop",
+    "interaction",
+    "motion"
+  ],
+  "line": "A gift card that is really wrapped up: pull the end of the ribbon, the bow comes undone and the paper opens.",
+  "why": "A voucher that arrives as a line in an e-mail is not a present. Three seconds of unwrapping make it one.",
+  "meantToBe": [
+    "Pull the loose end and the bow gets smaller, just as it does in life",
+    "Let go too early and it springs back",
+    "Then the ribbon falls and the paper opens to both sides",
+    "Inside are the amount, the name and the code, which can be copied",
+    "With the keyboard one press of Enter does it all"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#c8281e",
+    "ink": "#fff1d6"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Bodoni Moda"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "amount",
+      "label": "Amount",
+      "type": "text",
+      "default": "50 €",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "to",
+      "label": "For",
+      "type": "text",
+      "default": "For Ines",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "code",
+      "label": "Code",
+      "type": "text",
+      "default": "QM4 7TB 29K",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "state",
+      "label": "Wrapped",
+      "type": "select",
+      "options": [
+        "Wrapped",
+        "Open"
+      ],
+      "default": "Wrapped",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#c8281e",
+      "target": "css"
+    },
+    {
+      "key": "ribbon",
+      "label": "Ribbon",
+      "type": "color",
+      "default": "#f6b9cf",
+      "target": "css"
+    },
+    {
+      "key": "inside",
+      "label": "Inside",
+      "type": "color",
+      "default": "#f2b632",
+      "target": "css",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          905,
+          640
+        ],
+        [
+          90,
+          190
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 2200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The moment before, which is the best one."
+  },
+  "views": {
+    "standout": "Pulling the bow open.",
+    "pattern": null
+  },
+  "role": "price",
+  "preview": {
+    "interactive": true
+  }
+}

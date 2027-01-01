@@ -1,0 +1,134 @@
+{
+  "slug": "trap-doors",
+  "name": "Trapdoors",
+  "library": "sections",
+  "std": "Quiz question",
+  "links": [
+    "choices",
+    "interaction",
+    "motion"
+  ],
+  "line": "A quiz question whose answers stand on trapdoors. Wrong ones fall through, letter by letter, and lie at the bottom.",
+  "why": "A red cross and a green tick are forgotten at once. Watching the wrong answer drop is half the fun of a quiz.",
+  "meantToBe": [
+    "Press an answer: if it is wrong, its floor opens",
+    "The right one sends the others down and stays standing",
+    "Press the right one again and everything starts anew",
+    "Two, three or four answers, and any of them can be the right one",
+    "The result is read out"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#cfe04a",
+    "ink": "#1b1a33"
+  },
+  "settle": 2200,
+  "demoMs": 900,
+  "fonts": [
+    "Rubik Mono One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Question",
+      "type": "text",
+      "default": "Which sleeps longest?",
+      "target": "js"
+    },
+    {
+      "key": "answers",
+      "label": "Answers, with commas",
+      "type": "text",
+      "default": "Horse, Cat, Koala",
+      "target": "js"
+    },
+    {
+      "key": "right",
+      "label": "The right one",
+      "type": "select",
+      "options": [
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ],
+      "default": "Third",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "picked",
+      "label": "Already picked",
+      "type": "select",
+      "options": [
+        "None yet",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ],
+      "default": "None yet",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Above",
+      "type": "color",
+      "default": "#cfe04a",
+      "target": "css"
+    },
+    {
+      "key": "pit",
+      "label": "Below",
+      "type": "color",
+      "default": "#1b1a33",
+      "target": "css"
+    },
+    {
+      "key": "door",
+      "label": "Trapdoors",
+      "type": "color",
+      "default": "#ff5430",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-trap-doors button"
+    },
+    {
+      "wait": 1900
+    },
+    {
+      "click": [
+        1180,
+        360
+      ]
+    },
+    {
+      "wait": 2200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The oldest trick of the stage: a lever, a floor, and somebody who is no longer there."
+  },
+  "views": {
+    "standout": "Sending a wrong answer down.",
+    "pattern": null
+  },
+  "role": "questions",
+  "preview": {
+    "values": {
+      "picked": "Third"
+    },
+    "interactive": true
+  }
+}

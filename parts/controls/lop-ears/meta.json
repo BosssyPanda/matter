@@ -1,0 +1,116 @@
+{
+  "slug": "lop-ears",
+  "name": "Lop ears",
+  "library": "controls",
+  "std": "Sound on and off",
+  "links": [
+    "sounds",
+    "media",
+    "interaction"
+  ],
+  "line": "The switch for sound: a hare with its ears up. Switch the sound off and both ears fold down over its eyes.",
+  "why": "A loudspeaker with a small cross is easy to misread. Ears are up or they are down.",
+  "meantToBe": [
+    "Ears up means that the page makes a sound, ears down means that it is quiet",
+    "The ears fall one after the other and swing",
+    "With the sound on, the ears turn towards the pointer",
+    "One short tap of a drum tells you that the sound is on, nothing plays by itself",
+    "Ground, hare, inside of the ears and both words are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#1f6b4a",
+    "ink": "#f6e7d0"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Texturina"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "yes",
+      "label": "Word with sound",
+      "type": "text",
+      "default": "Sound",
+      "target": "js"
+    },
+    {
+      "key": "no",
+      "label": "Word without",
+      "type": "text",
+      "default": "Quiet",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "on",
+      "label": "Sound is on",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#1f6b4a",
+      "target": "css"
+    },
+    {
+      "key": "hare",
+      "label": "Hare",
+      "type": "color",
+      "default": "#f6e7d0",
+      "target": "css"
+    },
+    {
+      "key": "inside",
+      "label": "Inside of the ears",
+      "type": "color",
+      "default": "#f0764e",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-lop-ears button"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "click": ".mt-lop-ears button"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "hover": [
+        200,
+        300
+      ]
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A hare in a wet field that has heard you long ago."
+  },
+  "views": {
+    "standout": "Folding the ears down and watching them swing.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

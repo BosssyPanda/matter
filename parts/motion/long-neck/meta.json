@@ -1,0 +1,134 @@
+{
+  "slug": "long-neck",
+  "name": "Long neck",
+  "library": "motion",
+  "std": "Scroll progress",
+  "links": [
+    "navigation",
+    "sections",
+    "interaction"
+  ],
+  "line": "How far down the page you are: the neck of a giraffe that grows with every line you read.",
+  "why": "A thin coloured bar at the top of a page is seen by nobody. This one is looked for.",
+  "meantToBe": [
+    "The neck grows from the bottom edge to the top as you scroll",
+    "At the end of the page it reaches the leaves and eats",
+    "Press anywhere along the neck and the page goes there",
+    "It looks the way you scroll",
+    "Ground, coat, spots and the side it stands on are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#8fd3c4",
+    "ink": "#3a1a0c"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Newsreader"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Words",
+      "type": "text",
+      "default": "How an oak gets old",
+      "target": "js"
+    },
+    {
+      "key": "at",
+      "label": "Read at first",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 58,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "side",
+      "label": "Side",
+      "type": "select",
+      "options": [
+        "Right",
+        "Left"
+      ],
+      "default": "Right",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#8fd3c4",
+      "target": "css"
+    },
+    {
+      "key": "coat",
+      "label": "Coat",
+      "type": "color",
+      "default": "#f6b73c",
+      "target": "css"
+    },
+    {
+      "key": "spots",
+      "label": "Spots",
+      "type": "color",
+      "default": "#a4501c",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          960,
+          300
+        ],
+        [
+          0,
+          260
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 500
+    },
+    {
+      "drag": [
+        [
+          960,
+          560
+        ],
+        [
+          0,
+          -520
+        ]
+      ],
+      "ms": 1200
+    },
+    {
+      "wait": 1300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The one animal that could read a long page to the end without scrolling."
+  },
+  "views": {
+    "standout": "Scrolling to the end, where it gets the leaves.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

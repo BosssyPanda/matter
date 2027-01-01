@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.8,
+ "comparedWith": [
+  "Lando Norris",
+  "ERA Residence",
+  "PP Neue Montreal",
+  "Lama Lama",
+  "Stripe Press"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Every box is a thing in a suitcase, so nobody asks why one is bigger than the others.",
+ "open": [],
+ "day": "2027-01-02"
+}

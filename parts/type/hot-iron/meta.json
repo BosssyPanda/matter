@@ -1,0 +1,142 @@
+{
+  "slug": "hot-iron",
+  "name": "Hot iron",
+  "library": "type",
+  "std": "Text that fills in on scroll",
+  "links": [
+    "motion",
+    "materials",
+    "sections"
+  ],
+  "line": "A paragraph that lies there crumpled. As you scroll, an iron runs along the lines and the words come out flat.",
+  "why": "Text that appears while you scroll holds the eye on one line. The iron also shows where you are.",
+  "meantToBe": [
+    "The iron follows the scroll, line by line, and back again",
+    "You can take hold of it and iron by hand",
+    "The words change under the iron, where nobody sees it",
+    "Text, both colours of the cloth and the iron are settings",
+    "The whole text is there for screen readers from the start"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#a81e22",
+    "ink": "#ffe4d6"
+  },
+  "settle": 1600,
+  "demoMs": 900,
+  "fonts": [
+    "Piazzolla"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Text",
+      "type": "text",
+      "default": "Cotton and linen take 200 degrees, wool and silk 150, nylon only 110. Iron dark cloth inside out.",
+      "target": "js"
+    },
+    {
+      "key": "start",
+      "label": "Ironed at first",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 52,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "creased",
+      "label": "How creased",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "cloth",
+      "label": "Cloth",
+      "type": "color",
+      "default": "#a81e22",
+      "target": "css"
+    },
+    {
+      "key": "iron",
+      "label": "Iron",
+      "type": "color",
+      "default": "#2d5bd0",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          500,
+          330
+        ],
+        [
+          500,
+          0
+        ]
+      ],
+      "ms": 1000
+    },
+    {
+      "wait": 500
+    },
+    {
+      "drag": [
+        [
+          200,
+          480
+        ],
+        [
+          700,
+          0
+        ]
+      ],
+      "ms": 1100
+    },
+    {
+      "wait": 800
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{cloth}",
+      "--mt-surface": "{cloth}",
+      "--mt-ink": "oklch(from {cloth} clamp(.24, (.6 - l) * 1000, .96) .05 165)",
+      "--mt-accent": "oklch(from {cloth} clamp(.24, (.6 - l) * 1000, .96) .05 165)",
+      "--mt-on-accent": "{cloth}",
+      "--mt-display": "\"Piazzolla\"",
+      "--mt-display-weight": "900",
+      "--mt-display-stretch": "100%",
+      "--mt-display-spacing": "-0.03em",
+      "--mt-display-case": "none",
+      "--mt-text": "\"Familjen Grotesk\"",
+      "--mt-text-weight": "600",
+      "--mt-radius": "0px"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Sunday evening, five shirts, the radio on."
+  },
+  "views": {
+    "standout": "Taking the iron in your own hand.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "steamed-window",
+  "name": "Steamed window",
+  "library": "materials",
+  "std": "Fogged glass",
+  "links": ["interaction", "backgrounds"],
+  "line": "A kitchen window full of steam. Wipe it with a finger: clear tracks, drops that gather and run, and the mist comes back.",
+  "why": "Steam is made of thousands of tiny drops, so the glass is pale and grainy up close, and a finger track is clear glass with real water running out of it.",
+  "meantToBe": [
+    "The steam is made of separate droplets that each show a little of the garden upside down, never a blur",
+    "A wiped track is clear glass; water collects along its lower edge and the big drops run down, taking smaller ones with them and leaving a narrow clear trail",
+    "The headline is written by finger in the steam and stays readable as the mist comes back",
+    "Left alone the wiped glass mists over again, slowly and unevenly, from the first tiny drops to full steam",
+    "The frame is white painted wood, chipped where hands have been, with the old coat showing in the chips",
+    "Pointer, touch and arrow keys all write; the button wipes the whole pane"
+  ],
+  "fit": "fill",
+  "size": { "w": 10, "h": 7 },
+  "stage": { "bg": "#102b23", "ink": "#ece8dc" },
+  "settle": 2200,
+  "demoMs": 2800,
+  "fonts": ["Mona Sans"],
+  "deps": {},
+  "controls": [
+    { "key": "title", "label": "Words written in the steam", "type": "text", "default": "Dinner at seven", "target": "text" },
+    { "key": "steam", "label": "Steam", "type": "range", "min": 30, "max": 100, "step": 2, "default": 88, "target": "js" },
+    { "key": "drops", "label": "Drop size", "type": "range", "min": 60, "max": 160, "step": 5, "default": 100, "unit": "%", "target": "js" },
+    { "key": "view", "label": "Outside", "type": "select", "options": ["Evening garden", "Blue hour", "Grey morning"], "default": "Evening garden", "target": "js" },
+    { "key": "paint", "label": "Frame paint", "type": "color", "default": "#e9e5da" }
+  ],
+  "demo": [
+    { "wait": 300 },
+    { "drag": [[0.4, 0.62], [0.58, 0.8]], "ms": 900 },
+    { "wait": 900 }
+  ],
+  "worn": { "title": "{name}" },
+  "preview": {
+    "interactive": true,
+    "title": "Dinner at seven",
+    "text": "The kitchen window, steamed over. Wipe a line and watch the water run.",
+    "action": "Wipe all",
+    "place": "around"
+  },
+  "slot": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{paint}",
+      "--mt-surface": "{paint}",
+      "--mt-ink": "oklch(from {paint} clamp(.17, (.6 - l) * 100000, .96) calc(c * .55) h)",
+      "--mt-ink-2": "oklch(from {paint} clamp(.3, (.6 - l) * 100000, .9) calc(c * .55) h)",
+      "--mt-accent": "oklch(from {paint} clamp(.17, (.6 - l) * 100000, .96) calc(c * .55) h)",
+      "--mt-on-accent": "{paint}",
+      "--mt-line": "oklch(from {paint} clamp(.17, (.6 - l) * 100000, .96) calc(c * .55) h)",
+      "--mt-focus": "oklch(from {paint} clamp(.17, (.6 - l) * 100000, .96) calc(c * .55) h)"
+    },
+    "layer": false
+  },
+  "mix": {
+    "why": "Deep green is the ground and carries most of the colour; one orange window is the only warm light, so it is the first thing the eye finds. The steam is a cool pale grey-green and the frame an off-white, both tinted towards the garden.",
+    "feeling": "A cold evening seen from a warm room.",
+    "fits": "Kitchens, cafes, baths, soups, anything that is warm inside."
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: fog on glass on the web is a blurred panel with a mask. This one is made of single drops, so a wiped track is clear glass with water that really runs."
+  },
+  "views": { "standout": "Drops that run take the smaller drops with them and leave a clear trail.", "pattern": null }
+}

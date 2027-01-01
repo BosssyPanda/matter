@@ -1,0 +1,136 @@
+{
+  "slug": "night-owl",
+  "name": "Night owl",
+  "library": "controls",
+  "std": "Light and dark switch",
+  "links": [
+    "colour",
+    "interaction",
+    "navigation"
+  ],
+  "line": "The switch for light and dark: an owl that sleeps by day. Switch the light off and two eyes look at you.",
+  "why": "A sun and a moon stand on every second website. An owl shows which of the two is on from across the room.",
+  "meantToBe": [
+    "One press and it gets dark, the eyes open one after the other",
+    "The eyes follow the pointer, and the head turns with them",
+    "By day it sleeps, one press on it and it opens one eye",
+    "It tells the page which of the two is on, so that the page can change with it",
+    "Both grounds, the eyes and both words are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 5
+  },
+  "stage": {
+    "bg": "#f4a93b",
+    "ink": "#33160c"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "BBH Bartle"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "day",
+      "label": "Word by day",
+      "type": "text",
+      "default": "Light",
+      "target": "js"
+    },
+    {
+      "key": "night",
+      "label": "Word by night",
+      "type": "text",
+      "default": "Dark",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "dark",
+      "label": "Is dark",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "sun",
+      "label": "Ground by day",
+      "type": "color",
+      "default": "#f4a93b",
+      "target": "css"
+    },
+    {
+      "key": "dusk",
+      "label": "Ground by night",
+      "type": "color",
+      "default": "#0f1a2b",
+      "target": "css",
+      "acts": "motion"
+    },
+    {
+      "key": "eyes",
+      "label": "Eyes",
+      "type": "color",
+      "default": "#ffd21f",
+      "target": "css"
+    },
+    {
+      "key": "owl",
+      "label": "Feathers",
+      "type": "color",
+      "default": "#7a3b1d",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-night-owl button"
+    },
+    {
+      "wait": 1100
+    },
+    {
+      "click": ".mt-night-owl button"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "hover": [
+        900,
+        150
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "hover": [
+        200,
+        420
+      ]
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Coming home late and being watched from the barn."
+  },
+  "views": {
+    "standout": "Switching off the light and being looked at.",
+    "pattern": null
+  },
+  "preview": {
+    "values": {
+      "dark": true
+    },
+    "interactive": true
+  }
+}

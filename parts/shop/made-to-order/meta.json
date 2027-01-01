@@ -1,0 +1,125 @@
+{
+  "slug": "made-to-order",
+  "name": "Made to order",
+  "library": "shop",
+  "std": "Order status",
+  "links": [
+    "messages",
+    "dates",
+    "people"
+  ],
+  "line": "Where the order is, shown by the order itself: dough, sauce and cheese, the oven, the box, the doormat.",
+  "why": "Four dots on a line are the same for a pizza and a passport. Looking at the pizza needs no explanation.",
+  "meantToBe": [
+    "Five states, and the pizza looks different in each",
+    "Each state has its own ground, so the change is seen from afar",
+    "Spin the pizza with a finger while you wait",
+    "The states behind you can be looked at again",
+    "Names of the states, the time and the state are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#2f7d4f",
+    "ink": "#fff3dc"
+  },
+  "settle": 1600,
+  "demoMs": 900,
+  "fonts": [
+    "Mona Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "steps",
+      "label": "States, with commas",
+      "type": "text",
+      "default": "Ordered, Kitchen, Oven, On the way, At the door",
+      "target": "js"
+    },
+    {
+      "key": "at",
+      "label": "State",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2,
+      "target": "js"
+    },
+    {
+      "key": "time",
+      "label": "Time",
+      "type": "text",
+      "default": "19:40",
+      "target": "js"
+    },
+    {
+      "key": "sauce",
+      "label": "Sauce",
+      "type": "color",
+      "default": "#d63a25",
+      "target": "js"
+    },
+    {
+      "key": "cheese",
+      "label": "Cheese",
+      "type": "color",
+      "default": "#ffd465",
+      "target": "js"
+    },
+    {
+      "key": "crust",
+      "label": "Crust",
+      "type": "color",
+      "default": "#e2a04b",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-made-to-order li:nth-child(1) button"
+    },
+    {
+      "wait": 1100
+    },
+    {
+      "click": ".mt-made-to-order li:nth-child(2) button"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "drag": [
+        [
+          520,
+          350
+        ],
+        [
+          -180,
+          120
+        ]
+      ],
+      "ms": 500
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Friday evening, looking at the phone every two minutes."
+  },
+  "views": {
+    "standout": "Spinning the pizza while it is being made.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

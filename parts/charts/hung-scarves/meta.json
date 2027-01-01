@@ -1,0 +1,119 @@
+{
+  "slug": "hung-scarves",
+  "name": "Hung scarves",
+  "library": "charts",
+  "std": "Column chart",
+  "links": [
+    "tables",
+    "dates",
+    "pieces"
+  ],
+  "line": "A column chart that hangs: seven scarves on a rail, and each one is as long as its number is big.",
+  "why": "Grey columns in a white box are what every dashboard shows. Seven scarves are remembered, and so is the longest one.",
+  "meantToBe": [
+    "Each scarf is one value, knitted to its length",
+    "Point at one and it swings, and its number grows",
+    "The longest one is the only one with its stripes across",
+    "Names, numbers, unit and colours are settings",
+    "A table with the same numbers is there for screen readers"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 8,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#f3b7a3",
+    "ink": "#33131a"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Saira"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "What is counted",
+      "type": "text",
+      "default": "Kilometres walked",
+      "target": "js"
+    },
+    {
+      "key": "names",
+      "label": "Names, with commas",
+      "type": "text",
+      "default": "Mon, Tue, Wed, Thu, Fri, Sat, Sun",
+      "target": "js"
+    },
+    {
+      "key": "values",
+      "label": "Numbers, with commas",
+      "type": "text",
+      "default": "4.2, 6.8, 3.1, 7.4, 5.0, 11.6, 8.3",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#f3b7a3",
+      "target": "css"
+    },
+    {
+      "key": "one",
+      "label": "First wool",
+      "type": "color",
+      "default": "#a3243b",
+      "target": "js"
+    },
+    {
+      "key": "two",
+      "label": "Second wool",
+      "type": "color",
+      "default": "#1f5f6b",
+      "target": "js"
+    },
+    {
+      "key": "three",
+      "label": "Third wool",
+      "type": "color",
+      "default": "#f0b429",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        300,
+        300
+      ]
+    },
+    {
+      "wait": 700
+    },
+    {
+      "hover": [
+        640,
+        300
+      ]
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The rail in the hall, the week it got cold."
+  },
+  "views": {
+    "standout": "Running along the scarves with the pointer.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

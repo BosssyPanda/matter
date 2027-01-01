@@ -1,0 +1,125 @@
+{
+  "slug": "ice-poll",
+  "name": "One bite each",
+  "library": "sections",
+  "std": "Poll",
+  "links": [
+    "charts",
+    "choices",
+    "interaction"
+  ],
+  "line": "A poll with ice lollies. You bite into the one you want, and all of them grow or shrink to show how the others voted.",
+  "why": "Rows of thin bars with percent signs look like work. Here the answer is the thing itself.",
+  "meantToBe": [
+    "All lollies are equally long until you have voted",
+    "Your vote takes a bite out, then the result shows",
+    "Press another one and your vote moves there",
+    "The ice drips, as much as you like",
+    "Every answer is read out with its share"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0c6a68",
+    "ink": "#fff3dc"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [
+    "Climate Crisis",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Question",
+      "type": "text",
+      "default": "Ice for Friday",
+      "target": "js"
+    },
+    {
+      "key": "names",
+      "label": "Answers, with commas",
+      "type": "text",
+      "default": "Raspberry, Lemon, Orange, Lime",
+      "target": "js"
+    },
+    {
+      "key": "votes",
+      "label": "Votes so far",
+      "type": "text",
+      "default": "34, 21, 52, 12",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "voted",
+      "label": "Bitten",
+      "type": "select",
+      "options": [
+        "None yet",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ],
+      "default": "None yet",
+      "target": "js"
+    },
+    {
+      "key": "melt",
+      "label": "How much it drips",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#0c6a68",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-ice-poll button"
+    },
+    {
+      "wait": 1400
+    },
+    {
+      "click": [
+        1080,
+        560
+      ]
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Four lollies for three children, and the vote that settled it."
+  },
+  "views": {
+    "standout": "Taking the bite and seeing what the others took.",
+    "pattern": null
+  },
+  "role": "questions",
+  "preview": {
+    "values": {
+      "voted": "Third"
+    },
+    "interactive": true
+  }
+}

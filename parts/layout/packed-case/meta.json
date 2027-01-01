@@ -1,0 +1,122 @@
+{
+  "slug": "packed-case",
+  "name": "Packed case",
+  "library": "layout",
+  "std": "Bento grid",
+  "links": [
+    "sections",
+    "navigation",
+    "imagery"
+  ],
+  "line": "Links of different sizes, fitted into each other like the things in an open suitcase.",
+  "why": "A grid of boxes with round corners looks the same everywhere. In a case every box is a thing, and nobody asks why one is bigger.",
+  "meantToBe": [
+    "Six things, each one a link with its own word",
+    "Point at one and it is lifted out of the case, the others shake",
+    "The things repack themselves for a phone",
+    "The words grow until they fill their thing",
+    "Words, case and lining are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#d8452e",
+    "ink": "#241a14"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "BBH Bogle"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Six words, with commas",
+      "type": "text",
+      "default": "Rooms, Beach, Food, Ferry, Map, Book",
+      "target": "js"
+    },
+    {
+      "key": "case",
+      "label": "Case",
+      "type": "color",
+      "default": "#d8452e",
+      "target": "css"
+    },
+    {
+      "key": "lining",
+      "label": "Lining",
+      "type": "color",
+      "default": "#f7d9a8",
+      "target": "css"
+    },
+    {
+      "key": "shirt",
+      "label": "Shirt",
+      "type": "color",
+      "default": "#3f7fc4",
+      "target": "css"
+    },
+    {
+      "key": "towel",
+      "label": "Towel",
+      "type": "color",
+      "default": "#1f6b57",
+      "target": "css"
+    },
+    {
+      "key": "lift",
+      "label": "How far a thing comes out",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-packed-case li a"
+    },
+    {
+      "wait": 600
+    },
+    {
+      "hover": [
+        700,
+        200
+      ]
+    },
+    {
+      "wait": 600
+    },
+    {
+      "hover": [
+        760,
+        560
+      ]
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Sitting on the lid of a suitcase the evening before."
+  },
+  "views": {
+    "standout": "Lifting one thing and watching the rest settle.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

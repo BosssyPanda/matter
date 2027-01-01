@@ -1,0 +1,118 @@
+{
+  "slug": "real-burger",
+  "name": "Real burger",
+  "library": "navigation",
+  "std": "Hamburger menu",
+  "links": [
+    "interaction",
+    "frames",
+    "sections"
+  ],
+  "line": "The menu button with three lines, as what it is called: press the burger and every layer is a page.",
+  "why": "Three small lines say nothing to half of the visitors. A burger with a flag saying Menu gets pressed.",
+  "meantToBe": [
+    "The layers come apart and each one carries a page",
+    "The flag says Menu, and Close when it is open",
+    "The layer you are on slides out a little",
+    "The words are squashed flat in the burger and stretch as it opens",
+    "Escape closes it, and every page is a real link"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ff6a9e",
+    "ink": "#2b0d08"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Jaro"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Pages, with commas",
+      "type": "text",
+      "default": "Lunch, Drinks, Opening hours, Find us, Book a table",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "menu",
+      "label": "Flag",
+      "type": "text",
+      "default": "Menu",
+      "target": "js"
+    },
+    {
+      "key": "close",
+      "label": "Flag when open",
+      "type": "text",
+      "default": "Close",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "open",
+      "label": "Open",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#ff6a9e",
+      "target": "css"
+    },
+    {
+      "key": "flag",
+      "label": "Flag colour",
+      "type": "color",
+      "default": "#fff4df",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-real-burger button"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "hover": ".mt-real-burger li a"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-real-burger button"
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The name everybody uses for the three lines, taken at its word."
+  },
+  "views": {
+    "standout": "Opening it with the words still squashed inside.",
+    "pattern": null
+  },
+  "preview": {
+    "place": "whole",
+    "values": {
+      "open": true
+    },
+    "interactive": true
+  }
+}

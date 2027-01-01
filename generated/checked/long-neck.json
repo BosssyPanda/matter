@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.8,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Nobody looks at a thin bar, everybody looks whether the giraffe has reached the leaves.",
+ "open": [],
+ "day": "2027-01-02"
+}

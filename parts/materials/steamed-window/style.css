@@ -1,0 +1,90 @@
+.mt-steamed-window {
+  --ground: var(--mt-surface, var(--paint, #e9e5da));
+  --focus: var(--mt-focus, #ff8a2a);
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  background: #102b23;
+  container-type: inline-size;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-steamed-window > * { min-width: 0; min-height: 0; }
+.mt-steamed-window:focus { outline: none; }
+.mt-steamed-window:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 3;
+  border: 3px solid var(--focus);
+  pointer-events: none;
+}
+.mt-steamed-window__glass {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The real words stay in the page for readers; the steam carries them for the eye. */
+.mt-steamed-window__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mt-steamed-window__wipe {
+  position: absolute;
+  z-index: 2;
+  left: var(--wipe-x, 64px);
+  top: var(--wipe-y, auto);
+  bottom: var(--wipe-b, 14px);
+  box-sizing: border-box;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 16px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #14281f;
+  color: #ece8dc;
+  font: 600 14px/1 "Mona Sans", sans-serif;
+  letter-spacing: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mt-steamed-window__wipe:hover { background: #1d3a2c; }
+.mt-steamed-window__wipe:active { background: #0c1a14; }
+.mt-steamed-window__wipe:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.mt-steamed-window__finger {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid #14281f;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.mt-steamed-window__finger[hidden] { display: none; }
+/* Without WebGL: pale steam over a dark garden and one lit window. */
+.mt-steamed-window--still {
+  background:
+    linear-gradient(#ff8a2a, #ff8a2a) 17% 38% / 9% 22% no-repeat,
+    linear-gradient(rgb(205 214 208 / .86), rgb(205 214 208 / .86)),
+    #102b23;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-steamed-window__wipe { transition: none; }
+}

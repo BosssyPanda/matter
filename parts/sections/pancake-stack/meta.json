@@ -1,0 +1,116 @@
+{
+  "slug": "pancake-stack",
+  "name": "Pancake stack",
+  "library": "sections",
+  "std": "Recipe",
+  "links": [
+    "shop",
+    "choices",
+    "charts"
+  ],
+  "line": "A recipe that counts along: say how many are eating, and the stack grows while every amount changes with it.",
+  "why": "Nobody wants to divide 250 grams by four times three. And a stack of pancakes says more than a number.",
+  "meantToBe": [
+    "Two pancakes for every person, and they drop onto the stack",
+    "The amounts are worked out again with every step",
+    "Above the top of the frame the stack simply goes on",
+    "What goes in is one line: amount, unit, name",
+    "Arrow keys work, and the new amounts are read out"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#5bb0c9",
+    "ink": "#3a1508"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Dish",
+      "type": "text",
+      "default": "Pancakes",
+      "target": "js"
+    },
+    {
+      "key": "people",
+      "label": "People",
+      "type": "range",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "target": "js"
+    },
+    {
+      "key": "list",
+      "label": "For one person, with commas",
+      "type": "text",
+      "default": "60 g flour, 120 ml milk, 0.5 eggs, 5 g butter",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Ground",
+      "type": "color",
+      "default": "#5bb0c9",
+      "target": "css"
+    },
+    {
+      "key": "top",
+      "label": "Syrup",
+      "type": "color",
+      "default": "#a8380f",
+      "target": "js"
+    },
+    {
+      "key": "plate",
+      "label": "Plate",
+      "type": "color",
+      "default": "#fff3dc",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-pancake-stack__more"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-pancake-stack__more"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-pancake-stack__less"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Sunday morning, and two more have rung the bell."
+  },
+  "views": {
+    "standout": "Adding guests and watching the stack grow.",
+    "pattern": null
+  },
+  "role": "how",
+  "preview": {
+    "interactive": true
+  }
+}

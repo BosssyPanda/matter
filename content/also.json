@@ -282,5 +282,22 @@
   "kinked-hose": "toggle switch  on off switch  switch",
   "back-row": "seat picker  seat map  ticket selection",
   "seesaw": "slider between two values  split slider  budget slider",
-  "long-arm": "list with image on hover  project list  work index"
+  "long-arm": "list with image on hover  project list  work index",
+  "hot-iron": "scroll text reveal  text fill on scroll  scroll highlight",
+  "real-burger": "hamburger menu  full screen menu  overlay menu",
+  "night-owl": "dark mode toggle  theme switch  light and dark switch",
+  "packed-case": "bento grid  feature grid  tile grid",
+  "lop-ears": "sound toggle  mute button  sound on off",
+  "long-neck": "scroll progress bar  reading progress  page progress",
+  "full-bath": "donation goal  fundraising progress  goal tracker",
+  "made-to-order": "order status  order tracking  delivery tracker  stepper",
+  "ice-poll": "poll  vote  survey result",
+  "rubber-face": "mood picker  feedback smiley  rating  emotion slider",
+  "hung-scarves": "bar chart  column chart  weekly activity",
+  "steamed-window": "fogged glass  frosted window  scratch to reveal",
+  "trap-doors": "quiz question  trivia  multiple choice  test",
+  "pulled-bow": "gift card  voucher  gift reveal  coupon",
+  "five-drawers": "accordion  faq  collapsible sections  table of contents",
+  "punched-out": "confetti  success animation  celebration",
+  "pancake-stack": "recipe card  serving calculator  ingredient scaler"
 }

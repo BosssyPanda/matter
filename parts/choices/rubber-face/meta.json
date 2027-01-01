@@ -1,0 +1,122 @@
+{
+  "slug": "rubber-face",
+  "name": "Rubber face",
+  "library": "choices",
+  "std": "Mood picker",
+  "links": [
+    "people",
+    "charts",
+    "messages"
+  ],
+  "line": "Say how it was by pulling the mouth up or down. The whole screen is the face.",
+  "why": "Five small smileys in a row are hard to tell apart. Here there is one, and you bend it until it is right.",
+  "meantToBe": [
+    "Take hold of the mouth and pull it, or press anywhere",
+    "Eyes, brows and colour go with it",
+    "Right at the bottom there is a tear, right at the top the teeth show",
+    "Five words, both colours and the start are settings",
+    "Arrow keys work too, and the word is read out"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 7,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#f7c23c",
+    "ink": "#22120c"
+  },
+  "settle": 1000,
+  "demoMs": 900,
+  "fonts": [
+    "Science Gothic"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Words, with commas",
+      "type": "text",
+      "default": "Awful, Not good, All right, Good, Great",
+      "target": "js"
+    },
+    {
+      "key": "value",
+      "label": "Mood",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 82,
+      "target": "js"
+    },
+    {
+      "key": "low",
+      "label": "Colour when low",
+      "type": "color",
+      "default": "#5f86c4",
+      "target": "js"
+    },
+    {
+      "key": "high",
+      "label": "Colour when high",
+      "type": "color",
+      "default": "#f7c23c",
+      "target": "js"
+    },
+    {
+      "key": "ink",
+      "label": "Eyes and mouth",
+      "type": "color",
+      "default": "#22120c",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          350,
+          380
+        ],
+        [
+          0,
+          180
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 500
+    },
+    {
+      "drag": [
+        [
+          350,
+          520
+        ],
+        [
+          0,
+          -330
+        ]
+      ],
+      "ms": 1100
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Pulling a face in the hall mirror."
+  },
+  "views": {
+    "standout": "Pulling the mouth from one end to the other.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

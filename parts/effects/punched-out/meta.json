@@ -1,0 +1,115 @@
+{
+  "slug": "punched-out",
+  "name": "Punched out",
+  "library": "effects",
+  "std": "Confetti",
+  "links": [
+    "motion",
+    "messages",
+    "buttons"
+  ],
+  "line": "Confetti that comes from somewhere: a word is punched out of the sheet hole by hole, and the little discs rain down.",
+  "why": "Coloured paper that falls out of nowhere has been seen a thousand times. This one leaves a word behind.",
+  "meantToBe": [
+    "One press and the punch runs through the word, column by column",
+    "Every hole throws out one disc, which turns as it falls and stays lying at the bottom",
+    "Press the sheet anywhere and you punch a hole of your own",
+    "Word, size of the holes, sheet and ground are settings",
+    "Who wants less motion sees the punched word at once"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#12624f",
+    "ink": "#ffb61f"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Handjet"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "word",
+      "label": "Word",
+      "type": "text",
+      "default": "Done",
+      "target": "js"
+    },
+    {
+      "key": "press",
+      "label": "On the button",
+      "type": "text",
+      "default": "Hand it in",
+      "target": "js"
+    },
+    {
+      "key": "state",
+      "label": "Sheet",
+      "type": "select",
+      "options": [
+        "Whole",
+        "Punched"
+      ],
+      "default": "Punched",
+      "target": "js"
+    },
+    {
+      "key": "hole",
+      "label": "Size of the holes",
+      "type": "range",
+      "min": 50,
+      "max": 98,
+      "step": 2,
+      "default": 92,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "sheet",
+      "label": "Sheet",
+      "type": "color",
+      "default": "#12624f",
+      "target": "css"
+    },
+    {
+      "key": "back",
+      "label": "Back of the sheet",
+      "type": "color",
+      "default": "#f9b4c6",
+      "target": "css"
+    },
+    {
+      "key": "behind",
+      "label": "Behind it",
+      "type": "color",
+      "default": "#ffb61f",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-punched-out__go"
+    },
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The floor round the punch in an old ticket office."
+  },
+  "views": {
+    "standout": "Punching the word and watching the discs rain down.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

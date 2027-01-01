@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.3,
+ "comparedWith": [
+  "Igloo",
+  "Oryzo",
+  "Shopify Renaissance Edition",
+  "Why Zero",
+  "Lusion"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "The confetti has a reason: every disc comes out of a hole, and the holes are the word.",
+ "open": [],
+ "day": "2027-01-02"
+}

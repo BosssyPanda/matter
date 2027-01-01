@@ -1,0 +1,122 @@
+{
+  "slug": "full-bath",
+  "name": "Full bath",
+  "library": "sections",
+  "std": "Donation goal",
+  "links": [
+    "charts",
+    "interaction",
+    "motion"
+  ],
+  "line": "How much has come in for a good cause: a bathtub that fills up, and every gift pours in a little more.",
+  "why": "A thin bar at 64 percent leaves everybody cold. An almost full bath makes you want to run the last of it in.",
+  "meantToBe": [
+    "Press an amount and the tap runs until that much is in",
+    "The duck rises with the water and rocks on the waves",
+    "When the goal is reached the bath runs over",
+    "Goal, amount so far, the three gifts and the words are settings",
+    "The sum is read out to those who do not see it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f2c9b8",
+    "ink": "#17304a"
+  },
+  "settle": 1800,
+  "demoMs": 900,
+  "fonts": [
+    "Special Gothic Expanded One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "What it is for",
+      "type": "text",
+      "default": "A new boiler for the baths",
+      "target": "js"
+    },
+    {
+      "key": "goal",
+      "label": "Goal",
+      "type": "range",
+      "min": 100,
+      "max": 100000,
+      "step": 100,
+      "default": 12000,
+      "unit": "€",
+      "target": "js"
+    },
+    {
+      "key": "sum",
+      "label": "In so far",
+      "type": "range",
+      "min": 0,
+      "max": 100000,
+      "step": 100,
+      "default": 7400,
+      "unit": "€",
+      "target": "js"
+    },
+    {
+      "key": "gifts",
+      "label": "Gifts, with commas",
+      "type": "text",
+      "default": "10, 50, 200",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#f2c9b8",
+      "target": "css"
+    },
+    {
+      "key": "floor",
+      "label": "Floor",
+      "type": "color",
+      "default": "#c9452f",
+      "target": "css"
+    },
+    {
+      "key": "water",
+      "label": "Water",
+      "type": "color",
+      "default": "#2f86c9",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-full-bath button"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": ".mt-full-bath button"
+    },
+    {
+      "wait": 1700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A public bath that had to close for a winter, and the tin that stood at its door."
+  },
+  "views": {
+    "standout": "Giving until it runs over.",
+    "pattern": null
+  },
+  "role": "numbers",
+  "preview": {
+    "interactive": true
+  }
+}

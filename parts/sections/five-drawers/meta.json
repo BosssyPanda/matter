@@ -1,0 +1,118 @@
+{
+  "slug": "five-drawers",
+  "name": "Five drawers",
+  "library": "sections",
+  "std": "Accordion",
+  "links": [
+    "navigation",
+    "layout",
+    "motion"
+  ],
+  "line": "An accordion as a chest of drawers: pull one open and read what is in it, and the one before slides shut.",
+  "why": "A row of thin lines with a plus at the end invites nobody. A drawer with a sock hanging out does.",
+  "meantToBe": [
+    "Press a drawer, or pull it down by its knob",
+    "It slides out, and the one that was open closes",
+    "Something hangs out of every drawer and swings as it moves",
+    "Two to five drawers, with their words as settings",
+    "Headings and buttons are real, so search engines and screen readers find all of it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#1e3a34",
+    "ink": "#ffe9c7"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Young Serif"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "names",
+      "label": "Drawers, with commas",
+      "type": "text",
+      "default": "Wool, Silk, Linen, Down, Leather",
+      "target": "js"
+    },
+    {
+      "key": "texts",
+      "label": "What is inside, with a bar between",
+      "type": "text",
+      "default": "Wash at 30 degrees, never wring it, dry it flat | By hand in cold water, out of the sun | 60 degrees, and iron it while it is damp | 30 degrees, then the dryer with two tennis balls | Wipe with a damp cloth, grease it twice a year",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Open",
+      "type": "select",
+      "options": [
+        "None",
+        "First",
+        "Second",
+        "Third",
+        "Fourth",
+        "Fifth"
+      ],
+      "default": "Second",
+      "target": "js"
+    },
+    {
+      "key": "chest",
+      "label": "Chest",
+      "type": "color",
+      "default": "#1e3a34",
+      "target": "css"
+    },
+    {
+      "key": "one",
+      "label": "First colour",
+      "type": "color",
+      "default": "#e4572e",
+      "target": "js"
+    },
+    {
+      "key": "two",
+      "label": "Second colour",
+      "type": "color",
+      "default": "#f3b53f",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-five-drawers button"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "click": [
+        500,
+        740
+      ]
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A chest of drawers that never shuts properly."
+  },
+  "views": {
+    "standout": "Pulling the drawers open one after another.",
+    "pattern": null
+  },
+  "role": "questions",
+  "preview": {
+    "interactive": true
+  }
+}

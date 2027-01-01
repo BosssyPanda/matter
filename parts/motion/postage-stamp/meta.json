@@ -7,14 +7,14 @@
     "imagery",
     "materials"
   ],
-  "line": "A block of engraved stamps on black card. Press one: it tears free and grows until its teeth run along the box and you stand in its picture.",
-  "why": "A card that grows into a page is everywhere; here the very same engraved thing grows, its line work is drawn finer on the way, and its words come up on its own paper margin.",
+  "line": "A sheet of postage stamps, larger than its frame, each printed its own way. Press one: it tears along its teeth and grows to fill the box.",
+  "why": "The stamp that tears off is the one that grows: perforation, engraving and lettering stay sharp the whole way, and its name and sentence stand on its own paper margin.",
   "meantToBe": [
-    "Cream paper with true perforation, a thin tight shadow under every tooth, torn fibres on the tip of the stamp that was torn off",
-    "The picture is made of engraved lines whose width follows the photograph and that bend with its shape",
-    "Press a stamp: its teeth part one after another, it flies to the middle and grows until its teeth run along the box",
-    "The engraving is redrawn finer while it grows and stays sharp, the words come up only after it has landed",
-    "Escape, a press or the back button shrinks it back into its hole, teeth between teeth"
+    "A sheet far larger than the frame on a flat page of dull pink: cut by three edges, some stamps whole, some cropped, one place already empty with its torn teeth",
+    "Stamps of different sizes, a tall one and one across two places, each printed its own way: engraved, two plates out of register, lines only, one solid ink, lines over a wash, a folded corner showing its gum",
+    "Value, year and name in small capitals on every stamp and no country; a postmark with the date and hour of now",
+    "Press a stamp: its teeth part along the sides it shares, it flies to the middle and grows until its teeth run along the box; the engraving is drawn again, finer, on the way",
+    "The name stands above the picture, the sentence and the way back below it; Escape, a press or the back button puts the stamp between its neighbours again"
   ],
   "fit": "fill",
   "size": {
@@ -22,8 +22,8 @@
     "h": 7
   },
   "stage": {
-    "bg": "#131313",
-    "ink": "#efe6d0"
+    "bg": "#c98f8e",
+    "ink": "#2a1316"
   },
   "settle": 1800,
   "demoMs": 3600,
@@ -42,9 +42,9 @@
     },
     {
       "key": "stamps",
-      "label": "Stamps, separated by ; each: value | title | sentence | link words (the first one carries your picture, the last one is torn off, 4 to 9)",
+      "label": "Stamps, separated by ; each: value | name | sentence | link words | year. The first carries your picture, then the wide one, the tall one and so on (4 to 9)",
       "type": "text",
-      "default": "5 | Postage | Swap the picture and it is engraved again. | Read on; 10 | Peaks | Six ridges in the morning mist. | Read on; 20 | Stairs | A terracotta tower at noon. | Read on; 35 | Gears | Brass gears, oiled. | Read on; 50 | Chair | Chrome tube and a leather seat. | Read on; 80 | Arcade | Round arches above the sea. | Read on; 100 | Dunes | Sand ripples in low sun. | Read on",
+      "default": "40 | Ammonite | A fossil ammonite lying in dark sand. The ribs on its whorls mark how the shell grew. | More on ammonites | 1974; 2.50 | Arcade | A row of round arches above the sea. The evening sun lays the shadow of every column across the terrace. | More on this arcade | 1974; 15 | Quartz | Smoky and citrine quartz crystals, six-sided, rising from black slate. | More on quartz | 1971; 60 | Desk lamp | An orange desk lamp on a jointed steel arm, switched on. | More on the lamp | 1977; 8 | Dunes | Sand dunes with wind ripples, and one line of footprints across the foreground. | More on dunes | 1974; 1.10 | Brass gears | Meshing brass gears and slotted screws on a dark green plate. | More on gears | 1971; 25 | Peaks | A mountain range at first light, in six layers of mist. | More on this range | 1977; 90 | Bottles | Three hand-blown bottles in amber, green and blue glass. | More on glass | 1974; 5 | Pebbles | Wet beach pebbles seen from above, with one white stone among them. | More on pebbles | 1971",
       "target": "js"
     },
     {
@@ -61,9 +61,9 @@
     },
     {
       "key": "album",
-      "label": "Colour of the album page",
+      "label": "Colour of the page the sheet lies on",
       "type": "color",
-      "default": "#131313"
+      "default": "#c98f8e"
     },
     {
       "key": "fine",
@@ -78,7 +78,7 @@
     },
     {
       "key": "postmark",
-      "label": "Postmark over two stamps",
+      "label": "Postmark over three stamps",
       "type": "toggle",
       "default": true,
       "target": "js"
@@ -89,7 +89,7 @@
       "wait": 250
     },
     {
-      "click": ".mt-postage-stamp__stamp[data-i=\"1\"]"
+      "click": ".mt-postage-stamp__stamp[data-i=\"0\"]"
     },
     {
       "wait": 1900
@@ -102,23 +102,23 @@
     }
   ],
   "worn": {
-    "stamps": "5 | {title} | {text} | {action}; 10 | {title} | {text} | {action}; 20 | {title} | {text} | {action}; 35 | {title} | {text} | {action}"
+    "stamps": "40 | {title} | {text} | {action}; 2.50 | {title} | {text} | {action}; 15 | {title} | {text} | {action}; 60 | {title} | {text} | {action}"
   },
   "preview": {
     "interactive": true,
-    "title": "Tear one off.",
-    "text": "Six stamps still hold hands by their teeth. Press one and it lets go, comes to you and fills the page.",
-    "action": "Press a stamp",
+    "title": "A sheet of stamps",
+    "text": "A sheet of postage stamps, each printed its own way, with one place already torn out.",
+    "action": "Tear one off",
     "place": "around"
   },
   "slot": false,
   "page": null,
   "source": {
     "kind": "original",
-    "observation": "Growing cards are usually a rounded rectangle that scales. Here the card is a perforated, engraved stamp whose teeth really part and whose line work is redrawn finer as it grows."
+    "observation": "Growing cards are usually a rounded rectangle that scales. Here the card is a perforated stamp on a real sheet: its teeth part from its neighbours, and its line work is redrawn finer as it grows."
   },
   "views": {
-    "standout": "Press a stamp and watch the lines of its picture split as it grows.",
+    "standout": "Press a stamp and watch its teeth part from the sheet and the lines of its picture split as it grows.",
     "pattern": null
   }
 }
