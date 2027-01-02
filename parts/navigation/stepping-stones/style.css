@@ -1,0 +1,13 @@
+.mt-stepping-stones { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-stepping-stones :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-stepping-stones :is(button, label) { cursor: pointer; } .mt-stepping-stones :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-stepping-stones :where(ul, ol) { list-style: none; } .mt-stepping-stones canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-stepping-stones { --paper: #f2f3f1; --ink: #14161a; --crown: #d3261b; position: relative; width: 100%; height: 100%; min-height: 320px; overflow: hidden; background: var(--mt-bg, var(--paper)); font-family: var(--mt-font-display, "Imbue"), "Imbue", serif; }
+.mt-stepping-stones > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-stepping-stones__way { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.mt-stepping-stones__way li { position: absolute; margin: 0; translate: -50% -50%; }
+.mt-stepping-stones__way a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 .1em; color: oklch(from var(--mt-bg, var(--paper)) clamp(.17, (.6 - l) * 100000, .97) .012 h); font-weight: 600; line-height: .92; text-align: center; text-decoration: none; text-wrap: balance; outline: 0; -webkit-tap-highlight-color: transparent; transition: opacity .5s; }
+.mt-stepping-stones__way a::before { content: ""; position: absolute; inset: -60% -12%; }
+.mt-stepping-stones__way a[aria-current] { color: var(--here, var(--crown)); }
+.mt-stepping-stones__way li[data-past] a { opacity: .62; }
+.mt-stepping-stones__way a:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
+.mt-stepping-stones__way a:focus-visible { box-shadow: 0 0 0 3px var(--mt-bg, var(--paper)), 0 0 0 6px var(--crown); }
+@media (prefers-reduced-motion: reduce) { .mt-stepping-stones__way a { transition: none; } }

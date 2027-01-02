@@ -1,0 +1,134 @@
+{
+  "slug": "butterfly-case",
+  "name": "Butterfly case",
+  "library": "sections",
+  "std": "Project list",
+  "links": [
+    "imagery",
+    "motion",
+    "layout"
+  ],
+  "line": "Your work as a collection. Every project is a butterfly with wings cut from its own picture, pinned down above its label.",
+  "why": "A row of screenshots looks like everybody else's. Nobody forgets a tower that has wings.",
+  "meantToBe": [
+    "Wings, veins and dust are made from the pictures you give it",
+    "Under the pointer a pair of wings lifts and beats, and its shadow moves",
+    "A press opens the project, the event says which",
+    "Six kinds of wings, from swallowtail to moon moth",
+    "Names, years, pictures, board and edge are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f2c230",
+    "ink": "#1d2018"
+  },
+  "settle": 1300,
+  "demoMs": 900,
+  "fonts": [
+    "Piazzolla"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/pictures/staircase-800.webp",
+    "/assets/pictures/arcade-800.webp",
+    "/assets/pictures/tube-chair-800.webp",
+    "/assets/pictures/bottles-800.webp",
+    "/assets/pictures/dunes-800.webp",
+    "/assets/pictures/peaks-800.webp"
+  ],
+  "controls": [
+    {
+      "key": "works",
+      "label": "Projects: name, year; …",
+      "type": "text",
+      "default": "Stair tower, 2026; Arcade, 2026; Steel chair, 2025; Three bottles, 2024; Desert road, 2024; Mountain hut, 2023",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "Picture on the first one",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/staircase-800.webp",
+        "alt": ""
+      },
+      "target": "image"
+    },
+    {
+      "key": "board",
+      "label": "Board",
+      "type": "color",
+      "default": "#f2c230",
+      "target": "css"
+    },
+    {
+      "key": "edge",
+      "label": "Edge of the wings",
+      "type": "color",
+      "default": "#1b1512",
+      "target": "css"
+    },
+    {
+      "key": "span",
+      "label": "Wingspan",
+      "type": "range",
+      "min": 60,
+      "max": 130,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "lift",
+      "label": "Wings lifted",
+      "type": "range",
+      "min": 0,
+      "max": 70,
+      "step": 2,
+      "default": 16,
+      "unit": "°",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-butterfly-case__one:nth-child(2)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{board}",
+      "--mt-surface": "oklch(from {board} calc(l + .07) calc(c * .6) h)",
+      "--mt-ink": "oklch(from {board} clamp(.19, (.6 - l) * 100000, .96) .02 h)",
+      "--mt-ink-2": "oklch(from {board} clamp(.29, (.6 - l) * 100000, .88) .02 h)",
+      "--mt-accent": "{edge}",
+      "--mt-on-accent": "oklch(from {edge} clamp(.16, (.64 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {board} clamp(.24, (.6 - l) * 100000, .92) .02 h / .7)",
+      "--mt-focus": "{edge}",
+      "--mt-font-display": "\"Piazzolla\", serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The long drawers of a natural history museum."
+  },
+  "views": {
+    "standout": "Move from one butterfly to the next: the one you leave settles down, and its shadow closes under it.",
+    "pattern": null
+  },
+  "role": "work",
+  "preview": {
+    "interactive": true
+  }
+}

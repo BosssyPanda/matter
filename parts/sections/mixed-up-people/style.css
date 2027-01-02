@@ -1,0 +1,16 @@
+.mt-mixed-up-people { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-mixed-up-people :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-mixed-up-people :is(button, label) { cursor: pointer; } .mt-mixed-up-people :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-mixed-up-people :where(ul, ol) { list-style: none; } .mt-mixed-up-people canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-mixed-up-people { --ground: #ffffff; --paper: var(--mt-surface, var(--ground)); --ink: oklch(from var(--paper) clamp(.06, (.565 - l) * 100000, 1) 0 0); --focus: var(--mt-focus, var(--ink)); width: 100%; height: 100%; min-height: 360px; background: var(--paper); color: var(--ink); font-family: "Tilt Warp", sans-serif; user-select: none; -webkit-user-select: none; }
+.mt-mixed-up-people canvas { pointer-events: none; }
+.mt-mixed-up-people__hide, .mt-mixed-up-people__say { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mt-mixed-up-people__strip { position: absolute; left: 0; top: 0; width: 0; height: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.mt-mixed-up-people__strip:active { cursor: grabbing; }
+.mt-mixed-up-people__strip:focus-visible, .mt-mixed-up-people__who:focus-visible { outline: 4px dashed var(--focus); outline-offset: -9px; }
+.mt-mixed-up-people__pull, .mt-mixed-up-people__take { position: absolute; left: 0; top: 0; width: 44px; height: 44px; cursor: pointer; }
+.mt-mixed-up-people__pull svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.mt-mixed-up-people__pull:hover svg { stroke-width: 4.6; }
+.mt-mixed-up-people__pull:focus-visible, .mt-mixed-up-people__take:focus-visible { outline: 3px dashed var(--focus); outline-offset: 2px; }
+.mt-mixed-up-people__whos { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.mt-mixed-up-people__who { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.mt-mixed-up-people__word { position: absolute; left: 0; top: 0; margin: 0; font-size: 16px; line-height: 1; white-space: nowrap; color: var(--ink); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .mt-mixed-up-people__pull svg { transition: none; } }

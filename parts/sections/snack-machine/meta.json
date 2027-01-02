@@ -1,0 +1,112 @@
+{
+  "slug": "snack-machine",
+  "name": "Snack machine",
+  "library": "sections",
+  "std": "Product grid",
+  "links": [
+    "effects",
+    "interaction",
+    "layout"
+  ],
+  "line": "A shop shelf that is a snack machine. Press a product, the coil turns, the bag tips over and falls out of the picture.",
+  "why": "Everybody has stood in front of one and waited for the bag to drop. That second sells better than an add button.",
+  "meantToBe": [
+    "Every bag is printed from a name, a price and a colour, or from your picture",
+    "Crinkled foil: the light on it follows the pointer",
+    "A press turns the coil and drops the bag, the next one moves up",
+    "The ticket counts what you took and the event tells your basket",
+    "Four in a row on a desk, two in a row on a phone"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#1a1b1e",
+    "ink": "#ffffff"
+  },
+  "settle": 1300,
+  "demoMs": 900,
+  "fonts": [
+    "BBH Hegarty"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "goods",
+      "label": "Products: name, price; …",
+      "type": "text",
+      "default": "Salt, 1.20; Paprika, 1.20; Onion, 1.40; Vinegar, 1.40; Pepper, 1.60; Cheese, 1.60; Bacon, 1.80; Chili, 1.80",
+      "target": "js"
+    },
+    {
+      "key": "small",
+      "label": "Small print",
+      "type": "text",
+      "default": "Crisps, 40 g",
+      "target": "js"
+    },
+    {
+      "key": "machine",
+      "label": "Machine",
+      "type": "color",
+      "default": "#d8261c",
+      "target": "css"
+    },
+    {
+      "key": "ticket",
+      "label": "Price tickets",
+      "type": "color",
+      "default": "#ffffff",
+      "target": "css"
+    },
+    {
+      "key": "crinkle",
+      "label": "Crinkled",
+      "type": "range",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-snack-machine__one:nth-child(2) button"
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "#1a1b1e",
+      "--mt-surface": "#26282c",
+      "--mt-ink": "#ffffff",
+      "--mt-ink-2": "#d3d6db",
+      "--mt-accent": "{machine}",
+      "--mt-on-accent": "oklch(from {machine} clamp(.16, (.64 - l) * 100000, .98) .02 h)",
+      "--mt-line": "#8a8e96",
+      "--mt-focus": "{ticket}",
+      "--mt-font-display": "\"BBH Hegarty\", sans-serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The machine on the platform, two minutes before the train."
+  },
+  "views": {
+    "standout": "Move the pointer along the shelf and watch the light run over the foil.",
+    "pattern": null
+  },
+  "role": "shop",
+  "preview": {
+    "interactive": true
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "free-times",
+  "name": "Free times",
+  "library": "dates",
+  "std": "Time slots",
+  "links": [],
+  "line": "All free hours of the week at one look. Push your visit along the white until it fits, in any gap that is long enough.",
+  "why": "Lists of times make you read forty buttons. Here you see the gap first and the time second.",
+  "meantToBe": [
+    "Press or drag anywhere, the block drops into the nearest gap that is long enough",
+    "Arrow keys go to the next possible time, up and down to another day",
+    "Change the length and the block finds a new place by itself",
+    "The key books it, a second press lets it go again"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "free",
+      "label": "Free: day hours, hours; day …",
+      "type": "text",
+      "default": "Mon 9:00-10:30 13:15-14:00; Tue 11:00-12:30 15:00-18:00; Wed 9:30-10:15; Thu 9:00-11:45 13:30-16:30; Fri 12:00-13:00 14:00-15:00 16:30-18:00",
+      "target": "js"
+    },
+    {
+      "key": "value",
+      "label": "Chosen time",
+      "type": "text",
+      "default": "Thu 14:30",
+      "target": "js"
+    },
+    {
+      "key": "lengths",
+      "label": "Lengths in minutes",
+      "type": "text",
+      "default": "30, 45, 60, 90",
+      "target": "js"
+    },
+    {
+      "key": "length",
+      "label": "Length now",
+      "type": "range",
+      "min": 15,
+      "max": 120,
+      "step": 15,
+      "default": 60,
+      "unit": " min",
+      "target": "js"
+    },
+    {
+      "key": "step",
+      "label": "Starts every",
+      "type": "range",
+      "min": 5,
+      "max": 60,
+      "step": 5,
+      "default": 15,
+      "unit": " min",
+      "target": "js"
+    },
+    {
+      "key": "book",
+      "label": "Word on the key",
+      "type": "text",
+      "default": "Book this time",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-free-times__long:nth-child(3)"
+    },
+    {
+      "wait": 400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The paper book on the counter of a hairdresser. Made for MATTER."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

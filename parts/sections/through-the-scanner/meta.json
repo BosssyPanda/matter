@@ -1,0 +1,139 @@
+{
+  "slug": "through-the-scanner",
+  "name": "Through the scanner",
+  "library": "sections",
+  "std": "Package contents",
+  "links": [
+    "imagery",
+    "interaction",
+    "media"
+  ],
+  "line": "The contents of a box or a bag as an airport scanner sees them: point at a thing and its name comes up large, drag to run the belt.",
+  "why": "A list of contents is easy to skip. A picture where everything lies over everything else makes a visitor look for the one thing they came for.",
+  "meantToBe": [
+    "Seven to nine things lie in the case, each drawn as translucent layers that darken where they overlap",
+    "Point at a thing, use the arrow keys or tap it and it turns dense while the rest go pale, with its name very large on the lower edge",
+    "Dragging runs the belt: the case leaves and a rucksack follows, then the case again",
+    "Names, lines and the choice of things are lists; a slash in the things starts the rucksack",
+    "On a dark ground the picture turns to light on black, and the ink follows the ground"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#fbfbf9",
+    "ink": "#0f1420"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Martian Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "heading",
+      "label": "Heading",
+      "type": "text",
+      "default": "What is in the bag",
+      "target": "text"
+    },
+    {
+      "key": "things",
+      "label": "Things, by drawing (dryer scissors camera shoes umbrella clock charger banana bottle torch notebook padlock apple phones); a slash starts the rucksack",
+      "type": "text",
+      "default": "dryer, scissors, camera, shoes, umbrella, clock, charger, banana / bottle, torch, notebook, padlock, apple, phones",
+      "target": "js"
+    },
+    {
+      "key": "names",
+      "label": "Names, with commas",
+      "type": "text",
+      "default": "Hair dryer, Scissors, Camera, Shoes, Umbrella, Alarm clock, Charger, Banana, Bottle, Torch, Notebook, Padlock, Apple, Headphones",
+      "target": "js"
+    },
+    {
+      "key": "lines",
+      "label": "One line for each, cut with a bar",
+      "type": "text",
+      "default": "A heating coil, a fan and a motor behind one switch. | Two blades on one screw. Close them before they go in. | A body, a zoom lens and one battery. | One pair: nails in the heels, a steel strip in each sole. | Folded, with the strap done up. | A wound spring, a train of brass gears and two bells. | A wall plug with a USB cable, coiled. | One banana, for the journey. | Glass, half full, with a steel cap. | Two cells and a spring inside an aluminium tube. | Paper pages on a wire spiral. | A brass body, a steel shackle and one key. | One apple, with the seeds still in. | A folded band, two ear cups and a plug.",
+      "target": "js",
+      "with": {
+        "start": 3
+      }
+    },
+    {
+      "key": "start",
+      "label": "Pointing at (0 is nothing)",
+      "type": "range",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "default": 0,
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Ground",
+      "type": "color",
+      "default": "#fbfbf9",
+      "target": "css"
+    },
+    {
+      "key": "exposure",
+      "label": "Exposure",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": [
+        430,
+        330
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "drag": [
+        [
+          900,
+          300
+        ],
+        [
+          -700,
+          0
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A bag going through security on a Friday evening, and the picture on the small screen."
+  },
+  "views": {
+    "standout": "Everything lies over everything else.",
+    "pattern": null
+  },
+  "role": "details",
+  "preview": {
+    "values": {
+      "start": 0
+    },
+    "interactive": true
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "rights-table",
+  "name": "Rights table",
+  "library": "tables",
+  "std": "Permissions table",
+  "links": [],
+  "line": "Who may do what, as full and empty blocks. Press one to change it, or hold and paint the same right over many.",
+  "why": "A page full of tick boxes takes a minute to read. Here a role that may do too much stands out as a dark wall.",
+  "meantToBe": [
+    "Press a block and it goes to the next right, hold and drag to paint it over others",
+    "Press a name on top or at the side to change the whole column or row",
+    "Arrow keys move, space changes, the numbers set a right directly",
+    "What you changed is marked, and can be taken back before it is saved"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "roles",
+      "label": "Roles",
+      "type": "text",
+      "default": "Guest, Member, Editor, Owner",
+      "target": "js"
+    },
+    {
+      "key": "things",
+      "label": "Things: rights from left to right; …",
+      "type": "text",
+      "default": "Pages 1 1 2 2; Files 0 1 2 2; Comments 1 2 2 2; People 0 0 1 2; Bills 0 0 0 2; Settings 0 0 0 2",
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Words for the rights",
+      "type": "text",
+      "default": "No, See, Change",
+      "target": "js"
+    },
+    {
+      "key": "locked",
+      "label": "Role that cannot be changed",
+      "type": "text",
+      "default": "Owner",
+      "target": "js"
+    },
+    {
+      "key": "named",
+      "label": "Words in the blocks",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-rights-table__cell[data-r=\"1\"][data-c=\"1\"]"
+    },
+    {
+      "wait": 400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A punched card, and the person who fills in the same box forty times. Made for MATTER."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

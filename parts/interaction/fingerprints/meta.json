@@ -1,0 +1,122 @@
+{
+  "slug": "fingerprints",
+  "name": "Fingerprints",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Like button",
+  "links": [
+    "type",
+    "effects",
+    "people"
+  ],
+  "line": "A like button that collects fingerprints, one for every like. Yours lands where you press, in its own colour.",
+  "why": "A heart and a number say nothing about the people behind it. Twelve prints on top of each other do.",
+  "meantToBe": [
+    "Every print is grown line by line, like on a finger: loops, whorls and arches",
+    "Hold longer and it gets darker and wider",
+    "Press again and it is wiped off",
+    "Number, words, ink and the size of the fingers are settings",
+    "It tells your page with an event whether it is liked"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 6,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#b9dfc9",
+    "ink": "#12352a"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "BBH Bogle"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Words",
+      "type": "text",
+      "default": "Like",
+      "target": "text"
+    },
+    {
+      "key": "likes",
+      "label": "Likes so far",
+      "type": "range",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "default": 12,
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#b9dfc9",
+      "target": "css"
+    },
+    {
+      "key": "ink",
+      "label": "Ink",
+      "type": "color",
+      "default": "#12352a",
+      "target": "css"
+    },
+    {
+      "key": "yours",
+      "label": "Your ink",
+      "type": "color",
+      "default": "#f0361b",
+      "target": "css"
+    },
+    {
+      "key": "finger",
+      "label": "Size of the fingers",
+      "type": "range",
+      "min": 50,
+      "max": 180,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": "button"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{ground}",
+      "--mt-surface": "oklch(from {ground} calc(l + .05) c h)",
+      "--mt-ink": "{ink}",
+      "--mt-ink-2": "{ink}",
+      "--mt-accent": "{yours}",
+      "--mt-on-accent": "oklch(from {yours} clamp(.15, (.64 - l) * 100000, .99) .02 h)",
+      "--mt-line": "{ink}",
+      "--mt-focus": "{ink}",
+      "--mt-font-display": "\"BBH Bogle\", sans-serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The glass door of a bakery in the evening."
+  },
+  "views": {
+    "standout": "Press and hold: the print spreads from the middle of the finger outwards.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

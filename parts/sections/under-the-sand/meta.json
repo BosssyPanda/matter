@@ -1,0 +1,141 @@
+{
+  "slug": "under-the-sand",
+  "name": "Under the sand",
+  "library": "sections",
+  "shelf": "openings",
+  "std": "Hero section",
+  "links": [
+    "imagery",
+    "interaction",
+    "motion"
+  ],
+  "line": "An opening that lies under sand: brush it aside to read the headline on a mosaic floor, or wait and a broom clears it.",
+  "why": "A hero that asks for a hand before it speaks, and still speaks when nobody comes: the broom makes sure the headline can always be read.",
+  "meantToBe": [
+    "Every stone is its own piece, laid in rows that run round the octopus, the fish and the letters",
+    "The pointer is a broad brush: sand piles in ridges at the edge of the stroke and leaves a thin veil in the joints",
+    "Arrow keys brush, Enter sweeps the whole floor",
+    "After a few seconds without a hand a broom clears the floor by itself",
+    "The button brings the sand back"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#33464f",
+    "ink": "#efe9dc"
+  },
+  "settle": 2600,
+  "demoMs": 900,
+  "fonts": [
+    "Piazzolla"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Open again",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Small line",
+      "type": "text",
+      "default": "Tuesday to Sunday from 10 to 5",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Floor",
+      "type": "color",
+      "default": "#33464f",
+      "target": "css"
+    },
+    {
+      "key": "sand",
+      "label": "Sand",
+      "type": "color",
+      "default": "#d9b98a",
+      "target": "css"
+    },
+    {
+      "key": "joints",
+      "label": "Mortar",
+      "type": "color",
+      "default": "#8f8676",
+      "target": "css"
+    },
+    {
+      "key": "stone",
+      "label": "Stone size",
+      "type": "range",
+      "min": 6,
+      "max": 16,
+      "step": 1,
+      "default": 9,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "brush",
+      "label": "Brush width",
+      "type": "range",
+      "min": 50,
+      "max": 240,
+      "step": 10,
+      "default": 140,
+      "unit": "px",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          120,
+          640
+        ],
+        [
+          840,
+          -30
+        ]
+      ],
+      "ms": 520
+    },
+    {
+      "drag": [
+        [
+          1200,
+          110
+        ],
+        [
+          -640,
+          60
+        ]
+      ],
+      "ms": 520
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Floors that lay under sand for centuries until somebody brushed them clear."
+  },
+  "views": {
+    "standout": "Brushing a floor clear, and a broom when nobody comes.",
+    "pattern": null
+  },
+  "role": "opening",
+  "preview": {
+    "interactive": true
+  }
+}

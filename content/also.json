@@ -355,5 +355,18 @@
   "folding-screen": "accordion  folding story  panels  timeline  scrollytelling",
   "market-signs": "pricing table  pricing section  plans",
   "paper-diorama": "paper cut  layered scene  parallax  collage background",
-  "mirror-tube": "anamorphic image  distorted picture  mirror cylinder  lens effect"
+  "mirror-tube": "anamorphic image  distorted picture  mirror cylinder  lens effect",
+  "fingerprints": "like button  favourite button  heart button  reaction  vote",
+  "through-the-scanner": "feature list  product details  what is in the box  specs  hotspots",
+  "lunch-box": "restaurant menu  food menu  order builder  product grid",
+  "under-the-sand": "hero  landing opening  reveal  scratch to reveal",
+  "mixed-up-people": "product configurator  outfit picker  shop the look  product list",
+  "day-candle": "countdown  coming soon  launch timer  under construction",
+  "butterfly-case": "portfolio  project grid  case studies  selected work  work list",
+  "free-times": "time slots  booking  appointment picker  availability  scheduler",
+  "snack-machine": "product grid  vending machine  shop  store  product list",
+  "stepping-stones": "breadcrumb  breadcrumbs  path  you are here  trail",
+  "pane-by-pane": "preloader  loading screen  splash screen  percent loader  page loader",
+  "rights-table": "permissions  permission matrix  roles  access control  table of rights",
+  "follow-the-duck": "follow button  subscribe button  social button  toggle button"
 }

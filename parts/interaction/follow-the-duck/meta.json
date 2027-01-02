@@ -1,0 +1,118 @@
+{
+  "slug": "follow-the-duck",
+  "name": "Follow the duck",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Follow button",
+  "links": [
+    "buttons",
+    "motion",
+    "imagery"
+  ],
+  "line": "A follow button that is a pond: each press sends one more duckling in from the bank, and the row swims after the mother duck.",
+  "why": "A follower count is a number nobody looks at. Here every follower is a duckling you can see swim, and leaving one on the bank is as plain as pressing again.",
+  "meantToBe": [
+    "Press and one more duckling jumps in from the bank, paddles hard and takes the end of the row",
+    "The word turns from Follow to Following and the count goes up by one; press again and the duckling waddles out",
+    "The pointer over the water turns the mother duck and she swims towards it, the ducklings follow her path one after another",
+    "The rings and wakes on the water come from the ducks and die away, then nothing moves",
+    "Enter and Space press it; aria-pressed tells the state"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f6f6f1",
+    "ink": "#2a1d14"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Young Serif"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "word",
+      "label": "Word",
+      "type": "text",
+      "default": "Follow",
+      "target": "js"
+    },
+    {
+      "key": "done",
+      "label": "Word once pressed",
+      "type": "text",
+      "default": "Following",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "followers",
+      "label": "Followers",
+      "type": "range",
+      "min": 0,
+      "max": 999,
+      "step": 1,
+      "default": 50,
+      "target": "js"
+    },
+    {
+      "key": "ducklings",
+      "label": "Ducklings in the row",
+      "type": "range",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "target": "js"
+    },
+    {
+      "key": "water",
+      "label": "Water",
+      "type": "color",
+      "default": "#2f7f86",
+      "target": "css"
+    },
+    {
+      "key": "sky",
+      "label": "Sky",
+      "type": "color",
+      "default": "#cfe3dc",
+      "target": "css"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#f6f6f1",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": [
+        760,
+        470
+      ]
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The small round follow counter of every profile page, drawn as what it counts."
+  },
+  "views": {
+    "standout": "The duckling that jumps in from the bank.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

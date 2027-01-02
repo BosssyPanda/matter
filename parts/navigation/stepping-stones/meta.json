@@ -1,0 +1,112 @@
+{
+  "slug": "stepping-stones",
+  "name": "Stepping stones",
+  "library": "navigation",
+  "std": "Breadcrumbs",
+  "links": [
+    "motion",
+    "sections",
+    "layout"
+  ],
+  "line": "The way back as stones in the water, painted in wet ink. A crane stands on the page you are on and walks back to the stone you press.",
+  "why": "Small words with arrows between them are easy to miss. A crane on the last stone says where you are before you read.",
+  "meantToBe": [
+    "Painted live with one brush and one ink: wet washes run, dry strokes break on the paper",
+    "Press a stone and the crane walks there, step by step over the stones between",
+    "The stones behind it fade, they are no longer on your way",
+    "The crane turns its head to your pointer",
+    "Real links in a list, made for the screen reader too"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#f2f3f1",
+    "ink": "#14161a"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Imbue"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "trail",
+      "label": "The way, from the start",
+      "type": "text",
+      "default": "Home, Garden, Tools, Watering cans",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#f2f3f1",
+      "target": "css"
+    },
+    {
+      "key": "ink",
+      "label": "Ink",
+      "type": "color",
+      "default": "#14161a",
+      "target": "css"
+    },
+    {
+      "key": "crown",
+      "label": "The one colour",
+      "type": "color",
+      "default": "#d3261b",
+      "target": "css"
+    },
+    {
+      "key": "wet",
+      "label": "How wet the paper is",
+      "type": "range",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-stepping-stones li:nth-child(2) a"
+    },
+    {
+      "wait": 2400
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{paper}",
+      "--mt-surface": "oklch(from {paper} calc(l + .03) c h)",
+      "--mt-ink": "oklch(from {paper} clamp(.17, (.6 - l) * 100000, .96) .01 h)",
+      "--mt-ink-2": "oklch(from {paper} clamp(.30, (.6 - l) * 100000, .86) .01 h)",
+      "--mt-accent": "{crown}",
+      "--mt-on-accent": "oklch(from {crown} clamp(.16, (.64 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {paper} clamp(.30, (.6 - l) * 100000, .88) .01 h / .7)",
+      "--mt-focus": "{crown}",
+      "--mt-font-display": "\"Imbue\", serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Chinese ink painting, and the steps across a garden pond."
+  },
+  "views": {
+    "standout": "Press the first stone and count the steps.",
+    "pattern": null
+  },
+  "preview": {
+    "place": "around",
+    "interactive": true
+  }
+}

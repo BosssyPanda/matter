@@ -1,0 +1,122 @@
+{
+  "slug": "lunch-box",
+  "name": "Lunch box",
+  "library": "sections",
+  "std": "Food menu",
+  "links": [
+    "controls",
+    "materials",
+    "interaction"
+  ],
+  "line": "A menu that is the lunch itself. Press a dish and two chopsticks lift it onto the board, where the sum is written down.",
+  "why": "Nobody reads a menu as long as they look at food. Here both are in the same place.",
+  "meantToBe": [
+    "Six dishes with names and prices of your own",
+    "What is chosen lies on the board, press it again and it goes back",
+    "The sum is a real button and sends the whole order",
+    "Every grain of rice is modelled and lit, nothing is a photograph",
+    "Box, lining and board take your colours"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#1b1411",
+    "ink": "#f2dfb8"
+  },
+  "settle": 1900,
+  "demoMs": 900,
+  "fonts": [
+    "Science Gothic"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "dishes",
+      "label": "Dishes: name and price",
+      "type": "text",
+      "default": "Rice balls 4.50, Salmon 9.50, Omelette 5.00, Radish 3.50, Edamame 4.00, Carrots 3.00",
+      "target": "js"
+    },
+    {
+      "key": "chosen",
+      "label": "On the board (numbers)",
+      "type": "text",
+      "default": "3",
+      "target": "js"
+    },
+    {
+      "key": "order",
+      "label": "Word on the button",
+      "type": "text",
+      "default": "Order",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Currency",
+      "type": "text",
+      "default": "€",
+      "target": "js"
+    },
+    {
+      "key": "box",
+      "label": "Box",
+      "type": "color",
+      "default": "#1b1411",
+      "target": "css"
+    },
+    {
+      "key": "lining",
+      "label": "Lining",
+      "type": "color",
+      "default": "#a8231a",
+      "target": "css"
+    },
+    {
+      "key": "board",
+      "label": "Board",
+      "type": "color",
+      "default": "#dfb987",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-lunch-box__dish:nth-of-type(2)"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{box}",
+      "--mt-surface": "{board}",
+      "--mt-ink": "oklch(from {box} clamp(.18, (.6 - l) * 100000, .93) .05 80)",
+      "--mt-ink-2": "oklch(from {box} clamp(.28, (.6 - l) * 100000, .86) .05 80)",
+      "--mt-accent": "{lining}",
+      "--mt-on-accent": "oklch(from {lining} clamp(.16, (.64 - l) * 100000, .96) .04 80)",
+      "--mt-line": "oklch(from {box} clamp(.24, (.6 - l) * 100000, .9) .05 80 / .7)",
+      "--mt-focus": "{board}",
+      "--mt-font-display": "\"Science Gothic\", sans-serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A lacquer box with six compartments, opened at twelve."
+  },
+  "views": {
+    "standout": "Press a dish and watch the two sticks: they close, lift, and the shadow lets go of the food.",
+    "pattern": null
+  },
+  "role": "menu",
+  "preview": {
+    "interactive": true
+  }
+}

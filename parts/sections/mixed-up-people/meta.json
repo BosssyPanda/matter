@@ -1,0 +1,135 @@
+{
+  "slug": "mixed-up-people",
+  "name": "Lookbook",
+  "library": "sections",
+  "std": "Lookbook",
+  "links": [
+    "shop",
+    "interaction",
+    "media"
+  ],
+  "line": "Giant people cut into three strips: pull the hats, the coats and the trousers sideways until the outfit is right, then take it.",
+  "why": "A clothes shop can show four looks and let the visitor build sixty-four. Each pull shows the price of that piece, and choosing sends the three pieces and the total to the page.",
+  "meantToBe": [
+    "Hats and faces, coats and jumpers, trousers and shoes are three strips that slide by themselves and snap so the bodies fit again at the cut",
+    "Drag, wheel, arrow keys and the two buttons beside each strip all do the same",
+    "Everything is coloured with parallel felt-tip strokes: darker where two overlap, white gaps, a dark dot where the pen stopped",
+    "Outlines are a black fineliner that does not quite close",
+    "The words beside each strip are the piece in the chosen column and its price; choosing sends all three and the total"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffffff",
+    "ink": "#0b0b0b"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [
+    "Tilt Warp"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "hats",
+      "label": "Hats and faces: name, price",
+      "type": "text",
+      "default": "Tall beanie, 16; Straw hat, 26; Flat cap, 22; Bucket hat, 19",
+      "target": "js"
+    },
+    {
+      "key": "coats",
+      "label": "Coats and jumpers: name, price",
+      "type": "text",
+      "default": "Raincoat, 89; Jumper with holes, 64; Puffer coat, 120; Long cardigan, 58",
+      "target": "js"
+    },
+    {
+      "key": "legs",
+      "label": "Trousers and shoes: name, price",
+      "type": "text",
+      "default": "Baggy trousers, 48; Shorts and boots, 52; Checked trousers, 45; Pink trousers, 57",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Paper",
+      "type": "color",
+      "default": "#ffffff",
+      "target": "css"
+    },
+    {
+      "key": "pen",
+      "label": "Pen width",
+      "type": "range",
+      "min": 2.4,
+      "max": 6,
+      "step": 0.2,
+      "default": 3.6,
+      "target": "js"
+    },
+    {
+      "key": "people",
+      "label": "People",
+      "type": "select",
+      "options": [
+        "3",
+        "4"
+      ],
+      "default": "4",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          900,
+          400
+        ],
+        [
+          -290,
+          0
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 900
+    },
+    {
+      "drag": [
+        [
+          900,
+          660
+        ],
+        [
+          290,
+          0
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The children’s book with cut pages, turned into a way to try on a whole shop."
+  },
+  "views": {
+    "standout": "Three strips of giants that fit together at the cut, felt-tip all through.",
+    "pattern": null
+  },
+  "role": "shop",
+  "preview": {
+    "zoom": 1,
+    "interactive": true
+  }
+}

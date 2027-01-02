@@ -1,0 +1,12 @@
+.mt-through-the-scanner { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-through-the-scanner :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-through-the-scanner :is(button, label) { cursor: pointer; } .mt-through-the-scanner :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-through-the-scanner :where(ul, ol) { list-style: none; } .mt-through-the-scanner canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-through-the-scanner { --paper: #fbfbf9; --ground: var(--mt-surface, var(--paper)); --ink: oklch(from var(--ground) clamp(.14, (.62 - l) * 1000, .97) .03 260); position: relative; width: 100%; height: 100%; min-height: 360px; overflow: hidden; background: var(--ground); color: var(--ink); font-family: "Martian Mono", monospace; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; }
+.mt-through-the-scanner[data-drag] { cursor: grabbing; }
+.mt-through-the-scanner canvas { pointer-events: none; }
+.mt-through-the-scanner__head { position: absolute; left: 16px; top: 16px; max-width: 58%; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.2; font-stretch: 100%; }
+.mt-through-the-scanner__name { position: absolute; left: 0; top: 0; margin: 0; font-weight: 700; line-height: 1; white-space: nowrap; letter-spacing: -.035em; pointer-events: none; }
+.mt-through-the-scanner__line { position: absolute; left: 0; bottom: 0; margin: 0; font-weight: 500; line-height: 1.34; font-stretch: 100%; pointer-events: none; }
+.mt-through-the-scanner__list { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mt-through-the-scanner__pick { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
+.mt-through-the-scanner__live { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mt-through-the-scanner:has(.mt-through-the-scanner__pick:focus-visible)::after { content: ''; position: absolute; inset: 7px; border: 3px solid var(--ink); pointer-events: none; }

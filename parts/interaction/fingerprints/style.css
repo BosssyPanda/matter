@@ -1,0 +1,12 @@
+.mt-fingerprints { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-fingerprints :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-fingerprints :is(button, label) { cursor: pointer; } .mt-fingerprints :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-fingerprints :where(ul, ol) { list-style: none; } .mt-fingerprints canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-fingerprints { --ground: #b9dfc9; --ink: #12352a; --yours: #f0361b; position: relative; width: 100%; height: 100%; min-height: 180px; overflow: hidden; background: var(--mt-bg, var(--ground)); color: var(--ink); isolation: isolate; }
+.mt-fingerprints > button { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font-family: var(--mt-font-display, "BBH Bogle"), "BBH Bogle", sans-serif; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; outline: 0; }
+.mt-fingerprints > button:focus-visible { box-shadow: inset 0 0 0 6px var(--ink); }
+.mt-fingerprints__row { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: .22em; padding: 0 .11em .11em; font-size: var(--big, 120px); line-height: .7; translate: 0 var(--sink, 0em); text-transform: uppercase; white-space: nowrap; }
+.mt-fingerprints__count { font-variant-numeric: tabular-nums; }
+.mt-fingerprints canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
+.mt-fingerprints[data-dark] canvas { mix-blend-mode: normal; opacity: .62; }
+.mt-fingerprints[data-dark] .mt-fingerprints__mine { opacity: 1; }
+.mt-fingerprints__mine { will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) { .mt-fingerprints { scroll-behavior: auto; } }

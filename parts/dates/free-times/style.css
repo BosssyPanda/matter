@@ -1,0 +1,28 @@
+.mt-free-times { @keys part, panel; --l: calc(78 * var(--u)); --r: calc(62 * var(--u)); display: grid; grid-template-columns: minmax(0, 1fr); width: min(calc(760 * var(--u)), 100%); margin: 0; container-type: inline-size; }
+.mt-free-times__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(8 * var(--u)) calc(18 * var(--u)); padding: calc(16 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u)); }
+.mt-free-times__say { @keys number; font-size: calc(46 * var(--u)); font-weight: 800; font-stretch: 62%; line-height: 1; color: var(--ink); }
+.mt-free-times__longs { display: flex; flex-wrap: wrap; gap: calc(4 * var(--u)); }
+.mt-free-times__long { @keys key, quiet; min-width: calc(56 * var(--u)); padding: 0 calc(12 * var(--u)); }
+.mt-free-times__long[aria-pressed="true"] { --face: var(--ink); --on: var(--board); }
+/* long strokes are hours, the short ones are times you can start */
+.mt-free-times__plan { position: relative; padding: 0 calc(18 * var(--u)) calc(16 * var(--u)); touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.mt-free-times__hours { position: relative; height: calc(30 * var(--u)); margin-left: var(--l); }
+.mt-free-times__hours span { position: absolute; top: 0; color: var(--soft); font-size: calc(18 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums; translate: -50% 0; }
+.mt-free-times__row { position: relative; display: grid; align-items: center; height: var(--r); border-top: calc(1.5 * var(--u)) solid color-mix(in oklab, var(--ink) 26%, transparent); }
+.mt-free-times__row > strong { font-size: calc(22 * var(--u)); font-weight: 700; }
+.mt-free-times__row[data-here] > strong { color: var(--mark); }
+.mt-free-times__row i { position: absolute; top: calc(11 * var(--u)); bottom: calc(11 * var(--u)); left: calc(var(--l) + (100% - var(--l)) * var(--a)); width: calc((100% - var(--l)) * var(--w)); background: var(--ink); overflow: hidden; }
+.mt-free-times__row i::after { content: ""; position: absolute; inset: 0; left: calc(-100% * var(--k)); background: repeating-linear-gradient(90deg, var(--board) 0 calc(2 * var(--u)), transparent 0 var(--hour)), repeating-linear-gradient(90deg, var(--board) 0 calc(2 * var(--u)), transparent 0 var(--tick)) 0 100% / 100% calc(9 * var(--u)) no-repeat; }
+.mt-free-times__row i[data-short] { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--ink) 52%, transparent) 0 calc(2.5 * var(--u)), transparent 0 calc(9 * var(--u))); }
+.mt-free-times__row i[data-short]::after { display: none; }
+.mt-free-times__block { position: absolute; z-index: 1; display: grid; place-items: center; left: calc(18 * var(--u) + var(--l) + (100% - 36 * var(--u) - var(--l)) * var(--a)); width: calc((100% - 36 * var(--u) - var(--l)) * var(--w)); top: calc(30 * var(--u) + var(--r) * var(--y) + 5 * var(--u)); height: calc(var(--r) - 8 * var(--u)); background: var(--mark); color: var(--key-ink); cursor: grab; outline: 0; touch-action: none; }
+.mt-free-times__block[hidden] { display: none; }
+.mt-free-times__block:active { cursor: grabbing; }
+.mt-free-times__block b { font-size: calc(23 * var(--u)); font-weight: 800; font-stretch: 62%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mt-free-times__block[data-thin] b { display: none; }
+.mt-free-times__block:focus-visible { box-shadow: 0 0 0 calc(3 * var(--u)) var(--board), 0 0 0 calc(7 * var(--u)) var(--focus); }
+.mt-free-times[data-booked] .mt-free-times__block { background: repeating-linear-gradient(135deg, var(--mark) 0 calc(6 * var(--u)), color-mix(in oklab, var(--mark) 72%, var(--board)) 0 calc(12 * var(--u))); cursor: default; }
+.mt-free-times__book { @keys key, strong, big; width: 100%; min-height: calc(92 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u)); border-radius: 0; font-size: min(calc(64 * var(--u)), 7.6cqi); white-space: nowrap; }
+.mt-free-times[data-booked] .mt-free-times__book { --face: var(--ink); --on: var(--board); }
+@container (max-width: 480px) { .mt-free-times .mt-free-times__plan, .mt-free-times .mt-free-times__row { --l: calc(50 * var(--u)); } .mt-free-times .mt-free-times__say { font-size: calc(38 * var(--u)); } .mt-free-times .mt-free-times__row > strong { font-size: calc(18 * var(--u)); } .mt-free-times .mt-free-times__hours span:nth-child(even) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mt-free-times__block { transition: none; } }
