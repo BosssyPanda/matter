@@ -1,58 +1,148 @@
 {
   "slug": "heat-touch",
-  "name": "Heat touch",
+  "name": "Touch trail",
   "library": "effects",
   "std": "Warm touch",
-  "links": ["interaction", "materials"],
-  "line": "A picture under heat-sensitive paint. Where a hand lingers it warms up, turns clear and shows the picture, then cools and closes.",
-  "why": "The colour depends on the temperature alone. So the bands come in the right order while the wall warms up, and go back in the same order while it cools from the edges inwards.",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A cloth that changes colour where a hand has been. Rest a finger on it and it warms, then it cools and takes its colour back.",
+  "why": "A hover that only lights up an edge is forgotten at once. Here the touch stays on the cloth for seconds, so a page can show who was here and where.",
   "meantToBe": [
-    "Warmth builds up with time under the pointer and spreads softly into the wall; a quick pass leaves only a trace",
-    "The paint goes from black through petrol and amber until it is clear, with sharp borders, and the same way back",
-    "It cools from the edges inwards",
-    "A press leaves a thumb: only the ridges of the skin touched the wall, so the ridges are clear and the grooves are not",
-    "At rest there is the print of a hand that was here a moment ago; it fades while you warm another place and comes back when you leave",
-    "With the keyboard: hold Enter and the middle warms up, the arrow keys move the warm spot"
+    "Each stitch changes colour on its own, so the edge of a warm place is broken and uneven, never a glow",
+    "Holding still makes the warm place larger and warmer; moving fast leaves only a thin trail",
+    "A press leaves a fingerprint made of ridges that fade in a few seconds",
+    "It cools from the edges inwards and the colour comes back later than the warmth goes",
+    "At rest there is one old handprint, nearly gone, and nothing moves; with the keyboard hold Enter, arrow keys move the spot"
   ],
   "fit": "fill",
-  "size": { "w": 8, "h": 7 },
-  "stage": { "bg": "#0a1517", "ink": "#f5dfbd" },
-  "settle": 1800,
-  "demoMs": 3000,
-  "fonts": [],
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ff4fa0",
+    "ink": "#1d2460"
+  },
+  "settle": 600,
+  "demoMs": 900,
+  "fonts": [
+    "Hubot Sans"
+  ],
   "deps": {},
   "controls": [
-    { "key": "image", "label": "Picture", "type": "image", "default": { "src": "/assets/pictures/dahlia.webp", "alt": "A single huge coral and crimson dahlia seen close up." }, "target": "image" },
-    { "key": "paint", "label": "Cold paint", "type": "color", "default": "#101316", "target": "js" },
-    { "key": "cool", "label": "First band, lukewarm", "type": "color", "default": "#12746b", "target": "js" },
-    { "key": "warm", "label": "Last band before it clears", "type": "color", "default": "#e8961f", "target": "js" },
-    { "key": "size", "label": "Size of the hand, 0 is none", "type": "range", "min": 0, "max": 150, "step": 1, "default": 100, "unit": "%", "target": "js" },
-    { "key": "stay", "label": "How long it stays warm", "type": "range", "min": 1, "max": 14, "step": 0.5, "default": 4, "unit": "s", "target": "js", "acts": "motion" },
-    { "key": "amount", "label": "Amount", "type": "range", "min": 0, "max": 100, "step": 1, "default": 100, "unit": "%", "target": "js" }
+    {
+      "key": "word",
+      "label": "Printed word",
+      "type": "text",
+      "default": "Volleyball",
+      "target": "js"
+    },
+    {
+      "key": "small",
+      "label": "Small line",
+      "type": "text",
+      "default": "Tuesdays, hall 3",
+      "target": "js"
+    },
+    {
+      "key": "cotton",
+      "label": "Cotton, cold",
+      "type": "color",
+      "default": "#ff4fa0",
+      "target": "css"
+    },
+    {
+      "key": "warm",
+      "label": "Cotton, warm",
+      "type": "color",
+      "default": "#ffe45c",
+      "target": "css"
+    },
+    {
+      "key": "thread",
+      "label": "Stitches and print",
+      "type": "color",
+      "default": "#1d2460",
+      "target": "css"
+    },
+    {
+      "key": "stay",
+      "label": "How long it stays warm",
+      "type": "range",
+      "min": 1,
+      "max": 14,
+      "step": 0.5,
+      "default": 6,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "amount",
+      "label": "Amount",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
   ],
   "demo": [
-    { "hover": [180, 470] },
-    { "hover": [330, 540] },
-    { "hover": [520, 560] },
-    { "wait": 500 },
-    { "click": [690, 300] },
-    { "wait": 700 }
+    {
+      "click": [
+        430,
+        480
+      ]
+    },
+    {
+      "hover": [
+        120,
+        600
+      ]
+    },
+    {
+      "hover": [
+        260,
+        540
+      ]
+    },
+    {
+      "hover": [
+        420,
+        590
+      ]
+    },
+    {
+      "hover": [
+        600,
+        520
+      ]
+    },
+    {
+      "hover": [
+        760,
+        570
+      ]
+    },
+    {
+      "wait": 600
+    }
   ],
-  "preview": {
-    "interactive": true,
-    "title": "Warm hands welcome.",
-    "text": "The wall is painted with something that turns clear at body temperature. Somebody was here a moment ago.",
-    "action": "Touch the wall",
-    "inside": "/assets/pictures/dahlia.webp"
-  },
-  "slot": true,
+  "slot": false,
   "page": null,
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: reveal effects follow the pointer like a torch. Here the reveal is warmth, with a memory, an order of colours and an end."
+    "observation": "The front of a T-shirt from a team that played in a school hall, and the handprint left on it by someone who leaned on it."
   },
   "views": {
-    "standout": "Rest the pointer on the wall: petrol, amber, then the picture. Move on and it closes behind you.",
+    "standout": "Resting a hand on the cloth and watching the stitches turn one by one.",
     "pattern": null
+  },
+  "preview": {
+    "interactive": true
   }
 }

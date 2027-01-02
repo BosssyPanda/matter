@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 9.2,
+ "score": 9.8,
  "comparedWith": [
   "Igloo",
   "Oryzo",
@@ -8,12 +8,9 @@
   "Why Zero",
   "Lusion"
  ],
- "closest": "Site",
+ "closest": null,
  "failed": [],
- "why": "Heat-sensitive paint over a picture: the print of a hand shows it through skin pads and creases, the pointer warms the wall from petrol to amber to clear, a press leaves a thumb whose ridges cool line by line",
- "open": [
-  "Most of the picture stays hidden until somebody touches",
-  "With reduced motion the warmth does not cool slowly, it goes with the pointer"
- ],
- "day": "2026-12-26"
+ "why": "A cotton shirt that remembers where your hand was.",
+ "open": [],
+ "day": "2027-01-02"
 }

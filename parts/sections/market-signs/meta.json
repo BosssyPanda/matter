@@ -1,0 +1,135 @@
+{
+  "slug": "market-signs",
+  "name": "Market signs",
+  "library": "sections",
+  "std": "Pricing table",
+  "links": [
+    "shop",
+    "interaction",
+    "motion"
+  ],
+  "line": "Prices painted on day-glow cards stuck into fruit crates: point at one to pull it out, switch to a year and the old price is struck out.",
+  "why": "A price list is usually three equal boxes. Here every offer is a card of its own size, the price is the biggest thing on it, and paying by the year paints over the old figure.",
+  "meantToBe": [
+    "Every letter and figure is painted with one round brush: fat and wet where a stroke starts, dry and streaky where it ends, and no two of the same letter alike",
+    "Point at a card and it is pulled out of the crate, comes to the front and turns to you while its neighbours lean away",
+    "Press a card to choose it: a ring is painted round its price and the page gets an mt-choose event",
+    "Switching from a month to a year strikes the old figure out with one line and paints the new one beside it, stroke by stroke",
+    "Offers, prices, lines, currency and wall are settings; long words shrink to fit and nothing leaves its card"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#1746d1",
+    "ink": "#ffffff"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "names",
+      "label": "Offers, split with commas (3 or 4)",
+      "type": "text",
+      "default": "One seat, Five seats, Everybody",
+      "target": "js"
+    },
+    {
+      "key": "prices",
+      "label": "Prices a month, split with commas",
+      "type": "text",
+      "default": "9, 29, 79",
+      "target": "js"
+    },
+    {
+      "key": "lines",
+      "label": "What is in each, split with |",
+      "type": "text",
+      "default": "All tools, 20 GB, email help | All tools, 100 GB, chat and email help | All tools, 2 TB, help by phone",
+      "target": "js"
+    },
+    {
+      "key": "billing",
+      "label": "Paid",
+      "type": "select",
+      "options": [
+        "a month",
+        "a year"
+      ],
+      "default": "a month",
+      "target": "js"
+    },
+    {
+      "key": "cut",
+      "label": "Off when paid a year ahead",
+      "type": "range",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 20,
+      "unit": " %",
+      "target": "js",
+      "with": {
+        "billing": "a year"
+      }
+    },
+    {
+      "key": "money",
+      "label": "Currency",
+      "type": "select",
+      "options": [
+        "$",
+        "€",
+        "£"
+      ],
+      "default": "$",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#1746d1"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-market-signs__cards button:nth-child(3)"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-market-signs__cards button:nth-child(3)"
+    },
+    {
+      "wait": 600
+    },
+    {
+      "click": ".mt-market-signs__y"
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The painted price boards of a fruit and vegetable market."
+  },
+  "views": {
+    "standout": "Striking out the old price with one line of the brush.",
+    "pattern": null
+  },
+  "role": "price",
+  "preview": {
+    "interactive": true
+  }
+}

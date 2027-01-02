@@ -1,0 +1,151 @@
+{
+  "slug": "kaleidoscope",
+  "name": "Kaleidoscope",
+  "library": "effects",
+  "std": "Mirrored pattern",
+  "links": [
+    "backgrounds",
+    "interaction",
+    "colour"
+  ],
+  "line": "Glass, beads, buttons and a few cogs lie loose between three mirrors. Turn the tube and they slide, tip over and make the next pattern.",
+  "why": "Nobody has ever looked into one only once. The pieces really fall, so the same picture never comes back.",
+  "meantToBe": [
+    "Drag sideways, or use the arrow keys, and the tube turns",
+    "The pieces have weight: they ride up the wall, then slip",
+    "Three real mirrors: each reflection is a shade darker than the one before",
+    "Glass only, buttons only, or the whole drawer",
+    "Light, three colours of glass, how full and how large are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#ffffff",
+    "ink": "#1d1a17"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "inside",
+      "label": "What is inside",
+      "type": "select",
+      "default": "everything",
+      "options": [
+        "everything",
+        "glass",
+        "buttons"
+      ],
+      "target": "js"
+    },
+    {
+      "key": "light",
+      "label": "Light",
+      "type": "color",
+      "default": "#fffdf4",
+      "target": "css"
+    },
+    {
+      "key": "one",
+      "label": "First glass",
+      "type": "color",
+      "default": "#e23325",
+      "target": "css"
+    },
+    {
+      "key": "two",
+      "label": "Second glass",
+      "type": "color",
+      "default": "#f6b31d",
+      "target": "css"
+    },
+    {
+      "key": "three",
+      "label": "Third glass",
+      "type": "color",
+      "default": "#0f7c74",
+      "target": "css"
+    },
+    {
+      "key": "full",
+      "label": "How full",
+      "type": "range",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of a mirror",
+      "type": "range",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "turn",
+      "label": "Turned to",
+      "type": "range",
+      "min": 0,
+      "max": 355,
+      "step": 5,
+      "default": 40,
+      "unit": "°",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        [
+          300,
+          300
+        ],
+        [
+          640,
+          320
+        ]
+      ],
+      "ms": 900,
+      "down": true
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{light}",
+      "--mt-surface": "oklch(from {light} calc(l - .05) c h)",
+      "--mt-ink": "oklch(from {light} clamp(.16, (.6 - l) * 100000, .98) .02 h)",
+      "--mt-ink-2": "oklch(from {light} clamp(.26, (.6 - l) * 100000, .92) .02 h)",
+      "--mt-accent": "{one}",
+      "--mt-on-accent": "oklch(from {one} clamp(.15, (.62 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {light} clamp(.2, (.6 - l) * 100000, .96) .02 h / .7)",
+      "--mt-focus": "{one}"
+    },
+    "layer": false
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A cardboard tube with a marble in the end, held up to a window."
+  },
+  "views": {
+    "standout": "Drag slowly and watch one button: it rides up the wall, tips, and eighteen of them tip at once.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

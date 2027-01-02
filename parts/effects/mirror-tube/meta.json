@@ -1,0 +1,143 @@
+{
+  "slug": "mirror-tube",
+  "name": "Mirror tube",
+  "library": "effects",
+  "std": "Hidden picture, anamorphosis",
+  "links": [
+    "imagery",
+    "interaction",
+    "materials"
+  ],
+  "line": "Your picture lies on the table, pulled out of shape. Only in the steel tube that stands on it does it look right.",
+  "why": "People look twice: first at the smear, then at the tube. And then they have to touch it.",
+  "meantToBe": [
+    "Pull the tube off its place and the picture bends, let go and it slides back",
+    "Drag the sheet and it turns under the tube",
+    "Any picture works, the smear is worked out from it",
+    "Steel, brass or copper: the tube takes any colour",
+    "Table, paper, thickness and height of the tube are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#f0b02a",
+    "ink": "#1a1409"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/staircase.webp",
+        "alt": "An orange tower with an outside staircase"
+      },
+      "target": "image"
+    },
+    {
+      "key": "table",
+      "label": "Table",
+      "type": "color",
+      "default": "#f0b02a",
+      "target": "css"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#f7f5ef",
+      "target": "css"
+    },
+    {
+      "key": "metal",
+      "label": "Metal",
+      "type": "color",
+      "default": "#eef1f3",
+      "target": "css"
+    },
+    {
+      "key": "thick",
+      "label": "Thickness of the tube",
+      "type": "range",
+      "min": 60,
+      "max": 150,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "tall",
+      "label": "Height of the tube",
+      "type": "range",
+      "min": 60,
+      "max": 140,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "aside",
+      "label": "Pushed aside",
+      "type": "range",
+      "min": -100,
+      "max": 100,
+      "step": 5,
+      "default": 0,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        [
+          720,
+          360
+        ],
+        [
+          930,
+          430
+        ]
+      ],
+      "ms": 900,
+      "down": true
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{table}",
+      "--mt-surface": "{paper}",
+      "--mt-ink": "oklch(from {table} clamp(.18, (.6 - l) * 100000, .97) .03 h)",
+      "--mt-ink-2": "oklch(from {table} clamp(.27, (.6 - l) * 100000, .92) .03 h)",
+      "--mt-accent": "oklch(from {table} clamp(.18, (.6 - l) * 100000, .97) .03 h)",
+      "--mt-on-accent": "{table}",
+      "--mt-line": "oklch(from {table} clamp(.22, (.6 - l) * 100000, .95) .03 h / .7)",
+      "--mt-focus": "oklch(from {table} clamp(.18, (.6 - l) * 100000, .97) .03 h)"
+    },
+    "layer": false
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The mirror pictures of the 17th century, and a chrome chair leg."
+  },
+  "views": {
+    "standout": "Pull the tube away slowly and let it slide back: the last centimetre puts the picture together.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

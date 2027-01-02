@@ -1,32 +1,168 @@
 {
-  "slug": "paper-diorama", "name": "Paper diorama", "library": "backgrounds", "std": "Paper landscape",
-  "links": ["layout", "motion"],
-  "line": "A landscape of cut card in a deep box. Lean and the sheets part; press and the sky card is pulled out for the next.",
-  "why": "Depth without a photograph: eight flat sheets, one lamp, true shadows. Four times of day in one background.",
+  "slug": "paper-diorama",
+  "name": "Harbour sheets",
+  "library": "backgrounds",
+  "std": "Paper landscape",
+  "links": [
+    "layout",
+    "motion"
+  ],
+  "line": "A harbour cut from seven sheets of paper. The pointer or the scroll slides them against each other. Press for the crane hook or the tug.",
+  "why": "Depth with no photograph and no shadow: every sheet is cut or torn by hand, lies over the next, and moves by its own distance. One side stays empty for words.",
   "meantToBe": [
-    "Eight sheets of card from a dark forest in front to pale mountains, each with its shadow on the next, wider where the gap is bigger",
-    "Edges cut with a knife: short straight cuts, a pale core that catches the light",
-    "The pointer leans the box: near sheets slide more than far ones and their shadows slide with them",
-    "A press pulls the sky card up and out, the next one stands behind it, the light swings round, and at night the windows of the village go on one after another while the train leaves",
-    "The hill at the lower left and the branches at the top stay plain for words"
+    "Seven sheets lie one over the other: sky, sun, crane, ship, grey water, tug and red water",
+    "The pointer or the page scroll slides the sheets against each other, the near ones further, and at rest nothing moves",
+    "Press the sky and the crane lowers its hook behind the water; press the water and the tug sails one length",
+    "Edges are cut with scissors, the water is torn, one pencil line was not cut off and one strip of tape holds the sun",
+    "One side stays calm for words; which side, the depth, the time of day and the four papers are settings"
   ],
-  "fit": "fill", "size": { "w": 12, "h": 8 },
-  "stage": { "bg": "#0e3b34", "ink": "#f4f2e2" },
-  "settle": 1500, "demoMs": 3400,
-  "fonts": [], "deps": {},
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#2450d8",
+    "ink": "#f6b9c4"
+  },
+  "settle": 1000,
+  "demoMs": 900,
+  "fonts": [],
+  "deps": {},
   "controls": [
-    { "key": "time", "label": "Time of day", "type": "select", "options": ["Morning", "Noon", "Evening", "Night"], "default": "Night", "target": "js" },
-    { "key": "near", "label": "Front card", "type": "color", "default": "#0e3b34" },
-    { "key": "far", "label": "Farthest card", "type": "color", "default": "#cfe6d3" },
-    { "key": "deep", "label": "Depth of the box", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
-    { "key": "seed", "label": "Another landscape", "type": "range", "min": 1, "max": 12, "step": 1, "default": 1, "target": "js" }
+    {
+      "key": "time",
+      "label": "Time of day",
+      "type": "select",
+      "options": [
+        "Evening",
+        "Morning",
+        "Noon",
+        "Night"
+      ],
+      "default": "Evening",
+      "target": "js"
+    },
+    {
+      "key": "side",
+      "label": "Calm side",
+      "type": "select",
+      "options": [
+        "Left",
+        "Right"
+      ],
+      "default": "Left",
+      "target": "js"
+    },
+    {
+      "key": "depth",
+      "label": "Depth",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "sky",
+      "label": "Sky card",
+      "type": "color",
+      "default": "#2450d8",
+      "target": "css"
+    },
+    {
+      "key": "sun",
+      "label": "Sun card",
+      "type": "color",
+      "default": "#ec4327",
+      "target": "css"
+    },
+    {
+      "key": "ship",
+      "label": "Ship card",
+      "type": "color",
+      "default": "#f6b9c4",
+      "target": "css"
+    },
+    {
+      "key": "crane",
+      "label": "Crane card",
+      "type": "color",
+      "default": "#16151a",
+      "target": "css"
+    }
   ],
-  "demo": [{ "hover": [1300, 300] }, { "wait": 500 }, { "click": [1160, 640] }, { "wait": 2600 }],
-  "worn": null,
-  "preview": { "interactive": true, "title": "Eight sheets deep.", "text": "Lean to look round the trees. Press the hills and the sun comes up.", "action": "Look inside" },
-  "slot": false, "own": null,
-  "page": { "tokens": { "--mt-bg": "{near}", "--mt-surface": "oklch(from {near} calc(l + .05) c h)", "--mt-ink": "oklch(from {near} clamp(.10, calc((.60 - l) * 100000), .965) .02 h)", "--mt-ink-2": "oklch(from {near} clamp(.24, calc((.60 - l) * 100000), .87) .03 h)", "--mt-accent": "#ffc46b", "--mt-on-accent": "#23180a", "--mt-line": "color-mix(in oklab, {near} 55%, {far})", "--mt-focus": "#ffc46b" }, "layer": true },
-  "mix": { "why": "Depth and a mood without a photograph, and it changes with a press.", "feeling": "A toy theatre with the lamp just switched on.", "fits": "Children's things, books, travel, museums, small hotels, seasons." },
-  "source": { "kind": "original", "observation": "Layered hills on websites are flat gradients that slide. Here each sheet has a shadow and an edge." },
-  "views": { "standout": "Press an empty place of the hills and watch a whole day go by.", "pattern": null }
+  "demo": [
+    {
+      "move": [
+        [
+          260,
+          420
+        ],
+        [
+          900,
+          300
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "click": [
+        860,
+        200
+      ]
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "move": [
+        [
+          900,
+          300
+        ],
+        [
+          640,
+          560
+        ]
+      ],
+      "ms": 500
+    },
+    {
+      "click": [
+        640,
+        600
+      ]
+    },
+    {
+      "wait": 1800
+    }
+  ],
+  "slot": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{sky}",
+      "--mt-surface": "oklch(from {sky} calc(l + .06) calc(c * .9) h)",
+      "--mt-ink": "oklch(from {sky} clamp(.14, (.6 - l) * 100000, .98) .03 h)",
+      "--mt-ink-2": "oklch(from {sky} clamp(.24, (.6 - l) * 100000, .9) .04 h)",
+      "--mt-accent": "{sun}",
+      "--mt-on-accent": "oklch(from {sun} clamp(.15, (.62 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {sky} clamp(.2, (.6 - l) * 100000, .96) .03 h / .7)",
+      "--mt-focus": "{ship}"
+    },
+    "layer": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Cut-paper collages scanned flat, layered with spacers, of a harbour at the end of a shift."
+  },
+  "views": {
+    "standout": "Press the sky: the hook goes down behind the water.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
 }

@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.9,
+ "comparedWith": [
+  "Igloo",
+  "Oryzo",
+  "Shopify Renaissance Edition",
+  "Why Zero",
+  "Lusion"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "The print only makes sense in the mirror, and every picture you give it works.",
+ "open": [],
+ "day": "2027-01-02"
+}

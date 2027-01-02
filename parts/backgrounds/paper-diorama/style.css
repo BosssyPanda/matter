@@ -1,16 +1,9 @@
-.mt-paper-diorama {
-  --front: var(--near, #0e3b34);
-  --back: var(--far, #cfe6d3);
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 300px;
-  overflow: hidden;
-  background: var(--front);
-}
-.mt-paper-diorama__box { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-
-/* Without the drawing: three hills of flat card before a pale sky. */
-.mt-paper-diorama.is-flat { background: radial-gradient(120% 90% at 0% 118%, var(--front) 60%, transparent 60.2%), radial-gradient(90% 70% at 92% 118%, color-mix(in oklab, var(--front) 60%, var(--back)) 60%, transparent 60.2%), linear-gradient(var(--front) 12%, var(--back) 12.2%); }
-.mt-paper-diorama.is-flat .mt-paper-diorama__box { display: none; }
+.mt-paper-diorama { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-paper-diorama :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-paper-diorama :is(button, label) { cursor: pointer; } .mt-paper-diorama :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-paper-diorama :where(ul, ol) { list-style: none; } .mt-paper-diorama canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-paper-diorama { --sky: #2450d8; --sun: #ec4327; --ship: #f6b9c4; --crane: #16151a; --ink: oklch(from var(--sky) clamp(.14, (.6 - l) * 100000, .98) .03 h); position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; background: var(--mt-bg, var(--sky)); user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.mt-paper-diorama > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-paper-diorama__hook, .mt-paper-diorama__tug { position: absolute; left: 0; top: 0; width: 0; height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mt-paper-diorama__hook:focus-visible, .mt-paper-diorama__tug:focus-visible { outline: 4px solid var(--ink); outline-offset: -12px; box-shadow: inset 0 0 0 8px var(--mt-bg, var(--sky)); }
+.mt-paper-diorama__words { position: absolute; left: var(--wl, 0px); top: var(--wt, 0px); width: var(--ww, 40%); height: var(--wh, 60%); z-index: 2; display: grid; align-content: center; overflow: hidden; pointer-events: none; color: var(--mt-ink, var(--ink)); }
+.mt-paper-diorama__words > * { pointer-events: auto; }
+.mt-paper-diorama__words:empty { display: none; }

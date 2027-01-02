@@ -1,0 +1,17 @@
+.mt-folding-screen { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-folding-screen :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-folding-screen :is(button, label) { cursor: pointer; } .mt-folding-screen :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-folding-screen :where(ul, ol) { list-style: none; } .mt-folding-screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-folding-screen { --gold: #dcaa3c; --green: #2f6b4b; --sun: #cf3a22; --wall: #8e2418; --ink: oklch(from var(--gold) clamp(.19, (.56 - l) * 100000, .97) .03 h); position: relative; width: 100%; height: 100%; min-height: 320px; overflow: hidden; background: var(--mt-bg, var(--wall)); color: var(--ink); font-family: var(--mt-font-display, "Young Serif"), "Young Serif", serif; container-type: size; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.mt-folding-screen:active { cursor: grabbing; }
+.mt-folding-screen__room { position: absolute; inset: 0; perspective: 2100px; perspective-origin: 50% 42%; }
+.mt-folding-screen__screen { position: absolute; left: 0; top: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
+.mt-folding-screen__panel { position: absolute; left: 0; top: 0; margin: 0; overflow: hidden; background: var(--gold); border: solid #17110c; border-width: 9px 3px 0; backface-visibility: hidden; transform-origin: 0 0; }
+.mt-folding-screen__panel canvas { position: absolute; mix-blend-mode: normal; inset: 0; width: 100%; height: 100%; }
+.mt-folding-screen__panel::before { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(102deg, transparent 30%, oklch(from var(--gold) .97 .07 h / .55) 50%, transparent 70%) no-repeat calc(var(--light, .5) * 100%) 0 / 300% 100%; pointer-events: none; }
+.mt-folding-screen__panel::after { content: ""; position: absolute; inset: 0; background: #1b0d04; opacity: var(--dark, 0); pointer-events: none; }
+.mt-folding-screen__words { position: absolute; left: 9%; right: 9%; top: 6%; }
+.mt-folding-screen__words[data-low] { top: auto; bottom: 7%; }
+.mt-folding-screen__words h3 { margin: 0; font-size: var(--big); font-weight: 400; line-height: 1.02; letter-spacing: -.012em; overflow-wrap: anywhere; }
+.mt-folding-screen__words p { margin: .7em 0 0; max-width: 15.5em; font-size: var(--small); line-height: 1.38; opacity: var(--read, 0); overflow-wrap: anywhere; }
+.mt-folding-screen__go { appearance: none; position: absolute; inset: 0; z-index: 2; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; cursor: inherit; outline: 0; -webkit-tap-highlight-color: transparent; }
+.mt-folding-screen__go:focus-visible { box-shadow: inset 0 0 0 5px var(--ink); }
+@media (prefers-reduced-motion: reduce) { .mt-folding-screen { scroll-behavior: auto; } }

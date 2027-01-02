@@ -1,0 +1,155 @@
+{
+  "slug": "room-by-room",
+  "name": "Room by room",
+  "library": "layout",
+  "std": "Picture with places to press",
+  "links": [
+    "sections",
+    "navigation",
+    "imagery"
+  ],
+  "line": "A house with its front taken off, drawn in pixels. Point at a room and its lamp goes on; press it and the person inside walks over.",
+  "why": "A list of rooms is a table. A house you can look into is the thing itself, and everybody looks into every window.",
+  "meantToBe": [
+    "Point at a room, or tab to it, and the light goes on",
+    "Press it: the person leaves by the door and comes in where you pressed",
+    "Every room has something going on while the lamp is lit",
+    "Three rooms wide on a desk, two wide on a phone",
+    "Names and sizes, brick, sky, lamplight and the first room are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#1a1c2c",
+    "ink": "#f7ead0"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Handjet"
+  ],
+  "deps": {},
+  "continuous": true,
+  "controls": [
+    {
+      "key": "rooms",
+      "label": "Rooms, with a comma between them",
+      "type": "text",
+      "default": "Bedroom 15 m², Studio 22 m², Bathroom 6 m², Living room 24 m², Music room 18 m², Kitchen 14 m², Laundry 9 m², Workshop 20 m², Cellar 16 m²",
+      "target": "js"
+    },
+    {
+      "key": "brick",
+      "label": "Bricks",
+      "type": "color",
+      "default": "#b23a2c",
+      "target": "css"
+    },
+    {
+      "key": "sky",
+      "label": "Sky",
+      "type": "color",
+      "default": "#f6a04d",
+      "target": "css"
+    },
+    {
+      "key": "dark",
+      "label": "Rooms without light",
+      "type": "color",
+      "default": "#22465a",
+      "target": "css"
+    },
+    {
+      "key": "lamp",
+      "label": "Lamplight",
+      "type": "color",
+      "default": "#ffdf8a",
+      "target": "css"
+    },
+    {
+      "key": "at",
+      "label": "Room with the light on",
+      "type": "range",
+      "min": 1,
+      "max": 9,
+      "step": 1,
+      "default": 5,
+      "target": "js"
+    },
+    {
+      "key": "lights",
+      "label": "Rooms that are lit anyway",
+      "type": "range",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "pace",
+      "label": "How fast the person walks",
+      "type": "range",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        [
+          700,
+          400
+        ],
+        [
+          250,
+          600
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "click": [
+        250,
+        600
+      ]
+    },
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "#1a1c2c",
+      "--mt-surface": "#2a2d44",
+      "--mt-ink": "#f7ead0",
+      "--mt-ink-2": "#d9cdb8",
+      "--mt-accent": "{lamp}",
+      "--mt-on-accent": "#1a1c2c",
+      "--mt-line": "#8d8ba3",
+      "--mt-focus": "{lamp}",
+      "--mt-font-display": "\"Handjet\", sans-serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Houses cut open in picture books, where one finger wandered from room to room."
+  },
+  "views": {
+    "standout": "Press any room: the person walks out of one door and in through another, and the lamp goes on.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

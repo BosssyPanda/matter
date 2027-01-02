@@ -1,0 +1,134 @@
+{
+  "slug": "wallpaper-birds",
+  "name": "Wallpaper birds",
+  "library": "backgrounds",
+  "std": "Pattern",
+  "links": [
+    "colour",
+    "interaction",
+    "materials"
+  ],
+  "line": "A printed wallpaper, leaf after leaf the same. Only the birds are not: they look at you, and when you come too close they change twigs.",
+  "why": "A pattern is the oldest background there is. One thing in it that lives is enough to make people stay.",
+  "meantToBe": [
+    "The birds follow the pointer with their eyes",
+    "Press a bird, or come fast, and it flies to an empty twig",
+    "The pattern repeats the way rolls of wallpaper do, every second strip half a step lower",
+    "Four inks, each a little beside the other, like a hand print",
+    "All four colours, the size of the pattern and how many birds are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#f2a79d",
+    "ink": "#123f33"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#f2a79d",
+      "target": "css"
+    },
+    {
+      "key": "leaf",
+      "label": "Leaves",
+      "type": "color",
+      "default": "#14553f",
+      "target": "css"
+    },
+    {
+      "key": "bird",
+      "label": "Birds",
+      "type": "color",
+      "default": "#e2391f",
+      "target": "css"
+    },
+    {
+      "key": "berry",
+      "label": "Berries and beaks",
+      "type": "color",
+      "default": "#f8c21c",
+      "target": "css"
+    },
+    {
+      "key": "scale",
+      "label": "Size of the pattern",
+      "type": "range",
+      "min": 50,
+      "max": 180,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "birds",
+      "label": "How many twigs have a bird",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 75,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        [
+          200,
+          200
+        ],
+        [
+          620,
+          330
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "click": [
+        640,
+        330
+      ]
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{ground}",
+      "--mt-surface": "oklch(from {ground} calc(l + .07) calc(c * .6) h)",
+      "--mt-ink": "oklch(from {ground} clamp(.16, (.6 - l) * 100000, .98) .03 h)",
+      "--mt-ink-2": "oklch(from {ground} clamp(.24, (.6 - l) * 100000, .93) .04 h)",
+      "--mt-accent": "{leaf}",
+      "--mt-on-accent": "oklch(from {leaf} clamp(.15, (.62 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {ground} clamp(.2, (.6 - l) * 100000, .96) .03 h / .7)",
+      "--mt-focus": "{leaf}"
+    },
+    "layer": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Lying in a room with old wallpaper, looking at one bird until it moves."
+  },
+  "views": {
+    "standout": "Come close to a bird: it looks at you, then it flies to another twig.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "spreadsheet",
+  "name": "Spreadsheet",
+  "library": "tables",
+  "std": "Spreadsheet",
+  "links": [],
+  "line": "Cells that count: write a number or a formula, pull the corner to fill more cells, copy and paste from any table program.",
+  "why": "People already know how this works. So it does everything they expect, down to the last key.",
+  "meantToBe": [
+    "Choose a cell with a formula and you see which cells it counts",
+    "Pull the corner: numbers go on counting, formulas move along",
+    "Several cells chosen: sum and average stand below",
+    "Copy, cut, paste and undo work with the usual keys"
+  ],
+  "fit": "hug",
+  "size": { "w": 11, "h": 8 },
+  "stage": { "bg": "#222326", "ink": "#ebe8df" },
+  "fonts": ["Schibsted Grotesk"],
+  "deps": {},
+  "controls": [
+    { "key": "cells", "label": "Cells: a | between cells, a ; between rows", "type": "text", "default": "Boat trip | Each | How many | Sum; Boat, one day | 180 | 1 | =B2*C2; Life vests | 6 | 8 | =B3*C3; Sandwiches | 4.5 | 8 | =B4*C4; Coffee | 12 | 2 | =B5*C5; Fuel | 38 | 1 | =B6*C6; | | Together | =SUM(D2:D6); | | Each person | =D7/C3", "target": "js" },
+    { "key": "at", "label": "Chosen cell", "type": "text", "default": "D7", "target": "js" },
+    { "key": "rows", "label": "Rows", "type": "range", "min": 4, "max": 40, "step": 1, "default": 10, "target": "js" },
+    { "key": "columns", "label": "Columns", "type": "range", "min": 2, "max": 12, "step": 1, "default": 5, "target": "js" },
+    { "key": "places", "label": "Places after the point", "type": "range", "min": 0, "max": 4, "step": 1, "default": 2, "target": "js" },
+    { "key": "head", "label": "First row is a head", "type": "toggle", "default": true, "target": "js" }
+  ],
+  "demo": [{ "click": ".mt-spreadsheet__cell[data-at=\"B5\"]" }, { "wait": 500 }],
+  "slot": false,
+  "page": null,
+  "preview": { "size": 20, "room": "34px" },
+  "source": { "kind": "original", "observation": "The table programs of the last forty years. Made for MATTER." },
+  "views": { "standout": null, "pattern": null }
+}

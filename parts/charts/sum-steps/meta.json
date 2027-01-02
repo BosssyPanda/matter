@@ -1,0 +1,83 @@
+{
+  "slug": "sum-steps",
+  "name": "Steps of a sum",
+  "library": "charts",
+  "std": "Waterfall chart",
+  "links": [],
+  "line": "How a sum comes together: each step stands where the last one ended, what is added is full, what is taken away is hollow.",
+  "why": "A table says how much is left. This shows where it went.",
+  "meantToBe": [
+    "A plus or a minus is a step, a number alone starts from nothing, a = is the sum so far",
+    "Point at a step, or use the arrow keys, and see the sum up to there",
+    "The same numbers as a table with one key"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "January, in and out",
+      "target": "text"
+    },
+    {
+      "key": "steps",
+      "label": "Steps: name and +, − or = ",
+      "type": "text",
+      "default": "Savings 1200, Wages +2400, Rent -980, Food -410, Train -90, Bike -650, Gift +120, Left =",
+      "target": "js"
+    },
+    {
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "$",
+      "target": "js"
+    },
+    {
+      "key": "numbers",
+      "label": "Numbers at the steps",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "zero",
+      "label": "Axis starts at 0",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-sum-steps__view"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 22,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The stair drawings in yearly reports. Made for MATTER."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

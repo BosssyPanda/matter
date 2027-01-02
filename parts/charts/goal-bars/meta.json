@@ -1,0 +1,87 @@
+{
+  "slug": "goal-bars",
+  "name": "Goals",
+  "library": "charts",
+  "std": "Bullet chart",
+  "links": [],
+  "line": "How far you are with each goal, and whether that is enough for today. Pull the mark to set another goal.",
+  "why": "Sixty percent is good on the tenth of the month and bad on the thirtieth. So the day stands in it.",
+  "meantToBe": [
+    "A full bar is on time, a hollow one is behind",
+    "Pull the white mark, or use the arrow keys, and the goal changes",
+    "It says how much is still to do"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Goals for January",
+      "target": "text"
+    },
+    {
+      "key": "goals",
+      "label": "Goals: name, done / goal, unit",
+      "type": "text",
+      "default": "Lengths swum 46/60, Books 2/3, Kilometres by bike 205/300 km, Evenings out 5/4",
+      "target": "js"
+    },
+    {
+      "key": "time",
+      "label": "How much of the time is over",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 68,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "now",
+      "label": "Word at that line",
+      "type": "text",
+      "default": "Today",
+      "target": "js"
+    },
+    {
+      "key": "set",
+      "label": "Goals can be changed",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-goal-bars__mark"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 22,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The bullet graph of Stephen Few, 2005. Made for MATTER."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

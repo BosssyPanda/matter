@@ -1,0 +1,116 @@
+{
+  "slug": "patched-tube",
+  "name": "Patched tube",
+  "library": "sections",
+  "std": "Release notes",
+  "links": [
+    "dates",
+    "interaction",
+    "motion"
+  ],
+  "line": "Release notes as patches on a huge inner tube: press a version and the tube rolls on until its repairs stand beside it.",
+  "why": "A changelog nobody opens becomes a row of repairs you can reach: each version is a patch, the newest one still held down.",
+  "meantToBe": [
+    "A huge black inner tube lies in a loose loop and leaves the part on both sides, with its valve",
+    "Each version is a red rubber patch of its own shape with its number cut into it",
+    "Press a patch or use the arrow keys and the tube rolls on until that patch lies large, its edges lifted",
+    "The two or three repairs of that version stand beside it in large black letters",
+    "The newest patch is held down by a thumb; the red is printed a little beside the black"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f5b81f",
+    "ink": "#17110d"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Piazzolla"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading",
+      "type": "text",
+      "default": "What changed",
+      "target": "js"
+    },
+    {
+      "key": "notes",
+      "label": "Versions: 2.4: one; two | 2.3: one",
+      "type": "text",
+      "default": "2.4: Search finds words with a typing mistake; The calendar starts on Monday if yours does; Printing no longer cuts the last line | 2.3.1: Exports open again in older spreadsheets | 2.3: Dark mode reaches the settings page; Reminders keep their time zone when you travel | 2.2: Photos upload in the background; Signing in lasts thirty days | 2.1: The app starts faster on older phones; Sorting by date stops jumping back | 2.0: A new week view; Folders can be shared with one link",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#f5b81f",
+      "target": "css"
+    },
+    {
+      "key": "brick",
+      "label": "Patch red",
+      "type": "color",
+      "default": "#c8321f",
+      "target": "css"
+    },
+    {
+      "key": "cut",
+      "label": "Knife work",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "slip",
+      "label": "Red beside black",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "thumb",
+      "label": "Thumb on the newest",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-patched-tube__patch:nth-child(3)"
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A release list as a repair job: every version patches the same tube."
+  },
+  "views": {
+    "standout": "The tube rolling on under a patch.",
+    "pattern": null
+  },
+  "role": "history",
+  "preview": {
+    "interactive": true
+  }
+}

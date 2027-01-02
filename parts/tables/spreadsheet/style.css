@@ -1,0 +1,27 @@
+.mt-spreadsheet { @keys part, panel; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; width: min(calc(900 * var(--u)), 100%); max-height: 100%; margin: 0; }
+.mt-spreadsheet__bar { display: flex; align-items: stretch; min-height: calc(54 * var(--u)); box-shadow: inset 0 calc(-2 * var(--u)) 0 var(--rule); }
+.mt-spreadsheet__at { display: grid; place-items: center; min-width: calc(76 * var(--u)); padding: 0 calc(12 * var(--u)); background: var(--mark); color: var(--key-ink); font-size: calc(24 * var(--u)); font-weight: 800; white-space: nowrap; }
+.mt-spreadsheet__line { @keys input; padding: 0 calc(16 * var(--u)); font-size: calc(23 * var(--u)); }
+.mt-spreadsheet__line:focus-visible { box-shadow: inset 0 calc(-5 * var(--u)) 0 var(--focus); }
+.mt-spreadsheet__window { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #6a6a70 transparent; }
+.mt-spreadsheet__sheet { position: relative; min-width: 100%; }
+.mt-spreadsheet__table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; user-select: none; -webkit-user-select: none; }
+.mt-spreadsheet__table th { position: sticky; z-index: 2; top: 0; height: calc(32 * var(--u)); padding: 0; background: var(--board); color: var(--faint); font-size: calc(16 * var(--u)); font-weight: 700; text-align: center; box-shadow: inset 0 calc(-2 * var(--u)) 0 var(--rule); }
+.mt-spreadsheet__table th[scope="row"] { z-index: 1; top: auto; left: 0; box-shadow: inset calc(-2 * var(--u)) 0 0 var(--rule); }
+.mt-spreadsheet__table tr:first-child th:first-child { z-index: 3; left: 0; }
+.mt-spreadsheet__table th[data-on] { background: var(--mark); color: var(--key-ink); box-shadow: none; }
+.mt-spreadsheet__cell { height: calc(44 * var(--u)); padding: 0 calc(13 * var(--u)); overflow: hidden; border: solid var(--rule); border-width: 0 calc(1 * var(--u)) calc(1 * var(--u)) 0; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; cursor: cell; outline: 0; }
+.mt-spreadsheet__cell:focus-visible { box-shadow: inset 0 0 0 calc(7 * var(--u)) var(--mark), inset 0 0 0 calc(10 * var(--u)) var(--focus); }
+.mt-spreadsheet__cell[data-number] { text-align: end; font-variant-numeric: tabular-nums lining-nums; }
+.mt-spreadsheet__cell[data-wrong] { color: var(--bad); font-weight: 700; }
+.mt-spreadsheet[data-head="true"] .mt-spreadsheet__table tr:nth-child(2) td { font-weight: 800; background: #2a2a2d; }
+.mt-spreadsheet__cell[aria-selected="true"] { background: color-mix(in oklab, var(--mark) 26%, transparent); }
+.mt-spreadsheet__cell[data-used] { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--mark) 42%, transparent) 0 calc(2.5 * var(--u)), transparent 0 calc(8 * var(--u))); }
+.mt-spreadsheet__box { position: absolute; z-index: 1; border: calc(3.5 * var(--u)) solid var(--mark); pointer-events: none; }
+.mt-spreadsheet__box[data-pull] { border-style: dashed; }
+.mt-spreadsheet__pull { position: absolute; z-index: 1; width: calc(18 * var(--u)); height: calc(18 * var(--u)); margin: calc(-10 * var(--u)) 0 0 calc(-10 * var(--u)); border: calc(3 * var(--u)) solid var(--board); background: var(--mark); cursor: crosshair; touch-action: none; }
+.mt-spreadsheet__pull::after { content: ""; position: absolute; inset: calc(-14 * var(--u)); }
+.mt-spreadsheet__in { position: absolute; z-index: 2; margin: 0; padding: 0 calc(10 * var(--u)); border: 0; border-radius: 0; outline: calc(3.5 * var(--u)) solid var(--mark); outline-offset: calc(-3.5 * var(--u)); background: #ffffff; color: var(--key-ink); font-weight: 700; }
+.mt-spreadsheet__sum { display: flex; flex-wrap: wrap; gap: calc(4 * var(--u)) calc(26 * var(--u)); align-items: center; min-height: calc(44 * var(--u)); margin: 0; padding: calc(6 * var(--u)) calc(16 * var(--u)); color: var(--soft); font-size: calc(18 * var(--u)); box-shadow: inset 0 calc(2 * var(--u)) 0 var(--rule); }
+.mt-spreadsheet__sum b { margin-left: calc(7 * var(--u)); color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums lining-nums; }
+@media (forced-colors: active) { .mt-spreadsheet__cell[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }

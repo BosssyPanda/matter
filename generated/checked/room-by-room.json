@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.9,
+ "comparedWith": [
+  "Lando Norris",
+  "ERA Residence",
+  "PP Neue Montreal",
+  "Lama Lama",
+  "Stripe Press"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "A house in pixels with nine furnished rooms: everybody looks into every window.",
+ "open": [],
+ "day": "2027-01-02"
+}

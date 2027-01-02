@@ -1,0 +1,9 @@
+@sheet chart;
+.mt-sum-steps { @keys part, panel; --tall: 360; }
+.mt-sum-steps__svg [data-k="up"] { fill: var(--c1); }
+.mt-sum-steps__svg [data-k="sum"] { fill: var(--ink); }
+.mt-sum-steps__svg [data-k="down"] { fill: none; stroke: var(--c1); stroke-width: calc(4 * var(--u)); }
+.mt-sum-steps__svg [data-k="link"] { stroke: var(--soft); stroke-width: calc(1.6 * var(--u)); }
+.mt-sum-steps__svg [data-on][data-k="up"] { fill: color-mix(in oklab, var(--c1) 70%, #fff); }
+.mt-sum-steps__svg [data-on][data-k="sum"] { fill: color-mix(in oklab, var(--ink) 80%, var(--c1)); }
+.mt-sum-steps__svg [data-on][data-k="down"] { fill: color-mix(in oklab, var(--c1) 30%, transparent); }

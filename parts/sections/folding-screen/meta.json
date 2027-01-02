@@ -1,0 +1,119 @@
+{
+  "slug": "folding-screen",
+  "name": "Folding screen",
+  "library": "sections",
+  "shelf": "stories",
+  "std": "Story in panels",
+  "links": [
+    "layout",
+    "motion",
+    "imagery"
+  ],
+  "line": "A story on panels of gold leaf. The one you press swings open, the others fold beside it, and one painting runs across them all.",
+  "why": "People see at once how long the story is and where they are in it, because all of it stands in the room.",
+  "meantToBe": [
+    "Press a panel, pull sideways, or use the arrow keys",
+    "One painting runs over all the folds, from the first shoot to the flower",
+    "Two to eight panels, each with a heading and a few sentences",
+    "Gold, green, sun and wall are settings",
+    "On a phone one panel fills the screen and the rest stand behind it like pages"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#8e2418",
+    "ink": "#fbeed2"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Young Serif"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "chapters",
+      "label": "Panels: heading, a colon, text, a semicolon",
+      "type": "text",
+      "default": "Bamboo: The fastest plant on land. Six moments from its life; Week one: The shoot breaks the ground. It is already as thick as it will ever be; Week four: Now it grows fastest. On a warm day you can sit and watch it; Month three: It has its full height. The sheaths fall off and the branches open; Year four: The wood is hard. Now it can be cut; Once: Many kinds flower a single time in their life. After that they die back",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Open panel",
+      "type": "range",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "gold",
+      "label": "Leaf",
+      "type": "color",
+      "default": "#dcaa3c",
+      "target": "css"
+    },
+    {
+      "key": "green",
+      "label": "Bamboo",
+      "type": "color",
+      "default": "#2f6b4b",
+      "target": "css"
+    },
+    {
+      "key": "sun",
+      "label": "Sun",
+      "type": "color",
+      "default": "#cf3a22",
+      "target": "css"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#8e2418",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-folding-screen__panel:nth-child(4) button"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{wall}",
+      "--mt-surface": "{gold}",
+      "--mt-ink": "oklch(from {wall} clamp(.16, (.6 - l) * 100000, .96) .03 h)",
+      "--mt-ink-2": "oklch(from {wall} clamp(.24, (.6 - l) * 100000, .9) .04 h)",
+      "--mt-accent": "{gold}",
+      "--mt-on-accent": "oklch(from {gold} clamp(.15, (.62 - l) * 100000, .98) .03 h)",
+      "--mt-line": "oklch(from {wall} clamp(.2, (.6 - l) * 100000, .95) .03 h / .7)",
+      "--mt-focus": "{gold}",
+      "--mt-font-display": "\"Young Serif\", serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The gold screens that divide a room in old Japanese houses."
+  },
+  "views": {
+    "standout": "Pull the screen slowly sideways: one panel turns to you while the next one folds away.",
+    "pattern": null
+  },
+  "role": "story",
+  "preview": {
+    "interactive": true
+  }
+}

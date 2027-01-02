@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9.3,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "Full steps add, hollow steps take away, and every one stands where the last one ended.",
+ "open": [],
+ "day": "2027-01-02"
+}

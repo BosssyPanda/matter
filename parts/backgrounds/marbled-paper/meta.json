@@ -1,0 +1,157 @@
+{
+  "slug": "marbled-paper",
+  "name": "Marbled paper",
+  "library": "backgrounds",
+  "std": "Liquid colours",
+  "links": [
+    "colour",
+    "materials",
+    "interaction"
+  ],
+  "line": "Paint floats on water, as inside an old book cover. Drag a needle through it and the colours stretch; press and a new drop spreads.",
+  "why": "Binders did this by hand for four hundred years, and no two sheets were alike. Here the trough never dries.",
+  "meantToBe": [
+    "Drag: the needle pulls every colour along in long tongues",
+    "Press without moving: a drop of the next colour pushes the others aside",
+    "Four patterns from the binder: stones, waves, combed, feathers",
+    "Edges stay sharp however long you stir",
+    "Four paints, the gaps between them, the pattern and its size are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#17362f",
+    "ink": "#fbf1dc"
+  },
+  "settle": 700,
+  "demoMs": 900,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pattern",
+      "label": "Pattern",
+      "type": "select",
+      "default": "combed",
+      "options": [
+        "stones",
+        "waves",
+        "combed",
+        "feathers"
+      ],
+      "target": "js"
+    },
+    {
+      "key": "first",
+      "label": "First paint",
+      "type": "color",
+      "default": "#c5281c",
+      "target": "css"
+    },
+    {
+      "key": "second",
+      "label": "Second paint",
+      "type": "color",
+      "default": "#17453b",
+      "target": "css"
+    },
+    {
+      "key": "third",
+      "label": "Third paint",
+      "type": "color",
+      "default": "#f0a91b",
+      "target": "css"
+    },
+    {
+      "key": "fourth",
+      "label": "Fourth paint",
+      "type": "color",
+      "default": "#8cc3cf",
+      "target": "css"
+    },
+    {
+      "key": "gap",
+      "label": "Lines between the paints",
+      "type": "color",
+      "default": "#fbf1dc",
+      "target": "css"
+    },
+    {
+      "key": "size",
+      "label": "Size of the pattern",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "sheet",
+      "label": "Another sheet",
+      "type": "range",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "default": 4,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        [
+          250,
+          200
+        ],
+        [
+          600,
+          420
+        ]
+      ],
+      "ms": 700,
+      "down": true
+    },
+    {
+      "wait": 300
+    },
+    {
+      "click": [
+        420,
+        300
+      ]
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": true,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{second}",
+      "--mt-surface": "{gap}",
+      "--mt-ink": "oklch(from {second} clamp(.16, (.6 - l) * 100000, .98) .02 h)",
+      "--mt-ink-2": "oklch(from {second} clamp(.24, (.6 - l) * 100000, .93) .03 h)",
+      "--mt-accent": "{third}",
+      "--mt-on-accent": "oklch(from {third} clamp(.15, (.62 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {second} clamp(.2, (.6 - l) * 100000, .96) .03 h / .7)",
+      "--mt-focus": "{third}"
+    },
+    "layer": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The inside covers of old account books."
+  },
+  "views": {
+    "standout": "Drag slowly across the sheet: the needle draws every colour into fine tongues, and the edges stay sharp.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

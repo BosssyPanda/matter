@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9.2,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "It knows what day it is, so 60 percent can be good or bad.",
+ "open": [],
+ "day": "2027-01-02"
+}

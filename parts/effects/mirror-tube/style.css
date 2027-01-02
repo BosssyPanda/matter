@@ -1,0 +1,10 @@
+.mt-mirror-tube { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-mirror-tube :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-mirror-tube :is(button, label) { cursor: pointer; } .mt-mirror-tube :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-mirror-tube :where(ul, ol) { list-style: none; } .mt-mirror-tube canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-mirror-tube { --table: #f0b02a; --paper: #f7f5ef; --metal: #eef1f3; position: relative; width: 100%; height: 100%; min-height: 220px; overflow: hidden; background: var(--mt-bg, var(--table)); user-select: none; -webkit-user-select: none; cursor: grab; touch-action: pan-y; }
+.mt-mirror-tube:active { cursor: grabbing; }
+.mt-mirror-tube > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-mirror-tube > img { position: absolute; left: 50%; top: 50%; width: 30%; height: 60%; object-fit: cover; translate: -50% -50%; opacity: 0; pointer-events: none; }
+.mt-mirror-tube__tube { position: absolute; left: 0; top: 0; cursor: grab; touch-action: none; outline: 0; }
+.mt-mirror-tube__tube:active { cursor: grabbing; }
+.mt-mirror-tube__tube:focus-visible { box-shadow: 0 0 0 3px var(--paper), 0 0 0 7px #17130c; }
+@media (prefers-reduced-motion: reduce) { .mt-mirror-tube { scroll-behavior: auto; } }

@@ -1,0 +1,11 @@
+.mt-room-by-room { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-room-by-room :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-room-by-room :is(button, label) { cursor: pointer; } .mt-room-by-room :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-room-by-room :where(ul, ol) { list-style: none; } .mt-room-by-room canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-room-by-room { --brick: #b23a2c; --sky: #f6a04d; --dark: #22465a; --lamp: #ffdf8a; --px: 4px; position: relative; width: 100%; height: 100%; min-height: 240px; overflow: hidden; background: #1a1c2c; }
+.mt-room-by-room > canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.mt-room-by-room__rooms { position: absolute; inset: 0; }
+.mt-room-by-room__room { position: absolute; display: flex; align-items: flex-end; justify-content: space-between; gap: calc(var(--px) * 3); margin: 0; padding: 0 calc(var(--px) * 3); border: 0; border-radius: 0; background: none; color: #f7ead0; font: 560 calc(var(--px) * 9.4)/calc(var(--px) * 8) var(--mt-font-display, "Handjet"), "Handjet", sans-serif; text-align: left; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mt-room-by-room__room b { min-width: 0; overflow: hidden; text-overflow: clip; font-weight: inherit; }
+.mt-room-by-room__room i { flex: none; font-style: normal; color: #b9b4c9; }
+.mt-room-by-room__room[aria-pressed="true"] { color: var(--lamp); }
+.mt-room-by-room__room:focus-visible { outline: var(--px) solid var(--lamp); outline-offset: 0; }
+@media (prefers-reduced-motion: reduce) { .mt-room-by-room { scroll-behavior: auto; } }

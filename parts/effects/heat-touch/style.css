@@ -1,24 +1,15 @@
-/* The treatment: the picture lies under paint that turns clear where it is warm. The figure below is only a sample of what can sit inside. */
-.mt-heat-touch {
-  --focus: var(--mt-focus, #f4c465);
-  position: relative;
-  display: grid;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  isolation: isolate;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.mt-heat-touch > * { min-width: 0; min-height: 0; }
-
-/* The paint is drawn by the script and lies exactly over the picture. */
-.mt-heat-touch__paint { position: absolute; display: block; pointer-events: none; }
-.mt-heat-touch__hand { position: absolute; inset: 0; z-index: 6; pointer-events: none; outline: none; }
-.mt-heat-touch__hand:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
-
-.mt-heat-touch__demo { position: relative; min-height: 340px; margin: 0; background: #0d0f11; }
-.mt-heat-touch__photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.mt-heat-touch { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-heat-touch :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-heat-touch :is(button, label) { cursor: pointer; } .mt-heat-touch :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-heat-touch :where(ul, ol) { list-style: none; } .mt-heat-touch canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-heat-touch { --cotton: #ff4fa0; --warm: #ffe45c; --thread: #1d2460; --ink-c: #1d2460; position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; background: var(--cotton); color: var(--ink-c); font-family: "Hubot Sans", sans-serif; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: default; }
+.mt-heat-touch canvas { pointer-events: none; }
+.mt-heat-touch__word, .mt-heat-touch__small { position: absolute; margin: 0; white-space: nowrap; }
+.mt-heat-touch__word { left: 2cqi; top: 12cqb; font-weight: 900; font-stretch: 75%; font-size: 27cqi; line-height: .85; }
+.mt-heat-touch__small { left: 5cqi; bottom: 12cqb; font-weight: 700; font-size: 4.4cqi; }
+.mt-heat-touch[data-ready] .mt-heat-touch__word, .mt-heat-touch[data-ready] .mt-heat-touch__small, .mt-heat-touch__say { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mt-heat-touch__spot { position: absolute; left: 0; top: 0; width: 0; height: 0; display: none; pointer-events: none; z-index: 2; }
+.mt-heat-touch[data-keys] .mt-heat-touch__spot { display: block; }
+.mt-heat-touch__spot::before { content: ""; position: absolute; left: calc(var(--r, 40px) * -1); top: calc(var(--r, 40px) * -1); width: calc(var(--r, 40px) * 2); height: calc(var(--r, 40px) * 2); border-radius: 50%; border: 3px dashed var(--ink-c); }
+.mt-heat-touch__ring { position: absolute; inset: 12px; display: none; pointer-events: none; z-index: 3; border: 4px dashed var(--ink-c); box-shadow: inset 0 0 0 4px var(--cotton), 0 0 0 4px var(--cotton); }
+.mt-heat-touch:focus-visible { outline: none; }
+.mt-heat-touch:focus-visible .mt-heat-touch__ring { display: block; }
+@media (prefers-reduced-motion: reduce) { .mt-heat-touch__spot::before { transition: none; } }

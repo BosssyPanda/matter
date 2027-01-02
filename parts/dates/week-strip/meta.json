@@ -1,0 +1,93 @@
+{
+  "slug": "week-strip",
+  "name": "Week strip",
+  "library": "dates",
+  "std": "Week strip",
+  "links": [],
+  "line": "Seven days in one row. Swipe to the next week, press a day; the strokes under it say how much is on.",
+  "why": "On a phone a whole month is too small to hit. A week is as wide as a thumb needs.",
+  "meantToBe": [
+    "Swipe, or press an arrow, and the week changes",
+    "Strokes show how many things are on a day",
+    "Arrow keys go from day to day, also into the next week"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 4
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "day",
+      "label": "Chosen day",
+      "type": "text",
+      "default": "2027-01-15",
+      "target": "js"
+    },
+    {
+      "key": "today",
+      "label": "Today, empty for the real one",
+      "type": "text",
+      "default": "2027-01-14",
+      "target": "js"
+    },
+    {
+      "key": "marks",
+      "label": "How many on a day of this month",
+      "type": "text",
+      "default": "11 2, 12 1, 14 1, 15 3, 16 4, 19 2, 21 1",
+      "target": "js"
+    },
+    {
+      "key": "word",
+      "label": "What they are",
+      "type": "text",
+      "default": "visits",
+      "target": "js"
+    },
+    {
+      "key": "sunday",
+      "label": "Week starts on Sunday",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    },
+    {
+      "key": "past",
+      "label": "Days gone by can be chosen",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-week-strip__day[data-day=\"2027-01-16\"]"
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 24,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The week row of the calendar on a phone. Made for MATTER."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}
