@@ -1,0 +1,133 @@
+{
+  "slug": "paper-cup",
+  "name": "Paper cup",
+  "library": "sections",
+  "std": "How it works",
+  "links": [
+    "interaction",
+    "motion",
+    "imagery"
+  ],
+  "line": "Steps in order, and a printed sheet that makes one fold for each of them. After the last one it is a cup, and it is full.",
+  "why": "Steps are easy to read and easy to forget. Here each one does something to the same sheet, so you remember where you are.",
+  "meantToBe": [
+    "The real folds of a paper cup, in the real order, worked out exactly",
+    "The pattern turns with every flap, so you can see which layer lies on top",
+    "A dashed line and an arrow show the next fold, as in a folding book",
+    "Pull across the paper to fold and unfold it by hand",
+    "Three to six steps, the folds are shared out between them"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#d8391f",
+    "ink": "#fff6ee"
+  },
+  "settle": 6400,
+  "demoMs": 900,
+  "fonts": [
+    "Piazzolla"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Lunch to go",
+      "target": "js"
+    },
+    {
+      "key": "steps",
+      "label": "Steps, step, more; …",
+      "type": "text",
+      "default": "Order by ten, here or by telephone; Pay online, or with cash at the counter; We cook until noon; Pick it up, warm until two",
+      "target": "js"
+    },
+    {
+      "key": "pattern",
+      "label": "Pattern",
+      "type": "select",
+      "default": "Waves",
+      "options": [
+        "Waves",
+        "Hemp leaf",
+        "Arrows",
+        "Stripes",
+        "Plain"
+      ],
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#17337f",
+      "target": "css"
+    },
+    {
+      "key": "print",
+      "label": "Print",
+      "type": "color",
+      "default": "#f4f1ec",
+      "target": "css"
+    },
+    {
+      "key": "inside",
+      "label": "Inside",
+      "type": "color",
+      "default": "#ffc93c",
+      "target": "css"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#d8391f",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-paper-cup__step:nth-child(1) button"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "hover": ".mt-paper-cup__step:nth-child(2) button"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "hover": ".mt-paper-cup__step:nth-child(3) button"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "hover": ".mt-paper-cup__step:nth-child(4) button"
+    },
+    {
+      "wait": 2200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The cup folded from one square of printed paper."
+  },
+  "views": {
+    "standout": "The sheet that ends as a cup, and the mouth that opens with soup in it.",
+    "pattern": null
+  },
+  "role": "how",
+  "preview": {
+    "interactive": true
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "slug": "fruit-crates",
+  "name": "Fruit crates",
+  "library": "sections",
+  "std": "Client logos",
+  "links": [
+    "materials",
+    "imagery",
+    "interaction"
+  ],
+  "line": "The names of partners and suppliers stencilled on a wall of painted fruit crates. Touch a crate and it slides out like a drawer.",
+  "why": "A row of grey logos says nothing. A wall of real crates with real names on them tells a visitor where the goods come from, and every name is still a link.",
+  "meantToBe": [
+    "Every crate has its own boards, saw marks, knots, splinters, staples and age, and none is straight",
+    "Worn paint in four colours with stencilled names, and bare crates with the name burned in, readable on any colour",
+    "Point at or focus a crate and it slides out towards you with a knock, its shadow falls on the crates round it and you look a little way into it",
+    "Arrow keys move from crate to crate, and choosing one sends mt-choose",
+    "The picture is worked out once and then rests; nothing moves until somebody touches a crate"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0b0806",
+    "ink": "#cfae7c"
+  },
+  "settle": 2000,
+  "demoMs": 900,
+  "fonts": [
+    "Stack Sans Notch"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "names",
+      "label": "Names, each as name, line, address and split with semicolons (up to 24)",
+      "type": "text",
+      "default": "Apples, Altes Land; Pears, Limburg; Lemons, Sorrento; Plums, Agen; Onions, Roscoff; Potatoes, Jersey; Walnuts, Grenoble; Honey, Kefalonia",
+      "target": "js"
+    },
+    {
+      "key": "wood",
+      "label": "Wood",
+      "type": "color",
+      "default": "#cfae7c",
+      "target": "css"
+    },
+    {
+      "key": "paint",
+      "label": "First paint",
+      "type": "color",
+      "default": "#1c7a52",
+      "target": "css"
+    },
+    {
+      "key": "painted",
+      "label": "Painted crates",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 80,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "age",
+      "label": "Age of the wood",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "crooked",
+      "label": "How crooked",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the crates",
+      "type": "range",
+      "min": 60,
+      "max": 150,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-fruit-crates__list li:nth-child(5) a"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "hover": ".mt-fruit-crates__list li:nth-child(7) a"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The stacked crates at the back of a wholesale market hall in the early morning, with the names of the growers on their ends."
+  },
+  "views": {
+    "standout": "Pulling a crate out of the wall like a drawer.",
+    "pattern": null
+  },
+  "role": "names",
+  "preview": {
+    "interactive": true
+  }
+}

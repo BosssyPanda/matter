@@ -1,0 +1,13 @@
+.mt-fruit-crates { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; overflow: clip; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-fruit-crates :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-fruit-crates :is(button, label) { cursor: pointer; } .mt-fruit-crates :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-fruit-crates :where(ul, ol) { list-style: none; } .mt-fruit-crates canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-fruit-crates { --ground: var(--mt-surface, var(--wood, #cfae7c)); --paint-col: var(--paint, #1c7a52); --focus-a: var(--mt-focus, #fff6de); --focus-b: #1b0f06; position: relative; width: 100%; height: 100%; min-height: 240px; overflow: hidden; overflow: clip; background: #0b0806; color: #2a1509; font-family: "Stack Sans Notch", sans-serif; user-select: none; -webkit-user-select: none; }
+.mt-fruit-crates__wall { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mt-fruit-crates__list { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.mt-fruit-crates__list li { position: static; }
+.mt-fruit-crates__crate { position: absolute; display: block; cursor: pointer; text-decoration: none; color: inherit; outline: 0; -webkit-tap-highlight-color: transparent; }
+.mt-fruit-crates__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mt-fruit-crates__crate:focus-visible::after { content: ""; position: absolute; inset: 9px; border: 3px solid var(--focus-a); box-shadow: 0 0 0 3px var(--focus-b), inset 0 0 0 3px var(--focus-b); pointer-events: none; }
+.mt-fruit-crates[data-still] .mt-fruit-crates__crate { background: var(--ground); box-shadow: inset 0 0 0 3px #0b0806; display: grid; place-items: center; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(14px, 3.4cqi, 40px); line-height: 1.05; text-align: center; padding: .3em; }
+.mt-fruit-crates[data-still] .mt-fruit-crates__crate:hover { transform: translate(-6px, 8px); box-shadow: inset 0 0 0 3px #0b0806, 10px 12px 0 #0b0806; z-index: 2; }
+.mt-fruit-crates[data-still] .mt-fruit-crates__t { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; color: #2a1509; }
+@media (prefers-reduced-motion: reduce) { .mt-fruit-crates[data-still] .mt-fruit-crates__crate:hover { transform: none; } }

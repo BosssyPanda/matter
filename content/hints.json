@@ -530,5 +530,8 @@
   "strip-of-notes": "Press Play, or pull the strip by hand.",
   "back-bar": "Point at a bottle, press to take it down.",
   "log-view": "Press \"Next error\", or find a word.",
-  "held-to-light": "Drag the cards across each other."
+  "held-to-light": "Drag the cards across each other.",
+  "free-seats": "Point at a job and somebody sits down.",
+  "paper-cup": "Point at a step, or pull across the paper.",
+  "fruit-crates": "Point at a crate, it slides out."
 }

@@ -1,0 +1,119 @@
+{
+  "slug": "free-seats",
+  "name": "Free seats",
+  "library": "sections",
+  "std": "Open positions",
+  "links": [
+    "interaction",
+    "motion",
+    "imagery"
+  ],
+  "line": "A rowing boat from above, and every open job is a seat without a rower. Point at one and somebody sits down and pulls.",
+  "why": "A list of vacancies says what is missing. A boat with two seats empty shows who you would sit next to.",
+  "meantToBe": [
+    "Seen straight from above, in flat poster colours with one hard shadow",
+    "Blades go in together, leave their two rings behind, and come out flat",
+    "Everybody slides, leans and bends the arms as rowers do",
+    "A free seat shows its number, the same number stands at the job",
+    "After two strokes the boat glides again"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0d5f73",
+    "ink": "#f7f5ec"
+  },
+  "settle": 5200,
+  "demoMs": 900,
+  "fonts": [
+    "BBH Hegarty",
+    "Stack Sans Notch"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Two seats free",
+      "target": "js"
+    },
+    {
+      "key": "jobs",
+      "label": "Free seats, number: job, more; … (address after =)",
+      "type": "text",
+      "default": "3: Pastry cook, from March; 6: Driver, mornings only",
+      "target": "js"
+    },
+    {
+      "key": "seats",
+      "label": "Seats",
+      "type": "range",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "default": 8,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "water",
+      "label": "Water",
+      "type": "color",
+      "default": "#0d5f73",
+      "target": "css"
+    },
+    {
+      "key": "shirt",
+      "label": "Shirts",
+      "type": "color",
+      "default": "#ffcf3f",
+      "target": "css"
+    },
+    {
+      "key": "blade",
+      "label": "Blades",
+      "type": "color",
+      "default": "#ff4b2e",
+      "target": "css"
+    },
+    {
+      "key": "hull",
+      "label": "Boat",
+      "type": "color",
+      "default": "#f4ead2",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-free-seats__row:nth-child(1) a"
+    },
+    {
+      "wait": 2600
+    },
+    {
+      "hover": ".mt-free-seats__row:nth-child(2) a"
+    },
+    {
+      "wait": 2200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "An eight on a canal, seen from a bridge."
+  },
+  "views": {
+    "standout": "The ghost who sits down in the empty seat and pulls with the others.",
+    "pattern": null
+  },
+  "role": "jobs",
+  "preview": {
+    "interactive": true
+  }
+}
