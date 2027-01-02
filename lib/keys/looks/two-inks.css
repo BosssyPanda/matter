@@ -60,7 +60,7 @@
   &:focus-visible { box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--focus); }
   &[aria-disabled="true"] { color: var(--faint); cursor: not-allowed; background: none; text-decoration: line-through; }
 }
-@recipe picked { background: var(--strong); color: var(--strong-ink); --soft: var(--strong-ink); --ink: var(--strong-ink); }
+@recipe picked { background: var(--strong); color: var(--strong-ink); --soft: var(--strong-ink); --ink: var(--strong-ink); --key-ink: var(--strong-ink); }
 @recipe big { font-size: calc(72 * var(--u)); font-weight: 900; font-stretch: 75%; line-height: .88; letter-spacing: -.045em; }
 @recipe title { font-size: calc(36 * var(--u)); font-weight: 900; font-stretch: 84%; line-height: .96; letter-spacing: -.04em; }
 @recipe name { font-size: calc(21 * var(--u)); font-weight: 800; line-height: 1.12; letter-spacing: -.03em; }

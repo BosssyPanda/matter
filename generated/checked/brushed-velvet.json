@@ -1,18 +1,16 @@
 {
-  "passed": true,
-  "score": 8.5,
-  "comparedWith": [
-    "Oryzo",
-    "Igloo",
-    "Stripe Press",
-    "Teenage Engineering"
-  ],
-  "closest": "Oryzo",
-  "failed": [],
-  "why": "Brush the cloth one way and the pile glows, brush it back and it goes black, and the stroke stays. On a website the whole page is upholstered: every block gets velvet with real folds in the colour of the page, or emerald when no colour is chosen.",
-  "open": [
-    "The brightest fold is a little sandy at normal screen density"
-  ],
-  "by": "lead",
-  "day": "2026-12-24"
+ "passed": true,
+ "score": 9.7,
+ "comparedWith": [
+  "Oryzo",
+  "Oryzo",
+  "Igloo",
+  "Stripe Press",
+  "Teenage Engineering"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "The loud cloth of a bus seat, tuft by tuft, with worn places and a game somebody drew on it with a finger.",
+ "open": [],
+ "day": "2027-01-02"
 }

@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.0,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Four pigeons on a wire do what the four words under them say.",
+ "open": [],
+ "day": "2027-01-02"
+}

@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 8.8,
+ "score": 9.0,
  "comparedWith": [
   "Stripe Press",
   "Teenage Engineering",
@@ -8,9 +8,9 @@
   "SAKAZUKI",
   "Linear"
  ],
- "closest": "Stripe Press",
+ "closest": null,
  "failed": [],
- "why": "A real zip as the bar of the page: it closes tooth by tooth as you read, and you can pull it yourself.",
+ "why": "The open zip is the menu: its lining carries the words in nine sizes of one typeface.",
  "open": [],
- "day": "2026-12-26"
+ "day": "2027-01-02"
 }

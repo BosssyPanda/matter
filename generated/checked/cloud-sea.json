@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 9.1,
+ "score": 9.6,
  "comparedWith": [
   "Why Zero",
   "Igloo",
@@ -8,9 +8,9 @@
   "Aether 1",
   "100 Years Without Monet"
  ],
- "closest": "Why Zero",
+ "closest": null,
  "failed": [],
- "why": "A sea of cloud like a photograph from a plane, worked out live and sharp: morning, storm, snow, and a night with the lamps of a town through a gap.",
+ "why": "The sky people in cities really see: one blue, trails of aeroplanes, a roof with an aerial.",
  "open": [],
- "day": "2026-12-26"
+ "day": "2027-01-02"
 }

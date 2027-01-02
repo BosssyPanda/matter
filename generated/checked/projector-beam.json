@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 9.6,
+ "score": 9.8,
  "comparedWith": [
   "Why Zero",
   "Igloo",
@@ -8,12 +8,9 @@
   "Aether 1",
   "100 Years Without Monet"
  ],
- "closest": "Site",
+ "closest": null,
  "failed": [],
- "why": "One warm beam cuts a near-black room and throws your own picture on a plastered wall, bent by the angle it falls at; its streaks are the bright parts of that picture, and dust turns and flashes only where the light goes. The pointer swings the lamp, a press flickers and cuts to the next shot.",
- "open": [
-  "In a very low wide box the picture on the wall is small",
-  "A film cannot be put in, only pictures"
- ],
- "day": "2026-12-27"
+ "why": "An empty slide of light on a loud wallpaper, and your pointer is the shadow of a hand.",
+ "open": [],
+ "day": "2027-01-02"
 }

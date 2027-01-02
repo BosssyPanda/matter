@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 9,
+ "score": 9.8,
  "comparedWith": [
   "Oryzo",
   "Oryzo",
@@ -8,9 +8,9 @@
   "Stripe Press",
   "Teenage Engineering"
  ],
- "closest": "Oryzo",
+ "closest": null,
  "failed": [],
- "why": "One sheet of paper that is really crumpled, live: press it and it folds further, rub it and the scars stay; the printed words bend with it.",
+ "why": "A sheet from the copier: streaks, holes and a skin of toner that flakes wherever you fold it.",
  "open": [],
- "day": "2026-12-26"
+ "day": "2027-01-02"
 }

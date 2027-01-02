@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 9.3,
+ "score": 9.8,
  "comparedWith": [
   "PP Neue Montreal",
   "Shopify Renaissance Edition",
@@ -8,12 +8,9 @@
   "SAKAZUKI",
   "Bruno Simon"
  ],
- "closest": "Site",
+ "closest": null,
  "failed": [],
- "why": "Three stage lamps make white on a wall, and a letter, a ring, a cone and a ball throw light blue, pink and yellow; press a lamp and the wall changes sides, pull a solid and its shadows swing and grow; the eight colours below dress the page",
- "open": [
-  "In the red and blue edges of the light some shadows are black",
-  "On a phone the letter and the ball are cut by the sides"
- ],
- "day": "2026-12-26"
+ "why": "Three lamps and a bicycle: every colour on the wall is light that somebody stands in.",
+ "open": [],
+ "day": "2027-01-02"
 }

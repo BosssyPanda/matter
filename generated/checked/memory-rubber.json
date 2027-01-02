@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 9.2,
+ "score": 9.6,
  "comparedWith": [
   "Oryzo",
   "Oryzo",
@@ -8,12 +8,9 @@
   "Stripe Press",
   "Teenage Engineering"
  ],
- "closest": "Site",
+ "closest": null,
  "failed": [],
- "why": "A soft slab that really gives way: the steel ball ploughs through the word, the letters flatten under it and rise again. One colour, one shining thing.",
- "open": [
-  "The word is partly flattened in the still until somebody touches it",
-  "On phones the ball covers a letter"
- ],
- "day": "2026-12-27"
+ "why": "A cobalt bath mat larger than the frame, with a worn place, a mould seam and washing signs; the dent comes back in two speeds",
+ "open": [],
+ "day": "2027-01-02"
 }

@@ -19,7 +19,7 @@
 .mt-before-and-after-in-code__row[data-is="gone"] mark { background: rgb(207 64 40 / .62); box-shadow: 0 0 0 calc(1.5 * var(--u)) rgb(207 64 40 / .62); }
 .mt-before-and-after-in-code__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .mt-before-and-after-in-code__pair > :first-child { border-right: 1px solid rgb(255 255 255 / .1); }
-.mt-before-and-after-in-code__fold { appearance: none; display: block; width: 100%; min-height: calc(36 * var(--u)); margin: calc(3 * var(--u)) 0; padding: 0 calc(18 * var(--u)) 0 calc(94 * var(--u)); border: 0; background: rgb(255 255 255 / .05); color: var(--soft); font-family: var(--k-face, "Schibsted Grotesk"), sans-serif; font-size: calc(15 * var(--u)); font-weight: 600; text-align: start; cursor: pointer; outline: 0; }
+.mt-before-and-after-in-code__fold { appearance: none; display: block; width: 100%; min-height: calc(36 * var(--u)); margin: calc(3 * var(--u)) 0; padding: 0 calc(18 * var(--u)) 0 calc(94 * var(--u)); border: 0; background: rgb(255 255 255 / .05); color: var(--soft); font-family: var(--k-face, "Saira"), sans-serif; font-size: calc(15 * var(--u)); font-weight: 600; text-align: start; cursor: pointer; outline: 0; }
 .mt-before-and-after-in-code__fold:hover { background: rgb(255 255 255 / .1); color: var(--ink); }
 .mt-before-and-after-in-code__fold:focus-visible { box-shadow: inset 0 0 0 calc(3 * var(--u)) var(--focus); }
 .mt-before-and-after-in-code__spoken { @keys hidden; }

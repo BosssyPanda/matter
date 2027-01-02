@@ -2,11 +2,11 @@
 @recipe part {
   --u: calc(var(--k-size, 17px) / 17); DYE
   --house: var(--paper); --panel: transparent; --well: transparent; --key: var(--pen); --key-ink: var(--paper); --quiet: transparent; --quiet-ink: var(--pen); --strong: var(--loud); --strong-ink: oklch(from var(--loud) clamp(.2, (.66 - l) * 1000, .98) .04 h);
-  --danger: var(--loud); --danger-ink: var(--strong-ink); --mark: var(--loud); --good: var(--pen); --bad: var(--loud); --wait: var(--loud);
+  --danger: var(--loud); --danger-ink: var(--strong-ink); --mark: var(--pen); --good: var(--pen); --bad: var(--loud); --wait: var(--loud);
   --ink: var(--pen); --soft: color-mix(in oklab, var(--pen) 86%, var(--paper)); --faint: color-mix(in oklab, var(--pen) 64%, var(--paper)); --focus: var(--loud); --cut: var(--pen); --lip: transparent;
   --r-s: 0px; --r: 0px; --r-l: 0px; --r-xl: 0px; --up: 0 0 0 0 transparent; --down: 0 0 0 0 transparent; --sunk: 0 0 0 0 transparent; --slab: 0 0 0 0 transparent; --glint: none;
   --quick: .08s; --calm: .22s; --go: cubic-bezier(.2, .8, .3, 1); --drop: cubic-bezier(.3, 1.2, .5, 1);
-  box-sizing: border-box; color: var(--ink); font-family: var(--k-face, "Science Gothic"), sans-serif; font-size: calc(21 * var(--u)); font-weight: 680; font-stretch: 62%; line-height: 1.06; letter-spacing: -.012em; text-align: start; -webkit-font-smoothing: antialiased;
+  box-sizing: border-box; color: var(--ink); font-family: var(--k-face, "Mona Sans"), sans-serif; font-size: calc(20 * var(--u)); font-weight: 720; font-stretch: 75%; line-height: 1.06; letter-spacing: -.022em; text-align: start; -webkit-font-smoothing: antialiased;
   :where(& *), :where(&) *::before, :where(&) *::after { box-sizing: border-box; }
   :where(& :is(button, input, textarea, select)) { font: inherit; letter-spacing: inherit; color: inherit; }
   :where(& svg) { flex: none; }
@@ -14,7 +14,7 @@
 @recipe key {
   --face: var(--key); --on: var(--key-ink);
   appearance: none; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: calc(9 * var(--u)); min-height: calc(50 * var(--u)); margin: 0; padding: 0 calc(13 * var(--u)); border: 0; border-radius: 0; background: var(--face); color: var(--on);
-  font-weight: 800; font-size: calc(29 * var(--u)); line-height: .9; letter-spacing: -.02em; text-align: center; text-decoration: none; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  font-weight: 800; font-size: calc(25 * var(--u)); line-height: .9; letter-spacing: -.03em; text-align: center; text-decoration: none; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   &:hover { --face: var(--strong); --on: var(--strong-ink); }
   &:active, &[aria-pressed="true"], &[data-down] { --face: var(--strong); --on: var(--strong-ink); }
   &:focus-visible { outline: calc(4 * var(--u)) solid var(--focus); outline-offset: calc(3 * var(--u)); }
@@ -38,7 +38,7 @@
   &[data-bad] { box-shadow: inset 0 calc(-12 * var(--u)) 0 var(--loud); }
 }
 @recipe input {
-  appearance: none; flex: 1; min-width: 0; width: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: none; font-size: calc(40 * var(--u)); font-weight: 780; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); caret-color: var(--loud);
+  appearance: none; flex: 1; min-width: 0; width: 100%; margin: 0; padding: 0; border: 0; outline: 0; background: none; font-size: calc(33 * var(--u)); font-weight: 800; letter-spacing: -.04em; line-height: 1.1; color: var(--ink); caret-color: var(--loud);
   &::placeholder { color: var(--faint); font-weight: 500; opacity: 1; }
   &:disabled { color: var(--faint); cursor: not-allowed; }
 }
@@ -57,10 +57,10 @@
   &:focus-visible { box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--focus); }
   &[aria-disabled="true"] { color: var(--faint); cursor: not-allowed; background: none; text-decoration: line-through; }
 }
-@recipe picked { background: var(--strong); color: var(--strong-ink); --soft: var(--strong-ink); --ink: var(--strong-ink); }
-@recipe big { font-size: calc(150 * var(--u)); font-weight: 860; font-stretch: 52%; line-height: .8; letter-spacing: -.045em; }
-@recipe title { font-size: calc(66 * var(--u)); font-weight: 840; font-stretch: 54%; line-height: .86; letter-spacing: -.035em; }
-@recipe name { font-size: calc(32 * var(--u)); font-weight: 800; line-height: .98; letter-spacing: -.025em; }
+@recipe picked { background: var(--strong); color: var(--strong-ink); --soft: var(--strong-ink); --ink: var(--strong-ink); --key-ink: var(--strong-ink); }
+@recipe big { font-size: calc(150 * var(--u)); font-weight: 860; font-stretch: 75%; line-height: .8; letter-spacing: -.06em; }
+@recipe title { font-size: calc(58 * var(--u)); font-weight: 840; font-stretch: 75%; line-height: .86; letter-spacing: -.035em; }
+@recipe name { font-size: calc(28 * var(--u)); font-weight: 820; line-height: 1; letter-spacing: -.035em; }
 @recipe label { display: block; color: var(--ink); font-size: calc(19 * var(--u)); font-weight: 680; line-height: 1.1; }
 @recipe help { color: var(--soft); font-size: calc(18 * var(--u)); font-weight: 560; line-height: 1.16; }
 @recipe wrong { color: var(--ink); font-size: calc(19 * var(--u)); font-weight: 800; line-height: 1.16; }

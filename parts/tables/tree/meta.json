@@ -36,7 +36,7 @@
       "key": "picked",
       "label": "Picked line",
       "type": "text",
-      "default": "Cobalt.txt",
+      "default": "Harbour.txt",
       "target": "js"
     },
     {

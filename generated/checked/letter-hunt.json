@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.5,
+ "comparedWith": [
+  "Oryzo",
+  "PP Neue Montreal",
+  "Shopify Renaissance Edition",
+  "Daylight",
+  "Daddy Yankee"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Every page of the site is already on the table, and two typed letters make the places jump out.",
+ "open": [],
+ "day": "2027-01-02"
+}

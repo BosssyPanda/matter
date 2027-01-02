@@ -1,15 +1,17 @@
 /* SIGNAL. Like the signs at a station: a black board on one loud colour, large narrow letters, thick rules, square corners. What is chosen turns round and wears the colour. */
 @recipe part {
   --u: calc(var(--k-size, 17px) / 17); DYE
-  --house: var(--paper); --panel: var(--pen); --well: var(--pen); --key: var(--pen); --key-ink: #ffffff; --quiet: color-mix(in oklab, var(--paper) 80%, var(--pen)); --quiet-ink: var(--pen); --strong: var(--pen); --strong-ink: var(--loud); --hot: #ffffff; --hot-ink: var(--pen);
-  --danger: #ff4a2b; --danger-ink: #0b0b0c; --mark: var(--pen); --good: var(--pen); --bad: var(--pen); --wait: var(--pen);
-  --ink: var(--pen); --soft: color-mix(in oklab, var(--pen) 86%, var(--paper)); --faint: color-mix(in oklab, var(--pen) 66%, var(--paper)); --focus: var(--pen); --cut: var(--pen); --lip: transparent;
+  --ink: var(--mt-ink, var(--pen)); --ground: var(--mt-bg, var(--paper)); --board: oklch(from var(--ground) calc(.145 + .125 * clamp(0, (.36 - l) * 1000, 1)) .003 h);
+  --house: var(--paper); --panel: var(--board); --well: var(--board); --key: var(--board); --key-ink: #ffffff; --quiet: color-mix(in oklab, var(--paper) 58%, #ffffff); --quiet-ink: var(--pen); --strong: var(--board); --strong-ink: var(--loud); --hot: #ffffff; --hot-ink: var(--pen);
+  --danger: #ff4a2b; --danger-ink: #0b0b0c; --mark: var(--ink); --good: var(--ink); --bad: var(--ink); --wait: var(--ink);
+  --soft: color-mix(in oklab, var(--ink) 86%, var(--ground)); --faint: color-mix(in oklab, var(--ink) 66%, var(--ground)); --focus: var(--ink); --cut: var(--ink); --slot: var(--board); --rule: var(--ink); --lip: transparent;
   --r-s: 0px; --r: 0px; --r-l: 0px; --r-xl: 0px; --up: 0 0 0 0 transparent; --down: 0 0 0 0 transparent; --sunk: 0 0 0 0 transparent; --slab: 0 0 0 0 transparent; --glint: none;
   --quick: .06s; --calm: .2s; --go: cubic-bezier(.2, .8, .3, 1); --drop: cubic-bezier(.3, 1.2, .5, 1);
   box-sizing: border-box; color: var(--ink); font-family: var(--k-face, "Saira"), sans-serif; font-size: calc(18 * var(--u)); font-weight: 600; font-stretch: 78%; line-height: 1.22; letter-spacing: -.002em; text-align: start; -webkit-font-smoothing: antialiased;
   :where(& *), :where(&) *::before, :where(&) *::after { box-sizing: border-box; }
   :where(& :is(button, input, textarea, select)) { font: inherit; letter-spacing: inherit; color: inherit; }
   :where(& svg) { flex: none; }
+  @media (prefers-reduced-motion: reduce) { & *, & *::before, & *::after { transition-duration: .01ms; } }
 }
 @recipe key {
   --face: var(--key); --on: var(--key-ink);
@@ -42,20 +44,20 @@
   &::placeholder { color: var(--faint); font-weight: 500; opacity: 1; }
   &:disabled { color: var(--faint); cursor: not-allowed; }
 }
-@recipe window { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; border-radius: 0; background: var(--pen); color: #ffffff; }
-@recipe slot { border-radius: 0; background: #39393c; }
-@recipe house { background: var(--paper); }
-@recipe panel { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; border-radius: 0; background: var(--pen); color: #ffffff; }
-@recipe pop { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; border-radius: 0; background: var(--pen); color: #ffffff; }
-@recipe line { box-shadow: inset 0 calc(3 * var(--u)) 0 #ffffff; }
+@recipe window { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; --slot: #39393c; --rule: #4b4b50; border-radius: 0; background: var(--board); color: #ffffff; }
+@recipe slot { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; --rule: #4b4b50; border-radius: 0; background: var(--slot); color: #ffffff; }
+@recipe house { background: var(--paper); --ink: var(--pen); --ground: var(--paper); --soft: color-mix(in oklab, var(--pen) 86%, var(--paper)); --faint: color-mix(in oklab, var(--pen) 66%, var(--paper)); }
+@recipe panel { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; --slot: #39393c; --rule: #4b4b50; border-radius: 0; background: var(--board); color: #ffffff; }
+@recipe pop { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; --slot: #39393c; --rule: #4b4b50; border-radius: 0; background: var(--board); color: #ffffff; }
+@recipe line { box-shadow: inset 0 calc(2 * var(--u)) 0 var(--rule); }
 @recipe row {
   display: flex; align-items: center; gap: calc(12 * var(--u)); min-height: calc(50 * var(--u)); padding: calc(6 * var(--u)) calc(14 * var(--u)); border-radius: 0; color: var(--ink); cursor: pointer; outline: 0;
   &:hover, &[data-active] { background: color-mix(in oklab, var(--ink) 22%, transparent); }
   &:focus-visible { box-shadow: inset calc(6 * var(--u)) 0 0 var(--focus); }
   &[aria-disabled="true"] { color: var(--faint); cursor: not-allowed; background: none; text-decoration: line-through; }
 }
-@recipe picked { background: var(--hot); color: var(--hot-ink); --soft: var(--hot-ink); --ink: var(--hot-ink); }
-@recipe big { font-size: calc(104 * var(--u)); font-weight: 800; font-stretch: 62%; line-height: .86; letter-spacing: -.02em; }
+@recipe picked { background: var(--hot); color: var(--hot-ink); --soft: var(--hot-ink); --ink: var(--hot-ink); --key-ink: var(--hot-ink); }
+@recipe big { font-size: calc(104 * var(--u)); font-weight: 800; font-stretch: 62%; line-height: .98; letter-spacing: -.02em; }
 @recipe title { font-size: calc(46 * var(--u)); font-weight: 800; font-stretch: 68%; line-height: .94; letter-spacing: -.015em; }
 @recipe name { font-size: calc(25 * var(--u)); font-weight: 800; font-stretch: 74%; line-height: 1.04; letter-spacing: -.01em; }
 @recipe label { display: block; color: var(--ink); font-size: calc(17 * var(--u)); font-weight: 700; line-height: 1.2; }
@@ -69,4 +71,38 @@
   & > svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: butt; stroke-linejoin: miter; }
   &[data-state="wait"] { --lamp: var(--strong); color: var(--strong-ink); }
   &[data-state="wrong"] { --lamp: var(--danger); color: #0b0b0c; }
+}
+/* what everything black brings along for what stands on it */
+@recipe board { --ink: #ffffff; --soft: #c9c9cc; --faint: #98989d; --key: #ffffff; --key-ink: var(--pen); --quiet: #39393c; --quiet-ink: #ffffff; --strong: var(--loud); --strong-ink: var(--pen); --hot: var(--loud); --hot-ink: var(--pen); --mark: var(--loud); --good: #ffffff; --bad: #ff8a70; --wait: var(--loud); --focus: #ffffff; --well: #242427; --cut: #ffffff; --slot: #39393c; --rule: #4b4b50; color: var(--ink); }
+/* single parts that draw something of their own */
+@part button, icon-button, floating-button, button-group, button-that-reports, menu, toggle-button { &[data-kind="plain"] { --key: #ffffff; --key-ink: #0b0b0c; } }
+@part bars, calendar-heatmap, dots, flow, heat-table, hundred-squares, lines-and-areas, pie-and-ring, price-candles, radar, sankey, tree-map, gauge {
+@part bars, calendar-heatmap, dots, flow, heat-table, hundred-squares, lines-and-areas, pie-and-ring, price-candles, radar, sankey, tree-map, gauge { &__tip { box-shadow: 0 0 0 calc(3 * var(--u)) #ffffff; } }
+  & svg rect { rx: 0; }
+  & svg :is([data-k="shine"], [data-k="under"], [data-k="shade"]) { display: none; }
+  & svg [data-k="line"] { stroke-width: calc(5 * var(--u)); stroke-linejoin: miter; stroke-linecap: butt; }
+  &__line[aria-pressed="true"] { --face: var(--quiet); --on: var(--quiet-ink); }
+}
+@part voice-input { &__time { font-size: calc(23 * var(--u)); } }
+@part date-picker, date-range, date-and-time, password-field { & [aria-haspopup]:focus-visible, & button[aria-pressed]:focus-visible, & [popovertarget]:focus-visible { outline-color: var(--pen); outline-offset: calc(-8 * var(--u)); } }
+@part event-calendar { &__now { height: calc(4 * var(--u)); background: #ff4a2b; } &__now::before { background: #ff4a2b; } }
+@part bottom-bar { &__place[aria-current] { background: var(--loud); color: var(--pen); } &__place[aria-current] > em { background: var(--pen); color: #ffffff; } }
+@part on-this-page { &__window:focus-visible { box-shadow: inset 0 0 0 calc(5 * var(--u)) var(--loud); } }
+@part scroll-area { &__edge { height: calc(7 * var(--u)); background: var(--loud) !important; } }
+@part keyboard-key { &[data-last] kbd[data-last] { --face: #ffffff; --on: var(--pen); } }
+@part chip { &__off:focus-visible { box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--loud); } }
+@part link { &__a[data-seen] { text-decoration-style: dotted; text-decoration-color: currentColor; } }
+@part skip-link { &__plate { translate: none; visibility: hidden; background: var(--well); } &__plate:focus-within, &[data-shown] &__plate { visibility: visible; } &__key { visibility: visible; opacity: 0; } &__plate:focus-within &__key, &[data-shown] &__key { opacity: 1; } }
+@part memory-meter { & { --c1: var(--loud); } }
+@part prompt-box { &__tool[aria-pressed="true"] i { --lamp: currentColor; } }
+@part suggestions { &__key > i { color: var(--loud); } &__key:hover > i { color: #ffffff; } &__key > i svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); } }
+@part steps { &__step[data-is="later"] &__rail, &__step[data-is="now"] &__rail { background: color-mix(in oklab, var(--pen) 24%, var(--paper)); } &__step[data-is="done"] &__rail { background: var(--pen); } &__step[data-is="later"] &__disc { background: color-mix(in oklab, var(--pen) 24%, var(--paper)); color: var(--pen); } }
+@part tree-map { &__key, &__key s { border-radius: 0 !important; } }
+@part sound-player, voice-message { &__bars i:not([data-on]) { background: var(--faint); } }
+@part ring-and-meter { & { --lit: var(--loud); } &__arc circle { stroke-linecap: butt; } }
+@part big-picture-view { &__box { @keys board; background: var(--pen); } }
+@part tabs {
+  &[data-shape="Folder"] &__tab { height: calc(52 * var(--u)); margin-bottom: 0; background: var(--quiet); color: var(--quiet-ink); }
+  &[data-shape="Folder"] &__tab[aria-selected="true"] { height: calc(62 * var(--u)); background: var(--pen); color: var(--loud); }
+  &[data-shape="Folder"] &__tab[aria-selected="true"]::before, &[data-shape="Folder"] &__tab[aria-selected="true"]::after { display: none; }
 }

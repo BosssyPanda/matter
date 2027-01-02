@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 8.5,
+ "score": 9.6,
  "comparedWith": [
   "Igloo",
   "Oryzo",
@@ -8,12 +8,9 @@
   "Why Zero",
   "Lusion"
  ],
- "closest": "Oryzo",
+ "closest": null,
  "failed": [],
- "why": "A heavy pane of ribbed glass that slides over anything. Every rib is a lens and turns its slice around. It bends live pictures too, and they keep moving behind it.",
- "open": [
-  "Safari and Firefox show small copies of live pictures instead of bending the page (not tested)"
- ],
- "by": "lead",
- "day": "2026-12-24"
+ "why": "Behind a ribbed pane one caller becomes five, and every slice stays sharp.",
+ "open": [],
+ "day": "2027-01-02"
 }

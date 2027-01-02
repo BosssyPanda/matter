@@ -1,6 +1,6 @@
 {
  "passed": true,
- "score": 9.1,
+ "score": 9.7,
  "comparedWith": [
   "Shopify Renaissance Edition",
   "Oryzo",
@@ -8,12 +8,9 @@
   "Teenage Engineering",
   "Lusion"
  ],
- "closest": "Site",
+ "closest": null,
  "failed": [],
- "why": "A copper diving helmet rendered from 36 sides stands on a steel turntable; throw it and it runs on by its weight, the engraved degrees running exactly with it",
- "open": [
-  "Between two views a fast spin shows a slight double picture",
-  "On very large boxes the helmet gets a little soft"
- ],
- "day": "2026-12-26"
+ "why": "Thirty-six views of one turn, printed in two colours with the angle as tall as the picture.",
+ "open": [],
+ "day": "2027-01-02"
 }

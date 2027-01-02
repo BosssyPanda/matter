@@ -61,7 +61,7 @@
     },
     {
       "key": "last",
-      "label": "Last key yellow",
+      "label": "Last key stands out",
       "type": "toggle",
       "default": true,
       "target": "js"

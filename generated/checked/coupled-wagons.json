@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.7,
+ "comparedWith": [
+  "Lando Norris",
+  "ERA Residence",
+  "PP Neue Montreal",
+  "Lama Lama",
+  "Stripe Press"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "Sections as goods wagons; the couplings go taut one after another and the buffers close up on the stop",
+ "open": [],
+ "day": "2027-01-02"
+}

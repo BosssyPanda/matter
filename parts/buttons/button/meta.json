@@ -71,7 +71,7 @@
         "send",
         "trash"
       ],
-      "default": "fire",
+      "default": "download",
       "target": "js"
     },
     {
