@@ -1,0 +1,121 @@
+{
+  "slug": "tube-post",
+  "name": "Pneumatic post",
+  "library": "sections",
+  "std": "Newsletter sign-up",
+  "links": [
+    "interaction",
+    "materials",
+    "effects"
+  ],
+  "line": "A newsletter sign-up on the paper label of a brass capsule: send it and the capsule is sucked through the pipes into a basket.",
+  "why": "An e-mail field is forgotten as soon as it is sent. A capsule that you can follow through the glass all the way to the basket makes the sign-up feel like it went somewhere.",
+  "meantToBe": [
+    "The address is typed on the paper label of the capsule, in a real field with a label",
+    "Pressing the plate opens the flap, the capsule is sucked in and is seen blurred behind the glass, and the pipe shakes at each bend",
+    "The needle of the gauge jumps and the capsule drops into a wire basket, then the line is engraved on a plate",
+    "A wrong address comes out of the mouth again and is said in words",
+    "The event mt-letter carries the address out to the page; nothing is sent by the part itself"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#7a1d17",
+    "ink": "#f1efe8"
+  },
+  "settle": 1800,
+  "demoMs": 900,
+  "fonts": [
+    "Bodoni Moda"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Heading",
+      "type": "text",
+      "default": "The letter",
+      "target": "js"
+    },
+    {
+      "key": "action",
+      "label": "Button",
+      "type": "text",
+      "default": "Send it off",
+      "target": "js"
+    },
+    {
+      "key": "before",
+      "label": "Long plate",
+      "type": "text",
+      "default": "Once a month, four pages",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Long plate after sending",
+      "type": "text",
+      "default": "It comes on the first of the month",
+      "target": "js",
+      "with": {
+        "state": "Sent"
+      }
+    },
+    {
+      "key": "state",
+      "label": "Letter",
+      "type": "select",
+      "options": [
+        "Waiting",
+        "Sent"
+      ],
+      "default": "Waiting",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#7a1d17",
+      "target": "css"
+    },
+    {
+      "key": "enamel",
+      "label": "Enamel plates",
+      "type": "color",
+      "default": "#f1efe8",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "focus": ".mt-tube-post input"
+    },
+    {
+      "type": "ines.moreau@example.org"
+    },
+    {
+      "key": "Enter"
+    },
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The pneumatic post of an old department store: a brass mouth, a glass pipe, a basket at the end."
+  },
+  "views": {
+    "standout": "The capsule rushing through the glass.",
+    "pattern": null
+  },
+  "role": "letter",
+  "preview": {
+    "interactive": true
+  }
+}

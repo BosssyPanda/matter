@@ -1,0 +1,144 @@
+{
+  "slug": "clear-sheets",
+  "name": "Clear sheets",
+  "library": "sections",
+  "shelf": "stories",
+  "std": "Story told in layers",
+  "links": [
+    "motion",
+    "colour",
+    "interaction"
+  ],
+  "line": "How a house is built, told by scrolling: five printed clear films land one after another on two pins, and each adds a layer to the plan.",
+  "why": "A plan of a house shows all trades at once and nobody can read it. Here every trade has its own film: the ground, the walls, the pipes, the wires, the furniture. You can lift one film to look beneath it.",
+  "meantToBe": [
+    "Every film is a separate sheet with one ink, its own cut edge, two punched holes on steel pins and a strip of printed words in the margin",
+    "Where films lie on each other the inks multiply: yellow over cyan turns green, black over everything stays black",
+    "Scrolling lays film after film from the side; scrolling back lifts them off again; a film bends in the air and settles on the pins",
+    "Pulling a film at its lower corner folds it back and shows the print mirrored; the tabs and the keys 1 to 5 switch single films on and off",
+    "The plan is drawn to scale: wall thicknesses, door swings, stairs, a bathroom with its fittings, a kitchen run, pipes and wires that lead somewhere"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#23282c",
+    "ink": "#f3f6f4"
+  },
+  "settle": 2600,
+  "demoMs": 900,
+  "fonts": [
+    "Martian Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "heads",
+      "label": "Headings of the five films, separated by ; (about 24 characters each)",
+      "type": "text",
+      "default": "Ground and trees; Walls; Water and heating; Electric lines; Furniture and paths",
+      "target": "js"
+    },
+    {
+      "key": "lines",
+      "label": "One short line for each film, separated by ; (about 60 characters each)",
+      "type": "text",
+      "default": "Levels every 25 cm, plot line, six trees; Brick 36 cm outside, 24 cm inside, partitions 11.5 cm; Cold, hot, waste and heating, floor loop in the bath; Consumer unit, sockets, lights and switches; Where things stand and the ways people walk",
+      "target": "js"
+    },
+    {
+      "key": "table",
+      "label": "Light table",
+      "type": "color",
+      "default": "#f3f6f4"
+    },
+    {
+      "key": "laid",
+      "label": "Films laid",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "plan",
+      "label": "Size of the plan",
+      "type": "range",
+      "min": 60,
+      "max": 160,
+      "step": 1,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "slip",
+      "label": "Films out of register",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 45,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "lamp",
+      "label": "Ceiling lamp",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "focus": ".mt-clear-sheets__bar"
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "key": "ArrowLeft"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A house plan is the one drawing that really is made of layers, and it is drawn that way on film."
+  },
+  "views": {
+    "standout": "Laying the films on the pins one after another, and lifting a corner to look beneath.",
+    "pattern": null
+  },
+  "role": "story",
+  "preview": {
+    "interactive": true
+  }
+}

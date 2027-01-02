@@ -1,0 +1,129 @@
+{
+  "slug": "slide-rule",
+  "name": "Slide rule",
+  "library": "sections",
+  "shelf": "openings",
+  "std": "Full-page menu",
+  "links": [
+    "navigation",
+    "interaction",
+    "materials"
+  ],
+  "line": "The full-page menu of a site with two levels: drag the glass over the chapters and the tongue shoots along to the pages of that chapter.",
+  "why": "A second level usually hides in a drop-down that nobody finds. On a slide rule it is the part that slides, so both levels are in view at once.",
+  "meantToBe": [
+    "The glass slides with friction and settles on a chapter with a small click of the frame",
+    "The chapter under the hairline is magnified and shifted by the glass",
+    "The tongue then shoots along until the pages of that chapter lie under the hairline",
+    "Engraving is cut into the celluloid, filled with paint, and worn out in places",
+    "Chapters and pages are real buttons and links, reachable with Tab, with arrow keys and by drag",
+    "Standing on a phone the rule stands upright and the words stay level"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#1f5a3a",
+    "ink": "#ece6d2"
+  },
+  "settle": 1900,
+  "demoMs": 900,
+  "fonts": [
+    "Sometype Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "chapters",
+      "label": "Chapters, e.g. Food: Breakfast, Evening; Contact: Telephone (7 chapters, 6 pages)",
+      "type": "text",
+      "default": "Rooms: Lake, Garden, Attic; Food: Breakfast, Evening; Weddings: Barn, Terrace, Prices; Arrival: By train, By car, By boat; Contact: E-mail, Telephone",
+      "target": "js"
+    },
+    {
+      "key": "baize",
+      "label": "Baize",
+      "type": "color",
+      "default": "#1f5a3a",
+      "target": "css"
+    },
+    {
+      "key": "celluloid",
+      "label": "Celluloid",
+      "type": "color",
+      "default": "#ece6d2",
+      "target": "css"
+    },
+    {
+      "key": "red",
+      "label": "Red paint",
+      "type": "color",
+      "default": "#c0261b",
+      "target": "css"
+    },
+    {
+      "key": "wear",
+      "label": "Worn paint",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "magnify",
+      "label": "Glass magnifies",
+      "type": "range",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "default": 130,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "friction",
+      "label": "Friction of the glass",
+      "type": "range",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-slide-rule__glass",
+        [
+          330,
+          0
+        ]
+      ],
+      "ms": 650
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The slide rule of an old engineer, photographed from very close: a menu for a hotel that is also a calculating instrument."
+  },
+  "views": {
+    "standout": "Dragging the glass and watching the tongue shoot along.",
+    "pattern": null
+  },
+  "role": "opening",
+  "preview": {
+    "interactive": true
+  }
+}

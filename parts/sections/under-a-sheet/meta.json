@@ -1,0 +1,143 @@
+{
+  "slug": "under-a-sheet",
+  "name": "Under a sheet",
+  "library": "sections",
+  "std": "Coming soon",
+  "links": [
+    "effects",
+    "materials",
+    "type"
+  ],
+  "line": "The month you open lies under a striped sheet. You can feel the letters through the cloth, and one pull takes it off.",
+  "why": "A page that says soon has nothing to show yet. This one shows exactly that much, and makes people want the rest.",
+  "meantToBe": [
+    "At the right the sheet is a little too short, and a strip of the last letter shows",
+    "The sheet is hung over the letters by a calculation: it is stretched where they stand and sinks between them",
+    "The stripes are printed on the cloth, so every shape below bends them",
+    "Push the cloth down with the pointer and it clings to the letters there",
+    "Press the words at the foot: the sheet is whipped off and comes back with the next press",
+    "Folds run from the edges of the letters down to the ground"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f3f1ea",
+    "ink": "#111010"
+  },
+  "settle": 2600,
+  "demoMs": 900,
+  "fonts": [
+    "Special Gothic Expanded One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "word",
+      "label": "Under the sheet",
+      "type": "text",
+      "default": "March",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Words above",
+      "type": "text",
+      "default": "We open in",
+      "target": "js"
+    },
+    {
+      "key": "lift",
+      "label": "Words below",
+      "type": "text",
+      "default": "Pull the sheet off",
+      "target": "js"
+    },
+    {
+      "key": "cloth",
+      "label": "Cloth",
+      "type": "color",
+      "default": "#f3f1ea",
+      "target": "css"
+    },
+    {
+      "key": "stripe",
+      "label": "Stripes",
+      "type": "color",
+      "default": "#111010",
+      "target": "css"
+    },
+    {
+      "key": "letters",
+      "label": "Letters",
+      "type": "color",
+      "default": "#e8391c",
+      "target": "css"
+    },
+    {
+      "key": "count",
+      "label": "Number of stripes",
+      "type": "range",
+      "min": 5,
+      "max": 26,
+      "step": 1,
+      "default": 13,
+      "unit": "",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        [
+          300,
+          330
+        ],
+        [
+          560,
+          400
+        ],
+        [
+          820,
+          340
+        ],
+        [
+          1080,
+          400
+        ]
+      ],
+      "ms": 420
+    },
+    {
+      "wait": 200
+    },
+    {
+      "click": ".mt-under-a-sheet__lift"
+    },
+    {
+      "wait": 1700
+    },
+    {
+      "click": ".mt-under-a-sheet__lift"
+    },
+    {
+      "wait": 1200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A piece of furniture under a bed sheet in an empty flat."
+  },
+  "views": {
+    "standout": "Push the cloth down over a letter, then pull it off.",
+    "pattern": null
+  },
+  "role": "soon",
+  "preview": {
+    "interactive": true
+  }
+}

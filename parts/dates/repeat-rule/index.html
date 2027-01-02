@@ -1,0 +1,8 @@
+<section class="mt-repeat-rule" aria-label="How often">
+  <output class="mt-repeat-rule__say"></output>
+  <div class="mt-repeat-rule__line"><span class="mt-repeat-rule__word" id="{{uid}}-every">Every</span><div class="mt-repeat-rule__count"><button class="mt-repeat-rule__less" type="button" aria-label="Less often">{{icon:minus}}</button><b class="mt-repeat-rule__number"></b><button class="mt-repeat-rule__more" type="button" aria-label="More apart">{{icon:plus}}</button></div><div class="mt-repeat-rule__units" role="radiogroup" aria-labelledby="{{uid}}-every"></div></div>
+  <div class="mt-repeat-rule__line" data-for="Weeks"><span class="mt-repeat-rule__word">On</span><div class="mt-repeat-rule__days" role="group" aria-label="Days of the week"></div></div>
+  <div class="mt-repeat-rule__line" data-for="Months"><span class="mt-repeat-rule__word">On</span><div class="mt-repeat-rule__ways" role="radiogroup" aria-label="Which day of the month"></div></div>
+  <div class="mt-repeat-rule__line"><span class="mt-repeat-rule__word" id="{{uid}}-end">Ends</span><div class="mt-repeat-rule__ends" role="radiogroup" aria-labelledby="{{uid}}-end"></div><label class="mt-repeat-rule__times"><input type="number" min="1" max="999" inputmode="numeric" aria-label="How many times"><span>times</span></label><label class="mt-repeat-rule__until"><input type="date" aria-label="Last day"></label></div>
+  <div class="mt-repeat-rule__year"><p class="mt-repeat-rule__sum"><strong></strong><span></span></p><div class="mt-repeat-rule__strip" aria-hidden="true"></div><p class="mt-repeat-rule__next"></p></div>
+</section>

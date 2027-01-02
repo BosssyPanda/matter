@@ -1,0 +1,20 @@
+{
+  "slug": "seat-map", "name": "Seat map", "library": "choices", "std": "Seat map", "links": [],
+  "line": "The rows of a hall as squares. Press seats, or let the part find the best ones that lie side by side; the board adds up what they cost.",
+  "why": "Most people want two or four seats together and as far to the middle as they can get. One key does that, and every seat can still be picked by hand.",
+  "meantToBe": ["Price shows in the seat itself: white, grey, outline", "Taken seats are only a small cross, so the free ones stand out", "Arrow keys walk through the rows, space takes a seat", "The best seats are free, side by side, and nearest to the middle"],
+  "fit": "hug", "size": { "w": 9, "h": 8 }, "stage": { "bg": "#222326", "ink": "#ebe8df" }, "fonts": ["Schibsted Grotesk"], "deps": {},
+  "controls": [
+    { "key": "rows", "label": "Rows from the front: a letter for each price, x taken, _ aisle", "type": "text", "default": "aaax_axaa, aaxx_aaaaa, baaaa_axxab, bbaaa_aaabb, bbbxx_bbabb, bbbbb_bbbxb, ccbbb_xbbcc, cccbb_bbccc", "target": "js" },
+    { "key": "prices", "label": "Prices", "type": "text", "default": "a = 38, b = 27, c = 16", "target": "js" },
+    { "key": "money", "label": "Currency", "type": "text", "default": "EUR", "target": "js" },
+    { "key": "value", "label": "Chosen seats", "type": "text", "default": "D4 D5", "target": "js" },
+    { "key": "together", "label": "Seats together", "type": "range", "min": 1, "max": 8, "step": 1, "default": 2, "unit": "", "target": "js" },
+    { "key": "front", "label": "Word at the front", "type": "text", "default": "Stage", "target": "js" },
+    { "key": "action", "label": "Word on the key", "type": "text", "default": "Take these", "target": "js" }
+  ],
+  "demo": [{ "click": ".mt-seat-map__more" }, { "wait": 250 }, { "click": ".mt-seat-map__more" }, { "wait": 250 }, { "click": ".mt-seat-map__best" }, { "wait": 700 }, { "click": ".mt-seat-map__row:nth-child(2) .mt-seat-map__seat:nth-of-type(7)" }, { "wait": 500 }],
+  "slot": false, "page": null, "preview": { "size": 24, "room": "34px" },
+  "source": { "kind": "original", "observation": "The seating plan under glass at a theatre box office. Made for MATTER." },
+  "views": { "standout": null, "pattern": null }
+}

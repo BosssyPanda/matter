@@ -1,0 +1,20 @@
+{
+  "slug": "repeat-rule", "name": "Every second Thursday", "library": "dates", "std": "Repeat rule", "links": [],
+  "line": "Something that comes back: every so many days, weeks, months or years. The rule stands there as one sentence, the year below it as a strip.",
+  "why": "Rules such as every two weeks on Monday and Thursday are easy to set and hard to picture. The strip shows at once whether it is twelve times a year or a hundred.",
+  "meantToBe": ["The sentence is the setting in plain words", "Every stroke in the strip is one day on which it happens", "A month with no 31st is left out, as calendars do it", "The page gets the rule in the form that calendar programs read"],
+  "fit": "hug", "size": { "w": 9, "h": 8 }, "stage": { "bg": "#222326", "ink": "#ebe8df" }, "fonts": ["Schibsted Grotesk"], "deps": {},
+  "controls": [
+    { "key": "start", "label": "First day", "type": "text", "default": "2027-01-14", "target": "js" },
+    { "key": "every", "label": "Every how many", "type": "range", "min": 1, "max": 12, "step": 1, "default": 2, "unit": "", "target": "js" },
+    { "key": "unit", "label": "Of what", "type": "select", "options": ["Days", "Weeks", "Months", "Years"], "default": "Weeks", "target": "js" },
+    { "key": "days", "label": "Days of the week", "type": "text", "default": "Mon Thu", "target": "js", "with": { "unit": "Weeks" } },
+    { "key": "end", "label": "End", "type": "select", "options": ["Never", "After", "On a day"], "default": "Never", "target": "js" },
+    { "key": "times", "label": "How many times", "type": "range", "min": 1, "max": 60, "step": 1, "default": 12, "unit": "", "target": "js", "with": { "end": "After" } },
+    { "key": "until", "label": "Last day", "type": "text", "default": "2027-06-30", "target": "js", "with": { "end": "On a day" } }
+  ],
+  "demo": [{ "click": ".mt-repeat-rule__day:nth-child(6) input" }, { "wait": 500 }, { "click": ".mt-repeat-rule__more" }, { "wait": 500 }, { "click": ".mt-repeat-rule__unit:nth-child(3) input" }, { "wait": 700 }],
+  "slot": false, "page": null, "preview": { "size": 24, "room": "34px" },
+  "source": { "kind": "original", "observation": "The yearly plan for the bins on a cellar door. Made for MATTER." },
+  "views": { "standout": null, "pattern": null }
+}

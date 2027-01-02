@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9.9,
+ "comparedWith": [
+  "Lusion",
+  "Oryzo",
+  "Stripe Press",
+  "Aether 1",
+  "SAKAZUKI"
+ ],
+ "closest": null,
+ "failed": [],
+ "why": "The old page is cut into curled strips that carry their own piece of it",
+ "open": [],
+ "day": "2027-01-02"
+}

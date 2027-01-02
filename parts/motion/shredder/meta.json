@@ -1,0 +1,100 @@
+{
+  "slug": "shredder",
+  "name": "Shredder",
+  "library": "motion",
+  "shelf": "changes",
+  "std": "Page change, strips",
+  "links": [
+    "navigation",
+    "layout",
+    "interaction"
+  ],
+  "line": "A paper shredder runs up through the old page. Above it the page is whole, below it hang curled strips that drop on the next page.",
+  "why": "The old page is not faded out, it is done with. That suits sites about papers, dates and things that are over.",
+  "meantToBe": [
+    "The machine climbs from the bottom to the top and shakes the paper it eats",
+    "Every strip carries its piece of the page and curls in its own way",
+    "The steel rollers turn while it cuts",
+    "When the machine has passed, the strips lose their hold and fall",
+    "The pages are printed like the inside of envelopes"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#c9d6f2",
+    "ink": "#142e8c"
+  },
+  "settle": 700,
+  "demoMs": 2300,
+  "fonts": [
+    "Mona Sans",
+    "Martian Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pace",
+      "label": "How fast it cuts",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "strip",
+      "label": "Width of a strip",
+      "type": "range",
+      "min": 18,
+      "max": 90,
+      "step": 2,
+      "default": 44,
+      "unit": "px",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "curl",
+      "label": "How much they curl",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "machine",
+      "label": "Machine",
+      "type": "color",
+      "default": "#2a2d30",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-shredder__page[data-now] .mt-shredder__nav a:nth-child(2)"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The machine beside the copier in every office."
+  },
+  "views": {
+    "standout": "Half the page whole, half of it in strips.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

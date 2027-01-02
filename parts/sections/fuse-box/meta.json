@@ -1,0 +1,126 @@
+{
+  "slug": "fuse-box",
+  "name": "Fuse box",
+  "library": "sections",
+  "std": "Cookie settings",
+  "links": [
+    "controls",
+    "materials",
+    "buttons"
+  ],
+  "line": "Cookie settings as three heavy switches in a slab of polished bakelite. The one the page needs is on and screwed down.",
+  "why": "People believe a switch. Here everything that is not needed starts switched off, and one look shows what is on.",
+  "meantToBe": [
+    "The whole block is one piece of marbled bakelite with a window mirrored in it",
+    "The needed cookie is held by a steel strap with two screws, so nobody tries to move it",
+    "A switch hesitates, then snaps over, as a real breaker does",
+    "The words are engraved and filled with paint",
+    "Underneath are real checkboxes in a real form"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#4b130c",
+    "ink": "#f2e4c4"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Science Gothic"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "default": "Cookies",
+      "target": "js"
+    },
+    {
+      "key": "note",
+      "label": "Words below it",
+      "type": "text",
+      "default": "Only the first one is on. Your choice is kept for a year.",
+      "target": "js"
+    },
+    {
+      "key": "switches",
+      "label": "Switches, name and use, separated by ; (the first stays on)",
+      "type": "text",
+      "default": "Basket: Remembers what is in it; Counting: How many people come by; Videos: Plays films from other sites",
+      "target": "js"
+    },
+    {
+      "key": "save",
+      "label": "Button",
+      "type": "text",
+      "default": "Save",
+      "target": "js"
+    },
+    {
+      "key": "slab",
+      "label": "Bakelite",
+      "type": "color",
+      "default": "#5a150c",
+      "target": "css"
+    },
+    {
+      "key": "vein",
+      "label": "Streaks",
+      "type": "color",
+      "default": "#c9602a",
+      "target": "css"
+    },
+    {
+      "key": "lever",
+      "label": "Levers",
+      "type": "color",
+      "default": "#ead9b0",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-fuse-box__one:nth-child(2) input"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-fuse-box__one:nth-child(3) input"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-fuse-box__one:nth-child(3) input"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-fuse-box__save"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The main switches in the cellar of an old house."
+  },
+  "views": {
+    "standout": "Throw the second switch.",
+    "pattern": null
+  },
+  "role": "cookies",
+  "preview": {
+    "interactive": true
+  }
+}

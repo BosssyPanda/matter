@@ -1,0 +1,38 @@
+.mt-seat-map { @keys part, panel; --p: calc(20 * var(--u)); display: grid; grid-template-columns: minmax(0, 1fr); width: min(calc(800 * var(--u)), 100%); container-type: inline-size; }
+.mt-seat-map__top { display: flex; flex-wrap: wrap; align-items: center; gap: calc(10 * var(--u)) calc(14 * var(--u)); padding: calc(16 * var(--u)) var(--p); }
+.mt-seat-map__count { display: flex; align-items: center; }
+.mt-seat-map__less, .mt-seat-map__more { @keys key, round; width: calc(54 * var(--u)); height: calc(54 * var(--u)); }
+.mt-seat-map :is(.mt-seat-map__less, .mt-seat-map__more) svg { @keys icon; }
+.mt-seat-map__n { @keys number; min-width: calc(58 * var(--u)); text-align: center; font-size: calc(42 * var(--u)); font-stretch: 62%; line-height: 1; }
+.mt-seat-map__best { @keys key, strong; }
+.mt-seat-map__prices { display: flex; flex-wrap: wrap; gap: calc(6 * var(--u)) calc(18 * var(--u)); margin: 0 0 0 auto; padding: 0; list-style: none; font-size: calc(23 * var(--u)); font-weight: 800; font-stretch: 72%; }
+.mt-seat-map__prices li { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.mt-seat-map__prices i { width: calc(24 * var(--u)); height: calc(24 * var(--u)); background: var(--tone); border: calc(3 * var(--u)) solid var(--edge); }
+.mt-seat-map__hall { --c: min(calc(56 * var(--u)), calc((100cqi - 2 * var(--p)) / (var(--cols) + 1.5))); padding: 0 var(--p) calc(18 * var(--u)); user-select: none; -webkit-user-select: none; }
+.mt-seat-map__front { width: calc(var(--c) * var(--cols)); margin: 0 auto calc(14 * var(--u)); background: #ffffff; color: var(--pen); text-align: center; font-size: calc(24 * var(--u)); font-weight: 800; font-stretch: 72%; line-height: calc(38 * var(--u)); }
+.mt-seat-map__front:empty { height: calc(8 * var(--u)); }
+.mt-seat-map__rows { display: grid; justify-content: center; }
+.mt-seat-map__row { display: flex; }
+.mt-seat-map__row > b { display: grid; place-items: center; width: calc(var(--c) * .75); color: var(--soft); font-size: min(calc(20 * var(--u)), calc(var(--c) * .5)); font-weight: 800; font-stretch: 72%; }
+.mt-seat-map__row > span { width: var(--c); height: var(--c); }
+.mt-seat-map__row > span:not(:empty) { display: grid; place-items: center; color: var(--faint); }
+.mt-seat-map__row > span svg { width: 38%; height: 38%; fill: none; stroke: currentColor; stroke-width: 3.4; }
+.mt-seat-map__seat { appearance: none; position: relative; width: var(--c); height: var(--c); margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--on); font-size: min(calc(22 * var(--u)), calc(var(--c) * .46)); font-weight: 800; font-stretch: 68%; font-variant-numeric: tabular-nums; cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.mt-seat-map__seat::before { content: ""; position: absolute; z-index: 0; inset: calc(var(--c) * .07); background: var(--tone); border: max(2px, calc(3 * var(--u))) solid var(--edge); }
+.mt-seat-map__seat > span { position: relative; z-index: 1; }
+.mt-seat-map__seat:hover::before { background: #ffffff; border-color: #ffffff; } .mt-seat-map__seat:hover { color: var(--pen); }
+.mt-seat-map__seat[aria-pressed="true"] { color: var(--pen); }
+.mt-seat-map__seat[aria-pressed="true"]::before { inset: calc(var(--c) * .01); background: var(--loud); border-color: var(--loud); }
+.mt-seat-map__seat:focus-visible { z-index: 2; outline: max(3px, calc(4 * var(--u))) solid var(--focus); outline-offset: calc(1 * var(--u)); }
+/* price: white, grey, only an outline */
+.mt-seat-map [data-tone="0"] { --tone: #ffffff; --edge: #ffffff; --on: var(--pen); }
+.mt-seat-map [data-tone="1"] { --tone: #77777c; --edge: #77777c; --on: #ffffff; }
+.mt-seat-map [data-tone="2"] { --tone: transparent; --edge: #9a9a9f; --on: #ffffff; }
+.mt-seat-map [data-tone="3"] { --tone: #39393c; --edge: #39393c; --on: #ffffff; }
+.mt-seat-map__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)) calc(20 * var(--u)); min-height: calc(110 * var(--u)); padding: calc(16 * var(--u)) var(--p); border-top: calc(2 * var(--u)) solid color-mix(in oklab, var(--ink) 30%, transparent); }
+.mt-seat-map__sum { flex: 1 1 calc(260 * var(--u)); min-width: 0; }
+.mt-seat-map__sum strong { @keys number; display: block; color: var(--mark); font-size: calc(54 * var(--u)); font-stretch: 62%; line-height: 1; }
+.mt-seat-map__sum span { display: block; margin-top: calc(4 * var(--u)); font-size: calc(23 * var(--u)); font-weight: 700; }
+.mt-seat-map__take { @keys key, large; }
+.mt-seat-map__take[hidden] { display: none; }
+@container (max-width: 620px) { .mt-seat-map .mt-seat-map__prices { width: 100%; margin: 0; } .mt-seat-map .mt-seat-map__best { flex: 1; padding-inline: 0; } .mt-seat-map .mt-seat-map__take { flex: 1 1 100%; } }

@@ -1,0 +1,9 @@
+.mt-under-a-sheet { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; overflow: clip; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-under-a-sheet :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-under-a-sheet :is(button, label) { cursor: pointer; } .mt-under-a-sheet :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-under-a-sheet :where(ul, ol) { list-style: none; } .mt-under-a-sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-under-a-sheet { --cloth: #f3f1ea; --stripe: #111010; --letters: #e8391c; position: relative; width: 100%; height: 100%; min-height: 380px; overflow: hidden; overflow: clip; background: var(--mt-bg, var(--cloth)); font-family: "Special Gothic Expanded One", sans-serif; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.mt-under-a-sheet > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-under-a-sheet__say { position: absolute; margin: 0; color: transparent; font: 400 40px/1 "Special Gothic Expanded One", sans-serif; white-space: nowrap; pointer-events: none; }
+.mt-under-a-sheet__word { position: absolute; left: 0; top: 0; font-size: 1px; }
+.mt-under-a-sheet__lift { position: absolute; appearance: none; border: 0; border-radius: 0; margin: -10px -12px; padding: 10px 12px; background: none; color: transparent; font: 400 24px/1 "Special Gothic Expanded One", sans-serif; white-space: nowrap; cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent; }
+.mt-under-a-sheet__lift:focus-visible { box-shadow: inset 0 0 0 4px var(--letters); }
+@media (prefers-reduced-motion: reduce) { .mt-under-a-sheet { scroll-behavior: auto; } }
