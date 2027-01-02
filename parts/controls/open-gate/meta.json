@@ -1,0 +1,120 @@
+{
+  "slug": "open-gate",
+  "name": "Open gate",
+  "library": "controls",
+  "std": "Radio buttons",
+  "links": [
+    "materials",
+    "imagery",
+    "interaction"
+  ],
+  "line": "A choice of up to six words as the open gear gate of an old sports car: drag the lever through the slots or press a word.",
+  "why": "A row of radio buttons is a list. A lever that has to leave one slot, cross the middle and drop into the next one makes every choice something you did with your hand.",
+  "meantToBe": [
+    "The lever only goes where a slot is: out of one, across the middle, into the next, and stops hard at the end",
+    "Press a word or an arrow key and the lever finds its own way there, and the plate knocks when it arrives",
+    "It is a radio group, it sends mt-choose with the word and fills a hidden field for a form",
+    "Words are engraved in the milled plate and filled with paint, in the same light as the metal",
+    "The ball has a knurled band that turns with the movement, and it mirrors the room"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#b9bcbf",
+    "ink": "#1a1a1c"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Michroma"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name of the choice",
+      "type": "text",
+      "default": "Speed",
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Words, with commas (up to six)",
+      "type": "text",
+      "default": "Slow, Easy, Steady, Quick, Fast, Park",
+      "target": "js"
+    },
+    {
+      "key": "at",
+      "label": "Chosen",
+      "type": "range",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "finish",
+      "label": "Finish of the plate",
+      "type": "select",
+      "options": [
+        "Milled",
+        "Bead-blasted",
+        "Polished"
+      ],
+      "default": "Milled",
+      "target": "js"
+    },
+    {
+      "key": "slant",
+      "label": "Slant of the view",
+      "type": "range",
+      "min": 24,
+      "max": 60,
+      "step": 1,
+      "default": 36,
+      "unit": "°",
+      "target": "js"
+    },
+    {
+      "key": "plate",
+      "label": "Plate",
+      "type": "color",
+      "default": "#b9bcbf",
+      "target": "css"
+    },
+    {
+      "key": "paint",
+      "label": "Paint in the letters",
+      "type": "color",
+      "default": "#b3201b",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-open-gate__gate button:nth-child(6)"
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The gate of a 1950s Italian sports car, with its lever standing in one of the slots."
+  },
+  "views": {
+    "standout": "A choice that has to be driven across the middle.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

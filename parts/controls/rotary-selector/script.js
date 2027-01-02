@@ -188,7 +188,7 @@ export function mount(root, options = {}) {
   const show = () => { turn.style.setProperty('--turn', `${angle.toFixed(2)}deg`); paint(angle); };
   // A stiff, slightly under-damped spring: one small overshoot, then still.
   function tick(now) {
-    const dt = Math.min(0.032, (now - last) / 1000 || 0.016); last = now;
+    const dt = Math.min(0.032, Math.max(0, now - last) / 1000 || 0.016); last = now;
     for (let k = 0; k < 4; k++) { speed += ((aim - angle) * 900 - speed * 34) * (dt / 4); angle += speed * (dt / 4); }
     if (Math.abs(aim - angle) > 0.05 || Math.abs(speed) > 0.5) { show(); frame = seen ? requestAnimationFrame(tick) : 0; }
     else { angle = aim; speed = 0; frame = 0; show(); }

@@ -831,7 +831,7 @@ export function mount(root, options = {}) {
   }
   function tick(now) {
     frameId = 0; if (destroyed) return;
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now; let moving = false;
+    const dt = last ? Math.min(0.05, Math.max(0, now - last) / 1000) : 0.016; last = now; let moving = false;
     for (const s of seals) {
       if (s.t !== null) {
         s.t += dt; const end = s.calm ? 0.15 : s.intro ? 1.6 : 1.6;

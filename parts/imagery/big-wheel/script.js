@@ -191,7 +191,7 @@ export function mount(root, options = {}) {
     cabs.forEach((cab, i) => { const near = i === zoomIdx && Math.abs(PI / 2 - cab.a0 - th - Math.round((PI / 2 - cab.a0 - th) / TAU) * TAU) < 0.32, zt = near ? 1 : 0; cab.zv += ((zt - cab.z) * 170 - cab.zv * 19) * h; cab.z += cab.zv * h; if (cab.z < 0 && zt === 0) { cab.z = 0; cab.zv = 0; } });
   }
   function tick(now) {
-    frame = 0; if (dead) return; const dt = Math.min(0.034, (now - last) / 1000 || 0.016); last = now; const n = Math.ceil(dt / (1 / 240)), h = dt / n;
+    frame = 0; if (dead) return; const dt = Math.min(0.034, Math.max(0, now - last) / 1000 || 0.016); last = now; const n = Math.ceil(dt / (1 / 240)), h = dt / n;
     if (still.matches) calm(); else for (let k = 0; k < n; k++) { if (drag) alS += (drag.al - alS) * Math.min(1, h * 30); physics(h); }
     if (goal !== null && !drag && Math.abs(goal - th) < 0.0008 && Math.abs(om) < 0.01) { th = goal; om = 0; goal = null; goalPin = false; }
     const idle = !drag && goal === null && Math.abs(om) < 0.01 && cabs.every((c) => Math.abs(c.f) < 0.0015 && Math.abs(c.w) < 0.01 && Math.abs(c.zv) < 0.05 && Math.abs(c.z - (c.el.classList.contains('is-up') && zoomIdx >= 0 && cabs[zoomIdx] === c ? 1 : 0)) < 0.002);

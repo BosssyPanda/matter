@@ -1,0 +1,129 @@
+{
+  "slug": "ant-trail",
+  "name": "Ant trail",
+  "library": "interaction",
+  "shelf": "pointers",
+  "std": "Pointer with a follower",
+  "links": [
+    "navigation",
+    "effects",
+    "type"
+  ],
+  "line": "Leafcutter ants, each with a piece of leaf, walk in a line to your pointer, go round words, gather round a button and scatter when pressed.",
+  "why": "A pointer that is followed by a few large animals is remembered; the ants also show which word the pointer is on.",
+  "meantToBe": [
+    "Every form is ink dots of one size: close together in the dark, far apart in the light, contours in denser dots, no line and no grey",
+    "Three to five ants, each seen from above with jaws, feelers with an elbow, a waist, a ringed tail and six jointed legs, carrying a piece of leaf",
+    "They walk in a line to where the pointer rests, round the words and buttons, and stand still with only a feeler moving",
+    "When the pointer stays on a word or button they gather round it; a press sends the nearest ones running and the line finds itself again",
+    "A tap on a touch screen puts down a leaf and they come for it; the buttons are real and send mt-choose"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f79ac0",
+    "ink": "#000000"
+  },
+  "settle": 2200,
+  "demoMs": 2600,
+  "fonts": [
+    "Gloock"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "ants",
+      "label": "Ants",
+      "type": "range",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the ants",
+      "type": "range",
+      "min": 70,
+      "max": 130,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "dots",
+      "label": "Size of the dots",
+      "type": "range",
+      "min": 70,
+      "max": 160,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "gap",
+      "label": "Space between the ants",
+      "type": "range",
+      "min": 60,
+      "max": 160,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "speed",
+      "label": "How fast they walk",
+      "type": "range",
+      "min": 50,
+      "max": 170,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "paper",
+      "label": "Ground",
+      "type": "color",
+      "default": "#f79ac0"
+    },
+    {
+      "key": "leaf",
+      "label": "Leaf",
+      "type": "color",
+      "default": "#2f8f4e"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-ant-trail__list button:nth-of-type(1)",
+      "wait": 900
+    },
+    {
+      "hover": ".mt-ant-trail__list button:nth-of-type(3)",
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Columns of leafcutter ants on a forest path, seen from above, drawn the way old natural history plates were: in dots."
+  },
+  "views": {
+    "standout": "Rest the pointer on a button: the ants stand round it, facing the word.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

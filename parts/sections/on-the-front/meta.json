@@ -1,0 +1,143 @@
+{
+  "slug": "on-the-front",
+  "name": "On the front",
+  "library": "sections",
+  "std": "Project list",
+  "links": [
+    "imagery",
+    "materials",
+    "interaction"
+  ],
+  "line": "Each project hangs as a long banner on a stone front in the sun. Go past quickly and the cloth blows about.",
+  "why": "A museum hangs out what it is proud of. A project this large, with its own shadow, is looked at longer than one in a grid.",
+  "meantToBe": [
+    "Real cloth: it catches the wind of the pointer, billows and hangs still again",
+    "Rest on a banner and it is pulled smooth, so the picture can be seen",
+    "Each banner throws its own shadow on the stone, folds included",
+    "Every banner is a link, with the keyboard too",
+    "Names, pictures, cloth, stone, wind and folds are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#5d6f80",
+    "ink": "#ffffff"
+  },
+  "settle": 5600,
+  "demoMs": 900,
+  "fonts": [
+    "Climate Crisis"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "works",
+      "label": "Projects: name, year; …",
+      "type": "text",
+      "default": "Tower, 2026; Bottles, 2026; Chair, 2025; Crystal, 2024",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "Picture on the first one",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/staircase-800.webp",
+        "alt": ""
+      },
+      "target": "image"
+    },
+    {
+      "key": "wall",
+      "label": "Stone",
+      "type": "color",
+      "default": "#7f93a6",
+      "target": "css"
+    },
+    {
+      "key": "cloth",
+      "label": "Cloth",
+      "type": "color",
+      "default": "#fbf8f0",
+      "target": "css"
+    },
+    {
+      "key": "ink",
+      "label": "Printing ink",
+      "type": "color",
+      "default": "#c8321f",
+      "target": "css"
+    },
+    {
+      "key": "wind",
+      "label": "Wind",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "slack",
+      "label": "Folds",
+      "type": "range",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "default": 12,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        [
+          120,
+          420
+        ],
+        [
+          1300,
+          380
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{wall}",
+      "--mt-surface": "{cloth}",
+      "--mt-ink": "oklch(from {wall} clamp(.16, (.62 - l) * 100000, .98) .03 h)",
+      "--mt-ink-2": "oklch(from {wall} clamp(.24, (.62 - l) * 100000, .93) .04 h)",
+      "--mt-accent": "{ink}",
+      "--mt-on-accent": "oklch(from {ink} clamp(.15, (.62 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {wall} calc(l - .12) c h)",
+      "--mt-focus": "{ink}",
+      "--mt-font-display": "\"Climate Crisis\", sans-serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The long banners on the front of a museum, and the noise they make in March."
+  },
+  "views": {
+    "standout": "Sweep along all of them once, fast, then stop and watch them come to rest.",
+    "pattern": null
+  },
+  "role": "work",
+  "preview": {
+    "interactive": true
+  }
+}

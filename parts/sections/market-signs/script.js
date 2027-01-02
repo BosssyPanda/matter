@@ -326,7 +326,7 @@ export function mount(root, options = {}) {
     return busy;
   }
   const snap = () => { if (!cur) return; Tg = Tt; for (const k of cur.cards) { const t = targets(k); Object.assign(k, t, { vpull: 0, vface: 0, vlean: 0, pr: k.i === sel ? 1 : 0 }); refig(cur, k, false); } swR = o.billing === 'a year' ? [0, 1] : [1, 0]; };
-  const tick = (ms) => { beat = 0; const dt = Math.min(.04, (ms - last) / 1000 || .016); last = ms; const busy = step(dt); draw(); if (busy && near && !gone) beat = requestAnimationFrame(tick); };
+  const tick = (ms) => { beat = 0; const dt = Math.min(.04, Math.max(0, ms - last) / 1000 || .016); last = ms; const busy = step(dt); draw(); if (busy && near && !gone) beat = requestAnimationFrame(tick); };
   const wake = () => { if (!cur || gone) return; if (still.matches) { snap(); draw(); return; } if (!beat && near) { last = performance.now(); beat = requestAnimationFrame(tick); } };
 
   /* ---------- pointer, keys, choosing ---------- */

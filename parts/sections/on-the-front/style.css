@@ -1,0 +1,10 @@
+.mt-on-the-front { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-on-the-front :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-on-the-front :is(button, label) { cursor: pointer; } .mt-on-the-front :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-on-the-front :where(ul, ol) { list-style: none; } .mt-on-the-front canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-on-the-front { --wall: #7f93a6; --cloth: #fbf8f0; --ink: #c8321f; position: relative; width: 100%; height: 100%; min-height: 420px; overflow: hidden; background: var(--mt-bg, var(--wall)); font-family: "Climate Crisis", sans-serif; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.mt-on-the-front > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-on-the-front__pic { position: absolute; width: 30%; height: 30%; opacity: 0; pointer-events: none; }
+.mt-on-the-front__all { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.mt-on-the-front__sheet { position: absolute; display: block; overflow: hidden; color: transparent; font-size: 20px; outline: 0; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.mt-on-the-front__sheet span { position: absolute; left: 0; right: 0; top: 45%; }
+.mt-on-the-front__sheet:focus-visible { outline: 5px solid var(--cloth); outline-offset: 2px; box-shadow: 0 0 0 13px #16241d; }
+@media (prefers-reduced-motion: reduce) { .mt-on-the-front { scroll-behavior: auto; } }

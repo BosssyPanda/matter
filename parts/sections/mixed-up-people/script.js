@@ -249,7 +249,7 @@ export function mount(root, options = {}) {
     c.globalCompositeOperation = mode; for (const d of draws) c.drawImage(d.m.cvs, d.x, d.y, d.m.w, d.m.h); c.globalCompositeOperation = 'source-over';
   }
   const tick = (ms) => {
-    beat = 0; const dt = Math.min(.03, (ms - last) / 1000 || .016); last = ms; let busy = false;
+    beat = 0; const dt = Math.min(.03, Math.max(0, ms - last) / 1000 || .016); last = ms; let busy = false;
     if (job) { slice(); busy = true; }
     for (let s = 0; s < 3; s++) { if (held[s]) { busy = true; continue; } const d = tgt[s] - pos[s]; if (Math.abs(d) < .0006 && Math.abs(vel[s]) < .004) { pos[s] = tgt[s]; vel[s] = 0; continue; } vel[s] += (d * 230 - vel[s] * 19) * dt; pos[s] += vel[s] * dt; busy = true; }
     relabel(); paint(); if (busy && near && !gone) beat = requestAnimationFrame(tick);

@@ -75,7 +75,7 @@ export function mount(root, options = {}) {
     }
   }
   function tick(t) {
-    const dt = Math.min(0.032, (t - last) / 1000 || 0.016); last = t;
+    const dt = Math.min(0.032, Math.max(0, t - last) / 1000 || 0.016); last = t;
     const pull = 260 / (0.4 + o.mass * 0.22); const drag = 2 * Math.sqrt(pull) * 0.52;
     let busy = false;
     for (const k of ['x', 'y', 'z']) {

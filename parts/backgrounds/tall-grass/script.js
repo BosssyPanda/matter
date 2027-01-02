@@ -247,7 +247,7 @@ export function mount(root, options = {}) {
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 2 * (SEG + 1), count);
   }
   function tick(t) {
-    const dt = Math.min(0.05, (t - last) / 1000); last = t; clock += dt; stepHand(dt); draw();
+    const dt = Math.min(0.05, Math.max(0, t - last) / 1000); last = t; clock += dt; stepHand(dt); draw();
     frame = seen && !calm.matches ? requestAnimationFrame(tick) : 0;
   }
   const run = () => { if (calm.matches || !seen) { if (calm.matches) clock = START + 1.8; draw(); return; } if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } };

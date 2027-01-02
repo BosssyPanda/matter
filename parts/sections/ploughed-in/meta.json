@@ -1,0 +1,139 @@
+{
+  "slug": "ploughed-in",
+  "name": "Ploughed in",
+  "library": "sections",
+  "shelf": "openings",
+  "std": "Hero section",
+  "links": [
+    "type",
+    "motion",
+    "interaction"
+  ],
+  "line": "A field from the air. A row of tractors ploughs your headline into it, then one of them is yours to drive.",
+  "why": "Everybody stops at a picture from the air. This one writes your words while they look.",
+  "meantToBe": [
+    "Tractors drive side by side and turn the crop over, line by line",
+    "Hold the field and the tractor follows your hand and ploughs where you go",
+    "Arrow keys drive it too, one key grows the field back",
+    "Gulls come down behind every plough",
+    "The headline breaks into as many lines as it needs, also on a phone"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#c79a3f",
+    "ink": "#ffffff"
+  },
+  "settle": 4600,
+  "demoMs": 900,
+  "fonts": [
+    "Boldonse",
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "From the field",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Small line",
+      "type": "text",
+      "default": "Farm shop, every day from 8 to 6",
+      "target": "js"
+    },
+    {
+      "key": "again",
+      "label": "Word that grows it back",
+      "type": "text",
+      "default": "Sow again",
+      "target": "js"
+    },
+    {
+      "key": "crop",
+      "label": "Crop",
+      "type": "color",
+      "default": "#cf9f3c",
+      "target": "css"
+    },
+    {
+      "key": "soil",
+      "label": "Soil",
+      "type": "color",
+      "default": "#4b3022",
+      "target": "css"
+    },
+    {
+      "key": "paint",
+      "label": "Tractors and barn",
+      "type": "color",
+      "default": "#d6261c",
+      "target": "css"
+    },
+    {
+      "key": "width",
+      "label": "Width of a plough",
+      "type": "range",
+      "min": 60,
+      "max": 180,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          900,
+          560
+        ],
+        [
+          420,
+          60
+        ]
+      ],
+      "ms": 1200
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{crop}",
+      "--mt-surface": "oklch(from {crop} calc(l + .07) calc(c * .7) h)",
+      "--mt-ink": "oklch(from {crop} clamp(.19, (.6 - l) * 100000, .97) .03 60)",
+      "--mt-ink-2": "oklch(from {crop} clamp(.29, (.6 - l) * 100000, .88) .04 60)",
+      "--mt-accent": "{paint}",
+      "--mt-on-accent": "oklch(from {paint} clamp(.16, (.64 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {crop} clamp(.24, (.6 - l) * 100000, .92) .03 60 / .7)",
+      "--mt-focus": "{paint}",
+      "--mt-font-display": "\"Boldonse\", sans-serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Harvest from a small plane, when six machines drive beside each other."
+  },
+  "views": {
+    "standout": "Hold the field and drive: the tractor turns as slowly as a real one.",
+    "pattern": null
+  },
+  "role": "opening",
+  "preview": {
+    "interactive": true
+  }
+}

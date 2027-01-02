@@ -1,0 +1,8 @@
+.mt-bead-curtain { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-bead-curtain :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-bead-curtain :is(button, label) { cursor: pointer; } .mt-bead-curtain :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-bead-curtain :where(ul, ol) { list-style: none; } .mt-bead-curtain canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-bead-curtain { --bead: #a8231c; --cord: #f2c230; position: relative; width: 100%; height: 100%; min-height: 220px; overflow: hidden; background: var(--mt-bg, oklch(from var(--bead) .22 .04 h)); user-select: none; -webkit-user-select: none; }
+.mt-bead-curtain > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-bead-curtain > img { position: absolute; left: 50%; top: 50%; width: 30%; height: 60%; object-fit: cover; translate: -50% -50%; opacity: 0; pointer-events: none; }
+.mt-bead-curtain__hand { position: absolute; inset: 0; touch-action: pan-y; outline: 0; }
+.mt-bead-curtain__hand:focus-visible { box-shadow: inset 0 0 0 4px var(--cord), inset 0 0 0 7px #1c120c; }
+@media (prefers-reduced-motion: reduce) { .mt-bead-curtain { scroll-behavior: auto; } }

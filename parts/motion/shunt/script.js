@@ -606,7 +606,7 @@ export function mount(root, options = {}) {
 
   function frame(now) {
     raf = 0; if (!alive || !W) return;
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now; acc += dt; let n = 0;
+    const dt = last ? Math.min(0.05, Math.max(0, now - last) / 1000) : 1 / 60; last = now; acc += dt; let n = 0;
     while (acc >= DT && n < 16) { physics(); acc -= DT; n++; }
     if (n === 16) acc = 0;
     draw();

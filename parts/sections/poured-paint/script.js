@@ -723,7 +723,7 @@ export function mount(root, options = {}) {
   function frame(now) {
     raf = 0;
     if (!alive || !gl || !ready || !visible || ffOn) return;
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+    const dt = Math.min(0.05, Math.max(0, now - last) / 1000 || 0.016); last = now;
     const ttx = key.x || tgt.x, tty = key.y || tgt.y;
     const e = 1 - Math.exp(-dt * 5);
     tilt.x += (ttx - tilt.x) * e; tilt.y += (tty - tilt.y) * e;

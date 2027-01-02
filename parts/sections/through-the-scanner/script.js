@@ -372,7 +372,7 @@ export function mount(root, options = {}) {
 
   /** The belt: dragging moves it, letting go drops it on the nearest bag. */
     function tick(ms) {
-    beat = 0; const dt = Math.min(.03, (ms - last) / 1000 || .016); last = ms; let busy = false;
+    beat = 0; const dt = Math.min(.03, Math.max(0, ms - last) / 1000 || .016); last = ms; let busy = false;
     if (!drag) { const d = tp - p; pv += (d * 170 - pv * 26) * dt; p += pv * dt; if (Math.abs(d) < .0006 && Math.abs(pv) < .01) { p = tp; pv = 0; } else busy = true; }
     else busy = true;
     for (const t of items) { const d = t.st - t.s; if (Math.abs(d) > .002) { t.s += Math.sign(d) * Math.min(Math.abs(d), dt / .16); busy = true; } else t.s = t.st; }

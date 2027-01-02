@@ -130,7 +130,7 @@ export function mount(root, options = {}) {
     gl.uniform3fv(floor.at('tiles'), rgb(o.tiles)); gl.uniform3fv(floor.at('water'), rgb(o.water)); gl.uniform3fv(floor.at('lane'), rgb(o.lane));
     gl.bindVertexArray(plane); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  function tick(t) { const dt = Math.min(0.05, (t - last) / 1000); last = t; clock += dt * (o.speed / 100); ripple += dt; draw(); frame = seen && !calm.matches ? requestAnimationFrame(tick) : 0; }
+  function tick(t) { const dt = Math.min(0.05, Math.max(0, t - last) / 1000); last = t; clock += dt * (o.speed / 100); ripple += dt; draw(); frame = seen && !calm.matches ? requestAnimationFrame(tick) : 0; }
   const run = () => { if (calm.matches || !seen) { draw(); return; } if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } };
   function fit() {
     const r = boxOf(root); scale = Math.min(devicePixelRatio || 1, 1.75);

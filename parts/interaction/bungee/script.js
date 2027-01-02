@@ -559,7 +559,7 @@ export function mount(root, options = {}) {
   }
   function frame(t) {
     raf = 0; if (dead) return; if (!seen) { running = false; return; }
-    const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+    const dt = Math.min(0.05, Math.max(0, t - last) / 1000 || 0.016); last = t;
     if (calm.matches) {
       pr.v += (pr.t - pr.v) * Math.min(1, dt / 0.06); dark.v += (dark.t - dark.v) * Math.min(1, dt / 0.06); moving = Math.abs(pr.t - pr.v) > 0.004 || Math.abs(dark.t - dark.v) > 0.004;
       if (!moving) { pr.v = pr.t; dark.v = dark.t; }

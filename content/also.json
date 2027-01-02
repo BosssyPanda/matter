@@ -368,5 +368,17 @@
   "stepping-stones": "breadcrumb  breadcrumbs  path  you are here  trail",
   "pane-by-pane": "preloader  loading screen  splash screen  percent loader  page loader",
   "rights-table": "permissions  permission matrix  roles  access control  table of rights",
-  "follow-the-duck": "follow button  subscribe button  social button  toggle button"
+  "follow-the-duck": "follow button  subscribe button  social button  toggle button",
+  "ploughed-in": "hero section  landing hero  animated headline  text reveal",
+  "poured-iron": "hero section  landing hero  animated headline  text reveal",
+  "rule-builder": "rule builder  filter builder  condition builder  query builder  segments",
+  "ant-trail": "cursor follower  mouse follower  custom cursor",
+  "open-gate": "radio group  segmented control  mode selector  option picker",
+  "lights-on": "coming soon page  under construction  launch page  waitlist  maintenance page",
+  "break-the-glass": "delete button  danger button  confirm button  destructive action",
+  "bead-curtain": "image reveal  before after  hover reveal  curtain effect  image comparison",
+  "on-the-front": "portfolio grid  project list  selected work  case studies  work showcase",
+  "notification-list": "notification center  notification feed  inbox  notifications popover  activity list",
+  "high-striker": "rating  star rating  feedback score  slider",
+  "pin-screen": "preloader  loading screen  percentage loader  page loader"
 }

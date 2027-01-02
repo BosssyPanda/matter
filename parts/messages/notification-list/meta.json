@@ -1,0 +1,101 @@
+{
+  "slug": "notification-list",
+  "name": "Notification list",
+  "library": "messages",
+  "std": "Notification centre",
+  "links": [],
+  "line": "What is new stands there like a black sign, what you have seen lies flat on the page. A swipe takes it away.",
+  "why": "A small dot beside a line is easy to miss. Here new and seen are two different things, and the big number counts down as you read.",
+  "meantToBe": [
+    "Press a sign and it has been seen: the black slides off it",
+    "Pull it to either side and it is gone, \"Undo\" puts it back in its place",
+    "The key on a sign does the thing itself, so nobody has to go anywhere first",
+    "\"Only new\" folds away all the rest",
+    "A new one comes in from the top while the list is open"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 8,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Lines: \"Who | what | when | key\", a day alone, \"-\" in front when seen",
+      "type": "text",
+      "default": "Today; Kofi | wants to join Garden | 4 min | Let in; Mara | moved Watering to Friday | 20 min; Ines | asked you about the gate key | 1 h | Answer; Yesterday; -Tools | The drill is due back tomorrow | 18:10 | Keep longer; -Jun | put up the new fence | 9:30",
+      "target": "js"
+    },
+    {
+      "key": "word",
+      "label": "Word beside the number",
+      "type": "text",
+      "default": "new",
+      "target": "js"
+    },
+    {
+      "key": "all",
+      "label": "Word on the key",
+      "type": "text",
+      "default": "All seen",
+      "target": "js"
+    },
+    {
+      "key": "only",
+      "label": "Only new",
+      "type": "text",
+      "default": "Only new",
+      "target": "js"
+    },
+    {
+      "key": "fresh",
+      "label": "Show only new ones",
+      "type": "toggle",
+      "default": false,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-notification-list__open"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "drag": [
+        ".mt-notification-list__row:nth-child(3) .mt-notification-list__open",
+        [
+          260,
+          0
+        ]
+      ],
+      "ms": 300
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 19,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The signs on a platform: a train that has gone is taken off the board. Made for MATTER."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

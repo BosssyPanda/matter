@@ -29,8 +29,9 @@ const ce = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 
 function parse(text) {
   return String(text || '').split('|').map((chunk) => chunk.split(' / ').map((s) => s.trim())).filter((f) => f[0]).slice(0, 12)
-    .map(([title, topic, picture, link]) => ({ title, topic: topic || '', picture: picture || '', link: link || '#' }));
+    .map(([title, topic, picture, link]) => ({ title, topic: topic || '', picture: picture || '', link: safe(link) }));
 }
+const safe = (v) => (/^(javascript|data|vbscript):/i.test(String(v ?? '').replace(/[\u0000-\u0020]/g, '')) ? '#' : String(v || '#')); // a link from your data never runs as a program
 function pictureUrl(p, cw) { if (!p) return ''; if (/^(https?:)?\/\//.test(p) || p.startsWith('/') || p.startsWith('data:') || p.startsWith('blob:')) return p; return `/assets/pictures/${p}${cw <= 440 ? '-800' : ''}.webp`; }
 
 // ---------------------------------------------------------------- what kind of cover each article gets

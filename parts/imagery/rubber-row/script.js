@@ -158,7 +158,7 @@ export function mount(root, options = {}) {
     }
   }
   function tick(now) {
-    frame = 0; const dt = Math.min(0.034, (now - last) / 1000 || 0.016); last = now; const t0 = performance.now(); while (gl && queue.length) { print(); if (performance.now() - t0 >= 6) break; }
+    frame = 0; const dt = Math.min(0.034, Math.max(0, now - last) / 1000 || 0.016); last = now; const t0 = performance.now(); while (gl && queue.length) { print(); if (performance.now() - t0 >= 6) break; }
     const give = o.give / 100, n = 4, h = dt / n, aim = centre(goal);
     for (let k = 0; k < n; k++) {
       if (hold) { const was = pos; pos += (hold.goal - pos) * (1 - Math.exp(-h * 34)); v = (pos - was) / h; pluck += (hold.pluck - pluck) * (1 - Math.exp(-h * 30)); vp = 0; }

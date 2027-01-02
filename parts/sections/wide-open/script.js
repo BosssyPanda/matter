@@ -166,7 +166,7 @@ export function mount(root, options = {}) {
     const v = Math.round(clamp(at, 0, 1) * 100); if (grip.getAttribute('aria-valuenow') !== String(v)) { grip.setAttribute('aria-valuenow', v); grip.setAttribute('aria-valuetext', v < 4 ? 'closed' : v > 96 ? 'wide open' : `${v} % open`); }
   }
   function tick(now) {
-    frame = 0; const dt = Math.min(0.032, (now - last) / 1000 || 0.016); last = now;
+    frame = 0; const dt = Math.min(0.032, Math.max(0, now - last) / 1000 || 0.016); last = now;
     if (hold) { const f = 1 - Math.exp(-dt * 30); const was = at; at += (goal - at) * f; speed = (at - was) / dt; }
     else for (let i = 0; i < 4; i++) { const h = dt / 4; speed += ((goal - at) * 62 - speed * 13.2) * h; at += speed * h; if (at < 0) { at = 0; speed *= -0.22; } if (at > 1) { at = 1; speed *= -0.18; } } // heavy: starts late, hits the end, comes back a hair
     if (!hold && Math.abs(goal - at) < 0.0006 && Math.abs(speed) < 0.004) { at = goal; speed = 0; }

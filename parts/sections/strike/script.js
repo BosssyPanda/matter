@@ -646,7 +646,7 @@ function build(root, options = {}) {
     mirror(); renderer.render(scene, cam); placeButton();
   }
   const active = () => st === 'intro' || st === 'roll' || st === 'sweep' || st === 'reset' || st === 'back' || st === 'aim' || (st === 'ready' && (ballPos.distanceTo(home()) > 0.0004 || Math.abs(hintK - (handed ? 0 : 1)) > 0.001 || aimMat.uniforms.uA.value > 0.01));
-  function loop(now) { raf = 0; if (dead) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; tick(dt); if (root.dataset.state !== st) root.dataset.state = st; renderNow(); if (active() && visible) raf = requestAnimationFrame(loop); }
+  function loop(now) { raf = 0; if (dead) return; const dt = Math.min(0.05, Math.max(0, now - last) / 1000); last = now; tick(dt); if (root.dataset.state !== st) root.dataset.state = st; renderNow(); if (active() && visible) raf = requestAnimationFrame(loop); }
   function kick() { if (raf || dead || !built || !visible) return; last = performance.now(); raf = requestAnimationFrame(loop); }
 
   /* --- the ball in the hand --- */

@@ -310,7 +310,7 @@ export function mount(root, options = {}) {
   function schedule() { if (!raf && !destroyed) { last = 0; raf = requestAnimationFrame(tick); } }
   function tick(now) {
     raf = 0; if (destroyed || !L) return;
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
+    const dt = last ? Math.min(0.05, Math.max(0, now - last) / 1000) : 1 / 60; last = now;
     if (peel) stepPeel(now);
     stepCrumbs(dt); drawCrumbs();
     if (crumbs.length || peel) raf = requestAnimationFrame(tick); else { last = 0; fxg.setTransform(1, 0, 0, 1, 0, 0); fxg.clearRect(0, 0, fx.width, fx.height); }

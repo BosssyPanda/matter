@@ -178,7 +178,7 @@ export function mount(root, options = {}) {
   function step(now) {
     frame = 0;
     if (gone) return;
-    let dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now;
+    let dt = Math.min(0.1, Math.max(0, now - last) / 1000 || 0.016); last = now;
     const n = Math.ceil(dt / 0.004); dt /= n;
     for (let s = 0; s < n; s++) for (let i = 0; i < N; i++) {
       v[i] += (STIFF * ((i === at ? 1 : 0) - a[i]) - DAMP * v[i]) * dt;

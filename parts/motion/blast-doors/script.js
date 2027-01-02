@@ -432,7 +432,7 @@ export function mount(root, options = {}) {
   function wake() { if (!frame && seen && ready) { lastTs = 0; frame = requestAnimationFrame(tick); } }
   function tick(ts) {
     frame = 0; if (destroyed) return;
-    const dtRaw = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 1 / 60; lastTs = ts;
+    const dtRaw = lastTs ? Math.min(0.05, Math.max(0, ts - lastTs) / 1000) : 1 / 60; lastTs = ts;
     if (holdLeft > 0) { holdLeft -= dtRaw * 1000; paint(); drawFx(); frame = requestAnimationFrame(tick); return; }
     stepSim(dtRaw); advanceFx(dtRaw); paint(); drawFx(); applyShake();
     if (phase !== 'idle' && phase !== 'fade-out' || (phase === 'fade-out' && ra > 0) || fxAlive() || hits.length) frame = requestAnimationFrame(tick);

@@ -616,7 +616,7 @@ export function mount(root, options = {}) {
   function wake() { if (!alive || !seen) return; if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
   function frame(t) {
     raf = 0; if (!alive || !G || !C) return;
-    const dt = last ? Math.min(0.034, (t - last) / 1000) : 0.016; last = t;
+    const dt = last ? Math.min(0.034, Math.max(0, t - last) / 1000) : 0.016; last = t;
     if (calm.matches) { p1 = p2 = tgt; th = thv = 0; kick.fill(0); kickV.fill(0); vel = 0; }
     else {
       const k1 = entering ? 6.8 : dragging ? 26 : 11;

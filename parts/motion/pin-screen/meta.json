@@ -1,0 +1,121 @@
+{
+  "slug": "pin-screen",
+  "name": "Pin screen",
+  "library": "motion",
+  "shelf": "loading",
+  "std": "Loading screen, per cent",
+  "links": [
+    "layout",
+    "sections",
+    "effects"
+  ],
+  "line": "A board of steel pins: the share that has loaded is pushed through from behind as huge numbers. At 100 comes a word, then the board opens.",
+  "why": "Everybody has pressed a hand into a pin screen. The numerals are its relief, and the tipping board is the door to the page.",
+  "meantToBe": [
+    "Thousands of bare steel pins in a black frame, lamp from the lower left, window from the upper right, red cloth behind",
+    "Every number is pushed through from behind while the last one sinks back, in a wave",
+    "Front pins are large and out of focus, the numerals stay easy to read",
+    "The pointer is a hand from behind, and the pins sink slowly back",
+    "At 100 the word comes through, the board tips towards you, all pins go flat and it opens"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#5a1218",
+    "ink": "#e9e4dc"
+  },
+  "settle": 9900,
+  "demoMs": 3000,
+  "fonts": [
+    "BBH Bartle"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "seconds",
+      "label": "Seconds the sample takes",
+      "type": "range",
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "default": 4.5,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "word",
+      "label": "Word at 100",
+      "type": "text",
+      "default": "Ready",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "pins",
+      "label": "Pins",
+      "type": "range",
+      "min": 12000,
+      "max": 20000,
+      "step": 1000,
+      "default": 16000,
+      "unit": "",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "relief",
+      "label": "How far the pins stand out",
+      "type": "range",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "lamp",
+      "label": "Lamp",
+      "type": "color",
+      "default": "#ffb26b",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "wall",
+      "label": "Page ground",
+      "type": "color",
+      "default": "#cdd631"
+    },
+    {
+      "key": "again",
+      "label": "Key that shows it again",
+      "type": "text",
+      "default": "Load again",
+      "target": "text"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-pin-screen__again"
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The toy of steel pins that you press your hand into, photographed at a slant from close by, with one lamp and one window."
+  },
+  "views": {
+    "standout": "The numerals: a landscape of steel that is a number only from one place.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

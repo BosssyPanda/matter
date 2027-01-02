@@ -100,7 +100,7 @@ export function mount(root, options = {}) {
   }
   const rest = () => { rows.forEach((r, i) => { r.k = open === i ? r.g : 1; r.kv = 0; }); for (const P of pairs) { P.b = P.T; P.v = 0; P.wait = 0; for (const f of P.feet) { f.p = P.T + f.e; f.sw = false; f.u = 0; } } mark(); pose(); };
   const tick = (ms) => {
-    beat = 0; const dt = Math.min(.033, (ms - last) / 1000 || .016); last = ms; let busy = false;
+    beat = 0; const dt = Math.min(.033, Math.max(0, ms - last) / 1000 || .016); last = ms; let busy = false;
     rows.forEach((r, i) => { const to = open === i ? r.g : 1; r.kv += ((to - r.k) * 190 - r.kv * 21) * dt; r.k += r.kv * dt; if (Math.abs(to - r.k) > .0008 || Math.abs(r.kv) > .01) busy = true; else { r.k = to; r.kv = 0; } });
     for (const P of pairs) if (walk(P, dt)) busy = true;
     pose(); if (busy && near && !gone) beat = requestAnimationFrame(tick);

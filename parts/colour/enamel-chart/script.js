@@ -571,7 +571,7 @@ export function mount(root, options = {}) {
 
   // ---- the loop: runs only while something moves ------------------------------------------------------------------
   function tick(now) {
-    const dt = Math.min(0.034, (now - last) / 1000 || 0.016); last = now; let busy = false;
+    const dt = Math.min(0.034, Math.max(0, now - last) / 1000 || 0.016); last = now; let busy = false;
     for (const c of chips) { if (!c.ready && !c.next && settled(c)) continue; if (settled(c) && !c.next) { if (c.p !== c.T.p + (c.hover ? 5 * (o.swing / 100 + 0.35) : 0)) { c.p = c.T.p; c.pv = 0; c.r = 0; c.rv = 0; c.z = c.T.z; c.zv = 0; c.dimV = c.T.dim; draw(c); } continue; } step(c, dt); draw(c); busy = true; }
     if (stepShop(now)) busy = true;
     let moving = false; shown = shown.map((v, n) => { const nv = v + (aim[n] - v) * (1 - Math.exp(-dt * 12)); if (Math.abs(aim[n] - nv) > 0.4) moving = true; return Math.abs(aim[n] - nv) <= 0.4 ? aim[n] : nv; });

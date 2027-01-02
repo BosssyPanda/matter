@@ -437,7 +437,7 @@ export function mount(root, options = {}) {
   function ensureLoop() { if (raf || destroyed || !vis || rm || !g) return; last = 0; raf = requestAnimationFrame(tick); }
   function tick(ts) {
     raf = 0; if (destroyed || !vis) return;
-    const dt = last ? Math.min(0.05, (ts - last) / 1000) : 1 / 60; last = ts; acc += dt;
+    const dt = last ? Math.min(0.05, Math.max(0, ts - last) / 1000) : 1 / 60; last = ts; acc += dt;
     let n = 0; while (acc >= DT && n < 24) { step(); acc -= DT; n++; } if (n === 24) acc = 0;
     render();
     if (drag.on || calm < 40 || introT !== Infinity) raf = requestAnimationFrame(tick);

@@ -87,7 +87,7 @@ export function mount(root, options = {}) {
   const calm = () => { if (mode !== 'free' || P !== k * pitch || Math.abs(E - P) > .05 || Math.abs(Ev) > 1) return false; for (let i = 0; i < n; i++) if (Math.abs(s[i] - E) > .08 || Math.abs(v[i]) > .6 || Math.abs(rk[i]) > .02 || Math.abs(rkv[i]) > .1 || Math.abs(hp[i]) > .05 || Math.abs(hpv[i]) > .5) return false; return true; };
   const rest = () => { snap(); pose(); announce(); };
   const tick = (ms) => {
-    beat = 0; const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms; if (mode === 'wheel' && ms - hand > 140) release('wheel'); if (mode !== 'free' && ms - hand > 70) V *= Math.exp(-dt * 9);
+    beat = 0; const dt = Math.min(.05, Math.max(0, ms - last) / 1000 || .016); last = ms; if (mode === 'wheel' && ms - hand > 140) release('wheel'); if (mode !== 'free' && ms - hand > 70) V *= Math.exp(-dt * 9);
     if (still.matches) { E = P; Ev = 0; for (let i = 0; i < n; i++) { s[i] = E; v[i] = 0; } if (mode === 'free') { P = k * pitch; E = P; for (let i = 0; i < n; i++) s[i] = E; } } else { const m = Math.ceil(dt * 480); for (let q = 0; q < m; q++) step(dt / m); }
     pose(); if (calm() || (still.matches && mode === 'free')) rest(); else { if (mode === 'free' && P === k * pitch && Math.abs(E - P) < 1.5 && Math.abs(Ev) < 40) announce(); if (near && !gone) beat = requestAnimationFrame(tick); }
   };

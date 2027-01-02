@@ -1,0 +1,143 @@
+{
+  "slug": "poured-iron",
+  "name": "Poured iron",
+  "library": "sections",
+  "shelf": "openings",
+  "std": "Hero section",
+  "links": [
+    "type",
+    "motion",
+    "interaction"
+  ],
+  "line": "Molten iron runs through channels in black sand and fills your headline letter by letter. Touch the letters and they glow again.",
+  "why": "Nobody looks away while metal runs. By the time the last letter is full, the headline has been read.",
+  "meantToBe": [
+    "The metal takes the real way: basin, channel, gate, letter",
+    "It cools from white to red, and a dark crust closes over it",
+    "A hand over the letters heats them up, a press makes sparks",
+    "The glow lights the sand around it, grain by grain",
+    "The headline breaks into as many lines as it needs, also on a phone"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#191614",
+    "ink": "#ffffff"
+  },
+  "settle": 9800,
+  "demoMs": 900,
+  "fonts": [
+    "Gasoek One",
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Cast iron pans",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Small line",
+      "type": "text",
+      "default": "Made to order, sent within 12 days",
+      "target": "js"
+    },
+    {
+      "key": "again",
+      "label": "Word that pours again",
+      "type": "text",
+      "default": "Pour again",
+      "target": "js"
+    },
+    {
+      "key": "metal",
+      "label": "Glow",
+      "type": "color",
+      "default": "#ff6a12",
+      "target": "css"
+    },
+    {
+      "key": "sand",
+      "label": "Sand",
+      "type": "color",
+      "default": "#3a322c",
+      "target": "css"
+    },
+    {
+      "key": "keep",
+      "label": "Heat that stays",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 60,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "time",
+      "label": "Time to pour",
+      "type": "range",
+      "min": 2,
+      "max": 10,
+      "step": 0.5,
+      "default": 4.5,
+      "unit": "s",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          300,
+          300
+        ],
+        [
+          800,
+          80
+        ]
+      ],
+      "ms": 1100
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {sand} calc(l * .62) c h)",
+      "--mt-surface": "oklch(from {sand} calc(l * .8) c h)",
+      "--mt-ink": "#f6efe8",
+      "--mt-ink-2": "#cfc2b6",
+      "--mt-accent": "{metal}",
+      "--mt-on-accent": "oklch(from {metal} clamp(.16, (.62 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {sand} calc(l + .2) c h)",
+      "--mt-focus": "{metal}",
+      "--mt-font-display": "\"Gasoek One\", sans-serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The moment in a foundry when the ladle tips and everybody steps back."
+  },
+  "views": {
+    "standout": "The metal flows, cools and grows a crust, and your hand heats it again.",
+    "pattern": null
+  },
+  "role": "opening",
+  "preview": {
+    "interactive": true
+  }
+}

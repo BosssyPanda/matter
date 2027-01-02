@@ -432,7 +432,7 @@ export function mount(root, options = {}) {
   // ---------------------------------------------------------------- loop
   function frame(now) {
     raf = 0; if (!alive || !built) return;
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : DT; last = now; acc += dt; let n = 0;
+    const dt = last ? Math.min(0.05, Math.max(0, now - last) / 1000) : DT; last = now; acc += dt; let n = 0;
     while (acc >= DT && n < 12) { step(); acc -= DT; n++; if (quietNow()) quiet++; else quiet = 0; }
     if (n === 12) acc = 0;
     { let sp = 0; for (const i of [I_BL, I_BR]) sp += Math.hypot(X[i] - PX[i], Y[i] - PY[i]) / DT; sp /= 2; fwd += (clamp(sp / (900 * u), 0, 1) - fwd) * (1 - Math.exp(-dt / 0.12)); }

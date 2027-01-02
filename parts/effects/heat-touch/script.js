@@ -149,7 +149,7 @@ export function mount(root, options = {}) {
     return rad;
   }
   function tick(ms) {
-    beat = 0; const dt = Math.min(.033, (ms - last) / 1000 || .016); last = ms;
+    beat = 0; const dt = Math.min(.033, Math.max(0, ms - last) / 1000 || .016); last = ms;
     const moved = [];
     if (key.held.size && key.on) { const sp = .32 * Math.min(W, H * 1.6) * dt, ax = (key.held.has('ArrowRight') ? 1 : 0) - (key.held.has('ArrowLeft') ? 1 : 0), ay = (key.held.has('ArrowDown') ? 1 : 0) - (key.held.has('ArrowUp') ? 1 : 0); key.x = clamp(key.x + ax * sp, 0, W); key.y = clamp(key.y + ay * sp, 0, H); }
     if (o.amount > 0) {

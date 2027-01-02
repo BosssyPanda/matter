@@ -183,7 +183,7 @@ export function mount(root, options = {}) {
   }
   function settle() { cur.x = tgt.x; cur.y = tgt.y; hk.p = hk.to; hk.t = 9; tg.x = tg.b; tg.u = 1; tg.turn = 1; anim.t = 9; }
   function tick(now) {
-    beat = 0; if (gone || !W) return; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let busy = false;
+    beat = 0; if (gone || !W) return; const dt = Math.min(.05, Math.max(0, now - last) / 1000 || .016); last = now; let busy = false;
     cur.x += (tgt.x - cur.x) * (1 - Math.exp(-dt * 8)); cur.y += (tgt.y - cur.y) * (1 - Math.exp(-dt * 8)); if (Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) > .0012) busy = true; else { cur.x = tgt.x; cur.y = tgt.y; }
     if (hk.p !== hk.to) { hk.p = hk.to ? Math.min(1, hk.p + dt / 1.7) : Math.max(0, hk.p - dt / 1.7); if (hk.p === hk.to) hk.t = 0; busy = true; } else if (hk.t < 3.4) { hk.t += dt; busy = true; }
     tg.t += dt; if (tg.turn < 1) { tg.turn = Math.min(1, tg.turn + dt / .34); busy = true; if (tg.turn === 1) tg.u = 0; } else if (tg.u < 1) { tg.u = Math.min(1, tg.u + dt / 1.5); tg.x = tg.a + (tg.b - tg.a) * ease(tg.u); busy = true; if (tg.u === 1) tg.x = tg.b; }

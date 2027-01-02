@@ -210,7 +210,7 @@ export function mount(root, options = {}) {
   /** Where the stack tips when nobody touches it. At most 0.55 of a coat for each band, so that no coat ever disappears. */
   const rest = () => { const l = (o.lean / 100) * 0.55; return [Math.cos(REST_AT) * l, Math.sin(REST_AT) * l]; };
   function tick(now) {
-    frame = 0; const dt = Math.min(0.034, (now - last) / 1000 || 0.016); last = now;
+    frame = 0; const dt = Math.min(0.034, Math.max(0, now - last) / 1000 || 0.016); last = now;
     if (job) { const end = performance.now() + 6; let s; do s = job.steps.next(); while (!s.done && performance.now() < end); if (!s.done) return run(); finish(); }
     if (!ready) return; const calm = still.matches;
     if (age < 9) age += dt;

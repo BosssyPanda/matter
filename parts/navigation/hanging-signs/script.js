@@ -682,7 +682,7 @@ export function mount(root, options = {}) {
   }
   function frame(now) {
     raf = 0;
-    const dt = Math.min(0.034, (now - last) / 1000 || 0.016); last = now;
+    const dt = Math.min(0.034, Math.max(0, now - last) / 1000 || 0.016); last = now;
     step(dt);
     render();
     if (busy() && alive && seen) raf = requestAnimationFrame(frame);

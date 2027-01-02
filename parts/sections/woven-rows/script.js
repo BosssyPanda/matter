@@ -176,7 +176,7 @@ export function mount(root, options = {}) {
   const moveDays = () => { daysEl.style.transform = 'translate3d(' + (-panX).toFixed(1) + 'px,0,0)'; };
   /* frames, only while something moves */
   function tick(now) {
-    beat = 0; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; let busy = false;
+    beat = 0; const dt = Math.min(0.05, Math.max(0, now - last) / 1000 || 0.016); last = now; let busy = false;
     for (const c of courses) { const on = c.id === hov || c.id === foc || c.id === sel ? 1 : 0; if (on !== c.ta) c.ta = on; const d = c.ta - c.a; if (Math.abs(d) > 0.004) { c.a += d * (1 - Math.exp(-dt * (d > 0 ? 13 : 9))); busy = true; } else if (d !== 0) c.a = c.ta; }
     for (const c of courses) if (c.tagEl) { const sc = c.a * py * 2.3; c.tagEl.style.transform = sc > 0.05 ? 'translate(' + (-sc * 0.55).toFixed(2) + 'px,' + (-sc * 0.8).toFixed(2) + 'px)' : ''; }
     if (!drag) { const d = panT - panX; if (Math.abs(d) > 0.3) { panX += d * (1 - Math.exp(-dt * 14)); busy = true; moveDays(); } else if (d !== 0) { panX = panT; moveDays(); settle(); } }

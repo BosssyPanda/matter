@@ -1,0 +1,154 @@
+{
+  "slug": "bead-curtain",
+  "name": "Bead curtain",
+  "library": "effects",
+  "std": "Picture reveal",
+  "links": [
+    "imagery",
+    "interaction",
+    "motion"
+  ],
+  "line": "One picture is painted on a curtain of bamboo and beads, the other is outside the door. Your hand parts the strands.",
+  "why": "Two pictures in one place, and people find the second one themselves. Nobody passes a bead curtain without touching it.",
+  "meantToBe": [
+    "Every strand is a real chain: pushed aside it swings back, and the heavy ones pull the others along",
+    "The painting runs on over all the tubes, so it breaks up when the curtain moves and comes back together",
+    "A cord holds one side open, so both pictures are there before anybody touches anything",
+    "Daylight from outside creeps round the edge of each tube",
+    "Two pictures, beads, cord, and the size of the tubes are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#26384f",
+    "ink": "#ffffff"
+  },
+  "settle": 4200,
+  "demoMs": 900,
+  "fonts": [],
+  "deps": {},
+  "controls": [
+    {
+      "key": "image",
+      "label": "Picture on the curtain",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/leaf-shadow.webp",
+        "alt": "Three large split leaves in hard sun against a peach wall"
+      },
+      "target": "image"
+    },
+    {
+      "key": "image2",
+      "label": "Picture outside",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/peaks.webp",
+        "alt": "Blue mountain ridges one behind the other, the last peaks in the first sun"
+      },
+      "target": "image"
+    },
+    {
+      "key": "bead",
+      "label": "Round beads",
+      "type": "color",
+      "default": "#a8231c",
+      "target": "css"
+    },
+    {
+      "key": "cord",
+      "label": "Cord",
+      "type": "color",
+      "default": "#f2c230",
+      "target": "css"
+    },
+    {
+      "key": "tied",
+      "label": "Tied back",
+      "type": "range",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "default": 40,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "thick",
+      "label": "Thickness of the tubes",
+      "type": "range",
+      "min": 60,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "long",
+      "label": "Length of the tubes",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        200,
+        420
+      ]
+    },
+    {
+      "wait": 200
+    },
+    {
+      "move": [
+        [
+          200,
+          420
+        ],
+        [
+          620,
+          380
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {bead} .22 .04 h)",
+      "--mt-surface": "oklch(from {bead} .30 .05 h)",
+      "--mt-ink": "#fbf1e2",
+      "--mt-ink-2": "#dccdb8",
+      "--mt-accent": "{cord}",
+      "--mt-on-accent": "oklch(from {cord} clamp(.16, (.62 - l) * 100000, .98) .03 h)",
+      "--mt-line": "oklch(from {bead} .44 .06 h)",
+      "--mt-focus": "{cord}"
+    },
+    "layer": false
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The kitchen doors of southern villages in August, and the painted curtains sold beside the road."
+  },
+  "views": {
+    "standout": "Draw a slow line across the whole door: the strands slip past your hand one after the other.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

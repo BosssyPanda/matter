@@ -507,7 +507,7 @@ export function mount(root, options = {}) {
   const out = (p) => 1 - (1 - p) ** 4;
   function tick(t) {
     frame = 0; if (dead) return;
-    const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+    const dt = Math.min(0.05, Math.max(0, t - last) / 1000 || 0.016); last = t;
     let busy = dirty; dirty = false;
     if (tween) {
       const p = clamp((t - tween.t0) / tween.ms, 0, 1); const e = tween.zoom ? (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2) : out(p); const { from, to } = tween;

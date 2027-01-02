@@ -166,7 +166,7 @@ export function mount(root, options = {}) {
     if (i !== now) { now = i; says.forEach((s, k) => s.toggleAttribute('data-on', k === i)); dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'))); root.style.setProperty('--say', ink[i]); root.style.setProperty('--wide', ['62%', '43%', '56%', '40%', '40%'][i]); stage.setAttribute('aria-valuenow', i + 1); stage.setAttribute('aria-valuetext', lines[i].textContent.trim() || `Picture ${i + 1}`); }
   }
   function tick(t) {
-    frame = 0; const dt = Math.min(.034, (t - last) / 1000 || .016); last = t; let busy = true;
+    frame = 0; const dt = Math.min(.034, Math.max(0, t - last) / 1000 || .016); last = t; let busy = true;
     if (hold) { at += (hold.to - at) * (1 - Math.exp(-dt * 22)); busy = Math.abs(hold.to - at) > .0005; } else if (still.matches) { at = goal; busy = false; } else { // steady speed with a soft start and a soft end, faster when there is far to go
       const far = goal - at, most = .92 + Math.abs(far) * .9, want = clamp(far * 5.2, -most, most); v += (want - v) * (1 - Math.exp(-dt * 11)); at += v * dt; if (Math.abs(goal - at) < .0012 && Math.abs(v) < .03) { at = goal; v = 0; busy = false; } }
     draw(); if (busy) run();

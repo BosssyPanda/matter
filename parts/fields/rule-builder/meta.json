@@ -1,0 +1,87 @@
+{
+  "slug": "rule-builder",
+  "name": "Rule builder",
+  "library": "fields",
+  "std": "Rule builder",
+  "links": [],
+  "line": "Rules that read as a sentence. \"And\" keeps two rules together, \"or\" pulls them apart, and a strip shows at once what they catch.",
+  "why": "Brackets and nested boxes lose people. Here rules that belong together touch each other, so nobody has to think about brackets.",
+  "meantToBe": [
+    "Press \"and\" or \"or\" to change it: the block splits or closes",
+    "Pull a number sideways, or press it and type",
+    "Every order has its own mark on the strip, tall when the rules catch it",
+    "Point at a mark to see what that order is"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 9,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "fields",
+      "label": "What can be asked: \"Name: a / b\" or \"Name € 0-900\"",
+      "type": "text",
+      "default": "Amount € 0-1200, Country: Norway / Spain / Japan / Kenya, Weight kg 0-30, First order: yes / no",
+      "target": "js"
+    },
+    {
+      "key": "rules",
+      "label": "Rules at the start",
+      "type": "text",
+      "default": "Amount over 500 and Country is Norway or First order is yes and Weight under 12",
+      "target": "js"
+    },
+    {
+      "key": "things",
+      "label": "What is counted",
+      "type": "text",
+      "default": "orders",
+      "target": "js"
+    },
+    {
+      "key": "done",
+      "label": "Word on the key",
+      "type": "text",
+      "default": "Show",
+      "target": "js"
+    },
+    {
+      "key": "strip",
+      "label": "Strip with all of them",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-rule-builder__and:not([hidden])"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 19,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "People who read \"A and B or C\" aloud and pause in the wrong place. Made for MATTER."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

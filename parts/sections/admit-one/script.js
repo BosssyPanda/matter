@@ -47,13 +47,14 @@ function soften(canvas, sigma) {
   }
 }
 
+const safe = (v) => (/^(javascript|data|vbscript):/i.test(String(v ?? '').replace(/[\u0000-\u0020]/g, '')) ? '#' : String(v || '#')); // a link from your data never runs as a program
 /** Rows of text: `date / title / place / time / link`, rows split by ; or a new line. */
 function parseEvents(src) {
   return String(src || '').split(/;|\n/).map((r) => r.trim()).filter(Boolean).slice(0, 8).map((row, i) => {
     const f = row.split(' / ').map((x) => x.trim()), d = f[0] || '', iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(d), lo = /^(\d{1,2})\s+([A-Za-z]{3,9})\.?(?:\s+(\d{4}))?$/.exec(d);
     let day = d.slice(0, 4), mon = '', year = '', dt = '';
     if (iso) { day = String(+iso[3]); mon = MON[+iso[2] - 1] || ''; year = iso[1]; dt = d.slice(0, 10); } else if (lo) { day = String(+lo[1]); mon = lo[2].slice(0, 3).toUpperCase(); year = lo[3] || ''; }
-    return { i, day, mon, year, dt, title: (f[1] || '').slice(0, 90), place: (f[2] || '').slice(0, 60), time: (f[3] || '').slice(0, 12), href: (f[4] || '#').slice(0, 300) };
+    return { i, day, mon, year, dt, title: (f[1] || '').slice(0, 90), place: (f[2] || '').slice(0, 60), time: (f[3] || '').slice(0, 12), href: safe(f[4]).slice(0, 300) };
   });
 }
 const eventName = (e) => e.title || [e.day, e.mon].filter(Boolean).join(' ') || 'Event';
@@ -527,7 +528,7 @@ export function mount(root, options = {}) {
 
   const wake = () => { idle = 0; if (!raf && !dead && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const frame = (now) => {
-    raf = 0; if (dead) return; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; let busy = false, left = dt;
+    raf = 0; if (dead) return; const dt = Math.min(0.05, Math.max(0, now - last) / 1000 || 0.016); last = now; let busy = false, left = dt;
     while (left > 0) { const h = Math.min(left, 0.008); busy = step(h) || busy; left -= h; }
     draw(); placeButtons(); idle = busy ? 0 : idle + 1;
     if (idle < 3 || queue.length) raf = requestAnimationFrame(frame);

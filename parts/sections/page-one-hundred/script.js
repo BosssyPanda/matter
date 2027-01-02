@@ -193,7 +193,7 @@ export function mount(root, options = {}) {
   const step = (d) => { const list = [100, ...STORIES.map((s) => s.n)], i = list.indexOf(st && st.phase === 'seek' ? st.to : cur); return list[(i < 0 ? 0 : i + d + list.length) % list.length]; };
   const act = (t, why) => choose(t === 'next' ? step(1) : t === 'back' ? step(-1) : t, why);
   function tick(ms) {
-    beat = 0; const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms; if (!st) return;
+    beat = 0; const dt = Math.min(.05, Math.max(0, ms - last) / 1000 || .016); last = ms; if (!st) return;
     if (st.phase === 'seek') { st.acc += dt * st.rate; const at = Math.min(st.steps, Math.floor(st.acc)), v = 100 + ((st.from - 100 + at) % 100); label = fmt(v); shown = v; if (st.acc >= st.steps) { st.hold -= dt; if (st.hold <= 0) { cur = st.to; grid = build(cur); label = fmt(cur); st = { phase: 'write' }; shownRows = 0; sync(); } } }
     else if (st.phase === 'write') { shownRows += dt * rows / .55; if (shownRows >= rows) { finish(); draw(); return; } }
     draw(); if (st && near && !gone) beat = requestAnimationFrame(tick);

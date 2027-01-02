@@ -1,0 +1,117 @@
+{
+  "slug": "high-striker",
+  "name": "High striker",
+  "library": "controls",
+  "std": "Rating",
+  "links": [
+    "interaction",
+    "motion",
+    "effects"
+  ],
+  "line": "A rating from 0 to 10 as the strongman game of a fair: pull the mallet back, let go, and the puck climbs to the mark.",
+  "why": "A row of stars gets a glance. A tower that somebody hit with a mallet gets a rating they meant, and it is still a plain 0 to 10 slider with a name, a value and an event.",
+  "meantToBe": [
+    "Pull the mallet back and let go: the man swings, the puck climbs the tower and stops at the mark, and at 10 the bell rings",
+    "Pressing a mark, the arrow keys and typing a figure set the rating too, so nobody has to play",
+    "Every shade is the grain of a crayon on stone: two stones over each other make a third and each one sits a hair beside the others",
+    "Rating, heading, the five words and the paper and three stone colours are settings",
+    "It is a real slider for a form: a name, a value, and input, change and rating events"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 9,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#efeee8",
+    "ink": "#16130f"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Gasoek One",
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "value",
+      "label": "Rating",
+      "type": "range",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 7,
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Heading",
+      "type": "text",
+      "default": "Rate the crossing",
+      "target": "js"
+    },
+    {
+      "key": "words",
+      "label": "Words, with commas",
+      "type": "text",
+      "default": "Poor, Fair, Good, Very good, Excellent",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#efeee8"
+    },
+    {
+      "key": "red",
+      "label": "Red stone",
+      "type": "color",
+      "default": "#d8351f"
+    },
+    {
+      "key": "yellow",
+      "label": "Yellow stone",
+      "type": "color",
+      "default": "#f5b81c"
+    },
+    {
+      "key": "green",
+      "label": "Blue-green stone",
+      "type": "color",
+      "default": "#1f7f78"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          560,
+          330
+        ],
+        [
+          -340,
+          8
+        ]
+      ],
+      "ms": 1500
+    },
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The high striker at a fair, printed like a circus poster from five stones."
+  },
+  "views": {
+    "standout": "Hitting it.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

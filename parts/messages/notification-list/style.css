@@ -1,0 +1,38 @@
+.mt-notification-list { @keys part; display: grid; grid-template-columns: minmax(0, 1fr); width: min(calc(680 * var(--u)), 100%); margin: 0; container-type: inline-size; }
+.mt-notification-list__head { display: flex; align-items: flex-end; gap: calc(8 * var(--u)); margin-bottom: calc(14 * var(--u)); }
+.mt-notification-list__count { @keys big, number; }
+.mt-notification-list__word { flex: 1; min-width: 0; padding: 0 0 calc(13 * var(--u)) calc(4 * var(--u)); font-size: calc(31 * var(--u)); font-weight: 800; font-stretch: 68%; line-height: 1; }
+.mt-notification-list__only { @keys key, quiet; align-self: center; }
+.mt-notification-list__all { @keys key, strong; align-self: center; }
+.mt-notification-list__list { margin: 0; padding: 0; list-style: none; border-bottom: calc(5 * var(--u)) solid var(--ink); overflow: clip; }
+.mt-notification-list__day { padding: calc(18 * var(--u)) 0 calc(7 * var(--u)); border-bottom: calc(5 * var(--u)) solid var(--ink); font-size: calc(22 * var(--u)); font-weight: 800; font-stretch: 72%; line-height: 1; }
+.mt-notification-list__day:first-child { padding-top: 0; }
+.mt-notification-list__row { position: relative; display: grid; }
+.mt-notification-list__row::before { content: attr(data-word); position: absolute; inset: 0; display: flex; align-items: center; padding: 0 calc(18 * var(--u)); color: var(--ink); font-size: calc(31 * var(--u)); font-weight: 800; font-stretch: 68%; line-height: 1; visibility: hidden; }
+.mt-notification-list__row[data-pull]::before { visibility: visible; }
+.mt-notification-list__row[data-pull="left"]::before { justify-content: flex-end; }
+.mt-notification-list__row + .mt-notification-list__row:not([data-new]) .mt-notification-list__plate { border-top: calc(2 * var(--u)) solid var(--ink); }
+.mt-notification-list__plate { position: relative; display: flex; align-items: center; min-height: calc(84 * var(--u)); background: var(--ground); transform: translateX(var(--x, 0px)); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.mt-notification-list__plate::before { content: ""; position: absolute; inset: 0; background: var(--board); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .24s cubic-bezier(.5, 0, .2, 1); }
+.mt-notification-list__row[data-new] .mt-notification-list__plate { @keys board; background: var(--ground); }
+.mt-notification-list__row[data-new] .mt-notification-list__plate::before { transform: none; }
+.mt-notification-list__row[data-new] + .mt-notification-list__row[data-new] .mt-notification-list__plate::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(3 * var(--u)); background: #39393c; }
+.mt-notification-list__open { appearance: none; position: relative; z-index: 1; flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: calc(14 * var(--u)); align-self: stretch; margin: 0; padding: calc(10 * var(--u)) calc(16 * var(--u)) calc(11 * var(--u)); border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent; }
+.mt-notification-list__open:focus-visible { outline: calc(5 * var(--u)) solid var(--focus); outline-offset: calc(-7 * var(--u)); }
+.mt-notification-list__who { display: block; color: var(--ink); font-size: calc(31 * var(--u)); font-weight: 800; font-stretch: 68%; line-height: 1; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.mt-notification-list__what { display: block; margin-top: calc(3 * var(--u)); color: var(--soft); font-size: calc(21 * var(--u)); font-weight: 600; line-height: 1.16; overflow-wrap: anywhere; }
+.mt-notification-list__when { grid-row: 1; grid-column: 2; color: var(--soft); font-size: calc(21 * var(--u)); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mt-notification-list__do { @keys key, quiet; z-index: 1; flex: none; max-width: 40%; margin-right: calc(4 * var(--u)); }
+.mt-notification-list__row[data-new] .mt-notification-list__do { --face: var(--loud); --on: var(--pen); }
+.mt-notification-list__row[data-new] .mt-notification-list__do:hover { --face: var(--hot); --on: var(--hot-ink); }
+.mt-notification-list__off { appearance: none; position: relative; z-index: 1; display: grid; place-items: center; flex: none; align-self: stretch; width: calc(52 * var(--u)); margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--faint); cursor: pointer; outline: 0; }
+.mt-notification-list__off svg { @keys icon; }
+.mt-notification-list__off:hover { color: var(--ink); }
+.mt-notification-list__off:focus-visible { outline: calc(5 * var(--u)) solid var(--focus); outline-offset: calc(-7 * var(--u)); }
+.mt-notification-list__foot { @keys board; display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)); min-height: calc(62 * var(--u)); margin-top: calc(10 * var(--u)); padding: 0 calc(4 * var(--u)) 0 calc(16 * var(--u)); background: var(--board); color: #ffffff; font-size: calc(23 * var(--u)); font-weight: 700; }
+.mt-notification-list__foot[hidden] { display: none; }
+.mt-notification-list__gone { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mt-notification-list__undo { @keys key, strong; }
+.mt-notification-list__none { padding: calc(26 * var(--u)) 0; font-size: calc(31 * var(--u)); font-weight: 800; font-stretch: 68%; line-height: 1; }
+@container (max-width: 560px) { .mt-notification-list .mt-notification-list__head { flex-wrap: wrap; } .mt-notification-list .mt-notification-list__word { flex: 1 0 60%; } .mt-notification-list :is(.mt-notification-list__only, .mt-notification-list__all) { flex: 1; white-space: nowrap; } .mt-notification-list .mt-notification-list__off { width: calc(44 * var(--u)); } .mt-notification-list .mt-notification-list__plate { flex-wrap: wrap; } .mt-notification-list .mt-notification-list__open { flex-basis: calc(100% - 48 * var(--u)); padding-left: calc(12 * var(--u)); padding-right: 0; } .mt-notification-list .mt-notification-list__do { order: 3; flex: none; max-width: 90%; min-height: calc(48 * var(--u)); margin: 0 calc(12 * var(--u)) calc(12 * var(--u)); } .mt-notification-list .mt-notification-list__what, .mt-notification-list .mt-notification-list__when { font-size: calc(19 * var(--u)); } }
+@media (prefers-reduced-motion: reduce) { .mt-notification-list__plate::before { transition: none; } }

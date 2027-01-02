@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9.6,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "Rules that belong together touch each other, and a strip shows at once what they catch.",
+ "open": [],
+ "day": "2027-01-02"
+}

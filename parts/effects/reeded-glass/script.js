@@ -171,7 +171,7 @@ export function mount(root, options = {}) {
   function kick() { if (!frame && seen && ready) { last = performance.now(); frame = requestAnimationFrame(tick); } }
   function tick(t) {
     frame = 0;
-    const dt = Math.min(0.032, (t - last) / 1000 || 0.016); last = t;
+    const dt = Math.min(0.032, Math.max(0, t - last) / 1000 || 0.016); last = t;
     let busy = false;
     if (hold > 0) { hold -= dt; busy = true; } else if (mode === 'spring') {
       const c = 2 * Math.sqrt(spring.k) * spring.z;

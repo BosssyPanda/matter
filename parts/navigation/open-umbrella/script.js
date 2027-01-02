@@ -65,7 +65,7 @@ export function mount(root, options = {}) {
   }
   const colours = () => { probe.style.color = 'var(--ink)'; inkC = getComputedStyle(probe).color; probe.style.color = 'var(--off)'; offC = getComputedStyle(probe).color; };
   const tick = (ms) => {
-    beat = 0; const dt = Math.min(.033, (ms - last) / 1000 || .016); last = ms;
+    beat = 0; const dt = Math.min(.033, Math.max(0, ms - last) / 1000 || .016); last = ms;
     if (drag && drag.moved) { if (performance.now() - drag.t > 60) vel *= .8; } else if (!drag) { const x = -idx * step - rot; vel += (x * 160 - vel * 20.5) * dt; rot += vel * dt; }
     rain(dt); pose(); paint();
     const x = -idx * step - rot;

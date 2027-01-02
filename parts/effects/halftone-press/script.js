@@ -563,7 +563,7 @@ export function mount(root, options = {}) {
 
   function tick(now) {
     frame = 0;
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const dt = Math.min(0.05, Math.max(0, now - last) / 1000); last = now;
     // loupe: follows with a little weight, lifts while it travels, sets down when still
     const k = calm.matches ? 1 : 1 - Math.exp(-dt * 17);
     lens.x += (lens.tx - lens.x) * k; lens.y += (lens.ty - lens.y) * k;

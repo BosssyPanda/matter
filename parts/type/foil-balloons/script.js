@@ -256,7 +256,7 @@ export function mount(root, options = {}) {
     return most > 0.25;
   }
   function tick(now) {
-    frame = 0; const dt = Math.min(0.034, (now - last) / 1000 || 0.016); last = now;
+    frame = 0; const dt = Math.min(0.034, Math.max(0, now - last) / 1000 || 0.016); last = now;
     if (job) { const end = performance.now() + 7; let s; do s = job.next(); while (!s.done && performance.now() < end); if (!s.done) { if (ready) draw(); return run(); } const before = list; list = s.value; list.forEach((b, i) => { const was = before[i]; if (was && was.c === b.c) Object.assign(b, { x: was.x, y: was.y, vx: was.vx, vy: was.vy, a: was.a, t: was.t }); }); job = null; for (const m of stale) { gl.deleteTexture(m.a); gl.deleteTexture(m.b); } stale = []; if (!ready) { ready = true; root.dataset.gl = 'on'; age = 0; } }
     if (!ready) return; age += dt; let busy = false; if (still.matches) { for (const b of list) Object.assign(b, { x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, t: 0, vt: 0, puff: 1, vp: 0 }); } else busy = move(dt) || age < 1.9;
     if (!busy) for (const b of list) Object.assign(b, { x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, t: 0, vt: 0, puff: 1, vp: 0 });

@@ -554,7 +554,7 @@ export function mount(root, options = {}) {
   let fc = 0;
   function tickOnce(now) {
     fc++;
-    const dt = Math.min(0.033, (now - last) / 1000 || 0.016); last = now; tNow = now - t0;
+    const dt = Math.min(0.033, Math.max(0, now - last) / 1000 || 0.016); last = now; tNow = now - t0;
     if (phase === 'break' || phase === 'mend') {
       shake = Math.max(0, 1 - tNow / 170);
       world.style.transform = calmRun || shake <= 0 ? 'none' : `translate3d(${(Math.sin(tNow * 0.9) * 3.2 * shake * force).toFixed(2)}px,${(Math.cos(tNow * 1.3) * 2.4 * shake * force).toFixed(2)}px,0)`;

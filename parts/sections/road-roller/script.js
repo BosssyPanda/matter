@@ -77,7 +77,7 @@ export function mount(root, options = {}) {
     const pct = Math.round(clamp(f, 0, 1) * 100), at = p <= 1e-6 || !items.length ? 'Not started' : p >= N - 1e-6 ? 'All done' : items[Math.min(N - 1, Math.floor(p))].name + ' is under the roller'; if (at !== valuetext) { valuetext = at; grip.setAttribute('aria-valuetext', at); }
     if (pct !== said) { said = pct; grip.setAttribute('aria-valuenow', String(pct)); if (mine) root.dispatchEvent(new CustomEvent('matter:value', { bubbles: true, detail: { values: { laid: pct }, own: true } })); }
   }
-  const tick = (ms) => { beat = 0; const dt = Math.min(.03, (ms - last) / 1000 || .016); last = ms; v += ((tx - x) * 90 - v * 17) * dt; v = clamp(v, -W * 1.4, W * 1.4); x += v * dt; if (Math.abs(tx - x) < .2 && Math.abs(v) < 2.5) { x = tx; v = 0; pose(); if (!drag) mine = false; return; } pose(); if (near && !gone) beat = requestAnimationFrame(tick); };
+  const tick = (ms) => { beat = 0; const dt = Math.min(.03, Math.max(0, ms - last) / 1000 || .016); last = ms; v += ((tx - x) * 90 - v * 17) * dt; v = clamp(v, -W * 1.4, W * 1.4); x += v * dt; if (Math.abs(tx - x) < .2 && Math.abs(v) < 2.5) { x = tx; v = 0; pose(); if (!drag) mine = false; return; } pose(); if (near && !gone) beat = requestAnimationFrame(tick); };
   const wake = () => { if (!G) return; if (still.matches) { x = tx; v = 0; pose(); if (!drag) mine = false; return; } if (!beat && near && !gone) { last = performance.now(); beat = requestAnimationFrame(tick); } };
   const go = (to) => { tx = clamp(to, G.xL, G.xR); wake(); };
   const where = () => { const p = (tx - G.xL) / (G.xR - G.xL) * N; return p <= 1e-6 ? -1 : p >= N - 1e-6 ? N : Math.min(N - 1, Math.floor(p)); };

@@ -1,0 +1,131 @@
+{
+  "slug": "lights-on",
+  "name": "Lights on",
+  "library": "sections",
+  "std": "Coming soon page",
+  "links": [
+    "type",
+    "motion",
+    "interaction"
+  ],
+  "line": "A block of flats in the evening. The rooms with the light on write your word, and every window is a switch.",
+  "why": "A page with one word on it is empty. Here the same word has eighty rooms in it, and people look into every one.",
+  "meantToBe": [
+    "Every room is there: walls, lamps, shelves, people, curtains, and they shift when the pointer moves",
+    "Press a window and its light goes on or off, hold and draw with it",
+    "Dark windows reflect the sky and the roofs across the street",
+    "The lights go out and come back room by room",
+    "Long words break over the floors, also on a phone"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#46565c",
+    "ink": "#ffffff"
+  },
+  "settle": 3400,
+  "demoMs": 900,
+  "fonts": [
+    "Handjet"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Word in the windows",
+      "type": "text",
+      "default": "Soon",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Line in the shop window",
+      "type": "text",
+      "default": "We open on 1 March",
+      "target": "js"
+    },
+    {
+      "key": "again",
+      "label": "Words for the switch",
+      "type": "text",
+      "default": "Lights out",
+      "target": "js"
+    },
+    {
+      "key": "light",
+      "label": "Light",
+      "type": "color",
+      "default": "#ffbf63",
+      "target": "css"
+    },
+    {
+      "key": "wall",
+      "label": "House",
+      "type": "color",
+      "default": "#5b6c70",
+      "target": "css"
+    },
+    {
+      "key": "blinds",
+      "label": "Curtains and blinds",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 40,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        300,
+        200
+      ]
+    },
+    {
+      "wait": 300
+    },
+    {
+      "move": [
+        1100,
+        500
+      ]
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {wall} calc(l * .55) c h)",
+      "--mt-surface": "oklch(from {wall} calc(l * .72) c h)",
+      "--mt-ink": "#f7f2e8",
+      "--mt-ink-2": "#d5d3cb",
+      "--mt-accent": "{light}",
+      "--mt-on-accent": "oklch(from {light} clamp(.16, (.62 - l) * 100000, .98) .03 h)",
+      "--mt-line": "oklch(from {wall} calc(l * 1.1) c h)",
+      "--mt-focus": "{light}",
+      "--mt-font-display": "\"Handjet\", sans-serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The houses across the street at seven on a winter evening."
+  },
+  "views": {
+    "standout": "Move the pointer: you look into the rooms from another side.",
+    "pattern": null
+  },
+  "role": "soon",
+  "preview": {
+    "interactive": true
+  }
+}

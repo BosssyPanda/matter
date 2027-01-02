@@ -1,0 +1,121 @@
+{
+  "slug": "break-the-glass",
+  "name": "Break the glass",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Delete button",
+  "links": [
+    "buttons",
+    "materials",
+    "motion"
+  ],
+  "line": "The button for what cannot be undone, in an alarm box on a wall: one press cracks the glass, a second breaks it, then it can be pressed.",
+  "why": "A delete button that asks \"are you sure\" in a pop-up is forgotten in a second. A pane of glass that really has to be broken makes a person slow down, and a lever puts it all back.",
+  "meantToBe": [
+    "The box is red enamel lit by one sun: hard shadows, a sharp window reflected in the face, letters that stand up a little",
+    "The first press cracks the glass from the exact place that was hit, and no two cracks are alike",
+    "The second press breaks it: the pieces fall out of the picture and leave teeth in the rim",
+    "Only then can the button be pressed, and it sends the event mt-delete",
+    "After some seconds a new pane slides in from above; the lever beside the box puts everything back; with the keyboard Enter, Enter, Enter and Escape, each step said aloud"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#27423a",
+    "ink": "#f3f1ea"
+  },
+  "settle": 1100,
+  "demoMs": 900,
+  "fonts": [
+    "Special Gothic Expanded One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Words on the button",
+      "type": "text",
+      "default": "Delete account",
+      "target": "js"
+    },
+    {
+      "key": "warning",
+      "label": "Words on the box",
+      "type": "text",
+      "default": "All files go. There is no way back",
+      "target": "js"
+    },
+    {
+      "key": "enamel",
+      "label": "Enamel",
+      "type": "color",
+      "default": "#c8281e",
+      "target": "css"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#27423a",
+      "target": "css"
+    },
+    {
+      "key": "wear",
+      "label": "Chips and rust",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "sun",
+      "label": "Sun height",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-break-the-glass__hit"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-break-the-glass__hit"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": ".mt-break-the-glass__hit"
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The red box by the stairs with a pane of glass over the button, and how slowly everybody walks past it."
+  },
+  "views": {
+    "standout": "Cracks from the exact place that was hit.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

@@ -195,7 +195,7 @@ export function mount(root, options = {}) {
     gl.drawArrays(gl.TRIANGLES, 0, 3); const v = Math.round(clamp(at[0], 0, 1) * 100); if (dial.getAttribute('aria-valuenow') !== String(v)) { dial.setAttribute('aria-valuenow', v); dial.setAttribute('aria-valuetext', v < 30 ? 'Morning' : v < 70 ? 'Noon' : 'Evening'); }
   }
   function tick(now) {
-    frame = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; const k = still.matches ? 1 : 1 - Math.exp(-dt * (taken ? 5.5 : 2.9)); at = at.map((v, i) => v + (goal[i] - v) * k);
+    frame = 0; const dt = Math.min(.05, Math.max(0, now - last) / 1000 || .016); last = now; const k = still.matches ? 1 : 1 - Math.exp(-dt * (taken ? 5.5 : 2.9)); at = at.map((v, i) => v + (goal[i] - v) * k);
     const near = Math.hypot(goal[0] - at[0], goal[1] - at[1]) < .0012; if (near) { at = [...goal]; draw(true); } else { draw(false); run(); }
   }
   const run = () => { if (!frame && seen && !dead && W) { if (performance.now() - last > 80) last = performance.now(); frame = requestAnimationFrame(tick); } };

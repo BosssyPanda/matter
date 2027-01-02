@@ -225,7 +225,7 @@ export function mount(root, options = {}) {
     const nb = P.b[bandOf(deep * STEP + .9)].rgb; note.style.setProperty('--note', css(inkFor(nb)));
   }
   function tick(now) {
-    frame = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; let moved = false;
+    frame = 0; const dt = Math.min(.05, Math.max(0, now - last) / 1000 || .016); last = now; let moved = false;
     if (still.matches) { moved = deep !== goal || sway !== 0; deep = goal; sway = pull = 0; } else { const was = deep, far = goal - deep; deep += clamp(far * (1 - Math.exp(-dt * 3.4)), -dt * 1.9, dt * 1.9); if (Math.abs(goal - deep) < .0008) deep = goal; const speed = (deep - was) / dt; vs += ((push - speed * .25) * 26 - sway * 30 - vs * 3.2) * dt; sway += vs * dt; pull += ((hold ? hold.pull : 0) - pull) * (1 - Math.exp(-dt * (hold ? 24 : 7))); moved = deep !== was || Math.abs(vs) > .002 || Math.abs(sway) > .002 || Math.abs(pull) > .0005; }
     const step = still.matches ? 0 : Math.floor((now - t0) / 150); if (moved || step !== drawn) { drawn = step; draw(now); }
     if (!still.matches || deep !== goal) run();

@@ -635,7 +635,7 @@ export function mount(root, options = {}) {
   }
   function tick(now) {
     raf = 0; if (dead) return;
-    const dt = Math.min(0.033, (now - st.last) / 1000); st.last = now; st.t += dt;
+    const dt = Math.min(0.033, Math.max(0, now - st.last) / 1000); st.last = now; st.t += dt;
     if (st.wait > 0) { st.wait -= dt; const p = clamp(1 - st.wait / 0.16, 0, 1); st.lift = 0.012 * Math.sin(p * Math.PI) * (0.6 + 0.4 * Math.sin(st.t * 90)); }
     else { const k = 58, c = 13.6; st.vel += (k * (st.target - st.lift) - c * st.vel) * dt; st.lift += st.vel * dt; }
     if (L && st.vel > 0) {

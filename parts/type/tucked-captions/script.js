@@ -484,7 +484,7 @@ export function mount(root, options = {}) {
   root.addEventListener('pointerleave', point, { signal: off.signal });
   const run = () => { if (!loopFrame && !gone && seen) { last = now(); loopFrame = requestAnimationFrame(tick); } };
   function tick(t) {
-    loopFrame = 0; let dt = Math.min(0.05, (t - last) / 1000); last = t; let busy = false;
+    loopFrame = 0; let dt = Math.min(0.05, Math.max(0, t - last) / 1000); last = t; let busy = false;
     const quick = calm.matches;
     while (dt > 0) {
       const h = Math.min(0.004, dt); dt -= h;

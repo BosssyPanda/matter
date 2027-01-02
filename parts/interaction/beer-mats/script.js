@@ -502,7 +502,7 @@ export function mount(root, options = {}) {
     return false;
   }
   function tick(t) {
-    const dt = Math.min(0.033, (t - last) / 1000 || 0.016); last = t;
+    const dt = Math.min(0.033, Math.max(0, t - last) / 1000 || 0.016); last = t;
     const now = performance.now();
     for (const m of mats) {
       if (m.tw) {

@@ -495,5 +495,17 @@
   "stepping-stones": "Press an earlier stone. The crane walks back.",
   "pane-by-pane": "Watch the sun reach one pane after the other.",
   "rights-table": "Press a block, or hold and drag over several.",
-  "follow-the-duck": "Press Follow. One more duckling jumps in."
+  "follow-the-duck": "Press Follow. One more duckling jumps in.",
+  "ploughed-in": "Watch the tractors write, then hold the field and drive one.",
+  "poured-iron": "Watch the iron run, then move over the letters to heat them.",
+  "rule-builder": "Press \"and\": the block splits. Then pull the yellow number.",
+  "ant-trail": "Move the pointer and the ants walk after it, leaf in hand.",
+  "open-gate": "Pull the lever through the slot to another speed.",
+  "lights-on": "Press a window to switch its light, or draw with it.",
+  "break-the-glass": "Press once to crack the glass, again to break it, then delete.",
+  "bead-curtain": "Move through the strands. Each one is a chain and swings back.",
+  "on-the-front": "Sweep past the banners. Each one is a link.",
+  "notification-list": "Press a black sign to see it, or pull it away.",
+  "high-striker": "Pull the mallet back and let go, or press a mark on the tower.",
+  "pin-screen": "Move over the pins while it loads."
 }

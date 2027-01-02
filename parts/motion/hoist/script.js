@@ -437,7 +437,7 @@ export function mount(root, options = {}) {
     raf = 0; if (dead) return;
     if (!visible) { last = 0; return; }
     if (!last) last = now;
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; acc += dt;
+    const dt = Math.min(0.05, Math.max(0, now - last) / 1000); last = now; acc += dt;
     let n = 0;
     if (!reduce && G && mode !== 'closed') {
       while (acc >= DT && n < 60) {

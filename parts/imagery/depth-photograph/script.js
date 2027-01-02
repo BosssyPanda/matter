@@ -412,7 +412,7 @@ export function mount(root, options = {}) {
 
   // ---------- moving ----------
   function advance(t) {
-    const dt = Math.min(0.032, (t - last) / 1000 || 0.016); last = t;
+    const dt = Math.min(0.032, Math.max(0, t - last) / 1000 || 0.016); last = t;
     let busy = false;
     for (const k of ['x', 'y']) {
       const kk = 46; const cc = 2 * Math.sqrt(kk) * 0.66;

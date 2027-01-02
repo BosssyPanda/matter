@@ -184,7 +184,7 @@ export function mount(root, options = {}) {
     return !it.some((r) => r.on && (r.falling || r.leave >= 0 || r.sq || r.hop || r.hv));
   }
   function frame(t) {
-    raf = 0; const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t; acc += dt;
+    raf = 0; const dt = Math.min(0.05, Math.max(0, t - last) / 1000 || 0.016); last = t; acc += dt;
     let n = 0; while (acc >= STEP && n < 14) { step(STEP); acc -= STEP; n++; } if (n === 14) acc = 0;
     if (resting()) { nd.x = nd.t; nd.v = 0; pan.x = pan.t; pan.v = 0; paint(true); running = false; return; }
     paint(false); raf = requestAnimationFrame(frame);

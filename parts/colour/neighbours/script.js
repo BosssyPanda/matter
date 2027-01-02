@@ -322,7 +322,7 @@ export function mount(root, options = {}) {
     board.setAttribute('aria-valuenow', Math.round(p)); board.setAttribute('aria-valuetext', over ? 'Over the join' : 'Join in view');
   }
   function tick(now) {
-    const dt = Math.min(0.032, (now - last) / 1000 || 0.016); last = now;
+    const dt = Math.min(0.032, Math.max(0, now - last) / 1000 || 0.016); last = now;
     for (let k = 0; k < 4; k++) { v += ((target - x) * 58 - v * 15.2) * (dt / 4); x += v * (dt / 4); }
     apply();
     if (Math.abs(target - x) > 0.12 || Math.abs(v) > 1.5) frame = requestAnimationFrame(tick); else { x = target; v = 0; frame = 0; apply(); }

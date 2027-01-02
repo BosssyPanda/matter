@@ -226,7 +226,7 @@ export function mount(root, options = {}) {
   };
 
   /* ---------- the loop and the parts that talk to the page ---------- */
-  const tick = (ms) => { beat = 0; const dt = Math.min(0.033, (ms - last) / 1000 || 0.016); last = ms; T += dt; const live = step(dt); frame(); if (live && near && !gone) beat = requestAnimationFrame(tick); };
+  const tick = (ms) => { beat = 0; const dt = Math.min(0.033, Math.max(0, ms - last) / 1000 || 0.016); last = ms; T += dt; const live = step(dt); frame(); if (live && near && !gone) beat = requestAnimationFrame(tick); };
   const wake = () => { if (!W || !ready) return; if (calm.matches) { settle(); return; } if (!beat && near && !gone) { last = performance.now(); beat = requestAnimationFrame(tick); } };
   const settle = () => { cancelAnimationFrame(beat); beat = 0; rings = []; specks = []; for (const dk of ducks.slice()) { if (dk.state === 'out' || dk.state === 'walk') ducks.splice(ducks.indexOf(dk), 1); else if (dk.state !== 'row') dk.state = 'row'; } for (const dk of ducks) { const h = home(dk.slot); dk.x = h.x; dk.y = h.y; dk.k = h.k; dk.vx = dk.vy = 0; dk.rot = dk.bob = dk.kick = 0; } Object.assign(mo, { ox: 0, oy: 0, vx: 0, vy: 0, ph: REST, pv: 0, bob: 0 }); hist = [[T, 0, 0]]; reprint = 0; frame(); };
   const press = () => {

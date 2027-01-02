@@ -80,15 +80,21 @@ export function actor(page) {
   const at = async (t) => { if (Array.isArray(t)) return t; const l = page.locator(t).first(); await l.waitFor({ state: 'attached', timeout: 2500 }); const b = await l.boundingBox({ timeout: 2500 }); if (!b) throw new Error(`${t} is not visible`); return [b.x + b.width / 2, b.y + b.height / 2]; };
   return async (s) => {
     if (s.hover) await page.mouse.move(...(await at(s.hover)), { steps: 10 });
+    else if (s.move) { // one point or a way through several, in pixels or as shares of the window; down: with the button held
+      const v = page.viewportSize(), P = (Array.isArray(s.move[0]) ? s.move : [s.move]).map(([x, y]) => (x <= 1 && y <= 1 ? [x * v.width, y * v.height] : [x, y])); await page.mouse.move(...P[0], { steps: 10 }); if (s.down) await page.mouse.down();
+      for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], n = Math.max(8, Math.round((s.ms || 400) / (P.length - 1) / 16)); for (let j = 1; j <= n; j++) { await page.mouse.move(a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n); await page.waitForTimeout(8); } }
+      if (s.down && !s.hold) await page.mouse.up();
+    }
     else if (s.click) await page.mouse.click(...(await at(s.click)));
     else if (s.drag) { const [x, y] = await at(s.drag[0]); const [dx, dy] = s.drag[1]; const n = Math.max(8, Math.round((s.ms || 400) / 16)); await page.mouse.move(x, y); await page.mouse.down(); for (let i = 1; i <= n; i++) { await page.mouse.move(x + (dx * i) / n, y + (dy * i) / n); await page.waitForTimeout(8); } if (!s.hold) await page.mouse.up(); }
     else if (s.up) await page.mouse.up();
     else if (s.focus) await page.locator(s.focus).first().focus({ timeout: 2500 });
     else if (s.key) await page.keyboard.press(s.key);
     else if (s.type) await page.keyboard.type(s.type, { delay: 25 });
-    else if (s.scroll !== undefined) await page.mouse.wheel(0, s.scroll);
+    else if ((s.scroll ?? s.wheel) !== undefined) await page.mouse.wheel(0, s.scroll ?? s.wheel);
     else if (s.set) await page.evaluate((v) => window.postMessage({ type: 'matter:values', values: v }, location.origin), s.set);
     else if (s.eval) return page.evaluate(s.eval);
+    else if (s.wait === undefined) throw new Error(`no such step: ${Object.keys(s).join(', ')}`);
     if (s.wait) await page.waitForTimeout(s.wait);
     return undefined;
   };
