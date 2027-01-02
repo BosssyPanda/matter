@@ -1,0 +1,137 @@
+{
+  "slug": "woven-rows",
+  "name": "Timetable",
+  "library": "sections",
+  "std": "Timetable",
+  "links": [
+    "dates",
+    "interaction",
+    "materials"
+  ],
+  "line": "The week of a sports hall as one piece of cloth: days across, hours down, every course a band of its own yarn. Press a course to book it.",
+  "why": "A timetable usually is a grid of lines. Here a course is a stretch of coloured weft between two hours, and the one you point at lifts out of the cloth and is named in large woven letters.",
+  "meantToBe": [
+    "The seven days run across and the hours run down, and every course is a band of its own yarn from its start to its end",
+    "Point at a course or reach it with the arrow keys and its threads lift while the others lie flat",
+    "Its name, day, time and room are woven in large letters along the lower edge",
+    "Press or Enter on a course sends mt-book with the course, day, start, end and room",
+    "On a phone the days stand one after another and are pulled sideways",
+    "The top edge is hemmed and the bottom edge hangs out in loose warp ends"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#123b2f",
+    "ink": "#f5f1e6"
+  },
+  "settle": 1800,
+  "demoMs": 900,
+  "fonts": [
+    "Jacquard 24"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Name of the hall, 16 letters at most",
+      "type": "text",
+      "default": "Sports hall",
+      "target": "js"
+    },
+    {
+      "key": "warp",
+      "label": "Cloth",
+      "type": "color",
+      "default": "#123b2f",
+      "target": "css"
+    },
+    {
+      "key": "weave",
+      "label": "Weave of the courses",
+      "type": "select",
+      "options": [
+        "Twill",
+        "Plain",
+        "Satin"
+      ],
+      "default": "Twill",
+      "target": "js"
+    },
+    {
+      "key": "thread",
+      "label": "Thread",
+      "type": "range",
+      "min": 2.6,
+      "max": 5.2,
+      "step": 0.2,
+      "default": 3.4,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "uneven",
+      "label": "Unevenness",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "fringe",
+      "label": "Loose ends",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "wefts",
+      "label": "Yarns",
+      "type": "select",
+      "options": [
+        "Tomato and butter",
+        "Rust and ochre",
+        "Cobalt and lemon"
+      ],
+      "default": "Tomato and butter",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-woven-rows__c:nth-child(5)"
+    },
+    {
+      "wait": 1100
+    },
+    {
+      "click": ".mt-woven-rows__c:nth-child(13)"
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The class schedule of a municipal sports hall, read as cloth: warp is the hour, weft is the course."
+  },
+  "views": {
+    "standout": "A timetable that is woven, thread by thread.",
+    "pattern": null
+  },
+  "role": "events",
+  "preview": {
+    "interactive": true
+  }
+}

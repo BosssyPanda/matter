@@ -1,0 +1,14 @@
+.mt-letter-hunt { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-letter-hunt :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-letter-hunt :is(button, label) { cursor: pointer; } .mt-letter-hunt :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-letter-hunt :where(ul, ol) { list-style: none; } .mt-letter-hunt canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-letter-hunt { --paper: #ffc2d4; --pen: #ff6a13; --ink: oklch(from var(--paper) clamp(.2, (.6 - l) * 1000, .97) .03 h); --on: oklch(from var(--pen) clamp(.2, (.62 - l) * 1000, .98) .03 h); --s: 60px; position: relative; width: 100%; height: 100%; min-height: 340px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: "Atkinson Hyperlegible Next", sans-serif; user-select: none; -webkit-user-select: none; }
+.mt-letter-hunt canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
+.mt-letter-hunt__form { position: absolute; left: 0; right: 0; margin: 0; height: var(--s); background: none; cursor: text; }
+.mt-letter-hunt__label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+.mt-letter-hunt__in { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; background: none; color: transparent; caret-color: transparent; font: 700 16px/1 "Atkinson Hyperlegible Next", sans-serif; }
+.mt-letter-hunt__in::selection { background: none; }
+.mt-letter-hunt__in:focus-visible { outline: 4px solid var(--pen); outline-offset: 0; }
+.mt-letter-hunt__list { position: absolute; left: 0; bottom: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+.mt-letter-hunt__page { display: block; max-width: 100%; box-sizing: border-box; padding: 0 calc(var(--s) * .32); height: calc(var(--s) * .84); line-height: calc(var(--s) * .84); background: var(--ink); color: var(--paper); font-size: calc(var(--s) * .5); font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt-letter-hunt__page:hover, .mt-letter-hunt__page.is-on { background: var(--pen); color: var(--on); }
+.mt-letter-hunt__page:focus-visible { outline: 4px solid var(--pen); outline-offset: -4px; background: var(--ink); color: var(--paper); }
+.mt-letter-hunt__say { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

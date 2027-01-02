@@ -1,66 +1,155 @@
 {
   "slug": "creased-paper",
-  "name": "Creased paper",
+  "name": "Photocopy",
   "library": "materials",
   "std": "Paper to crumple or tear",
-  "links": ["colour", "backgrounds"],
-  "line": "A sheet of paper that was crumpled once and smoothed by hand. Press it and new creases run out; rub it and they fade but never go.",
-  "why": "Not a photograph and not noise: the sheet is a net of stiff facets on hinges that has to buckle, worked out live. The words are printed on it and bend where it folds.",
+  "links": [
+    "type",
+    "colour",
+    "imagery"
+  ],
+  "line": "A sheet from the copier, copied too often. Drag to fold it: the toner breaks along the fold and the bare paper shows.",
+  "why": "Toner lies on paper like a skin. It streaks, it has holes, and it flakes off wherever somebody folds the sheet to put it in a pocket.",
   "meantToBe": [
-    "It is one sheet: every fold is shared by the two faces beside it, nothing lies on top of something else, no picture and no noise",
-    "Big calm faces, a few long folds, small crushed corners. Weak folds bend softly, strong ones are sharp and worn pale along the ridge",
-    "Raking light from the top left: lit faces, dusk in the valleys, soft shadows behind steep ridges. Matt paper with a tooth, no gloss, no foil",
-    "The words are printed on the sheet: they take its light and bend and shift where it folds, and stay readable",
-    "A press draws the paper together under the finger and it crumples further there; a rubbing hand flattens it, but every fold keeps a pale scar",
-    "The same paper as a quiet seamless picture is the face of every block on a dressed page, in any colour"
+    "A drag is a fold, a press is a knock on the corner",
+    "The toner breaks along every fold and stays broken",
+    "Words and pictures in it are copied too: they get the same holes",
+    "How tired the drum is, how often it was copied and both colours are settings"
   ],
   "fit": "fill",
-  "size": { "w": 8, "h": 6 },
-  "stage": { "bg": "#0a0d14", "ink": "#ffffff" },
-  "settle": 1500,
-  "demoMs": 2600,
-  "fonts": ["Familjen Grotesk"],
+  "size": {
+    "w": 7,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#f2ef3a",
+    "ink": "#111111"
+  },
+  "settle": 1300,
+  "demoMs": 900,
+  "fonts": [
+    "Rubik Mono One",
+    "Chivo Mono"
+  ],
   "deps": {},
   "controls": [
-    { "key": "title", "label": "Words", "type": "text", "default": "It remembers every fold", "target": "text" },
-    { "key": "paper", "label": "Paper colour", "type": "color", "default": "#1c46cf" },
-    { "key": "crumple", "label": "How crumpled, from folded once to out of the bin", "type": "range", "min": 0, "max": 100, "step": 2, "default": 54, "target": "js" },
-    { "key": "light", "label": "Light direction", "type": "range", "min": 0, "max": 355, "step": 5, "default": 315, "unit": "°", "target": "js" }
+    {
+      "key": "title",
+      "label": "Words",
+      "type": "text",
+      "default": "Room to let",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "Under them",
+      "type": "text",
+      "default": "14 m², from 1 March, second floor, own key. Ring twice",
+      "target": "text"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#f2ef3a",
+      "target": "css"
+    },
+    {
+      "key": "toner",
+      "label": "Toner",
+      "type": "color",
+      "default": "#121113",
+      "target": "css"
+    },
+    {
+      "key": "image",
+      "label": "Picture",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/staircase-800.webp",
+        "alt": ""
+      },
+      "target": "image"
+    },
+    {
+      "key": "folds",
+      "label": "Folded already",
+      "type": "range",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 3,
+      "unit": "×",
+      "target": "js"
+    },
+    {
+      "key": "drum",
+      "label": "How tired the copier is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "target": "js"
+    }
   ],
   "demo": [
-    { "click": [520, 230] },
-    { "wait": 650 },
-    { "click": [760, 330] },
-    { "wait": 650 },
-    { "drag": [[250, 150], [380, 70]], "ms": 800 }
+    {
+      "drag": [
+        [
+          120,
+          560
+        ],
+        [
+          560,
+          -470
+        ]
+      ],
+      "ms": 800
+    },
+    {
+      "wait": 300
+    },
+    {
+      "drag": [
+        [
+          90,
+          250
+        ],
+        [
+          620,
+          60
+        ]
+      ],
+      "ms": 600
+    }
   ],
   "slot": true,
   "page": {
     "tokens": {
-      "--mt-bg": "oklch(from {paper} calc(l * .4) c h)",
+      "--mt-bg": "{toner}",
       "--mt-surface": "{paper}",
-      "--mt-surface-image": "linear-gradient(oklch(from var(--mt-surface) l c h / clamp(0, calc((l - .56) * 100000) * .62, .62)), oklch(from var(--mt-surface) l c h / clamp(0, calc((l - .56) * 100000) * .62, .62))), url(/assets/parts/creased-paper/face.webp)",
-      "--mt-surface-shadow": "0 0 0 .5px rgb(0 0 0 / .22), 0 1px 2px rgb(0 0 0 / .42), 2px 9px 16px -7px rgb(0 0 0 / .6)",
-      "--mt-ink": "oklch(from {paper} clamp(.1, calc((.565 - l) * 100000), .97) .015 h)",
-      "--mt-ink-2": "oklch(from {paper} clamp(.2, calc((.565 - l) * 100000), .86) .015 h)",
-      "--mt-accent": "oklch(from {paper} clamp(.1, calc((.565 - l) * 100000), .97) .015 h)",
-      "--mt-on-accent": "{paper}",
-      "--mt-line": "oklch(from {paper} clamp(.1, calc((.565 - l) * 100000), .97) .015 h / .55)",
-      "--mt-focus": "oklch(from {paper} clamp(.1, calc((.565 - l) * 100000), .97) .015 h)"
+      "--mt-surface-image": "url(/assets/parts/creased-paper/toner.webp)",
+      "--mt-surface-shadow": "none",
+      "--mt-ink": "{paper}",
+      "--mt-ink-2": "oklch(from {paper} calc(l * .93) c h)",
+      "--mt-accent": "{paper}",
+      "--mt-on-accent": "{toner}",
+      "--mt-line": "{paper}",
+      "--mt-focus": "{paper}"
     },
     "layer": true,
-    "face": true,
-    "edge": 0
-  },
-  "preview": {
-    "interactive": true,
-    "title": "Press it. It keeps score.",
-    "text": "Paper never forgets what was done to it, which is why contracts get folded and love letters get flattened. Press anywhere, then rub the evidence out; most of it stays.",
-    "action": "See the stock"
+    "face": true
   },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: crumpled paper on the web is a photograph or a noise texture with a gradient. This one is a real net of stiff facets that buckles, lit live, and it remembers every press."
+    "observation": "Notes on lamp posts that have been copied from a copy, folded twice and put up anyway."
   },
-  "views": { "standout": "A press crumples the sheet for real, and rubbing never quite takes the folds out.", "pattern": null }
+  "views": {
+    "standout": "Fold it: the toner breaks.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
 }

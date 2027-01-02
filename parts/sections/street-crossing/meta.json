@@ -1,0 +1,130 @@
+{
+  "slug": "street-crossing",
+  "name": "Street crossing",
+  "library": "sections",
+  "std": "Accordion",
+  "links": [
+    "navigation",
+    "layout",
+    "motion"
+  ],
+  "line": "An accordion as a zebra crossing seen from above: each row is a broad stripe with a huge word, and walkers step up to the one that is open.",
+  "why": "A list of thin headings with a plus sign shows nothing of what is behind it. Huge words on broad stripes show what there is, and the row you choose grows under your hand.",
+  "meantToBe": [
+    "Every row is one broad white stripe with one very large word, edge to edge",
+    "Point at a row or press it: its stripe grows, the others move together, its second line can be read",
+    "Two or three pairs of legs stand still and step up to the chosen row, one shoe beside the word and never on it",
+    "Arrow keys move between the rows, Enter or Space opens one, Escape closes it",
+    "Rows, second lines, open row, walkers, gap and colours are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#2b2d31",
+    "ink": "#f7f3e8"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Rows, with commas",
+      "type": "text",
+      "default": "Hours, Rates, Height, Lost ticket",
+      "target": "js"
+    },
+    {
+      "key": "notes",
+      "label": "Second lines, with a bar between",
+      "type": "text",
+      "default": "Open every day from 6 am to midnight. The last car may enter at 11:30 pm. | First hour 2.40. Every hour after that 1.80. From 6 pm one flat rate of 4.00. | 2.00 m on levels 0 to 4. Vans and cars with roof boxes use the open deck on level 5. | Press the help button at the exit barrier. If we cannot find your entry, the day rate of 14.00 is charged.",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Open row",
+      "type": "select",
+      "options": [
+        "None",
+        "First",
+        "Second",
+        "Third",
+        "Fourth",
+        "Fifth",
+        "Sixth"
+      ],
+      "default": "Third",
+      "target": "js"
+    },
+    {
+      "key": "people",
+      "label": "Pairs of legs",
+      "type": "select",
+      "options": [
+        "2",
+        "3"
+      ],
+      "default": "3",
+      "target": "js"
+    },
+    {
+      "key": "gap",
+      "label": "Gap between stripes",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Road",
+      "type": "color",
+      "default": "#2b2d31",
+      "target": "css"
+    },
+    {
+      "key": "paint",
+      "label": "Stripes",
+      "type": "color",
+      "default": "#f7f3e8",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-street-crossing button:nth-child(1)"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": ".mt-street-crossing button:nth-child(4)"
+    },
+    {
+      "wait": 1500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The zebra crossing in front of a multi-storey car park, looked at from the top deck."
+  },
+  "views": {
+    "standout": "Somebody walking up to the row you just opened.",
+    "pattern": null
+  },
+  "role": "questions",
+  "preview": {
+    "interactive": true
+  }
+}

@@ -1,53 +1,16 @@
-.mt-coloured-shadows {
-  position: relative;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  min-height: 300px;
-  overflow: hidden;
-  background: #060607;
-  color: #f4f3ef;
-  container-type: size;
-  font: 400 12px/1 "Michroma", sans-serif;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.mt-coloured-shadows__stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.mt-coloured-shadows__stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-
-/* The lamps and the solids are drawn by the script. These lie over them, for the hand and for the keyboard. */
-.mt-coloured-shadows__lamp, .mt-coloured-shadows__solid { position: absolute; left: 0; top: 0; width: var(--w, 0); height: var(--h, 0); margin: 0; padding: 0; transform: translate(var(--x, 0), var(--y, 0)); background: none; border: 0; color: inherit; cursor: grab; touch-action: none; }
-.mt-coloured-shadows__lamp { cursor: pointer; }
-.mt-coloured-shadows__lamp.is-held, .mt-coloured-shadows__solid.is-held { cursor: grabbing; }
-.mt-coloured-shadows__stage button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 8px #0c0c0d; }
-
-.mt-coloured-shadows__chart { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); height: clamp(40px, 10cqh, 64px); margin: 0; padding: 0; list-style: none; }
-.mt-coloured-shadows__chart li { display: grid; min-width: 0; }
-.mt-coloured-shadows__chart button { --f: #f7f7f7; display: grid; place-items: center start; min-width: 0; margin: 0; padding: 0 0 0 clamp(8px, 1.3cqw, 20px); border: 0; background: var(--f); color: oklch(from var(--f) clamp(0, (.565 - l) * 100000, 1) 0 0); font: inherit; letter-spacing: -.02em; text-align: left; cursor: copy; }
-.mt-coloured-shadows__chart li:nth-child(2) button { --f: #f6e45f; }
-.mt-coloured-shadows__chart li:nth-child(3) button { --f: #f57fe9; }
-.mt-coloured-shadows__chart li:nth-child(4) button { --f: #5fedf6; }
-.mt-coloured-shadows__chart li:nth-child(5) button { --f: #f04a32; }
-.mt-coloured-shadows__chart li:nth-child(6) button { --f: #3fd977; }
-.mt-coloured-shadows__chart li:nth-child(7) button { --f: #2e63e6; }
-.mt-coloured-shadows__chart li:nth-child(8) button { --f: #141414; }
-.mt-coloured-shadows__chart button[data-page] { grid-template-columns: auto auto; justify-content: space-between; padding-right: clamp(8px, 1.3cqw, 20px); }
-.mt-coloured-shadows__chart button[data-page]::after { content: "Page"; }
-.mt-coloured-shadows__chart button:focus-visible { outline: 3px solid currentColor; outline-offset: -7px; }
-.mt-coloured-shadows__sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-@container (max-width: 900px) {
-  .mt-coloured-shadows__chart button, .mt-coloured-shadows__chart button[data-page] { padding: 0; }
-  .mt-coloured-shadows__chart button[data-page]::after { content: none; }
-  .mt-coloured-shadows__chart span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
-@container (max-height: 200px) {
-  .mt-coloured-shadows__chart { height: 12px; }
-  .mt-coloured-shadows__chart button[data-page]::after { content: none; }
-  .mt-coloured-shadows__chart span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
-
-/* Without WebGL: the same mixture as three plain pools of light. */
-.mt-coloured-shadows.is-flat .mt-coloured-shadows__stage { background: radial-gradient(circle at 42% 44%, #f04a32 0 26cqh, transparent 27cqh), radial-gradient(circle at 58% 44%, #2e63e6 0 26cqh, transparent 27cqh), radial-gradient(circle at 50% 62%, #3fd977 0 26cqh, transparent 27cqh); background-blend-mode: screen; }
+.mt-coloured-shadows { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-coloured-shadows :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-coloured-shadows :is(button, label) { cursor: pointer; } .mt-coloured-shadows :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-coloured-shadows :where(ul, ol) { list-style: none; } .mt-coloured-shadows canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-coloured-shadows { --f: #ffffff; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(68px, 9cqw, 168px); width: 100%; height: 100%; min-height: 240px; overflow: hidden; background: #0b0b0b; color: #0b0b0b; container-type: size; user-select: none; -webkit-user-select: none; }
+.mt-coloured-shadows__wall { position: relative; grid-column: 1 / -1; grid-row: 1; overflow: hidden; }
+.mt-coloured-shadows__wall > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-coloured-shadows__bike, .mt-coloured-shadows__lamp { position: absolute; left: var(--x, 0); top: var(--y, 0); width: var(--w, 44px); height: var(--h, 44px); margin: 0; padding: 0; border: 0; border-radius: 0; background: none; cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent; }
+.mt-coloured-shadows__lamp { cursor: grab; touch-action: none; }
+.mt-coloured-shadows__lamp:active { cursor: grabbing; }
+.mt-coloured-shadows__bike:focus-visible, .mt-coloured-shadows__lamp:focus-visible { outline: 4px solid #0b0b0b; outline-offset: -2px; box-shadow: inset 0 0 0 5px #ffffff; }
+.mt-coloured-shadows__chart { position: relative; grid-column: 2; grid-row: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.mt-coloured-shadows__chart li { display: flex; flex: 1 1 0; min-height: 0; transition: flex-grow .35s cubic-bezier(.2, .8, .2, 1); }
+.mt-coloured-shadows__chart li[data-page] { flex-grow: 2.6; }
+.mt-coloured-shadows__chart button { flex: 1; min-width: 0; margin: 0; padding: .55em .7em; border: 0; border-radius: 0; background: var(--f); color: oklch(from var(--f) clamp(0, (.6 - l) * 100000, 1) 0 0); font: 500 clamp(12px, 1.15cqw, 19px)/1 "Stack Sans Notch", sans-serif; text-align: left; vertical-align: top; display: flex; align-items: flex-start; cursor: copy; }
+.mt-coloured-shadows__chart button:focus-visible { outline: 4px solid currentColor; outline-offset: -7px; }
+.mt-coloured-shadows__sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { .mt-coloured-shadows__chart li { transition: none; } }

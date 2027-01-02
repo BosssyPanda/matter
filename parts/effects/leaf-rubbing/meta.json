@@ -1,0 +1,151 @@
+{
+  "slug": "leaf-rubbing",
+  "name": "Leaf rubbing",
+  "library": "effects",
+  "std": "Rub to reveal",
+  "links": [
+    "type",
+    "interaction",
+    "backgrounds"
+  ],
+  "line": "Leaves and a word lie under a sheet of paper. Rub with the side of the crayon and every vein comes through.",
+  "why": "Everybody has done this once, with a coin or a leaf. The picture is not uncovered, it is made by your own strokes.",
+  "meantToBe": [
+    "Rub over the paper: raised places take the colour, hollows stay white",
+    "Fast strokes stay light, slow ones and second ones get dark",
+    "The wax has a grain, and the strokes show their direction",
+    "The button gives you a clean sheet with the leaves lying differently",
+    "Word, leaves, paper, wax and how much is rubbed already are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#f7f7f4",
+    "ink": "#0d6b4a"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [
+    "Gasoek One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Word under the paper",
+      "type": "text",
+      "default": "Ginkgo",
+      "target": "text"
+    },
+    {
+      "key": "action",
+      "label": "Words on the button",
+      "type": "text",
+      "default": "New sheet",
+      "target": "text"
+    },
+    {
+      "key": "wax",
+      "label": "Wax",
+      "type": "color",
+      "default": "#0d6b4a",
+      "target": "css"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#f7f7f4",
+      "target": "css"
+    },
+    {
+      "key": "leaves",
+      "label": "How many leaves",
+      "type": "range",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "default": 6,
+      "target": "js"
+    },
+    {
+      "key": "done",
+      "label": "Rubbed already",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "width",
+      "label": "Width of the crayon",
+      "type": "range",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "default": 110,
+      "unit": "px",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          620,
+          420
+        ],
+        [
+          300,
+          -260
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "drag": [
+        [
+          760,
+          450
+        ],
+        [
+          300,
+          -280
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "drag": [
+        [
+          880,
+          470
+        ],
+        [
+          240,
+          -260
+        ]
+      ],
+      "ms": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A leaf, a sheet of paper and a crayon without its wrapper."
+  },
+  "views": {
+    "standout": "Rub over the white half: a leaf comes up under your hand, vein by vein.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

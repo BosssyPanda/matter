@@ -1,76 +1,131 @@
 {
   "slug": "cloud-sea",
-  "name": "Above the clouds",
+  "name": "Vapour trails",
   "library": "backgrounds",
-  "std": "Sky and weather",
-  "links": ["effects", "motion"],
-  "line": "The view from a plane: a closed sea of cloud in low sun, slowly passing. Choose the weather: morning, storm, snow or night.",
-  "why": "Real volumes of cloud, worked out live and sharp to the last pixel: mounds on mounds, warm light, blue shadows, towers that rise into the sky. The upper half stays calm for large words.",
+  "std": "Clouds",
+  "links": [
+    "effects",
+    "motion",
+    "sections"
+  ],
+  "line": "The sky over the roofs on a clear morning: trails of aeroplanes, some sharp, some nearly gone. Press and the next one comes through.",
+  "why": "This is the sky people in cities really see. It is one blue, it is mostly empty, and words stand well on it.",
   "meantToBe": [
-    "It reads as a photograph from a plane: horizon 46 % up, a closed sea of cloud below it, one great tower and several smaller ones that rise above the horizon, low sun at the right outside the picture",
-    "Mounds on mounds with folds between them, never cotton wool or grey noise: warm lit crests, blue shadows, long shadows of the towers, far waves that run together in the haze. Sharp at full size, no grain, no bands",
-    "The upper half is calm sky, deep blue at the top, without a hard step down to a warm horizon; words stand on it in white (near-black in Snow) at 7 : 1 or better in its upper part",
-    "Four real scenes: Morning, Storm (dark sea, slow light inside a tower, three times a minute at most), Snow (pale sun, flakes near the eye), Night (a moon with a face, stars, silver edges, the lamps of a town through one gap)",
-    "It drifts so slowly that a tower needs about 90 seconds to cross; with reduced motion or out of sight nothing moves",
-    "At 90 px wide it is a sea of lit cloud under a dark sky, seen at once"
+    "Press and an aeroplane flies through that point, and its trail stays",
+    "Fresh trails are two thin lines, old ones are wide, torn and nearly gone",
+    "The wind carries everything a little to one side while an aeroplane is in the sky",
+    "When it has passed, the sky stands still",
+    "Sky, evening, how many trails, wind and the roofs are settings"
   ],
   "fit": "fill",
-  "size": { "w": 12, "h": 8 },
-  "stage": { "bg": "#0f2f63", "ink": "#ffffff" },
-  "settle": 1800,
-  "demoMs": 2600,
-  "continuous": true,
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#2f74d4",
+    "ink": "#ffffff"
+  },
+  "settle": 1200,
+  "demoMs": 900,
   "fonts": [],
   "deps": {},
   "controls": [
     {
-      "key": "weather", "label": "Weather", "type": "select", "options": ["Morning", "Storm", "Snow", "Night"], "default": "Morning", "target": "js",
-      "sets": {
-        "Morning": { "sky": "#0f2f63", "light": "#f0b98a" },
-        "Storm": { "sky": "#1a2230", "light": "#c9d3dc" },
-        "Snow": { "sky": "#8ea4b8", "light": "#f2efea" },
-        "Night": { "sky": "#0a1330", "light": "#c8d4ea" }
-      }
+      "key": "sky",
+      "label": "Sky",
+      "type": "color",
+      "default": "#2f74d4",
+      "target": "css"
     },
-    { "key": "sun", "label": "Sun height", "type": "range", "min": 0, "max": 100, "step": 1, "default": 32, "target": "js" },
-    { "key": "cover", "label": "How much cloud", "type": "range", "min": 0, "max": 100, "step": 1, "default": 60, "unit": "%", "target": "js" },
-    { "key": "drift", "label": "Speed of drift", "type": "range", "min": 0, "max": 200, "step": 5, "default": 100, "unit": "%", "target": "js", "acts": "motion" },
-    { "key": "sky", "label": "Sky at the top", "type": "color", "default": "#0f2f63", "target": "js" },
-    { "key": "light", "label": "Light", "type": "color", "default": "#f0b98a", "target": "js" }
+    {
+      "key": "low",
+      "label": "Sky near the roofs",
+      "type": "color",
+      "default": "#a9cfee",
+      "target": "css"
+    },
+    {
+      "key": "trail",
+      "label": "Trails",
+      "type": "color",
+      "default": "#ffffff",
+      "target": "css"
+    },
+    {
+      "key": "many",
+      "label": "How many trails",
+      "type": "range",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "default": 6,
+      "target": "js"
+    },
+    {
+      "key": "wind",
+      "label": "How old they are",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "target": "js"
+    },
+    {
+      "key": "haste",
+      "label": "How fast an aeroplane is",
+      "type": "range",
+      "min": 20,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "roofs",
+      "label": "Roofs",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
   ],
   "demo": [
-    { "hover": [1200, 260] },
-    { "wait": 500 },
-    { "hover": [260, 640] },
-    { "wait": 500 }
+    {
+      "click": [
+        640,
+        300
+      ]
+    },
+    {
+      "wait": 2600
+    }
   ],
   "slot": false,
   "page": {
     "tokens": {
       "--mt-bg": "{sky}",
-      "--mt-surface": "oklch(from {sky} calc(l + .055) c h)",
-      "--mt-ink": "oklch(from {sky} clamp(.06, calc((.565 - l) * 100000), 1) 0 0)",
-      "--mt-ink-2": "color-mix(in oklab, oklch(from {sky} clamp(.06, calc((.565 - l) * 100000), 1) 0 0) 80%, {sky})",
-      "--mt-accent": "{light}",
-      "--mt-on-accent": "oklch(from {light} clamp(.06, calc((.65 - l) * 100000), 1) 0 0)",
-      "--mt-line": "color-mix(in oklab, {light} 55%, {sky})",
-      "--mt-focus": "{light}"
+      "--mt-surface": "oklch(from {sky} calc(l * .62) calc(c * .8) h)",
+      "--mt-ink": "oklch(from {sky} clamp(.14, calc((.66 - l) * 100), .99) calc(c * .1) h)",
+      "--mt-ink-2": "oklch(from {sky} clamp(.22, calc((.66 - l) * 100), .94) calc(c * .25) h)",
+      "--mt-accent": "{trail}",
+      "--mt-on-accent": "oklch(from {sky} calc(l * .5) calc(c * .7) h)",
+      "--mt-line": "{trail}",
+      "--mt-focus": "{trail}"
     },
     "layer": true
   },
-  "preview": {
-    "interactive": false,
-    "title": "Fly above the weather.",
-    "text": "Clear air up here, a long way from the forecast. Pick a sky and keep your seat.",
-    "action": "Pick a window",
-    "words": "top"
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: sky backgrounds are usually a gradient with blurred white blobs. This one lights real cloud volumes (mounds, folds, towers, long shadows) in four weathers, at 60 pictures a second, calm enough for a headline."
+    "observation": "Lying on a roof in the city at nine in the morning."
   },
   "views": {
-    "standout": "A sea of cloud like a photograph, and at night the lamps of a town through a gap.",
+    "standout": "Press the sky and wait.",
     "pattern": null
+  },
+  "preview": {
+    "interactive": true
   }
 }

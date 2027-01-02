@@ -1,0 +1,145 @@
+{
+  "slug": "contact-strip",
+  "name": "Contact strip",
+  "library": "imagery",
+  "std": "Lightbox",
+  "links": [
+    "interaction",
+    "effects",
+    "motion"
+  ],
+  "line": "A photographer's contact sheet. Press a frame and it grows to a large print, framed in red grease pencil; swipe or use keys along the strip.",
+  "why": "A grid of thumbnails hides the order the pictures were taken in. A contact sheet shows the whole roll at once, and the print you open stays in its strip.",
+  "meantToBe": [
+    "Six strips of film lie on one black sheet, slightly crooked and larger than the part, with sprocket holes, frame numbers and arrows in the film edge",
+    "The marks are made by hand with a fat red grease pencil: uneven pressure, a line that overlaps where it closes, a cross through a bad frame, an arrow",
+    "Press a frame: the sheet turns level and the frame grows to a large print while the pencil draws its frame; the neighbours stay dim at the sides",
+    "Arrows, swipe and the arrow keys go to the next frame along the strip; Escape, the cross or a press beside the print puts it back in its place",
+    "Every frame has its real caption in the film edge, and a choice sends a mt-choose event with the number and the caption"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#100f0e",
+    "ink": "#f3f1ea"
+  },
+  "settle": 800,
+  "demoMs": 900,
+  "fonts": [
+    "Chivo Mono"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/pictures/ammonite.webp",
+    "/assets/pictures/ammonite-800.webp",
+    "/assets/pictures/arcade.webp",
+    "/assets/pictures/arcade-800.webp",
+    "/assets/pictures/bottles.webp",
+    "/assets/pictures/bottles-800.webp",
+    "/assets/pictures/brass-gears.webp",
+    "/assets/pictures/brass-gears-800.webp",
+    "/assets/pictures/crystals.webp",
+    "/assets/pictures/crystals-800.webp",
+    "/assets/pictures/desk-lamp.webp",
+    "/assets/pictures/desk-lamp-800.webp",
+    "/assets/pictures/dunes.webp",
+    "/assets/pictures/dunes-800.webp",
+    "/assets/pictures/folded-cloth.webp",
+    "/assets/pictures/folded-cloth-800.webp",
+    "/assets/pictures/leaf-shadow.webp",
+    "/assets/pictures/leaf-shadow-800.webp",
+    "/assets/pictures/peaks.webp",
+    "/assets/pictures/peaks-800.webp",
+    "/assets/pictures/pebbles.webp",
+    "/assets/pictures/pebbles-800.webp",
+    "/assets/pictures/staircase.webp",
+    "/assets/pictures/staircase-800.webp",
+    "/assets/pictures/tube-chair.webp",
+    "/assets/pictures/tube-chair-800.webp"
+  ],
+  "controls": [
+    {
+      "key": "sheet",
+      "label": "Sheet",
+      "type": "color",
+      "default": "#100f0e"
+    },
+    {
+      "key": "pencil",
+      "label": "Grease pencil",
+      "type": "color",
+      "default": "#e0311f"
+    },
+    {
+      "key": "tilt",
+      "label": "How crooked the sheet lies",
+      "type": "range",
+      "min": 0,
+      "max": 8,
+      "step": 0.5,
+      "default": 2.5,
+      "unit": "°",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the frames",
+      "type": "range",
+      "min": 60,
+      "max": 140,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "press",
+      "label": "Weight of the pencil",
+      "type": "range",
+      "min": 40,
+      "max": 220,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "marks",
+      "label": "Pencil marks",
+      "type": "toggle",
+      "default": true,
+      "target": "attr"
+    },
+    {
+      "key": "roll",
+      "label": "Roll number in the film edge (8 signs)",
+      "type": "text",
+      "default": "31",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-contact-strip__frame[data-k=\"18\"]"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Fills a gap: the picture parts of the library are piles and walls. This one is a sheet of film strips that opens into one large print."
+  },
+  "views": {
+    "standout": "The whole sheet turns level and grows into the print you pressed, while a red pencil draws its frame.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

@@ -1,84 +1,24 @@
-.mt-eclipse {
-  --e: 100;
-  --day: #F2B63D; --dusk: #9C4A1E; --night: #06080E;
-  --guide: rgb(255 244 224 / .6);
-  /*TOK*/
-  --o-bg: color-mix(in oklab, color-mix(in oklab, var(--day), var(--dusk) clamp(0%, calc(var(--e) * 2%), 100%)), var(--night) clamp(0%, calc((var(--e) - 50) * 2%), 100%));
-  --ground: var(--mt-bg, var(--o-bg));
-  --ink: var(--mt-ink, color(from var(--ground) xyz-d65 calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * clamp(0, (y - .179) * .02, .012)) * .9505 * (1 + .03 * clamp(0, calc(abs(y - .179) * 6), 1) * (1 - clamp(0, calc((.179 - y) * 100000), 1)))) calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * clamp(0, (y - .179) * .02, .012)) calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * clamp(0, (y - .179) * .02, .012)) * 1.089 * (1 - (.14 * clamp(0, calc((.179 - y) * 100000), 1) + .6 * (1 - clamp(0, calc((.179 - y) * 100000), 1))) * clamp(0, calc(abs(y - .179) * 6), 1)))));
-  --ink-2: var(--mt-ink-2, color(from var(--ground) xyz-d65 calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18) - clamp(0, (.179 - y) * .9, .16)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * (clamp(0, (y - .179) * .02, .012) + clamp(0, (y - .179) * .06, .03))) * .9505 * (1 + .03 * clamp(0, calc(abs(y - .179) * 6), 1) * (1 - clamp(0, calc((.179 - y) * 100000), 1)))) calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18) - clamp(0, (.179 - y) * .9, .16)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * (clamp(0, (y - .179) * .02, .012) + clamp(0, (y - .179) * .06, .03))) calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18) - clamp(0, (.179 - y) * .9, .16)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * (clamp(0, (y - .179) * .02, .012) + clamp(0, (y - .179) * .06, .03))) * 1.089 * (1 - (.14 * clamp(0, calc((.179 - y) * 100000), 1) + .6 * (1 - clamp(0, calc((.179 - y) * 100000), 1))) * clamp(0, calc(abs(y - .179) * 6), 1)))));
-  --card: oklch(from var(--mt-surface, var(--ground)) calc(l + .05) c h);
-  --card-ink: color(from var(--card) xyz-d65 calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * clamp(0, (y - .179) * .02, .012)) * .9505 * (1 + .03 * clamp(0, calc(abs(y - .179) * 6), 1) * (1 - clamp(0, calc((.179 - y) * 100000), 1)))) calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * clamp(0, (y - .179) * .02, .012)) calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * clamp(0, (y - .179) * .02, .012)) * 1.089 * (1 - (.14 * clamp(0, calc((.179 - y) * 100000), 1) + .6 * (1 - clamp(0, calc((.179 - y) * 100000), 1))) * clamp(0, calc(abs(y - .179) * 6), 1))));
-  --card-ink-2: color(from var(--card) xyz-d65 calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18) - clamp(0, (.179 - y) * .9, .16)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * (clamp(0, (y - .179) * .02, .012) + clamp(0, (y - .179) * .06, .03))) * .9505 * (1 + .03 * clamp(0, calc(abs(y - .179) * 6), 1) * (1 - clamp(0, calc((.179 - y) * 100000), 1)))) calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18) - clamp(0, (.179 - y) * .9, .16)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * (clamp(0, (y - .179) * .02, .012) + clamp(0, (y - .179) * .06, .03))) calc(calc(clamp(0, calc((.179 - y) * 100000), 1) * (1 - clamp(0, (.08 - y) * 2.5, .18) - clamp(0, (.179 - y) * .9, .16)) + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * (clamp(0, (y - .179) * .02, .012) + clamp(0, (y - .179) * .06, .03))) * 1.089 * (1 - (.14 * clamp(0, calc((.179 - y) * 100000), 1) + .6 * (1 - clamp(0, calc((.179 - y) * 100000), 1))) * clamp(0, calc(abs(y - .179) * 6), 1))));
-  --card-hit: color(from var(--card) xyz-d65 calc(clamp(0, calc((.179 - y) * 100000), 1) * .638 + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * .044) calc(clamp(0, calc((.179 - y) * 100000), 1) * .656 + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * .0264) calc(clamp(0, calc((.179 - y) * 100000), 1) * .2775 + (1 - clamp(0, calc((.179 - y) * 100000), 1)) * .0041));
-  --card-on-hit: color(from var(--card-hit) xyz-d65 calc(clamp(0, calc((.179 - y) * 100000), 1) * .9505) clamp(0, calc((.179 - y) * 100000), 1) calc(clamp(0, calc((.179 - y) * 100000), 1) * 1.089));
-  --card-line: color-mix(in oklab, var(--card-ink) 55%, var(--card));
-  --card-shadow: 0 calc(2px + (100 - var(--e)) * .13px) calc(2px + (100 - var(--e)) * .28px) 0 rgb(0 0 0 / calc(.18 + var(--e) * .0035)), 0 0 0 1px color-mix(in oklab, var(--card-ink) 12%, transparent);
-  /*/TOK*/
-  position: relative;
-  isolation: isolate;
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-  background: var(--o-bg);
-  color: var(--card-ink);
-  font-family: var(--mt-text, "Atkinson Hyperlegible Next"), sans-serif;
-  container-type: size;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.mt-eclipse__sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
-
-/* first coat and the version without WebGL: a black disc with a plain white glow, in the same place as the real one */
-.mt-eclipse__still {
-  position: absolute; z-index: 0; left: 60%; top: 37%; width: min(41.6cqb, 23.9cqi); aspect-ratio: 1; transform: translate(-50%, -50%);
-  border-radius: 50%; background: #000; box-shadow: 0 0 0 .012em #fff, 0 0 .5em .12em rgb(255 244 220 / .7), 0 0 2.4em .7em rgb(255 232 190 / .28);
-  font-size: min(41.6cqb, 23.9cqi);
-}
-.mt-eclipse[data-gl="on"] .mt-eclipse__still { display: none; }
-
-.mt-eclipse__guides { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
-.mt-eclipse__arrows { opacity: 0; }
-.mt-eclipse__arrows path { fill: none; stroke: var(--guide); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-.mt-eclipse__moon {
-  position: absolute; z-index: 2; left: 0; top: 0; width: 24cqb; height: 24cqb; margin: 0; padding: 0; border: 0; border-radius: 50%;
-  background: transparent; color: inherit; cursor: grab; touch-action: none; will-change: transform; -webkit-appearance: none; appearance: none;
-}
-.mt-eclipse[data-drag="on"] .mt-eclipse__moon { cursor: grabbing; }
-.mt-eclipse__moon:focus { outline: none; }
-.mt-eclipse__moon:focus-visible { outline: 3px solid #fff; outline-offset: 6px; box-shadow: 0 0 0 6px rgb(0 0 0 / .8); }
-
-.mt-eclipse__card {
-  position: absolute; z-index: 3; left: clamp(14px, 3.4cqi, 44px); bottom: clamp(14px, 5cqb, 38px);
-  width: min(21.5rem, 46cqi); box-sizing: border-box; display: grid; gap: .8rem; padding: clamp(16px, 2.1cqi, 26px);
-  background: var(--card); color: var(--card-ink); border-radius: 3px; box-shadow: var(--card-shadow);
-  animation: mt-eclipse-in .8s .3s cubic-bezier(.2, .7, .2, 1) both;
-}
-.mt-eclipse__title {
-  margin: 0; font-family: var(--mt-display, "Gloock"), serif; font-weight: var(--mt-display-weight, 400); font-size: clamp(1.45rem, 2.9cqi, 2.15rem);
-  line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; overflow-wrap: anywhere; color: var(--card-ink);
-}
-.mt-eclipse__text { margin: 0; font-size: clamp(.9rem, 1.35cqi, 1rem); line-height: 1.45; color: var(--card-ink-2); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.mt-eclipse__go {
-  justify-self: start; max-width: 100%; min-height: 44px; padding: 0 1.25rem; margin: .1rem 0 0; border: 0; border-radius: 2px;
-  background: var(--card-hit); color: var(--card-on-hit); font: inherit; font-weight: 700; font-size: .95rem; letter-spacing: .01em; cursor: pointer;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: transform .14s cubic-bezier(.2, .7, .2, 1);
-}
-.mt-eclipse__go:active { transform: translateY(1px); }
-.mt-eclipse__go:focus-visible { outline: 3px solid var(--card-ink); outline-offset: 3px; }
-.mt-eclipse__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
-
-@keyframes mt-eclipse-in { from { transform: translateY(18px); } to { transform: none; } }
-
-/* small boxes keep what a hand needs; the moon never meets the card */
-@container (max-height: 600px) { .mt-eclipse__text { display: none; } }
-@container (max-height: 380px), (max-width: 560px) { .mt-eclipse__card { display: none; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .mt-eclipse__card { animation: none; }
-  .mt-eclipse__go { transition: none; }
-}
+.mt-eclipse { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-eclipse :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-eclipse :is(button, label) { cursor: pointer; } .mt-eclipse :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-eclipse :where(ul, ol) { list-style: none; } .mt-eclipse canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-eclipse { --day: #f2b63d; --dusk: #9c4a1e; --night: #06080e; --e: 100; --paper: color-mix(in oklab, color-mix(in oklab, var(--day), var(--dusk) clamp(0%, calc(var(--e) * 2%), 100%)), var(--night) clamp(0%, calc((var(--e) - 50) * 2%), 100%)); --ink: #17100a; position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; background: var(--paper); color: var(--ink); user-select: none; -webkit-user-select: none; }
+.mt-eclipse__plate { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-eclipse__crowd { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(104px, 29cqh, 330px); fill: #17100a; stroke: var(--ink); stroke-width: 3; overflow: visible; pointer-events: none; }
+.mt-eclipse[data-dark] .mt-eclipse__crowd { fill: var(--paper); }
+.mt-eclipse__band { fill: var(--paper); stroke: none; }
+.mt-eclipse[data-dark] .mt-eclipse__band { fill: var(--ink); }
+.mt-eclipse__arm { fill: none; stroke: #17100a; stroke-width: 24; stroke-linecap: round; }
+.mt-eclipse[data-dark] .mt-eclipse__arm { stroke: var(--ink); stroke-width: 27; }
+.mt-eclipse[data-dark] .mt-eclipse__arm--in { stroke: var(--paper); stroke-width: 21; }
+.mt-eclipse__moon { position: absolute; left: var(--mx, 60%); top: var(--my, 40%); width: var(--md, 140px); height: var(--md, 140px); margin: calc(var(--md, 140px) / -2) 0 0 calc(var(--md, 140px) / -2); padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; touch-action: none; outline: 0; -webkit-tap-highlight-color: transparent; }
+.mt-eclipse__moon:active { cursor: grabbing; }
+.mt-eclipse__moon:focus-visible { outline: 5px solid var(--ink); outline-offset: 8px; }
+.mt-eclipse__card { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(8px, 2cqh, 20px); box-sizing: border-box; max-width: min(41cqw, 62cqh + 12cqw); padding: clamp(14px, 3.2cqmin, 36px) clamp(18px, 3.4cqmin, 40px) clamp(16px, 3.4cqmin, 38px) clamp(18px, 4cqmin, 46px); background: var(--paper); }
+.mt-eclipse__title { margin: 0; font: 900 min(8.6cqw, 15.4cqh)/.86 "Bodoni Moda", serif; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+.mt-eclipse__text { max-width: 24em; margin: 0; font: 500 clamp(16px, 2.5cqmin, 25px)/1.3 "Newsreader", serif; overflow-wrap: anywhere; }
+.mt-eclipse__go { min-height: 48px; margin: 0; padding: .3em 1em .36em; border: 0; border-radius: 0; background: var(--ink); color: var(--paper); font: 700 clamp(17px, 2.5cqmin, 25px)/1.1 "Newsreader", serif; cursor: pointer; overflow-wrap: anywhere; }
+.mt-eclipse__go:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.mt-eclipse__go:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.mt-eclipse__title:empty, .mt-eclipse__text:empty, .mt-eclipse__go:has(span:empty) { display: none; }
+.mt-eclipse__sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+@container (max-aspect-ratio: 1/1) { .mt-eclipse__card { max-width: 100%; right: 0; } .mt-eclipse__title { font-size: min(17cqw, 12cqh); } .mt-eclipse__crowd { height: 20cqh; } }
+@media (prefers-reduced-motion: reduce) { .mt-eclipse { scroll-behavior: auto; } }

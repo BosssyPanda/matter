@@ -1,0 +1,9 @@
+.mt-page-one-hundred { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-page-one-hundred :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-page-one-hundred :is(button, label) { cursor: pointer; } .mt-page-one-hundred :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-page-one-hundred :where(ul, ol) { list-style: none; } .mt-page-one-hundred canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-page-one-hundred { --paper: #000000; --ground: var(--mt-surface, var(--paper)); --ink: oklch(from var(--ground) clamp(.06, (.565 - l) * 100000, 1) 0 0); position: relative; width: 100%; height: 100%; min-height: 360px; overflow: hidden; background: var(--ground); color: var(--ink); font-family: "Sixtyfour", monospace; outline: none; user-select: none; -webkit-user-select: none; }
+.mt-page-one-hundred canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.mt-page-one-hundred__hits { position: absolute; inset: 0; }
+.mt-page-one-hundred__hit { position: absolute; display: block; cursor: pointer; background: none; }
+.mt-page-one-hundred__hit:focus-visible, .mt-page-one-hundred__num:focus-visible { outline: 4px solid #ff0000; outline-offset: -6px; }
+.mt-page-one-hundred__num { position: absolute; left: 0; top: 0; z-index: 1; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: transparent; font-size: 16px; cursor: text; user-select: text; -webkit-user-select: text; }
+.mt-page-one-hundred__sr, .mt-page-one-hundred__say { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

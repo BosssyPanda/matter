@@ -7,14 +7,19 @@
     "interaction",
     "imagery"
   ],
-  "line": "Three lamps make white on a wall. Whatever stands in the way throws blue, pink and yellow, and that is your palette.",
-  "why": "Light mixes the other way round from paint. Take one lamp away and the wall changes sides at once: the palette is not chosen, it is what is left over, so it always belongs together.",
+  "mix": {
+    "why": "Three lights that add up to white leave exactly three light shadows and three dark ones, each the opposite of a lamp. White, yellow, pink and light blue are what two or three lamps give; red, green and blue are what one gives; black is what none gives.",
+    "feeling": "Clear, loud and playful, like a theatre before anybody comes in. Never muddy, because no paint is involved.",
+    "fits": "Festivals, theatres, schools, toys, science, anything that explains how something works."
+  },
+  "line": "Three lamps make white on a wall. The bicycle in between throws a blue, a pink and a yellow shadow, and that is your palette.",
+  "why": "Light mixes the other way round from paint. Take one lamp away and every shadow changes sides, so the colours always belong together.",
   "meantToBe": [
-    "All three lamps together give clean white; each shadow is the colour of the lamps that still reach it, black only where none does",
-    "Dragging a lamp or a solid moves every shadow in the right direction and size, softer the further it falls",
-    "Pressing a lamp puts it out: the wall and the eight colours below follow",
-    "White plaster solids and black stage lamps on a floor of black lacquer that mirrors the wall",
-    "Lamps and solids move with the arrow keys too"
+    "Press a lamp to put it out, drag it to move its shadow",
+    "Press the bicycle and its wheels turn, in all three colours",
+    "Where two shadows cross, one lamp is left; where three cross, none is",
+    "Press a colour on the right to copy its number",
+    "Lamps, distance, soft edges and the colour of the page are settings"
   ],
   "fit": "fill",
   "size": {
@@ -22,14 +27,13 @@
     "h": 6
   },
   "stage": {
-    "bg": "#060607",
-    "ink": "#f4f3ef"
+    "bg": "#f4f5f2",
+    "ink": "#0b0b0b"
   },
-  "settle": 1800,
-  "demoMs": 3000,
+  "settle": 1600,
+  "demoMs": 900,
   "fonts": [
-    "BBH Hegarty",
-    "Michroma"
+    "Stack Sans Notch"
   ],
   "deps": {},
   "controls": [
@@ -71,6 +75,17 @@
       "max": 100,
       "step": 5,
       "default": 50,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "away",
+      "label": "How far the bicycle hangs from the wall",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
       "target": "js"
     },
     {
@@ -81,13 +96,6 @@
       "max": 100,
       "step": 5,
       "default": 10,
-      "target": "js"
-    },
-    {
-      "key": "mark",
-      "label": "Letter that stands in the light (0 to 2)",
-      "type": "text",
-      "default": "&",
       "target": "js"
     },
     {
@@ -164,33 +172,22 @@
   ],
   "demo": [
     {
-      "click": ".mt-coloured-shadows__lamp:nth-of-type(5)"
+      "click": ".mt-coloured-shadows__bike"
     },
     {
-      "wait": 700
+      "wait": 900
     },
     {
-      "drag": [
-        ".mt-coloured-shadows__solid:nth-of-type(1)",
-        [
-          260,
-          30
-        ]
-      ],
-      "ms": 900
+      "click": ".mt-coloured-shadows__lamp:nth-of-type(2)"
     },
     {
-      "wait": 500
+      "wait": 900
+    },
+    {
+      "click": ".mt-coloured-shadows__lamp:nth-of-type(2)"
     }
   ],
-  "preview": {
-    "interactive": true,
-    "title": "White is a crowd.",
-    "text": "Red, green and blue make white together. Whatever stands in the way sends one of them home.",
-    "action": "Put one out"
-  },
   "slot": false,
-  "own": true,
   "page": {
     "tokens": {
       "--mt-bg": "color(srgb-linear calc(0.008370 * {red} * {_gr} + 0.000465 * {green} * {_gg} + 0.000465 * {blue} * {_gb} + .006) calc(0.000651 * {red} * {_gr} + 0.007347 * {green} * {_gg} + 0.001302 * {blue} * {_gb} + .006) calc(0.000233 * {red} * {_gr} + 0.001256 * {green} * {_gg} + 0.007812 * {blue} * {_gb} + .006))",
@@ -204,17 +201,15 @@
     },
     "layer": false
   },
-  "mix": {
-    "why": "Three lights that add up to white leave exactly three light shadows and three dark ones, each the opposite of a lamp. White, yellow, pink and light blue are what two or three lamps give; red, green and blue are what one gives; black is what none gives.",
-    "feeling": "Clear, loud and playful, like a theatre before anybody comes in. Never muddy, because no paint is involved.",
-    "fits": "Festivals, theatres, schools, toys, science, anything that explains how something works."
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: colour tools show wheels and sliders. This one shows why colours belong together: they are what is left of white light."
+    "observation": "Every theatre before the doors open: three lamps on, and somebody left a bicycle on the stage."
   },
   "views": {
-    "standout": "Press the red lamp: the white wall turns light blue at once, and every shadow with it.",
+    "standout": "Put one lamp out and the white wall changes colour, and every shadow with it.",
     "pattern": null
+  },
+  "preview": {
+    "interactive": true
   }
 }

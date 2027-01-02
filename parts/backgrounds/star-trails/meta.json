@@ -3,63 +3,139 @@
   "name": "Long exposure",
   "library": "backgrounds",
   "std": "Night sky",
-  "links": ["effects", "motion"],
-  "line": "A night sky photographed with the shutter open: hundreds of thin arcs round one pole, a black ridge and one lit tent.",
-  "why": "Every arc is the same angle of the same turn, so far stars draw longer lines than near ones, and scrolling really lengthens the exposure.",
+  "links": [
+    "effects",
+    "motion",
+    "imagery"
+  ],
+  "line": "A night sky as an observatory keeps it: a glass negative, the sky pale, the stars black, and the shutter open as long as you hold it.",
+  "why": "Every picture of star trails is the same dark blue poster. The negative is the real thing: it is light, so words stand on it, and its faults say that somebody stood beside the telescope.",
   "meantToBe": [
-    "A few stars are bright, some medium and very many faint, in true star colours: blue-white, white, amber, a few red",
-    "Every arc is a thin clean line round one pole, equally long in degrees and brightest in the middle of its run",
-    "Scrolling or dragging opens the shutter and the arcs grow; let go and they shorten slowly",
-    "The side the words stand on has fewer and fainter arcs",
-    "A black ridge with real rock outlines, and one small ochre tent whose light falls on the rock round it",
-    "The dark gradient has no bands and the thin lines do not shimmer"
+    "Hold and the shutter stays open: every star draws its arc longer round one pole",
+    "A short press begins a new plate",
+    "All arcs have the same small jolt, as if somebody had touched the telescope",
+    "The minutes are written on the edge of the plate",
+    "Scrolling the page adds a little time"
   ],
   "fit": "fill",
-  "size": { "w": 12, "h": 8 },
-  "stage": { "bg": "#050914", "ink": "#e9eefb" },
-  "settle": 1800,
-  "demoMs": 3200,
-  "fonts": [],
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#d3d9cb",
+    "ink": "#14171a"
+  },
+  "settle": 2600,
+  "demoMs": 900,
+  "fonts": [
+    "Sometype Mono"
+  ],
   "deps": {},
   "controls": [
-    { "key": "sky", "label": "Night", "type": "color", "default": "#050914", "target": "js" },
-    { "key": "glow", "label": "Last glow", "type": "color", "default": "#14343a", "target": "js" },
-    { "key": "lamp", "label": "Tent light", "type": "color", "default": "#e8a33c", "target": "js" },
-    { "key": "exposure", "label": "Exposure", "type": "range", "min": 0, "max": 100, "step": 5, "default": 34, "unit": "%", "target": "js" },
-    { "key": "tent", "label": "Tent from left", "type": "range", "min": 12, "max": 92, "step": 2, "default": 82, "unit": "%", "target": "js" },
-    { "key": "pole", "label": "Pole from left", "type": "range", "min": 20, "max": 85, "step": 5, "default": 64, "unit": "%", "target": "js" },
-    { "key": "side", "label": "Words stand", "type": "select", "options": ["Bottom", "Top"], "default": "Bottom", "target": "js" }
+    {
+      "key": "sky",
+      "label": "Plate",
+      "type": "color",
+      "default": "#d3d9cb",
+      "target": "css"
+    },
+    {
+      "key": "star",
+      "label": "Stars",
+      "type": "color",
+      "default": "#14171a",
+      "target": "css"
+    },
+    {
+      "key": "mark",
+      "label": "Ink of the marks",
+      "type": "color",
+      "default": "#d2321e",
+      "target": "css"
+    },
+    {
+      "key": "exposure",
+      "label": "Shutter open",
+      "type": "range",
+      "min": 1,
+      "max": 240,
+      "step": 1,
+      "default": 58,
+      "unit": " min",
+      "target": "js"
+    },
+    {
+      "key": "pole",
+      "label": "Pole from left",
+      "type": "range",
+      "min": 5,
+      "max": 95,
+      "step": 1,
+      "default": 66,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "tent",
+      "label": "Tent from left",
+      "type": "range",
+      "min": 5,
+      "max": 90,
+      "step": 1,
+      "default": 18,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "marks",
+      "label": "Marks and minutes",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
   ],
   "demo": [
-    { "drag": [[330, 300], [420, -150]], "ms": 900 },
-    { "wait": 400 }
+    {
+      "drag": [
+        [
+          640,
+          300
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "ms": 1500
+    },
+    {
+      "wait": 300
+    }
   ],
   "slot": false,
   "page": {
     "tokens": {
       "--mt-bg": "{sky}",
-      "--mt-surface": "oklch(from {sky} calc(l + .055) c h)",
+      "--mt-surface": "oklch(from {sky} calc(l - .05) c h)",
       "--mt-ink": "oklch(from {sky} clamp(.14, calc((.62 - l) * 100), .97) calc(c * .3) h)",
       "--mt-ink-2": "oklch(from {sky} clamp(.26, calc((.6 - l) * 100), .78) calc(c * .4) h)",
-      "--mt-accent": "{lamp}",
-      "--mt-on-accent": "oklch(from {lamp} clamp(.14, calc((.7 - l) * 100), .97) calc(c * .25) h)",
-      "--mt-line": "oklch(from {sky} calc(l + .3) calc(c * .6) h)",
-      "--mt-focus": "{lamp}"
+      "--mt-accent": "{mark}",
+      "--mt-on-accent": "oklch(from {mark} clamp(.14, calc((.7 - l) * 100), .97) calc(c * .25) h)",
+      "--mt-line": "oklch(from {sky} calc(l - .3) calc(c * .6) h)",
+      "--mt-focus": "{mark}"
     },
     "layer": true
   },
-  "preview": {
-    "interactive": true,
-    "title": "Leave the shutter open.",
-    "text": "One tent, one lamp and about an hour of rotating sky. Scroll and the stars draw longer lines, because that is all a star can do.",
-    "action": "Book a pitch"
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: night-sky backgrounds are usually a field of equal dots or a blurred gradient. This one is a long exposure with real star spread, arcs of equal angle round one pole, and a shutter you can open by scrolling."
+    "observation": "Glass negatives in the archives of observatories, with rings of red ink round whatever somebody was looking for."
   },
   "views": {
-    "standout": "A real long exposure: arcs of equal angle that lengthen when you scroll.",
+    "standout": "Hold it, and every star draws on.",
     "pattern": null
+  },
+  "preview": {
+    "interactive": true
   }
 }

@@ -1,36 +1,27 @@
 <div class="mt-shutter-menu" data-state="shut">
   <div class="mt-shutter-menu__open">
   <canvas class="mt-shutter-menu__wall" aria-hidden="true"></canvas>
+  <canvas class="mt-shutter-menu__words" aria-hidden="true"></canvas>
   <nav class="mt-shutter-menu__nav" aria-label="Menu" inert>
     <ul class="mt-shutter-menu__links" id="{{uid}}-links">
-      <li><a class="mt-shutter-menu__link" href="#type"><span class="mt-shutter-menu__row"><i class="mt-shutter-menu__no" aria-hidden="true">01</i><span class="mt-shutter-menu__word">Type</span></span><span class="mt-shutter-menu__fill" aria-hidden="true"><i class="mt-shutter-menu__no">01</i><span class="mt-shutter-menu__word">Type</span><svg class="mt-shutter-menu__go" viewBox="0 0 48 24"><path d="M2 12h40M31 3l11 9-11 9"/></svg></span></a></li>
-      <li><a class="mt-shutter-menu__link" href="#colour"><span class="mt-shutter-menu__row"><i class="mt-shutter-menu__no" aria-hidden="true">02</i><span class="mt-shutter-menu__word">Colour</span></span><span class="mt-shutter-menu__fill" aria-hidden="true"><i class="mt-shutter-menu__no">02</i><span class="mt-shutter-menu__word">Colour</span><svg class="mt-shutter-menu__go" viewBox="0 0 48 24"><path d="M2 12h40M31 3l11 9-11 9"/></svg></span></a></li>
-      <li><a class="mt-shutter-menu__link" href="#materials"><span class="mt-shutter-menu__row"><i class="mt-shutter-menu__no" aria-hidden="true">03</i><span class="mt-shutter-menu__word">Materials</span></span><span class="mt-shutter-menu__fill" aria-hidden="true"><i class="mt-shutter-menu__no">03</i><span class="mt-shutter-menu__word">Materials</span><svg class="mt-shutter-menu__go" viewBox="0 0 48 24"><path d="M2 12h40M31 3l11 9-11 9"/></svg></span></a></li>
-      <li><a class="mt-shutter-menu__link" href="#layout"><span class="mt-shutter-menu__row"><i class="mt-shutter-menu__no" aria-hidden="true">04</i><span class="mt-shutter-menu__word">Layout</span></span><span class="mt-shutter-menu__fill" aria-hidden="true"><i class="mt-shutter-menu__no">04</i><span class="mt-shutter-menu__word">Layout</span><svg class="mt-shutter-menu__go" viewBox="0 0 48 24"><path d="M2 12h40M31 3l11 9-11 9"/></svg></span></a></li>
-      <li><a class="mt-shutter-menu__link" href="#motion"><span class="mt-shutter-menu__row"><i class="mt-shutter-menu__no" aria-hidden="true">05</i><span class="mt-shutter-menu__word">Motion</span></span><span class="mt-shutter-menu__fill" aria-hidden="true"><i class="mt-shutter-menu__no">05</i><span class="mt-shutter-menu__word">Motion</span><svg class="mt-shutter-menu__go" viewBox="0 0 48 24"><path d="M2 12h40M31 3l11 9-11 9"/></svg></span></a></li>
+      <li><a class="mt-shutter-menu__link" href="#paint"><span class="mt-shutter-menu__word"><span class="mt-shutter-menu__text">Paint</span><svg class="mt-shutter-menu__rule" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 4.6C26 3.2 62 4.2 98 3.7 140 3.2 176 4 199 4.4L199 5.2C170 6.2 132 6 96 6.6 58 7.2 24 6.4 2 7.4Z"/></svg></span></a></li>
+      <li><a class="mt-shutter-menu__link" href="#tools"><span class="mt-shutter-menu__word"><span class="mt-shutter-menu__text">Tools</span><svg class="mt-shutter-menu__rule" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5C30 3.6 58 3.9 100 4.4 146 4.9 172 3.6 198 3.8L198 4.7C172 5.6 142 6.3 100 6 56 5.7 30 6.8 1 7.2Z"/></svg></span></a></li>
+      <li><a class="mt-shutter-menu__link" href="#locks"><span class="mt-shutter-menu__word"><span class="mt-shutter-menu__text">Locks</span><svg class="mt-shutter-menu__rule" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 3.8C34 4.6 70 3.4 104 4 144 4.6 174 5.2 199 4.6L199 5.6C168 6.2 140 5.4 102 6 64 6.6 28 7.4 2 6.6Z"/></svg></span></a></li>
+      <li><a class="mt-shutter-menu__link" href="#garden"><span class="mt-shutter-menu__word"><span class="mt-shutter-menu__text">Garden</span><svg class="mt-shutter-menu__rule" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4.2C28 3.4 66 4.6 100 4.1 138 3.6 170 3.2 198 4.2L199 5.1C172 5.8 136 6.6 98 6.4 62 6.2 26 7 1 6.8Z"/></svg></span></a></li>
+      <li><a class="mt-shutter-menu__link" href="#hire"><span class="mt-shutter-menu__word"><span class="mt-shutter-menu__text">Hire</span><svg class="mt-shutter-menu__rule" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5.2C32 3.8 64 3.6 102 4.3 142 5 172 4.2 199 3.6L199 4.6C174 5.8 140 6 100 6.2 60 6.4 30 7 2 7.6Z"/></svg></span></a></li>
     </ul>
   </nav>
   <canvas class="mt-shutter-menu__paint" aria-hidden="true"></canvas>
   </div>
   <div class="mt-shutter-menu__still" aria-hidden="true">
     <i class="mt-shutter-menu__still-slats"></i>
-    <p class="mt-shutter-menu__still-word" data-text="title">Matter</p>
-    <i class="mt-shutter-menu__still-grooves"></i>
-    <i class="mt-shutter-menu__still-rail"><b></b></i>
+    <p class="mt-shutter-menu__still-word" data-text="title">Hardware and paint</p>
+    <i class="mt-shutter-menu__still-rail"></i>
   </div>
   <canvas class="mt-shutter-menu__curtain" aria-hidden="true"></canvas>
-  <div class="mt-shutter-menu__pull" aria-hidden="true"></div>
+  <button class="mt-shutter-menu__pull" type="button" aria-expanded="false" aria-controls="{{uid}}-links"><span class="mt-shutter-menu__sr">Open the menu</span></button>
   <header class="mt-shutter-menu__hood">
     <canvas class="mt-shutter-menu__hoodpaint" aria-hidden="true"></canvas>
-    <p class="mt-shutter-menu__name" data-text="title">Matter</p>
-    <button class="mt-shutter-menu__toggle" type="button" aria-expanded="false" aria-controls="{{uid}}-links">
-      <span class="mt-shutter-menu__label">Menu</span>
-      <span class="mt-shutter-menu__keycap" aria-hidden="true">
-        <canvas class="mt-shutter-menu__bezel"></canvas>
-        <canvas class="mt-shutter-menu__cap"></canvas>
-        <svg class="mt-shutter-menu__arrow" viewBox="0 0 24 24"><path d="M5 15l7-8 7 8"/></svg>
-      </span>
-    </button>
-    <a class="mt-shutter-menu__action" href="#contact" data-text="action">Book a repair</a>
+    <p class="mt-shutter-menu__name" data-text="title">Hardware and paint</p>
   </header>
 </div>

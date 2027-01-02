@@ -1,0 +1,131 @@
+{
+  "slug": "one-long-line",
+  "name": "One long line",
+  "library": "sections",
+  "shelf": "stories",
+  "std": "Story in one line",
+  "links": [
+    "motion",
+    "interaction",
+    "imagery"
+  ],
+  "line": "A delivery told with one brush line that is never lifted: parcel, van, hills, ship, your door.",
+  "why": "Five steps of a delivery are five icons everywhere. Here the line is the way itself: it has to get to the door, so one wants to see where it goes.",
+  "meantToBe": [
+    "The brush never leaves the paper from the first parcel to the cat at the door",
+    "Scroll the page, pull, press or use the arrow keys and the line draws on or runs back",
+    "The parcel is the only other colour",
+    "Stops, paper, parcel, brush and pace are settings",
+    "The list of stops is real text, and the current one is marked for screen readers"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#c9e23b",
+    "ink": "#10382b"
+  },
+  "settle": 2600,
+  "demoMs": 900,
+  "fonts": [
+    "Imbue"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "stops",
+      "label": "Stops: name / when; next stop",
+      "type": "text",
+      "default": "Packed / Monday 16:10; On the road / Monday 21:45; Over the hills / Tuesday 3:20; Across the water / Tuesday 6:00; At your door / Tuesday 11:30",
+      "target": "js"
+    },
+    {
+      "key": "at",
+      "label": "Where it is now",
+      "type": "range",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#c9e23b",
+      "target": "css"
+    },
+    {
+      "key": "parcel",
+      "label": "Parcel",
+      "type": "color",
+      "default": "#ff4b2e",
+      "target": "css"
+    },
+    {
+      "key": "brush",
+      "label": "Brush",
+      "type": "range",
+      "min": 1.6,
+      "max": 4.6,
+      "step": 0.1,
+      "default": 3.2,
+      "target": "js"
+    },
+    {
+      "key": "hand",
+      "label": "How crooked",
+      "type": "range",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1.4,
+      "target": "js"
+    },
+    {
+      "key": "pace",
+      "label": "Pace",
+      "type": "range",
+      "min": 0.4,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1,
+      "acts": "motion",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "focus": ".mt-one-long-line"
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "wait": 2600
+    },
+    {
+      "key": "ArrowRight"
+    },
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The one line an animation film of the seventies used to walk along, and the tracking page of a parcel."
+  },
+  "views": {
+    "standout": "One line from the packing table to the door, and it never stops.",
+    "pattern": null
+  },
+  "role": "story",
+  "preview": {
+    "interactive": true
+  }
+}

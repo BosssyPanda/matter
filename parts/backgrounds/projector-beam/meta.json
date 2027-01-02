@@ -1,34 +1,154 @@
 {
-  "slug": "projector-beam", "name": "Projector beam", "library": "backgrounds", "std": "Dust in light",
-  "links": ["imagery", "effects"],
-  "line": "A dark room, one projector, dust turning in its light. The pointer swings the beam, a press cuts to the next shot.",
-  "why": "Every dark website wants light. This one has a real lamp: it falls off with the distance, bends the picture on the wall and shows the air it goes through.",
+  "slug": "projector-beam",
+  "name": "Hand in the light",
+  "library": "backgrounds",
+  "std": "Projector beam",
+  "links": [
+    "effects",
+    "interaction",
+    "imagery"
+  ],
+  "line": "A projector without a slide, a loud old wallpaper, and somebody holds a hand into the light. Move and the dog follows, press and it barks.",
+  "why": "The moment between two slides, when everybody makes the dog. The light is flat, crooked and too bright, as it is in a living room.",
   "meantToBe": [
-    "A near-black room, cut by one warm beam that is brightest at the lamp",
-    "The beam throws your own picture on a plastered wall, bent by the angle it falls at",
-    "Dust hangs in the light: big soft discs near, fine points far, each one flashing as it turns; outside the beam there is none",
-    "The streaks in the beam are the bright parts of the picture itself",
-    "The pointer swings the lamp with weight and stirs the dust; a press makes the light flicker twice and cuts to the next shot"
+    "The shadow follows the pointer a little late, as an arm does",
+    "Press and the dog barks, the rabbit folds its ears, the bird beats its wings",
+    "Shadows have the soft edge a lamp of that size gives",
+    "In the light the wallpaper fades, outside it stays dark enough for words",
+    "Dog, rabbit or bird; wallpaper, lamp, size and side are settings"
   ],
-  "fit": "fill", "size": { "w": 12, "h": 8 }, "continuous": true,
-  "stage": { "bg": "#0d0b0a", "ink": "#f6ead8" },
-  "settle": 1600, "demoMs": 3000,
-  "fonts": [], "deps": {},
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#1d0f0b",
+    "ink": "#fff0cf"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [],
+  "deps": {},
   "controls": [
-    { "key": "image", "label": "Film", "type": "image", "default": { "src": "/assets/pictures/peaks.webp", "alt": "" }, "target": "image" },
-    { "key": "lamp", "label": "Lamp", "type": "color", "default": "#ffd9a0" },
-    { "key": "room", "label": "Room", "type": "color", "default": "#0d0b0a" },
-    { "key": "dust", "label": "Dust", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
-    { "key": "smoke", "label": "Haze in the air", "type": "range", "min": 0, "max": 100, "step": 5, "default": 55, "target": "js" },
-    { "key": "quiet", "label": "Shade for words", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
-    { "key": "from", "label": "Lamp stands", "type": "select", "options": ["Right", "Left"], "default": "Right", "target": "js" }
+    {
+      "key": "wall",
+      "label": "Wallpaper",
+      "type": "color",
+      "default": "#b5421c",
+      "target": "css"
+    },
+    {
+      "key": "rings",
+      "label": "Rings on it",
+      "type": "color",
+      "default": "#eda52e",
+      "target": "css"
+    },
+    {
+      "key": "lamp",
+      "label": "Lamp",
+      "type": "color",
+      "default": "#fff0cf",
+      "target": "css"
+    },
+    {
+      "key": "hand",
+      "label": "Hand makes a",
+      "type": "select",
+      "options": [
+        "Dog",
+        "Rabbit",
+        "Bird"
+      ],
+      "default": "Dog",
+      "target": "js"
+    },
+    {
+      "key": "big",
+      "label": "Size of the shadow",
+      "type": "range",
+      "min": 40,
+      "max": 160,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "from",
+      "label": "Light falls",
+      "type": "select",
+      "options": [
+        "Right",
+        "Left"
+      ],
+      "default": "Right",
+      "target": "js"
+    },
+    {
+      "key": "crooked",
+      "label": "How crooked",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "target": "js"
+    }
   ],
-  "demo": [{ "hover": [1300, 200] }, { "wait": 300 }, { "hover": [700, 700] }, { "wait": 500 }, { "hover": [1250, 300] }, { "wait": 500 }],
-  "worn": { "image": "{image}" },
-  "preview": { "interactive": true, "title": "Quiet in the back.", "text": "The lamp is warm and the film is in. Swing the light, press for the next shot.", "action": "Find a seat" },
-  "slot": false, "own": null,
-  "page": { "tokens": { "--mt-bg": "oklch(from {room} min(l, .30) c h)", "--mt-surface": "oklch(from {room} clamp(.17, calc(l + .06), .36) c h)", "--mt-ink": "oklch(from {lamp} .955 .022 h)", "--mt-ink-2": "oklch(from {lamp} .85 .035 h)", "--mt-accent": "oklch(from {lamp} max(l, .72) c h)", "--mt-on-accent": "oklch(from {lamp} .19 .03 h)", "--mt-line": "oklch(from {lamp} .52 .05 h)", "--mt-focus": "oklch(from {lamp} max(l, .72) c h)" }, "layer": true },
-  "mix": { "why": "The page gets one light, and it comes from somewhere.", "feeling": "The minute before the film starts, when you see the dust.", "fits": "Films, music, portfolios, evenings, launches, every dark page that needs air." },
-  "source": { "kind": "original", "observation": "Light rays on websites come from nowhere and light nothing." },
-  "views": { "standout": "Move the pointer slowly through the beam, then press an empty place.", "pattern": null }
+  "demo": [
+    {
+      "move": [
+        900,
+        330
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": [
+        820,
+        300
+      ]
+    },
+    {
+      "wait": 250
+    },
+    {
+      "click": [
+        820,
+        300
+      ]
+    },
+    {
+      "wait": 300
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "oklch(from {wall} calc(l * .36) calc(c * .6) h)",
+      "--mt-surface": "oklch(from {wall} calc(l * .55) calc(c * .8) h)",
+      "--mt-ink": "oklch(from {lamp} .96 calc(c * .7) h)",
+      "--mt-ink-2": "oklch(from {lamp} .87 calc(c * .8) h)",
+      "--mt-accent": "{rings}",
+      "--mt-on-accent": "oklch(from {rings} clamp(.14, calc((.7 - l) * 100), .97) calc(c * .25) h)",
+      "--mt-line": "{rings}",
+      "--mt-focus": "{lamp}"
+    },
+    "layer": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Slide evenings, and what happened in the light as soon as the slides ran out."
+  },
+  "views": {
+    "standout": "Move your hand in the light, press to bark.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
 }

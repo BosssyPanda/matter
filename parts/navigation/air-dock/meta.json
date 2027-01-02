@@ -1,172 +1,139 @@
 {
   "slug": "air-dock",
-  "name": "Pumped up",
+  "name": "Matchbox row",
   "library": "navigation",
   "std": "Dock",
   "links": [
     "interaction",
     "materials"
   ],
-  "line": "A row of flat vinyl cushions that fill with air as the pointer comes near, push their neighbours aside and sigh out again when you leave.",
-  "why": "A menu that is an object, not a strip: the seams pull in, the wrinkles run out, the windows in the vinyl bend and the signs printed on it stretch as the air comes in.",
+  "line": "A row of big matchboxes along the lower edge, one for each page: the box under the pointer grows and pulls its drawer open.",
+  "why": "A dock of icons is a row of small targets. Five matchboxes that take the whole width are large to hit, and the one you are about to press shows itself.",
   "meantToBe": [
-    "Real glossy vinyl: welded seams as fine double lines all round, a valve on every cushion, two soft windows reflected and bent by the shape, a coloured shadow where a full one stands",
-    "Flat cushions lie with soft wrinkles that run from the corners and the seams; the full one bulges, the seams pull in, the wrinkles are gone and the highlight is sharp and bent",
-    "Near the pointer the cushions fill, the nearest most; neighbours are pushed aside and pressed, and nothing ever passes through anything else",
-    "Letting go: the air leaves slowly, the valve flutters once and the wrinkles come back; a press dents the cushion for a moment and opens the link",
-    "Names and signs are printed on the vinyl at 14 px or more and stretch with it; every cushion is a link, the one with focus is full and carries a visible ring",
-    "Worn on a stranger's page it fits in a row 64 to 132 px high, wears the page's colours and names and stays readable"
+    "Five to six boxes stand in a tight row and run out of the lower edge, each with its own picture and its own word",
+    "Going near makes the box under the pointer grow a lot and its neighbours a little; the others are pushed aside with no gap opening",
+    "The box that is chosen slides its drawer out by a finger and shows the red match heads",
+    "Every label is printed in two colours only, the second one slipped a little beside the first, with a thick wobbling frame and tiny holes in the ink",
+    "Every box is a link; keyboard focus grows and opens the box like the pointer does; the page you are on rests with its drawer a little open"
   ],
   "fit": "fill",
   "size": {
-    "w": 10,
-    "h": 4
+    "w": 12,
+    "h": 7
   },
   "stage": {
-    "bg": "#0B3137",
-    "ink": "#f4f1e8"
+    "bg": "#0f4a36",
+    "ink": "#f6c21c"
   },
-  "settle": 1800,
-  "demoMs": 3600,
+  "settle": 1500,
+  "demoMs": 900,
   "fonts": [
-    "Familjen Grotesk"
+    "Rubik Mono One"
   ],
   "deps": {},
   "controls": [
     {
-      "key": "title",
-      "label": "Name of the site, on the first cushion (empty: none)",
-      "type": "text",
-      "default": "Matter",
-      "target": "js"
-    },
-    {
       "key": "links",
-      "label": "Links, up to six, separated by commas; Name or Name:sign (house, bag, envelope, star, camera, sun, arrow, heart, pin, user, search, chat, book, plus)",
+      "label": "Pages, up to six, with commas: Name or Name:picture (fish, ship, rooster, hand, sun, boot); names up to 16 letters",
       "type": "text",
-      "default": "Shop:bag, Letters:envelope, Stars:star, Photos:camera",
+      "default": "Shop:fish, Letters:ship, Hours:rooster, Map:boot, Contact:hand",
       "target": "js"
     },
     {
       "key": "current",
-      "label": "Page you are on, counted from the left, full of air (0: none)",
+      "label": "Page you are on, counted from the left (0: none)",
       "type": "range",
       "min": 0,
-      "max": 7,
+      "max": 6,
       "step": 1,
-      "default": 2,
+      "default": 1,
       "unit": "",
       "target": "js"
     },
     {
-      "key": "vinyl",
-      "label": "Vinyl",
+      "key": "papers",
+      "label": "Label papers",
       "type": "select",
       "options": [
-        "Coral and lemon",
-        "Sorbet",
-        "Harbour",
-        "Dusk"
+        "Mixed",
+        "Egg and brick",
+        "Sky and white"
       ],
-      "default": "Coral and lemon",
+      "default": "Mixed",
       "target": "js"
     },
     {
       "key": "floor",
       "label": "Ground",
       "type": "color",
-      "default": "#0B3137"
+      "default": "#0f4a36"
     },
     {
-      "key": "firm",
-      "label": "Firmness, soft and wrinkled to taut",
+      "key": "slip",
+      "label": "Second colour slipped beside the first",
       "type": "range",
       "min": 0,
       "max": 100,
       "step": 5,
-      "default": 50,
+      "default": 40,
       "unit": "",
       "target": "js"
     },
     {
-      "key": "full",
-      "label": "Size of the full cushion",
+      "key": "thin",
+      "label": "Thin ink, holes in the print",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "grow",
+      "label": "How much the box under the pointer grows",
       "type": "range",
       "min": 0,
       "max": 100,
       "step": 5,
       "default": 60,
       "unit": "",
-      "target": "js"
-    },
-    {
-      "key": "height",
-      "label": "Height of the row",
-      "type": "range",
-      "min": 56,
-      "max": 400,
-      "step": 2,
-      "default": 400,
-      "unit": "px"
+      "target": "js",
+      "acts": "motion"
     }
   ],
   "demo": [
     {
-      "hover": [
-        330,
-        190
-      ]
-    },
-    {
-      "wait": 420
-    },
-    {
-      "hover": [
-        560,
-        190
-      ]
-    },
-    {
-      "wait": 420
-    },
-    {
-      "hover": [
-        790,
-        200
-      ]
+      "hover": ".mt-air-dock__list li:nth-child(2) a"
     },
     {
       "wait": 500
     },
     {
-      "hover": [
-        520,
-        20
-      ]
+      "hover": ".mt-air-dock__list li:nth-child(4) a"
     },
     {
-      "wait": 1500
+      "wait": 600
+    },
+    {
+      "hover": ".mt-air-dock__list li:nth-child(5) a"
+    },
+    {
+      "wait": 800
     }
   ],
   "slot": false,
   "page": null,
-  "worn": {
-    "height": 120,
-    "current": 1
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: dock menus magnify flat icons. None is made of something that holds air, so nothing bulges, presses its neighbours or sighs out again."
+    "observation": "The matchbox labels printed in two colours for every corner shop."
   },
   "views": {
-    "standout": "The cushions are lit as vinyl, not painted: two windows bend across every bulge, the seams pull in as the air comes, and a full one throws coloured light through its skin.",
+    "standout": "A dock whose icons are printed matchboxes with their drawers coming out.",
     "pattern": null
   },
   "preview": {
-  "under": "peaks 50% 46%",
-    "interactive": true,
-    "title": "Press the menu, it gives.",
-    "text": "Five cushions, one full of air. Come near and the rest fill up; leave and they sigh. Nothing here is under warranty.",
-    "action": "Take a seat"
+    "interactive": true
   }
 }

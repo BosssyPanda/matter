@@ -2,34 +2,126 @@
   "slug": "cut-letters",
   "name": "Cut from the paper",
   "library": "type",
-  "std": "Letters cut from newspapers",
-  "links": ["interaction", "materials"],
-  "line": "A sentence pasted up from letters cut out of other pages: other face, other paper, other size. Press a letter and another goes on top.",
-  "why": "Type made of paper. Every letter is a real scrap with cut edges, a shadow and a torn corner, yet the line still reads as one sentence on flat pink.",
+  "std": "Notice",
+  "links": [
+    "interaction",
+    "materials"
+  ],
+  "line": "A notice pasted up from letters cut out of old newspapers, each on its own scrap. Press a letter and another is pasted over it.",
+  "why": "Lettering made of paper that was really cut and torn: scissor cuts that do not meet, white torn cores, glue stains, a folded corner, on a page from a wall calendar.",
   "meantToBe": [
-    "Every letter sits on its own hand-cut scrap: straight cuts that never quite agree, a snipped or torn corner here and there, never a wavy edge",
-    "Neighbouring letters differ in typeface, paper and size, and the sentence still reads as one line of type",
-    "Paper has thickness: pale edge towards the lamp at top left, dark edge away from it, a shadow on the ground, and a corner that stands up now and then",
+    "Every letter sits on its own scrap: some cut with scissors in two strokes that do not quite meet, some torn with a white core, one cut off through the foot, one with glue that darkened the paper",
+    "Letters differ widely in size, face and paper; the line is not level, two scraps lie wrongly over each other and one letter is upside down and still reads",
+    "The scraps lie on a torn-off wall calendar page with the days crossed out by hand; one large newspaper page is cut by the edge and one is folded over",
+    "The newspaper pages carry real sentences: small advertisements, a weather report, a line of a recipe",
     "Press a letter: another scrap of the same letter drops onto it, lands hard and settles once",
     "Up to thirty letters of real text; the words refit to the box and the big word stays the biggest"
   ],
   "fit": "fill",
-  "size": { "w": 10, "h": 6 },
-  "stage": { "bg": "#F2738C", "ink": "#17111a" },
-  "fonts": ["Bodoni Moda", "Gloock", "Young Serif", "Newsreader", "Big Shoulders", "Gasoek One", "Anybody", "Krona One", "Dela Gothic One", "Schibsted Grotesk", "Tilt Warp", "Rubik Mono One"],
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#94B2C3",
+    "ink": "#17111a"
+  },
+  "fonts": [
+    "Bodoni Moda",
+    "Gloock",
+    "Young Serif",
+    "Newsreader",
+    "Big Shoulders",
+    "Gasoek One",
+    "Anybody",
+    "Krona One",
+    "Dela Gothic One",
+    "Schibsted Grotesk",
+    "Tilt Warp",
+    "Rubik Mono One"
+  ],
   "deps": {},
   "settle": 1400,
   "demoMs": 1800,
   "controls": [
-    { "key": "title", "label": "Words (30 letters at most)", "type": "text", "default": "Back in ten minutes", "target": "text" },
-    { "key": "ground", "label": "Ground", "type": "color", "default": "#F2738C" },
-    { "key": "crooked", "label": "How crooked", "type": "range", "min": 0, "max": 100, "step": 5, "default": 50, "target": "js" },
-    { "key": "spread", "label": "Size contrast", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
-    { "key": "papers", "label": "Papers", "type": "select", "options": ["Mixed", "Newsprint", "Bright", "Dark"], "default": "Mixed", "target": "js" },
-    { "key": "cut", "label": "Another cutting", "type": "range", "min": 1, "max": 12, "step": 1, "default": 3, "target": "js" },
-    { "key": "image", "label": "Photograph cut in", "type": "image", "default": { "src": "/assets/pictures/dunes.webp", "alt": "" }, "target": "image" }
+    {
+      "key": "title",
+      "label": "Words (30 letters at most)",
+      "type": "text",
+      "default": "Closed Monday for stocktake",
+      "target": "text"
+    },
+    {
+      "key": "ground",
+      "label": "Calendar page",
+      "type": "color",
+      "default": "#94B2C3"
+    },
+    {
+      "key": "crooked",
+      "label": "How crooked",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js"
+    },
+    {
+      "key": "spread",
+      "label": "Size contrast",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "papers",
+      "label": "Papers",
+      "type": "select",
+      "options": [
+        "Mixed",
+        "Newsprint",
+        "Bright",
+        "Dark"
+      ],
+      "default": "Mixed",
+      "target": "js"
+    },
+    {
+      "key": "cut",
+      "label": "Another cutting",
+      "type": "range",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3,
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "Photograph cut in",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/dunes.webp",
+        "alt": ""
+      },
+      "target": "image"
+    }
   ],
-  "demo": [{ "click": [500, 300] }, { "wait": 900 }],
+  "demo": [
+    {
+      "click": [
+        500,
+        300
+      ]
+    },
+    {
+      "wait": 900
+    }
+  ],
   "slot": false,
   "page": {
     "tokens": {
@@ -50,13 +142,16 @@
   },
   "preview": {
     "interactive": true,
-    "title": "A sign for the shop door",
-    "text": "Every letter is cut from a different page. Press one and another goes on top of it.",
-    "action": "Print the sign"
+    "title": "Notice for the shop door",
+    "text": "The notice is pasted up from letters cut out of old newspapers, one scrap for each letter.",
+    "action": "Paste a letter"
   },
   "source": {
     "kind": "original",
     "observation": "Fills a gap: the type library has carved and printed letters, but no cut-and-paste lettering where each letter is its own scrap of paper."
   },
-  "views": { "standout": "Each letter is a separate hand-cut scrap with thickness, a shadow and its own face, ink and paper.", "pattern": null }
+  "views": {
+    "standout": "Each letter is a separate scrap with its own edge: cut, torn, glued or folded, lying on a wall calendar page.",
+    "pattern": null
+  }
 }

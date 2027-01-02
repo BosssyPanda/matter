@@ -5,29 +5,32 @@
   "std": "Device frame",
   "links": [
     "interaction",
-    "motion"
+    "motion",
+    "layout"
   ],
-  "line": "Your picture on a laptop that opens: a line of light, keys lit row by row, then the picture. Also a phone and a browser window.",
-  "why": "Device frames are a flat mockup. Here the machine is real geometry and your picture is its lamp: its colours fall on the keys, the palm rest, the hinge and the table.",
+  "line": "Your picture on a laptop, and the laptop is a drawing from a manual: one line thickness, one red arrow. Drag the lid to open it.",
+  "why": "Every device on a website is the same grey render. The drawing steps back, so the only thing with colour is what you want to show.",
   "meantToBe": [
-    "A dark aluminium laptop without any brand on slate, seen from the front and a little above, lid open at about 108 degrees, filling nearly the whole height",
-    "The picture is on the screen exactly: sharp, unbent, true colours, any shape cropped to fit, never stretched",
-    "The picture lights the machine: soft colour on 6 rows of real rounded key caps without letters, on the palm rest, the hinge and the table, which also reflects the lower edge softly",
-    "The lid opens from closed in about 1.5 s: a line of light at the slit, the glow runs over the keys row by row, then the picture; a press closes and opens it, dragging the upper edge moves it by hand, arrow keys do the same",
-    "One setting turns it into an upright phone or a flat browser window of the same metal, each as finished as the laptop"
+    "Drag the lid up or down; it also opens by itself the first time it is seen",
+    "Lines are drawn from a real model, so the lid turns in true perspective",
+    "The arrow shows the way the lid goes, and turns round when it is open",
+    "Laptop, phone that folds, or a monitor",
+    "Ground, ink, arrow and the thickness of the line are settings"
   ],
   "fit": "fill",
   "size": {
     "w": 11,
-    "h": 7
+    "h": 8
   },
   "stage": {
-    "bg": "#1A1E22",
-    "ink": "#E6EAEE"
+    "bg": "#f7c8d3",
+    "ink": "#1b2a6b"
   },
-  "settle": 1800,
-  "demoMs": 3600,
-  "fonts": [],
+  "settle": 2200,
+  "demoMs": 900,
+  "fonts": [
+    "Sometype Mono"
+  ],
   "deps": {},
   "controls": [
     {
@@ -35,93 +38,116 @@
       "label": "Picture on the screen",
       "type": "image",
       "default": {
-        "src": "/assets/pictures/dahlia.webp",
-        "alt": "A single huge coral-to-crimson dahlia seen close up, its cupped petals spiralling from a deep red heart to pale rims against a dark aubergine background."
+        "src": "/assets/pictures/pebbles.webp",
+        "alt": "Wet pebbles seen from above"
       },
       "target": "image"
     },
     {
       "key": "form",
-      "label": "Form",
+      "label": "Device",
       "type": "select",
       "options": [
         "Laptop",
-        "Phone",
-        "Browser window"
+        "Folding phone",
+        "Monitor"
       ],
       "default": "Laptop",
       "target": "js"
     },
     {
-      "key": "metal",
-      "label": "Metal",
-      "type": "color",
-      "default": "#3B4047"
+      "key": "angle",
+      "label": "How far it is open",
+      "type": "range",
+      "min": 20,
+      "max": 130,
+      "step": 1,
+      "default": 108,
+      "unit": "°",
+      "target": "js"
     },
     {
       "key": "ground",
-      "label": "Ground",
+      "label": "Paper",
       "type": "color",
-      "default": "#1A1E22"
+      "default": "#f7c8d3",
+      "target": "css"
     },
     {
-      "key": "angle",
-      "label": "How far the lid is open",
-      "type": "range",
-      "min": 60,
-      "max": 125,
-      "step": 1,
-      "default": 108,
-      "unit": "deg",
-      "target": "js",
-      "acts": "motion"
+      "key": "ink",
+      "label": "Line",
+      "type": "color",
+      "default": "#1b2a6b",
+      "target": "css"
     },
     {
-      "key": "light",
-      "label": "How strongly the picture lights the machine",
+      "key": "arrow",
+      "label": "Arrow",
+      "type": "color",
+      "default": "#e5311d",
+      "target": "css"
+    },
+    {
+      "key": "step",
+      "label": "Number of the step",
+      "type": "text",
+      "default": "4",
+      "target": "text"
+    },
+    {
+      "key": "thick",
+      "label": "Thickness of the line",
       "type": "range",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "default": 70,
-      "unit": "%",
+      "min": 1,
+      "max": 6,
+      "step": 0.5,
+      "default": 3.5,
+      "unit": " px",
       "target": "js"
     }
   ],
   "demo": [
     {
-      "wait": 300
+      "drag": [
+        [
+          620,
+          250
+        ],
+        [
+          0,
+          260
+        ]
+      ],
+      "ms": 900
     },
     {
-      "click": ".mt-open-lid__lid"
+      "wait": 250
     },
     {
-      "wait": 1500
-    },
-    {
-      "click": ".mt-open-lid__lid"
-    },
-    {
-      "wait": 1800
+      "drag": [
+        [
+          620,
+          560
+        ],
+        [
+          0,
+          -330
+        ]
+      ],
+      "ms": 900
     }
   ],
   "slot": false,
   "page": null,
-  "worn": {
-    "image": "{image}"
-  },
-  "preview": { "place": "beside",
-    "interactive": true,
-    "title": "Open it and look.",
-    "text": "Your picture is the room's only lamp. Press it shut, drag it open.",
-    "action": "Open it"
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: device frames are flat mockups. This one is real geometry lit by the picture it shows, with a lid that opens by press, drag or key, and the same machine as phone and browser window."
+    "observation": "The sheet that comes with a piece of furniture: no words, one arrow, and a number in the corner."
   },
   "views": {
-    "standout": "Press the machine: the glow leaves the keys, row by row, and the lid falls shut with a line of light at the slit.",
+    "standout": "Drag the lid.",
     "pattern": null
+  },
+  "preview": {
+    "interactive": true
   }
 }

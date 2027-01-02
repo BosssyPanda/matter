@@ -1,0 +1,118 @@
+{
+  "slug": "pigeon-post",
+  "name": "Pigeon post",
+  "library": "sections",
+  "std": "Share buttons",
+  "links": [
+    "interaction",
+    "motion",
+    "navigation"
+  ],
+  "line": "Share buttons as fat pigeons on a wire: press one and it takes the note and flies out of the frame, then lands again.",
+  "why": "Four small icons in a row are easy to miss and easy to mistype. Four large birds are hard to miss, and the one you pressed is gone for a moment, so you know it went.",
+  "meantToBe": [
+    "Each way to share is a pigeon on the wire with its word large below it",
+    "Press one: it puffs up, takes the note in its beak and flies out with a few hard wing beats",
+    "The neighbours hop aside and turn their heads, the wire twangs",
+    "It lands again and the word says Sent; Link copies the page address and says Copied or Not copied as it really went",
+    "Every press sends a mt-share event with the name and the place in the row"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f0592a",
+    "ink": "#17110d"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Science Gothic"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Ways to share, with commas (a name with Link or Copy in it copies the address)",
+      "type": "text",
+      "default": "Text, Mail, Link, Print",
+      "target": "js"
+    },
+    {
+      "key": "done",
+      "label": "Word when it is sent",
+      "type": "text",
+      "default": "Sent",
+      "target": "js",
+      "with": {
+        "shown": "Answers"
+      }
+    },
+    {
+      "key": "copied",
+      "label": "Word when the address is copied",
+      "type": "text",
+      "default": "Copied",
+      "target": "js",
+      "with": {
+        "shown": "Answers"
+      }
+    },
+    {
+      "key": "shown",
+      "label": "Show the words",
+      "type": "select",
+      "options": [
+        "Names",
+        "Answers"
+      ],
+      "default": "Names",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Wall",
+      "type": "color",
+      "default": "#f0592a",
+      "target": "css"
+    },
+    {
+      "key": "bird",
+      "label": "Pigeons",
+      "type": "color",
+      "default": "#2d3a4f",
+      "target": "css"
+    },
+    {
+      "key": "patch",
+      "label": "Neck patch",
+      "type": "color",
+      "default": "#2fa37c",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-pigeon-post button:nth-child(2)"
+    },
+    {
+      "wait": 2300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Every roof edge in town, and who sits on it."
+  },
+  "views": {
+    "standout": "Pressing a pigeon and watching the whole row shuffle.",
+    "pattern": null
+  },
+  "role": "article",
+  "preview": {
+    "interactive": true
+  }
+}

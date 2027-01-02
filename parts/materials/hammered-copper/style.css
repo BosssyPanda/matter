@@ -1,77 +1,10 @@
-.mt-hammered-copper {
-  --copper: var(--mt-surface, #b4623a);
-  --verdigris: var(--mt-accent, #4fa08b);
-  /* Ink follows the metal: dark on bright copper, light on a dark ground. */
-  --ink: var(--mt-ink, oklch(from var(--copper) clamp(.13, (.45 - l) * 100000, .97) .05 h));
-  --rim-lit: color-mix(in oklab, var(--copper) 35%, white);
-  --rim-dark: color-mix(in oklab, var(--copper) 18%, black);
-  --focus: var(--mt-focus, var(--ink));
-  position: relative;
-  display: grid;
-  width: 100%;
-  height: 100%;
-  min-height: 240px;
-  padding: clamp(18px, 3.4cqi, 34px);
-  overflow: hidden;
-  container-type: size;
-  color: var(--ink);
-  user-select: none;
-  -webkit-user-select: none;
-  /* Without WebGL this is the sheet: flat copper, one lamp top left, the corner gone dark. */
-  background:
-    radial-gradient(120% 100% at 14% 10%, rgb(255 190 130 / .34), rgb(255 190 130 / 0) 62%),
-    radial-gradient(90% 80% at 100% 100%, rgb(40 12 4 / .62), rgb(40 12 4 / 0) 70%),
-    var(--copper);
-}
-.mt-hammered-copper__sheet {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  touch-action: pan-y;
-}
-/* Whatever is put on the sheet sits in it: a dark lower-left wall, a lit upper-right wall, like a cut. */
-.mt-hammered-copper__slot {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  min-width: 0;
-  min-height: 0;
-  filter:
-    drop-shadow(0 1.1px 0 color-mix(in oklab, var(--rim-lit) 85%, transparent))
-    drop-shadow(-.6px -.8px 0 color-mix(in oklab, var(--rim-dark) 60%, transparent));
-}
-.mt-hammered-copper__slot > * { min-width: 0; min-height: 0; }
-.mt-hammered-copper__demo {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: clamp(10px, 2.6cqb, 22px);
-  align-self: end;
-  padding: 0 0 2cqb 1cqi;
-  max-width: 56%;
-}
-.mt-hammered-copper__title {
-  margin: 0;
-  font-family: var(--mt-display, "Science Gothic"), sans-serif;
-  font-weight: var(--mt-display-weight, 430);
-  font-stretch: var(--mt-display-stretch, 150%);
-  font-size: clamp(28px, 7.4cqi, 104px);
-  line-height: .94;
-  letter-spacing: -.012em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-.mt-hammered-copper__text {
-  margin: 0;
-  max-width: 30ch;
-  font-family: var(--mt-mono, "Kode Mono"), monospace;
-  font-size: clamp(11px, 1.75cqi, 15px);
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: .01em;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mt-hammered-copper__sheet { touch-action: auto; }
-}
+.mt-hammered-copper { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-hammered-copper :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-hammered-copper :is(button, label) { cursor: pointer; } .mt-hammered-copper :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-hammered-copper :where(ul, ol) { list-style: none; } .mt-hammered-copper canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-hammered-copper { --paint: #1c8a86; --primer: #8e3423; position: relative; width: 100%; height: 100%; min-height: 260px; overflow: hidden; container-type: size; background: var(--mt-surface, var(--paint)); color: oklch(from var(--mt-surface, var(--paint)) clamp(.17, (.6 - l) * 100000, .97) .02 h); user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: crosshair; }
+.mt-hammered-copper canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-hammered-copper__words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; box-sizing: border-box; padding: clamp(12px, 3.4cqmin, 34px) 6cqw clamp(18px, 6.5cqmin, 66px) max(15cqw, 46px); pointer-events: none; }
+.mt-hammered-copper__over { z-index: 1; }
+.mt-hammered-copper__title { max-width: 100%; margin: 0 0 0 -.03em; font-family: "Big Shoulders Stencil", sans-serif; font-weight: 800; font-size: min(46cqw, 66cqh); line-height: .84; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.mt-hammered-copper__card { position: relative; z-index: 2; max-width: min(100%, 22em); margin: 0; padding: .62em 1.9em .68em .8em; background: #f4f3ec; color: #17181a; box-shadow: inset 0 0 0 .2em #b9bbbd, inset .32em .32em 0 rgb(0 0 0 / .16), 0 .1em 0 rgb(0 0 0 / .5); font-family: "Atkinson Hyperlegible Next", sans-serif; font-weight: 600; font-size: clamp(15px, 3.4cqmin, 32px); line-height: 1.18; overflow-wrap: anywhere; }
+.mt-hammered-copper__title:empty, .mt-hammered-copper__card:has(span:empty) { display: none; }
+@media (prefers-reduced-motion: reduce) { .mt-hammered-copper { scroll-behavior: auto; } }

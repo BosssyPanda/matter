@@ -1,0 +1,6 @@
+.mt-alphabet-soup { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-alphabet-soup :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-alphabet-soup :is(button, label) { cursor: pointer; } .mt-alphabet-soup :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-alphabet-soup :where(ul, ol) { list-style: none; } .mt-alphabet-soup canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-alphabet-soup { --soup: #d5391d; --pasta: #f4d27c; --rim: #1f6fb2; position: relative; width: 100%; height: 100%; min-height: 220px; overflow: hidden; background: var(--mt-bg, var(--soup)); color: var(--mt-ink, #fff6df); cursor: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.mt-alphabet-soup canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-alphabet-soup__title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); font-family: var(--mt-font-display, "Krona One"), "Krona One", sans-serif; }
+@media (prefers-reduced-motion: reduce) { .mt-alphabet-soup { scroll-behavior: auto; } }

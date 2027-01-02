@@ -3,45 +3,130 @@
   "name": "Turntable",
   "library": "imagery",
   "std": "Object to turn",
-  "links": ["interaction", "materials"],
-  "line": "A copper diving helmet on a steel turntable: throw it and it turns on by its weight, the engraved degrees running with it.",
-  "why": "Thirty-six real renders of one turn, cross-faded by the exact angle, behind a table whose engraving is drawn live so it can never drift from the object. Any other picture stands on the same table as a framed print.",
+  "links": [
+    "interaction",
+    "materials",
+    "motion"
+  ],
+  "line": "A thing seen from all sides, printed in two colours with coarse dots. Throw it and it turns on by its weight, its angle behind it.",
+  "why": "Thirty-six pictures of one turn stand still each for itself, like a flip book, so the dots stay sharp while it turns. The angle is as tall as the picture, because that is what one reads while turning.",
   "meantToBe": [
-    "All 36 views belong to one continuous turn: the light stays where it is while the helmet turns, and its long window reflection runs over the copper",
-    "The helmet follows the hand one to one, runs on by its weight (a harder throw goes further) and settles on a whole picture over two to five seconds with no jerk",
-    "The degree marks and figures on the steel table turn exactly with the helmet, and the figure above the small red mark is the angle it is at",
-    "Arrow keys turn it step by step, Home goes back to the first view, a double press is one full turn",
-    "The first view stands at once; the other views load quietly, every fourth first, and turning before they have all arrived works with those that have",
-    "A picture of the page stands on the table as a framed print on a small steel stand and swings through about 50 degrees to each side in true perspective"
+    "All 36 views belong to one turn and are printed with the same dots",
+    "It follows the hand, runs on by its weight and stops on a whole picture",
+    "The figure behind it is the angle it stands at",
+    "Arrow keys turn it step by step, Home goes back to the first view",
+    "Your own turn: 8 to 72 pictures of any thing, with a clear background"
   ],
   "fit": "fill",
-  "size": { "w": 8, "h": 7 },
-  "stage": { "bg": "#1d1612", "ink": "#efe9dc" },
+  "size": {
+    "w": 8,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#a9d5ec",
+    "ink": "#15130f"
+  },
   "settle": 2000,
-  "demoMs": 4200,
-  "fonts": ["Michroma"],
+  "demoMs": 900,
+  "fonts": [
+    "Jaro"
+  ],
   "deps": {},
   "controls": [
-    { "key": "image", "label": "One picture (leave it and the helmet turns; any other picture stands on the table as a framed print)", "type": "image", "default": "/assets/parts/turntable/first.webp", "target": "image" },
-    { "key": "pictures", "label": "Your own turn: 8 to 72 picture addresses, one per line or separated by spaces (with one address the part stands it as a print and swings it 50 degrees each way)", "type": "text", "default": "", "target": "js", "test": ["/assets/pictures/citrus.webp /assets/pictures/enamel-pots.webp /assets/pictures/dunes.webp /assets/pictures/tube-chair.webp /assets/pictures/raw-stack.webp /assets/pictures/citrus.webp /assets/pictures/dunes.webp /assets/pictures/enamel-pots.webp"] },
-    { "key": "start", "label": "Start angle", "type": "range", "min": 0, "max": 350, "step": 10, "default": 30, "unit": "°", "target": "js", "acts": "motion" },
-    { "key": "weight", "label": "Weight (how long it runs on)", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "unit": "", "target": "js", "acts": "motion" },
-    { "key": "spin", "label": "Turns by itself at the start", "type": "select", "options": ["Off", "Left", "Right"], "default": "Off", "target": "js", "acts": "motion" },
-    { "key": "studio", "label": "Colour of the ground", "type": "color", "default": "#1d1612" },
-    { "key": "figures", "label": "Engraved figures", "type": "toggle", "default": true, "target": "js" }
+    {
+      "key": "pictures",
+      "label": "Your own turn: 8 to 72 picture addresses with spaces between them",
+      "type": "text",
+      "default": "",
+      "target": "js",
+      "test": [
+        "/assets/pictures/tube-chair-800.webp /assets/pictures/peaks-800.webp /assets/pictures/staircase-800.webp"
+      ]
+    },
+    {
+      "key": "start",
+      "label": "Where it starts",
+      "type": "range",
+      "min": 0,
+      "max": 350,
+      "step": 10,
+      "default": 30,
+      "unit": "°",
+      "target": "js"
+    },
+    {
+      "key": "weight",
+      "label": "Weight: how long it runs on",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "dot",
+      "label": "Size of the dots",
+      "type": "range",
+      "min": 3,
+      "max": 18,
+      "step": 0.5,
+      "default": 7.5,
+      "target": "js"
+    },
+    {
+      "key": "figures",
+      "label": "Angle behind it",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "studio",
+      "label": "Paper",
+      "type": "color",
+      "default": "#a9d5ec",
+      "target": "css"
+    },
+    {
+      "key": "first",
+      "label": "First colour",
+      "type": "color",
+      "default": "#ff5233",
+      "target": "css"
+    },
+    {
+      "key": "second",
+      "label": "Second colour",
+      "type": "color",
+      "default": "#15130f",
+      "target": "css"
+    }
   ],
-  "demo": [{ "drag": [".mt-turntable__stage", [-220, 0]], "ms": 260 }],
+  "demo": [
+    {
+      "drag": [
+        ".mt-turntable",
+        [
+          -260,
+          0
+        ]
+      ],
+      "ms": 260
+    }
+  ],
   "slot": false,
   "page": null,
-  "preview": {
-    "interactive": true,
-    "title": "Give it a shove.",
-    "text": "It turns by its own weight and stops where it likes.",
-    "action": "Turn it round"
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: product turntables in catalogues are a slider over frames; none is a heavy object that is thrown, runs on and settles, with a live engraved scale that reads its angle."
+    "observation": "Product turntables in catalogues are a slider over smooth pictures. This one is printed like a spare parts list."
   },
-  "views": { "standout": "Throw it: it keeps turning by its weight while the engraved degrees on the steel table run exactly with it and it comes to rest on a whole picture.", "pattern": null }
+  "views": {
+    "standout": "Throw it and it runs on, and the angle behind it counts along.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
 }

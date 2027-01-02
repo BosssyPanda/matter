@@ -1,20 +1,21 @@
 {
   "slug": "brushed-velvet",
-  "name": "Brushed velvet",
+  "name": "Bus seat",
   "library": "materials",
+  "std": "Velvet",
   "links": [
     "interaction",
-    "colour"
+    "colour",
+    "backgrounds"
   ],
-  "line": "Heavy velvet in soft folds. Brush the pile one way and it glows, brush it back and it goes dark. The strokes stay until you undo them.",
-  "why": "The pile is a real direction field: every patch of fibre leans somewhere, and light, rim and sheen follow the lean. Words sit on a flat patch pressed into the nap.",
+  "line": "The cloth of a bus seat, pile by pile: loud pattern, worn in the middle. Draw on it with a finger and it stays until it is brushed back.",
+  "why": "Everybody has drawn on a seat like this. Brushed up it turns light, brushed down it turns dark, and somebody has played noughts and crosses on it before you.",
   "meantToBe": [
-    "At thumbnail size it reads as velvet at once: broad glowing ridges, valleys that are nearly black, one lamp from the top left",
-    "A stroke changes brightness by direction: with the pile it is light, against the pile it is dark, and it stays until brushed again or smoothed",
-    "The edge of every fold glows where the cloth turns away, in a lighter and more saturated tint of the cloth colour",
-    "At real pixels there are single fibres, clumps of fibres and fine bristle marks along the lean",
-    "Words sit on a flat pressed patch and stay readable on any velvet colour, with the thread's shadow falling to the lower right",
-    "Worn by a website it gives every block a still of the same cloth that tiles without a seam and keeps its ink at 4.5 to 1"
+    "A stroke changes the cloth by its direction: up is light, down is dark, and it stays",
+    "Every tuft is one thread of one colour, as it is woven",
+    "Worn places show the ground cloth",
+    "Pattern, colours, wear and the size of the weave are settings",
+    "With the hand on Smooth the same movement takes strokes away"
   ],
   "fit": "fill",
   "size": {
@@ -22,60 +23,68 @@
     "h": 6
   },
   "stage": {
-    "bg": "#062a1d",
-    "ink": "#d9efe4"
+    "bg": "#1f4fd0",
+    "ink": "#ffffff"
   },
-  "settle": 900,
-  "demoMs": 2400,
+  "settle": 1400,
+  "demoMs": 900,
   "fonts": [
-    "Bodoni Moda",
     "Hubot Sans"
   ],
   "deps": {},
   "controls": [
     {
       "key": "title",
-      "label": "Heading",
+      "label": "On the label",
       "type": "text",
-      "default": "Against the grain",
+      "default": "Seat 34",
       "target": "text"
     },
     {
       "key": "text",
-      "label": "Words",
+      "label": "Under it",
       "type": "text",
-      "default": "Silk velvet, 140 cm wide",
+      "default": "Please give it up to anyone who needs to sit down",
       "target": "text"
     },
     {
       "key": "velvet",
-      "label": "Velvet",
+      "label": "Ground of the cloth",
       "type": "color",
-      "default": "#0c5b3f"
+      "default": "#1f4fd0",
+      "target": "css"
     },
     {
-      "key": "folds",
-      "label": "Depth of folds",
+      "key": "worm",
+      "label": "Loud thread",
+      "type": "color",
+      "default": "#f0382b",
+      "target": "css"
+    },
+    {
+      "key": "pattern",
+      "label": "Size of the pattern",
       "type": "range",
-      "min": 0,
-      "max": 100,
+      "min": 40,
+      "max": 220,
       "step": 5,
-      "default": 62,
+      "default": 110,
+      "unit": "%",
       "target": "js"
     },
     {
-      "key": "sheen",
-      "label": "Glow at the edges",
+      "key": "worn",
+      "label": "How worn",
       "type": "range",
       "min": 0,
       "max": 100,
       "step": 5,
-      "default": 60,
+      "default": 45,
       "target": "js"
     },
     {
       "key": "pile",
-      "label": "How far the pile lies",
+      "label": "How long the pile is",
       "type": "range",
       "min": 0,
       "max": 100,
@@ -101,11 +110,11 @@
       "drag": [
         [
           170,
-          400
+          420
         ],
         [
           380,
-          -150
+          -190
         ]
       ],
       "ms": 650
@@ -116,12 +125,12 @@
     {
       "drag": [
         [
-          600,
+          640,
           190
         ],
         [
           -340,
-          160
+          210
         ]
       ],
       "ms": 650
@@ -130,32 +139,29 @@
   "slot": true,
   "page": {
     "tokens": {
-      "--mt-bg": "oklch(from {velvet} calc(l * .42) c h)",
-      "--mt-surface": "oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h)",
-      "--mt-surface-image": "linear-gradient(oklch(from var(--mt-surface) l c h / clamp(.36, calc(.5 * pow(l, -1.364) - (.56 - l) * 100000), .9)), oklch(from var(--mt-surface) l c h / clamp(.36, calc(.5 * pow(l, -1.364) - (.56 - l) * 100000), .9))), url(/assets/parts/brushed-velvet/fibre.webp), image-set(url(/assets/parts/brushed-velvet/cloth.webp) 0.5x)",
-      "--mt-surface-shadow": "inset 2px 2px 0 rgb(255 255 255 / .14), inset -2px -3px 0 rgb(0 0 0 / .55), inset 0 0 30px rgb(0 0 0 / .3)",
-      "--mt-ink": "oklch(from oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h) clamp(.14, calc((.56 - l) * 100000), .97) .02 h)",
-      "--mt-ink-2": "oklch(from oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h) clamp(.2, calc((.56 - l) * 100000), .86) .02 h)",
-      "--mt-accent": "oklch(from oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h) clamp(.14, calc((.56 - l) * 100000), .97) .02 h)",
-      "--mt-on-accent": "oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h)",
-      "--mt-line": "oklch(from oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h) clamp(.14, calc((.56 - l) * 100000), .97) .02 h / .55)",
-      "--mt-focus": "oklch(from oklch(from {velvet} calc(clamp(0, calc((.56 - l) * 100000), 1) * min(l + .07, .5) + (1 - clamp(0, calc((.56 - l) * 100000), 1)) * max(l, .62)) calc(c * 1.1) h) clamp(.14, calc((.56 - l) * 100000), .97) .02 h)"
+      "--mt-bg": "oklch(from {velvet} calc(l * .6) calc(c * .8) h)",
+      "--mt-surface": "{velvet}",
+      "--mt-surface-image": "url(/assets/parts/brushed-velvet/tufts.webp)",
+      "--mt-surface-shadow": "inset 0 0 0 3px oklch(from {velvet} calc(l * .7) c h)",
+      "--mt-ink": "oklch(from {velvet} clamp(.14, (.62 - l) * 100000, .98) .02 h)",
+      "--mt-ink-2": "oklch(from {velvet} clamp(.2, (.62 - l) * 100000, .93) .03 h)",
+      "--mt-accent": "{worm}",
+      "--mt-on-accent": "oklch(from {worm} clamp(.14, (.62 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {velvet} clamp(.14, (.62 - l) * 100000, .98) .02 h / .5)",
+      "--mt-focus": "{worm}"
     },
     "layer": true,
     "face": true
   },
-  "preview": {
-    "interactive": true,
-    "title": "Brush it the wrong way.",
-    "text": "Velvet remembers every stroke until somebody brushes it back. Curtains, cushions and one very smug armchair all work the same way.",
-    "action": "See the swatches"
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: cloth on the web is a noise texture under a gradient. This one keeps a direction for every patch of pile, so strokes light and darken it the way a hand does."
+    "observation": "The seat cloth of city buses, which is made loud so that nobody sees the stains."
   },
   "views": {
-    "standout": "The pile has a memory: the same cloth reads light or dark depending on the way it was last brushed.",
+    "standout": "Draw on the seat with a finger.",
     "pattern": null
+  },
+  "preview": {
+    "interactive": true
   }
 }

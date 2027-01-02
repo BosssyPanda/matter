@@ -1,64 +1,147 @@
 {
   "slug": "raked-sand",
-  "name": "Raked sand",
+  "name": "Clay court",
   "library": "backgrounds",
-  "links": ["effects", "materials"],
-  "line": "A raked sand garden seen from above in low morning sun. Your pointer is the rake: five grooves that bend round the stones.",
-  "why": "The light is computed from the shape of every groove, so each ridge, shadow and heap is real relief, and a new stroke really buries the old one.",
+  "std": "Raked sand",
+  "links": [
+    "effects",
+    "materials",
+    "interaction"
+  ],
+  "line": "A clay court in the evening, from above: soles, slides, a taped line. Drag to pull the net over it, press and the ball lands there.",
+  "why": "Sand with black stones in it has been seen a thousand times. This ground tells what happened on it: somebody slid into a corner, and the net was only pulled over half of it.",
   "meantToBe": [
-    "Every groove has a bright ridge on the sun side and a deep warm shadow on the other",
-    "The pointer rakes five parallel grooves, and a new stroke pushes sand over the old ones",
-    "Rings round each stone run parallel to its outline, and the lines outside bend round them",
-    "Grains of sand catch the light at one pixel, and the sun can be turned",
-    "The smooth button sends one board across the page and leaves the sand level"
+    "Drag and the net smooths the clay behind your hand, in the direction you pull",
+    "Press and the ball bounces there and leaves its oval mark",
+    "Marks stay until the net goes over them",
+    "The line is a tape with nails, half under clay",
+    "Clay, tape, ball, sun and the shadow of the fence are settings"
   ],
   "fit": "fill",
-  "size": { "w": 12, "h": 8 },
-  "stage": { "bg": "#dcb584", "ink": "#24211e" },
-  "settle": 1900,
-  "demoMs": 2400,
-  "fonts": ["Michroma"],
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#bd4f28",
+    "ink": "#ffffff"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [],
   "deps": {},
   "controls": [
-    { "key": "sand", "label": "Sand", "type": "color", "default": "#dcb584" },
-    { "key": "stone", "label": "Stones", "type": "color", "default": "#2a2724" },
-    { "key": "accent", "label": "Persimmon", "type": "color", "default": "#b83a1b" },
-    { "key": "light", "label": "Sun from", "type": "range", "min": 0, "max": 360, "step": 5, "default": 315, "unit": "°", "target": "js" },
-    { "key": "depth", "label": "Groove depth", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
-    { "key": "grooves", "label": "Groove spacing", "type": "range", "min": 60, "max": 160, "step": 5, "default": 100, "unit": "%", "target": "js" },
-    { "key": "smooth", "label": "Level the sand", "type": "toggle", "default": false, "target": "js", "acts": "motion" }
+    {
+      "key": "sand",
+      "label": "Clay",
+      "type": "color",
+      "default": "#bd4f28",
+      "target": "css"
+    },
+    {
+      "key": "tape",
+      "label": "Line",
+      "type": "color",
+      "default": "#f3eee2",
+      "target": "css"
+    },
+    {
+      "key": "ball",
+      "label": "Ball",
+      "type": "color",
+      "default": "#d3e62e",
+      "target": "css"
+    },
+    {
+      "key": "light",
+      "label": "Sun from",
+      "type": "range",
+      "min": 0,
+      "max": 360,
+      "step": 5,
+      "default": 205,
+      "unit": "°",
+      "target": "js"
+    },
+    {
+      "key": "depth",
+      "label": "How deep the marks are",
+      "type": "range",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "target": "js"
+    },
+    {
+      "key": "fence",
+      "label": "Shadow of the fence",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "turn",
+      "label": "Line turned",
+      "type": "range",
+      "min": -45,
+      "max": 45,
+      "step": 1,
+      "default": -14,
+      "unit": "°",
+      "target": "js"
+    }
   ],
   "demo": [
-    { "drag": [[220, 470], [560, -150]], "ms": 650 },
-    { "wait": 120 },
-    { "drag": [[900, 120], [-330, 330]], "ms": 600 }
+    {
+      "click": [
+        470,
+        300
+      ]
+    },
+    {
+      "wait": 900
+    },
+    {
+      "drag": [
+        [
+          200,
+          520
+        ],
+        [
+          520,
+          -260
+        ]
+      ],
+      "ms": 800
+    }
   ],
   "slot": false,
   "page": {
     "tokens": {
       "--mt-bg": "{sand}",
-      "--mt-surface": "{stone}",
-      "--mt-ink": "oklch(from {sand} clamp(.14, calc((.62 - l) * 100), .97) calc(c * .3) h)",
-      "--mt-ink-2": "oklch(from {sand} clamp(.26, calc((.6 - l) * 100), .9) calc(c * .4) h)",
-      "--mt-accent": "{accent}",
-      "--mt-on-accent": "oklch(from {accent} clamp(.14, calc((.7 - l) * 100), .97) calc(c * .25) h)",
-      "--mt-line": "oklch(from {sand} clamp(.14, calc((.62 - l) * 100), .97) calc(c * .3) h)",
-      "--mt-focus": "oklch(from {sand} clamp(.14, calc((.62 - l) * 100), .97) calc(c * .3) h)"
+      "--mt-surface": "oklch(from {sand} calc(l * .72) calc(c * .9) h)",
+      "--mt-ink": "oklch(from {sand} clamp(.14, calc((.64 - l) * 100), .99) calc(c * .1) h)",
+      "--mt-ink-2": "oklch(from {sand} clamp(.2, calc((.64 - l) * 100), .95) calc(c * .2) h)",
+      "--mt-accent": "{ball}",
+      "--mt-on-accent": "oklch(from {ball} clamp(.14, calc((.7 - l) * 100), .97) calc(c * .25) h)",
+      "--mt-line": "{tape}",
+      "--mt-focus": "{ball}"
     },
     "layer": true
   },
-  "preview": {
-    "place": "stand", "interactive": true,
-    "title": "Raked at first light.",
-    "text": "The stones stay put and everything else is up for negotiation. Run the pointer across and the garden is yours to ruin.",
-    "action": "Book the garden"
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: sand and dust backgrounds are usually a photograph with a blur. This one is a height field lit by a low sun, so every stroke you make is real relief with its own shadow."
+    "observation": "Clay courts after the last match, when one half has been netted and the other still shows every slide."
   },
   "views": {
-    "standout": "Relief you can rake: ridges, shadows and heaps are computed, not painted.",
+    "standout": "Press for a ball, drag to pull the net.",
     "pattern": null
+  },
+  "preview": {
+    "interactive": true
   }
 }

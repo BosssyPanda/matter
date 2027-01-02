@@ -1,23 +1,21 @@
 {
   "slug": "postcards",
-  "name": "Postcards",
+  "name": "On the fridge",
   "library": "sections",
   "std": "Testimonials",
-  "role": "voices",
   "links": [
     "materials",
     "interaction",
-    "motion",
-    "colour"
+    "motion"
   ],
-  "line": "Customer words as postcards on a baize table. Pick one up, it turns over in the air, lands in front, and the words are on the back.",
-  "why": "A testimonials section where reading is an event. The card has thickness and a shadow that tightens as it lands, and the others make room.",
+  "line": "What guests wrote, on the postcards they sent. They hang on the fridge; press one and it turns over and comes to the front.",
+  "why": "Everybody knows where the cards that matter end up. A wall of stars says nothing, a fridge door says that somebody kept them.",
   "meantToBe": [
-    "Five postcards lie on green baize under one warm lamp at the top left: different angles, thin tight shadows, paper with thickness, two with a folded corner and a soft bend of light",
-    "At rest one card already lies in front with its typed side up, readable at once: words in a typewriter face at 14 px or more, a name on the address lines, a printed stamp and an inked postmark",
-    "Picking another card lifts it, turns it over in the air and lands it in front with a small settle; the card that lay there goes to its place turned picture side up, and the cards it lands on are pushed aside a little",
-    "Words, name and pictures come from the controls; the samples say plainly that they are samples; very long or very short words still fit the card",
-    "Left and right arrow keys, the two buttons and a swipe all go to the next or previous card; the cloth is cloth, never a flat green with noise"
+    "Press a card: it turns over and changes places with the one in front",
+    "Cards hang from their magnets and swing when you move them",
+    "Cards and letters can be dragged to another place",
+    "Press the door itself and everything on it shakes",
+    "Headline, words, names, one picture, colour of the door and the swing are settings"
   ],
   "fit": "fill",
   "size": {
@@ -25,97 +23,97 @@
     "h": 7
   },
   "stage": {
-    "bg": "#0e3b31",
-    "ink": "#f1e9d6"
+    "bg": "#a9d3e4",
+    "ink": "#15284b"
   },
-  "settle": 1900,
-  "demoMs": 3800,
+  "settle": 1200,
+  "demoMs": 900,
   "fonts": [
-    "Gloock",
-    "Sometype Mono"
+    "Tilt Warp",
+    "Literata"
   ],
   "deps": {},
   "controls": [
     {
       "key": "title",
-      "label": "Headline, a few words",
+      "label": "Headline, in magnet letters",
       "type": "text",
-      "default": "Letters from customers",
-      "target": "text"
-    },
-    {
-      "key": "text",
-      "label": "Short text under the headline",
-      "type": "text",
-      "default": "These are samples. Put in what your customers really wrote.",
+      "default": "Post from guests",
       "target": "text"
     },
     {
       "key": "quote",
-      "label": "Words on the front card, about 250 characters at most",
+      "label": "Words on the front card, about 200 characters at most",
       "type": "text",
-      "default": "Your customer's own words go here. Two sentences are enough.",
+      "default": "Your guest’s own words go here. Two or three sentences are enough.",
       "target": "text"
     },
     {
       "key": "name",
       "label": "Name on the front card",
       "type": "text",
-      "default": "Name of a customer",
+      "default": "Name of a guest",
       "target": "text"
     },
     {
       "key": "more",
       "label": "Four more cards: name / words | name / words | …",
       "type": "text",
-      "default": "Name of a second customer / Another sample. Put a real sentence from a real customer here. | Name of a third customer / A third sample, a little longer than the others, so you can see how the card fits whatever words you give it. | Name of a fourth customer / Short sample. One line is fine too. | Name of a fifth customer / Last sample. Keep it to what they would say out loud.",
+      "default": "Name of a second guest / What this person wrote. | Name of a third guest / A longer card has room for about two hundred characters, which is four or five lines in this size. | Name of a fourth guest / One line is fine too. | Name of a fifth guest / And the last of the five cards.",
       "target": "js"
     },
     {
       "key": "image",
-      "label": "Picture on the second card",
+      "label": "Picture on the front of the second card",
       "type": "image",
       "default": {
-        "src": "/assets/pictures/dahlia-800.webp",
-        "alt": "A coral-to-crimson dahlia seen close up."
+        "src": "/assets/pictures/arcade-800.webp",
+        "alt": "An arcade with long shadows."
       },
       "target": "image"
     },
     {
-      "key": "cloth",
-      "label": "Cloth",
+      "key": "door",
+      "label": "Door",
       "type": "color",
-      "default": "#0e3b31"
+      "default": "#a9d3e4",
+      "target": "css"
+    },
+    {
+      "key": "swing",
+      "label": "How much they swing",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js",
+      "acts": "motion"
     }
   ],
   "demo": [
     {
-      "click": ".mt-postcards__card[data-i=\"2\"] .mt-postcards__face--pic"
+      "click": ".mt-postcards__spot:nth-child(4) .mt-postcards__card"
     },
     {
-      "wait": 1500
+      "wait": 1100
     },
     {
-      "click": ".mt-postcards__card[data-i=\"4\"] .mt-postcards__face--pic"
-    },
-    {
-      "wait": 1500
+      "click": ".mt-postcards__spot:nth-child(3) .mt-postcards__card"
     }
   ],
   "slot": false,
   "page": null,
-  "preview": {
-    "interactive": true,
-    "title": "Say it on a postcard.",
-    "text": "Reviews read better when they arrive by post. Pick one up.",
-    "action": "Read more notes"
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap in sections: a testimonials block built as a physical thing. The words sit on the back of a card that has to be picked up and turned over."
+    "observation": "The door of a fridge in a guest house, where the thank-you cards hang for years."
   },
   "views": {
-    "standout": "The picked card rises toward the lamp, turns over in the air and lands with a tight shadow, and the cards it lands on are shoved aside.",
+    "standout": "Press a postcard: it lets go of its place, turns over and hangs in front of you, still swinging.",
     "pattern": null
+  },
+  "role": "voices",
+  "preview": {
+    "interactive": true
   }
 }

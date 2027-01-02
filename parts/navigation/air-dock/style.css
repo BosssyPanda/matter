@@ -1,93 +1,12 @@
-.mt-air-dock {
-  --ground: var(--mt-bg, var(--floor, #0B3137));
-  --focus: var(--mt-focus, #f4f1e8);
-  --height: 400px;
-  position: relative;
-  display: block;
-  width: 100%;
-  height: min(100%, var(--height));
-  min-height: 56px;
-  overflow: hidden;
-  background: var(--ground);
-  color: #f4f1e8;
-  font-family: "Familjen Grotesk", sans-serif;
-  container-type: inline-size;
-  -webkit-tap-highlight-color: transparent;
-}
-.mt-air-dock__canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.mt-air-dock__list {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.mt-air-dock__list > li { display: contents; }
-/* The links lie over their cushions, see through; the canvas below draws the vinyl. */
-.mt-air-dock__link {
-  position: absolute;
-  display: block;
-  min-width: 40px;
-  min-height: 40px;
-  border-radius: 24%;
-  color: inherit;
-  text-decoration: none;
-  outline: none;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-.mt-air-dock__link:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 5px;
-}
-.mt-air-dock__name {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-/* Before the script runs, and where there is no WebGL: flat vinyl, plain and still. */
-.mt-air-dock:not([data-live]) .mt-air-dock__list,
-.mt-air-dock[data-flat] .mt-air-dock__list {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 0 10%;
-}
-.mt-air-dock:not([data-live]) .mt-air-dock__link,
-.mt-air-dock[data-flat] .mt-air-dock__link {
-  position: relative;
-  display: grid;
-  flex: 0 1 150px;
-  place-items: center;
-  height: 62%;
-  border-radius: 22%;
-  background: var(--c, #FF5A47);
-  color: var(--ci, #0B2B30);
-  font-size: 16px;
-  font-weight: 700;
-  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--c, #FF5A47) 80%, #fff);
-}
-.mt-air-dock:not([data-live]) li:nth-child(2) .mt-air-dock__link { --c: #FFD43B; }
-.mt-air-dock:not([data-live]) li:nth-child(3) .mt-air-dock__link { --c: #2447F5; --ci: #f4f1e8; }
-.mt-air-dock:not([data-live]) li:nth-child(4) .mt-air-dock__link { --c: #F5F1E8; }
-.mt-air-dock:not([data-live]) li:nth-child(5) .mt-air-dock__link { --c: #111315; --ci: #f4f1e8; }
-.mt-air-dock:not([data-live]) .mt-air-dock__name,
-.mt-air-dock[data-flat] .mt-air-dock__name {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
-}
+.mt-air-dock { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-air-dock :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-air-dock :is(button, label) { cursor: pointer; } .mt-air-dock :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-air-dock :where(ul, ol) { list-style: none; } .mt-air-dock canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-air-dock { --floor: #0f4a36; --ground: var(--mt-bg, var(--floor)); --slot: oklch(from var(--ground) calc(l * .5) calc(c * .9) h); --focus: var(--mt-focus, #f6c21c); min-height: 200px; background: var(--ground); color: #16182b; font-family: "Rubik Mono One", sans-serif; -webkit-tap-highlight-color: transparent; }
+.mt-air-dock canvas { pointer-events: none; }
+.mt-air-dock__nav, .mt-air-dock__list { position: absolute; inset: 0; margin: 0; padding: 0; }
+.mt-air-dock__list li { display: contents; }
+.mt-air-dock__link { position: absolute; left: 0; top: 0; display: block; min-width: 40px; min-height: 40px; color: inherit; text-decoration: none; outline: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; touch-action: manipulation; }
+.mt-air-dock__link:focus-visible { outline: 6px solid #16182b; outline-offset: -6px; box-shadow: inset 0 0 0 15px #f4f1e6; }
+.mt-air-dock__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mt-air-dock:not([data-live]) .mt-air-dock__list { display: flex; align-items: flex-end; gap: 6px; padding: 0 1.5%; }
+.mt-air-dock:not([data-live]) .mt-air-dock__link { position: relative; flex: 1 1 0; min-width: 0; height: 64%; padding: 8% 4%; background: #f6c21c; box-sizing: border-box; font-size: clamp(10px, 2.4cqi, 30px); text-transform: uppercase; overflow: hidden; }
+.mt-air-dock:not([data-live]) .mt-air-dock__name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }

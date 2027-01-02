@@ -6,15 +6,15 @@
     "interaction",
     "materials"
   ],
-  "line": "A menu kept behind a steel roller shutter. Pull the handle, throw it or press the button and the slats roll up to show huge links.",
-  "why": "Opening a menu becomes a physical event: the slats are separate pieces that hang on each other, bunch up as you lift, and rattle together when they come down.",
+  "line": "A shop's roller shutter, lettered by hand across the slats. Pull it up and the menu is painted on the wall behind.",
+  "why": "The lettering is painted on separate slats, so it breaks at every fold, and one bent slat moves it out of line while the shutter rolls up.",
   "meantToBe": [
-    "From the first paint the whole closed shutter stands there, drawn in CSS: box, slats, name, hazard rail and handle; the painted one replaces it only when it is ready, and the bare wall is never seen. The name fills the shutter from side to side, pulled wide like a sign painter does it; on the box it appears only when the shutter is up",
-    "Closed, it is a bar 236 px high by default (the Closed height control sets it); opened, the wall grows downwards over the page instead of pushing it",
-    "The curtain is made of rigid galvanised slats that hang from each other with a little play, and they roll up into the box at the top, bending away where they enter it. The bottom rail with its handle can be dragged, thrown up or down, or moved by the button; it follows the pointer without a jump. Closed, it drops under its own weight and rattles to a stop",
-    "Links are real links, painted large on the wall behind; they cannot be reached or seen while the shutter is shut. Opening moves focus to the first link, closing and Escape return it to the button",
-    "One yellow button at the right end of the bar carries the visitor's own words; with no words there is no button",
-    "The lamp stays top left: lit lips on every slat, shadow under the box and beside the left guide; wall colour, hazard paint, road dust and height all change the picture"
+    "One material: a roller shutter of a shop, painted years ago in a single colour, chalked by the sun, rusted in the folds, chipped to primer and bare steel where hands take hold. No stripes, no rivets, no second colour of metal",
+    "The shop's name is hand-lettered across the slats as large as they allow, each letter a little off its line, and it breaks at every fold where no paint reaches. Long names go on two or three lines and a short one stays large",
+    "Closed it is a bar 236 px high by default (the Closed height control sets it); opened, the wall grows downwards over the page instead of pushing it. The slats hang from each other with different play at every joint and roll up into the box at the top; one slat is bent and hangs lower on its right side. The bottom bar leans while it is pulled at the grip and settles with a rattle when it falls",
+    "The bottom bar with its grip is the button: drag it, throw it, press it, or reach it by keyboard. With the shutter up it stays under the box to pull down again",
+    "The menu is what stands in the shop: words painted on limewashed plaster in the paint of the shutter, each slanted and started a little differently, with a painted line under the word that is pointed at. Links are real links and cannot be reached while the shutter is shut; opening moves focus to the first link, Escape returns it to the bar",
+    "One lamp stays top left: lit lips on every slat, shadow under the box and beside the left guide; shutter paint, wall colour, road dust and height all change the picture"
   ],
   "fit": "fill",
   "size": {
@@ -22,14 +22,13 @@
     "h": 5
   },
   "stage": {
-    "bg": "#dcd6c6",
-    "ink": "#1a1d24"
+    "bg": "#cdbfae",
+    "ink": "#1d1f18"
   },
   "settle": 7000,
   "demoMs": 4600,
   "fonts": [
-    "Big Shoulders Stencil",
-    "Chivo Mono"
+    "Big Shoulders"
   ],
   "deps": {},
   "controls": [
@@ -37,22 +36,15 @@
       "key": "links",
       "label": "Links, three to six, separated by commas",
       "type": "text",
-      "default": "Type, Colour, Materials, Layout, Motion",
+      "default": "Paint, Tools, Locks, Garden, Hire",
       "target": "js",
       "acts": "motion"
     },
     {
       "key": "title",
-      "label": "Name on the shutter",
+      "label": "Name lettered on the shutter",
       "type": "text",
-      "default": "Matter",
-      "target": "text"
-    },
-    {
-      "key": "action",
-      "label": "Button on the bar, empty for none",
-      "type": "text",
-      "default": "Book a repair",
+      "default": "Hardware and paint",
       "target": "text"
     },
     {
@@ -66,16 +58,16 @@
       "unit": "px"
     },
     {
-      "key": "wall",
-      "label": "Wall behind",
+      "key": "shutter",
+      "label": "Shutter paint",
       "type": "color",
-      "default": "#14337f"
+      "default": "#47542e"
     },
     {
-      "key": "hazard",
-      "label": "Hazard paint",
+      "key": "wall",
+      "label": "Plaster behind",
       "type": "color",
-      "default": "#f2b705"
+      "default": "#d9b4a4"
     },
     {
       "key": "dust",
@@ -114,7 +106,7 @@
       "wait": 1500
     },
     {
-      "click": ".mt-shutter-menu__toggle",
+      "click": ".mt-shutter-menu__pull",
       "wait": 1800
     }
   ],
@@ -125,15 +117,15 @@
     "observation": "Fills a gap: navigation parts are bars, drawers and overlays that fade or slide; none is an object with joints, weight and play that the visitor lifts by hand."
   },
   "views": {
-    "standout": "The slats are a real chain with play in every joint: lifting packs them from the bottom, dropping makes them rattle shut one after another.",
+    "standout": "The lettering is painted on the slats, so it breaks at every fold and jogs at the one bent slat while the curtain rolls up.",
     "pattern": null
   },
   "preview": {
-  "under": "enamel-pots 60% 60%",
+    "under": "arcade 50% 34%",
     "interactive": true,
-    "title": "Everything is behind the shutter.",
-    "text": "Pull the handle and the slats roll up into the box. The menu is hiding behind them.",
-    "action": "Open up",
+    "title": "Trade counter",
+    "text": "Paint, tools and locks for the house and for the trade.",
+    "action": "Ask at the counter",
     "height": 236
   }
 }

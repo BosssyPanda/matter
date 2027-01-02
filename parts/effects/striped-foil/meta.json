@@ -1,0 +1,134 @@
+{
+  "slug": "striped-foil",
+  "name": "Striped foil",
+  "library": "effects",
+  "std": "Moving picture",
+  "links": [
+    "imagery",
+    "interaction",
+    "motion"
+  ],
+  "line": "Six drawings of a gallop, cut into strips and printed into each other. Pull the striped foil over the print and the horse runs.",
+  "why": "Films were made like this before there were films. Nothing plays by itself: the picture moves exactly as fast as your hand.",
+  "meantToBe": [
+    "Pull the foil: every stripe further shows the next drawing",
+    "Beside the foil you see the real print, all six drawings at once",
+    "Let go with a swing and it slides on a little",
+    "Arrow keys move the foil by one drawing",
+    "The animal, paper, ink, width of the stripes, size of the foil and the swing are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#f26a3d",
+    "ink": "#111214"
+  },
+  "settle": 1900,
+  "demoMs": 900,
+  "fonts": [
+    "Kode Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "what",
+      "label": "What moves",
+      "type": "select",
+      "options": [
+        "Horse",
+        "Goose",
+        "Dog"
+      ],
+      "default": "Horse",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#f26a3d",
+      "target": "css"
+    },
+    {
+      "key": "ink",
+      "label": "Ink",
+      "type": "color",
+      "default": "#111214",
+      "target": "css"
+    },
+    {
+      "key": "stripe",
+      "label": "Width of a stripe",
+      "type": "range",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "foil",
+      "label": "Width of the foil",
+      "type": "range",
+      "min": 30,
+      "max": 90,
+      "step": 5,
+      "default": 50,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "slide",
+      "label": "How far it slides on",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-striped-foil__foil",
+        [
+          -260,
+          0
+        ]
+      ],
+      "ms": 1100
+    },
+    {
+      "wait": 500
+    },
+    {
+      "drag": [
+        ".mt-striped-foil__foil",
+        [
+          200,
+          0
+        ]
+      ],
+      "ms": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A toy from cereal boxes, older than the cinema."
+  },
+  "views": {
+    "standout": "Pull the foil slowly, then fast: the horse walks through its gallop at the speed of your hand.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

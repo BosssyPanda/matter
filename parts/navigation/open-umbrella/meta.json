@@ -1,0 +1,122 @@
+{
+  "slug": "open-umbrella",
+  "name": "Round menu",
+  "library": "navigation",
+  "std": "Radial menu",
+  "links": [
+    "interaction",
+    "motion",
+    "sections"
+  ],
+  "line": "A menu made of an open umbrella seen from above. Turn it and the page you want comes to the front, its word level and large.",
+  "why": "A row of links does not say where you are. Here the page you are on is the one panel that stands level, and the rest lie around it.",
+  "meantToBe": [
+    "The panel at the front holds its word level and far larger than the others, which lie along their ribs",
+    "Drag, wheel, arrow keys or a press on a panel turn the umbrella and stop with a panel at the front",
+    "Raindrops hit and are thrown off the rim only while it turns, and at rest nothing moves",
+    "Real links in a nav, the chosen one with aria-current, and every choice sends mt-choose",
+    "The pages, the page at the front, ground, both panel colours, the sleeve and the amount of rain are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0d5c63",
+    "ink": "#ffe9d2"
+  },
+  "settle": 1200,
+  "demoMs": 900,
+  "fonts": [
+    "Texturina"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Pages, 4 to 8, with commas",
+      "type": "text",
+      "default": "Timetable, Fares, Routes, Delays, Tickets, Contact",
+      "target": "js"
+    },
+    {
+      "key": "page",
+      "label": "Page at the front",
+      "type": "range",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 1,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#0d5c63",
+      "target": "css"
+    },
+    {
+      "key": "poppy",
+      "label": "Panel one",
+      "type": "color",
+      "default": "#f2452e",
+      "target": "css"
+    },
+    {
+      "key": "shell",
+      "label": "Panel two",
+      "type": "color",
+      "default": "#ffe9d2",
+      "target": "css"
+    },
+    {
+      "key": "sleeve",
+      "label": "Sleeve",
+      "type": "color",
+      "default": "#e9a820",
+      "target": "css"
+    },
+    {
+      "key": "rain",
+      "label": "Rain while it turns",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-open-umbrella li:nth-child(3) a"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "click": ".mt-open-umbrella li:nth-child(5) a"
+    },
+    {
+      "wait": 1300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A wet morning at a bus stop, an umbrella held low to one side and seen from the window above."
+  },
+  "views": {
+    "standout": "The one panel that stands level.",
+    "pattern": null
+  },
+  "preview": {
+    "place": "whole",
+    "interactive": true
+  }
+}

@@ -7,15 +7,19 @@
     "backgrounds",
     "interaction"
   ],
-  "line": "The switch between a light and a dark page is the moon. Slide it over the sun and every colour of the page falls into night.",
-  "why": "A light and dark switch that shows what it does: the whole page changes with the light, the ink turns over at one point and stays readable at every moment between.",
+  "mix": {
+    "why": "Three colours do the work and they never mix through grey: a flat yellow, a copper that only exists in between, a blue-black. Amounts at night: black sky 78 per cent, copper horizon 14, crown 7, the one bead 1. Ink is the only thing that jumps, once, and it is pure black or pure white at that point.",
+    "feeling": "Day is loud and flat like a poster, dusk is warm and low, night is small, quiet and a little holy. Colours lose strength as the light goes, the way they do in the minutes of a real eclipse.",
+    "fits": "A dark mode switch for any site, a sleep or meditation app, a film or music page, a planetarium, a restaurant that changes between lunch and dinner."
+  },
+  "line": "The switch between a light and a dark page is the moon. Push it over the sun: one engraved line gets thick and thin, and day becomes night.",
+  "why": "Dark mode is usually a tiny pill in a corner. Here it is the largest thing on the page, and it takes the whole page with it.",
   "meantToBe": [
-    "The still looks like a photograph of a total eclipse: a black disc, a white crown with long soft streamers at the sun's equator and fine short ones at the poles, one last bright bead at the edge, a sky falling from copper at the horizon to near black above",
-    "By day the sky is flat warm yellow, the sun nearly white and the moon a lit half disc beside it with craters",
-    "The moon is a real switch: it can be dragged, it has weight, and on release it falls to the nearer side. The ring and the arrows show where it can go without words",
-    "Every colour of the page changes with the moon and every word stays readable: the ink turns over at one point, never through grey on grey (4.5 : 1 at 21 positions)",
-    "As the light goes, shadows on the page get sharper and colours sink",
-    "Arrow keys, Home, End, Enter and Space work the switch; the dark sky is dithered, there is no banding"
+    "The moon is the switch: drag it, press it, or use the arrow keys",
+    "The sky is one single line that winds round the sun; only its thickness makes the picture",
+    "The ink turns over once: dark lines on light paper, then light lines on dark paper",
+    "Every colour of the page follows the moon",
+    "The two papers, the colour in between, the words and the moon’s place are settings"
   ],
   "fit": "fill",
   "size": {
@@ -26,17 +30,17 @@
     "bg": "#06080e",
     "ink": "#f2e9d8"
   },
-  "settle": 1800,
-  "demoMs": 4600,
+  "settle": 1400,
+  "demoMs": 900,
   "fonts": [
-    "Gloock",
-    "Atkinson Hyperlegible Next"
+    "Bodoni Moda",
+    "Newsreader"
   ],
   "deps": {},
   "controls": [
     {
       "key": "eclipse",
-      "label": "Moon (0 = day, 100 = night)",
+      "label": "How far the moon covers the sun",
       "type": "range",
       "min": 0,
       "max": 100,
@@ -46,21 +50,24 @@
     },
     {
       "key": "day",
-      "label": "Day sky",
+      "label": "Paper by day",
       "type": "color",
-      "default": "#F2B63D"
+      "default": "#F2B63D",
+      "target": "css"
     },
     {
       "key": "dusk",
-      "label": "Copper in between",
+      "label": "Paper in between",
       "type": "color",
-      "default": "#9C4A1E"
+      "default": "#9C4A1E",
+      "target": "css"
     },
     {
       "key": "night",
-      "label": "Night sky",
+      "label": "Paper at night",
       "type": "color",
-      "default": "#06080E"
+      "default": "#06080E",
+      "target": "css"
     },
     {
       "key": "title",
@@ -71,14 +78,14 @@
     },
     {
       "key": "text",
-      "label": "Text",
+      "label": "Short text",
       "type": "text",
       "default": "Meet on the roof at eleven. Glasses are at the door.",
       "target": "text"
     },
     {
       "key": "action",
-      "label": "Button",
+      "label": "Words on the button",
       "type": "text",
       "default": "Save a place",
       "target": "text"
@@ -89,28 +96,20 @@
       "drag": [
         ".mt-eclipse__moon",
         [
-          -330,
-          0
-        ]
-      ],
-      "ms": 900
-    },
-    {
-      "wait": 900
-    },
-    {
-      "drag": [
-        ".mt-eclipse__moon",
-        [
           330,
-          0
+          -30
         ]
       ],
       "ms": 900
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-eclipse__moon"
     }
   ],
   "slot": false,
-  "own": true,
   "page": {
     "tokens": {
       "--mt-bg": "color-mix(in oklab, color-mix(in oklab, {day}, {dusk} clamp(0%, calc({eclipse} * 2%), 100%)), {night} clamp(0%, calc(({eclipse} - 50) * 2%), 100%))",
@@ -125,23 +124,15 @@
     },
     "layer": false
   },
-  "mix": {
-    "why": "Three colours do the work and they never mix through grey: a flat yellow, a copper that only exists in between, a blue-black. Amounts at night: black sky 78 per cent, copper horizon 14, crown 7, the one bead 1. Ink is the only thing that jumps, once, and it is pure black or pure white at that point.",
-    "feeling": "Day is loud and flat like a poster, dusk is warm and low, night is small, quiet and a little holy. Colours lose strength as the light goes, the way they do in the minutes of a real eclipse.",
-    "fits": "A dark mode switch for any site, a sleep or meditation app, a film or music page, a planetarium, a restaurant that changes between lunch and dinner."
-  },
-  "preview": {
-    "interactive": true,
-    "title": "The sky goes first.",
-    "text": "Drag the moon across and every colour on this page sinks with it. The words stay readable, which is the whole trick.",
-    "action": "Stay a little longer"
-  },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: dark mode switches are a toggle and a fade. Here the switch is the cause of the dark, and the page changes through a real eclipse, with the ink turning over at one measured point."
+    "observation": "Claude Mellan engraved a whole face in 1649 with one line that never leaves the plate. An eclipse is round already."
   },
   "views": {
-    "standout": "Slide the moon over the sun: a white crown opens round a black disc while the whole page goes dark with it.",
+    "standout": "Push the moon away: the line swells, the paper turns yellow, and the crowd is standing in daylight.",
     "pattern": null
+  },
+  "preview": {
+    "interactive": true
   }
 }

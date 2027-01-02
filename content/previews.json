@@ -4,16 +4,14 @@
  "neighbours": {"interactive": true, "title": "Same paint. Different wall.", "text": "A colour is only as good as what stands next to it. Check the neighbours before you buy the tin.", "action": "Order a swatch"},
  "rotary-selector": {"interactive": true, "title": "Pick a surface, feel it click.", "text": "Sanded, satin or mirror. Turn the knob until the finish suits the room.", "action": "Order a sample"},
  "halftone-press": {"interactive": true, "title": "Look closer. It is all dots.", "text": "Every photograph in the paper is four inks and a lot of patience. Hold the loupe over it and count.", "action": "Visit the press"},
- "reeded-glass": {"interactive": true, "title": "Ribbed, not frosted.", "text": "Fluted glass cuts a room into upright slices and keeps every one of them sharp.", "action": "Request a pane", "inside": "/assets/pictures/dahlia.webp"},
+ "reeded-glass": {"interactive": true, "title": "Ribbed, not frosted.", "text": "Fluted glass cuts a room into upright slices and keeps every one of them sharp.", "action": "Request a pane", "inside": "/assets/parts/reeded-glass/caller.webp"},
  "letter-windows": {"interactive": false, "title": "Cut the word out of the wall.", "text": "One photograph, seen only through the letters. The board is thick enough to see the cut.", "action": "Read the story"},
  "heavy-tilt": {"interactive": true, "title": "Press it. It pushes back.", "text": "The plate leans toward the hand and sinks under the thumb. Whatever sits on it comes along.", "action": "Try the plate"},
  "shifted-plates": {"interactive": true, "title": "Out of register.", "text": "Two pictures and a title, knocked out of line on purpose and measured to the unit.", "action": "See the print"},
  "tall-doors": {"interactive": true, "title": "One door open at a time.", "text": "The whole house stands in a row. Open the room you came for, the rest wait as spines.", "action": "Come in"},
- "hammered-copper": {"interactive": false, "title": "Beaten by hand, dent by dent.", "text": "Every mark took one blow of the hammer. Move the lamp and each of them answers.", "action": "Order a sheet"},
  "poured-terrazzo": {"interactive": false, "title": "Poured once, polished for years.", "text": "Marble chips in coloured cement, ground flat until the light has nothing to catch on but the shine.", "action": "Choose a floor"},
  "dead-drop": {"interactive": false, "title": "Delivered from a great height.", "text": "Things here arrive by falling. They land hard, stop at once and the page notices.", "action": "Send another"},
  "hanging-signs": {"interactive": true, "title": "Signs of life.", "text": "The shop signs hang from an iron rail. Brush past and they swing, then they settle.", "action": "Get in touch"},
- "shutter-menu": {"interactive": true, "title": "Everything is behind the shutter.", "text": "Pull the handle and the slats roll up into the box. The menu is hiding behind them.", "action": "Open up"},
  "grand-launch": {"interactive": false, "title": "Questions, mostly about the bolt.", "text": "Something this small raises a surprising number of them. We answer each one at length.", "action": "Ask one"},
  "elbow-room": {"interactive": true, "title": "Make some room.", "text": "The headline fills its box to the edge. Press a letter and the ones next to it step aside.", "action": "Start with a word"}
 }

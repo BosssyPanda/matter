@@ -1,0 +1,12 @@
+.mt-up-the-ladder { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-up-the-ladder :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-up-the-ladder :is(button, label) { cursor: pointer; } .mt-up-the-ladder :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-up-the-ladder :where(ul, ol) { list-style: none; } .mt-up-the-ladder canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-up-the-ladder { --paper: #cfe0f5; --painter: #ff5a1f; --ground: var(--mt-surface, var(--paper)); --ink: var(--mt-ink, oklch(from var(--ground) calc(.297 + clamp(0, (.565 - l) * 100000, 1) * .643) calc(.12 - clamp(0, (.565 - l) * 100000, 1) * .085) calc(h + 17))); --paint: var(--mt-accent, var(--painter)); --focus: var(--mt-focus, var(--ink)); min-height: 320px; background: var(--mt-surface-image, none) var(--ground); color: var(--ink); font-family: "Kode Mono", monospace; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.mt-up-the-ladder[data-alone] { touch-action: none; cursor: grab; }
+.mt-up-the-ladder[data-drag] { cursor: grabbing; }
+.mt-up-the-ladder__nav { position: absolute; inset: 0; pointer-events: none; }
+.mt-up-the-ladder__list { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.mt-up-the-ladder__list li { display: contents; }
+.mt-up-the-ladder__go { position: absolute; left: 0; top: 0; display: block; margin: 0; color: inherit; text-decoration: none; pointer-events: auto; cursor: pointer; -webkit-user-drag: none; }
+.mt-up-the-ladder__go:focus-visible { outline: 3px dashed var(--focus); outline-offset: -6px; }
+.mt-up-the-ladder__name, .mt-up-the-ladder__say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .mt-up-the-ladder { scroll-behavior: auto; } }

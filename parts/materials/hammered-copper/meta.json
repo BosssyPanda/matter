@@ -1,63 +1,152 @@
 {
   "slug": "hammered-copper",
-  "name": "Hammered copper",
+  "name": "Locker door",
   "library": "materials",
-  "links": ["interaction", "backgrounds"],
-  "line": "A sheet of copper beaten by hand. Move the lamp over it and each dent flashes by itself; click to strike a new one.",
-  "why": "Hundreds of overlapping flat dents, each lit on its own, with green patina gathering in the low places. Whatever you put on it sits on a smoothed patch, like a name engraved after the hammering.",
+  "std": "Metal",
+  "links": [
+    "interaction",
+    "backgrounds",
+    "type"
+  ],
+  "line": "The painted steel door of a school locker. Drag and a key goes through the paint, down to the red primer and then to the bare metal.",
+  "why": "Metal is mostly painted, and it is the paint that tells its age. The light from the windows bends in every dent.",
   "meantToBe": [
-    "The marks are overlapping flat dents of three or four sizes with crisp creases where they meet, never a regular bump pattern",
-    "As the lamp moves, each dent flashes separately; there is no single hot spot",
-    "The highlights are copper coloured, never white",
-    "Verdigris gathers in the low places: dent floors, the groove behind the rim, the seam and the feet of the rivets",
-    "Words on the sheet sit on a smoothed patch and stay readable, dark on bright copper or light on a dark ground",
-    "A click strikes a new bright dent that breaks the patina and rings through the sheet"
+    "A drag scratches: slow goes deep, fast only takes the paint",
+    "Scratches show what lies under the paint: primer at the edge, steel in the middle",
+    "They go through the number too, because it is only painted on",
+    "The pointer moves the light, and the dents bend it",
+    "Paint, primer, wear, shine and the vents are settings"
   ],
   "fit": "fill",
-  "size": { "w": 7, "h": 6 },
-  "stage": { "bg": "#2a1a12", "ink": "#f4dcc6" },
-  "settle": 2300,
-  "demoMs": 2600,
-  "fonts": ["Science Gothic", "Kode Mono"],
+  "size": {
+    "w": 7,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#1c8a86",
+    "ink": "#f3f6f2"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Big Shoulders Stencil",
+    "Atkinson Hyperlegible Next"
+  ],
   "deps": {},
   "controls": [
-    { "key": "copper", "label": "Metal", "type": "color", "default": "#b4623a" },
-    { "key": "patina", "label": "Patina", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
-    { "key": "verdigris", "label": "Patina colour", "type": "color", "default": "#4fa08b" },
-    { "key": "size", "label": "Hammer size", "type": "range", "min": 44, "max": 220, "step": 4, "default": 116, "unit": "px", "target": "js" },
-    { "key": "depth", "label": "Depth of marks", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
-    { "key": "polish", "label": "Polish", "type": "range", "min": 0, "max": 100, "step": 5, "default": 60, "target": "js" },
-    { "key": "seam", "label": "Seam and rivets", "type": "toggle", "default": true, "target": "js" }
+    {
+      "key": "title",
+      "label": "Number on the door",
+      "type": "text",
+      "default": "217",
+      "target": "text"
+    },
+    {
+      "key": "text",
+      "label": "On the card",
+      "type": "text",
+      "default": "Swimming, Tuesdays and Fridays",
+      "target": "text"
+    },
+    {
+      "key": "paint",
+      "label": "Paint",
+      "type": "color",
+      "default": "#1c8a86",
+      "target": "css"
+    },
+    {
+      "key": "primer",
+      "label": "Primer under it",
+      "type": "color",
+      "default": "#8e3423",
+      "target": "css"
+    },
+    {
+      "key": "wear",
+      "label": "Scratched already",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "target": "js"
+    },
+    {
+      "key": "shine",
+      "label": "How shiny the paint is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js"
+    },
+    {
+      "key": "vents",
+      "label": "Vents",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
   ],
   "demo": [
-    { "hover": [180, 150] },
-    { "wait": 160 },
-    { "hover": [640, 330] },
-    { "wait": 240 },
-    { "click": [560, 220] },
-    { "wait": 300 },
-    { "click": [330, 400] }
+    {
+      "drag": [
+        [
+          240,
+          430
+        ],
+        [
+          300,
+          -120
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 120
+    },
+    {
+      "drag": [
+        [
+          560,
+          300
+        ],
+        [
+          -180,
+          190
+        ]
+      ],
+      "ms": 700
+    }
   ],
   "slot": true,
   "page": {
     "tokens": {
-      "--mt-bg": "{copper}",
-      "--mt-surface": "{copper}",
-      "--mt-accent": "{verdigris}",
-      "--mt-ink": "oklch(from {copper} clamp(.1, (.45 - l) * 100000, .97) .03 h)",
-      "--mt-ink-2": "oklch(from {copper} clamp(.1, (.45 - l) * 100000, .97) .03 h / .75)",
-      "--mt-on-accent": "#10201b",
-      "--mt-line": "oklch(from {copper} clamp(.1, (.45 - l) * 100000, .97) .03 h / .55)",
-      "--mt-focus": "oklch(from {copper} clamp(.1, (.45 - l) * 100000, .97) .03 h)"
+      "--mt-bg": "oklch(from {paint} calc(l * .84) c h)",
+      "--mt-surface": "{paint}",
+      "--mt-surface-image": "url(/assets/parts/hammered-copper/scratches.webp)",
+      "--mt-surface-shadow": "inset 0 2px 0 rgb(255 255 255 / .28), inset 0 -3px 0 rgb(0 0 0 / .26)",
+      "--mt-ink": "oklch(from {paint} clamp(.15, (.6 - l) * 100000, .98) .02 h)",
+      "--mt-ink-2": "oklch(from {paint} clamp(.24, (.6 - l) * 100000, .93) .03 h)",
+      "--mt-accent": "{primer}",
+      "--mt-on-accent": "oklch(from {primer} clamp(.15, (.62 - l) * 100000, .98) .02 h)",
+      "--mt-line": "oklch(from {paint} clamp(.15, (.6 - l) * 100000, .98) .02 h / .6)",
+      "--mt-focus": "{primer}"
     },
-    "layer": true
+    "layer": true,
+    "face": true
   },
   "source": {
     "kind": "original",
-    "observation": "Fills a gap: metal surfaces on the web are usually a gradient with noise over it. This one is lit per facet, so it behaves like a sheet you can tilt a lamp over."
+    "observation": "The corridor of a school, and what thirty years of keys did to it."
   },
   "views": {
-    "standout": "Every dent catches the lamp separately; the patina follows the geometry instead of a noise mask.",
+    "standout": "Scratch it with a key.",
     "pattern": null
+  },
+  "preview": {
+    "interactive": true
   }
 }

@@ -1,0 +1,144 @@
+{
+  "slug": "alphabet-soup",
+  "name": "Alphabet soup",
+  "library": "type",
+  "std": "Loose letters",
+  "links": [
+    "interaction",
+    "motion",
+    "backgrounds"
+  ],
+  "line": "A headline in pasta letters on tomato soup. Stir it with the spoon and it falls apart; leave it alone and the letters swim back.",
+  "why": "Everybody has tried to write a word in this soup. Here it works, and it gets better every time you ruin it.",
+  "meantToBe": [
+    "Move over the soup: the spoon drags letters, fat eyes and herbs along",
+    "Stop stirring and the headline finds itself again, letter by letter",
+    "The other letters stay out of its way",
+    "Press for a splash",
+    "Words, soup, pasta, rim, how many letters and how thick the soup is are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 10,
+    "h": 6
+  },
+  "stage": {
+    "bg": "#d5391d",
+    "ink": "#fff6df"
+  },
+  "settle": 2200,
+  "demoMs": 900,
+  "fonts": [
+    "Krona One"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Lunch at noon",
+      "target": "text"
+    },
+    {
+      "key": "soup",
+      "label": "Soup",
+      "type": "color",
+      "default": "#d5391d",
+      "target": "css"
+    },
+    {
+      "key": "pasta",
+      "label": "Pasta",
+      "type": "color",
+      "default": "#f4d27c",
+      "target": "css"
+    },
+    {
+      "key": "rim",
+      "label": "Rim of the plate",
+      "type": "color",
+      "default": "#1f6fb2",
+      "target": "css"
+    },
+    {
+      "key": "more",
+      "label": "How many other letters",
+      "type": "range",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40,
+      "target": "js"
+    },
+    {
+      "key": "thick",
+      "label": "How thick the soup is",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        [
+          300,
+          300
+        ],
+        [
+          700,
+          340
+        ]
+      ],
+      "ms": 500
+    },
+    {
+      "move": [
+        [
+          700,
+          340
+        ],
+        [
+          420,
+          260
+        ]
+      ],
+      "ms": 500
+    },
+    {
+      "wait": 1400
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{soup}",
+      "--mt-surface": "#fdfaf0",
+      "--mt-ink": "oklch(from {soup} clamp(.16, (.62 - l) * 100000, .98) .03 h)",
+      "--mt-ink-2": "oklch(from {soup} clamp(.22, (.62 - l) * 100000, .93) .04 h)",
+      "--mt-accent": "{pasta}",
+      "--mt-on-accent": "oklch(from {pasta} clamp(.15, (.62 - l) * 100000, .98) .03 h)",
+      "--mt-line": "oklch(from {soup} clamp(.2, (.62 - l) * 100000, .95) .03 h / .7)",
+      "--mt-focus": "{pasta}",
+      "--mt-font-display": "\"Krona One\", sans-serif"
+    },
+    "layer": false,
+    "face": true
+  },
+  "source": {
+    "kind": "original",
+    "observation": "Alphabet soup, and the wish to write one proper word in it."
+  },
+  "views": {
+    "standout": "Stir through the headline and take your hand away: the letters swim back to their places.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

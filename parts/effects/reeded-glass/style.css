@@ -157,86 +157,17 @@
     transparent 10px);
 }
 
-/* ---- The sample behind the glass: a dahlia, a headline, a button. ---- */
-.mt-reeded-glass__demo {
-  position: relative;
-  container-type: size;
-  overflow: hidden;
-  background: #230819;
-  color: #ffe4d6;
-  font-family: "Schibsted Grotesk", sans-serif;
-}
-.mt-reeded-glass__bloom {
-  position: absolute;
-  right: -24cqb;
-  bottom: -26cqb;
-  width: 108cqb;
-  height: 108cqb;
-  max-width: none;
-  object-fit: cover;
-  pointer-events: none;
-  /* the picture melts into the dark ground on its left and top: no petal is ever cut by a straight line */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .5) 14%, #000 34%), linear-gradient(180deg, transparent 0, rgb(0 0 0 / .5) 12%, #000 30%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .5) 14%, #000 34%), linear-gradient(180deg, transparent 0, rgb(0 0 0 / .5) 12%, #000 30%);
-  mask-composite: intersect;
-}
-.mt-reeded-glass__copy {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 3.4cqb;
-  box-sizing: border-box;
-  width: 42cqi;
-  height: 100%;
-  padding: 7cqb 0 8cqb 6cqi;
-}
-.mt-reeded-glass__title {
-  margin: 0;
-  font-family: "Special Gothic Expanded One", sans-serif;
-  font-size: max(20px, calc(var(--hs, 1) * 7.3cqi));
-  font-weight: 400;
-  line-height: .98;
-  letter-spacing: -.012em;
-  color: #ffd2bd;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-.mt-reeded-glass__note {
-  margin: 0;
-  max-width: 27ch;
-  font-size: max(13px, 1.9cqi);
-  font-weight: 500;
-  line-height: 1.42;
-  color: #f2b9a4;
-}
-.mt-reeded-glass__act {
-  align-self: flex-start;
-  box-sizing: border-box;
-  min-height: 44px;
-  margin: 0;
-  padding: 0 1.4em;
-  border: 0;
-  border-radius: 2px;
-  background: #ffcdb6;
-  color: #230819;
-  font: 600 max(14px, 1.7cqi) "Schibsted Grotesk", sans-serif;
-  box-shadow: inset 0 -3px 0 rgb(120 40 40 / .38);
-  cursor: pointer;
-  transition: background-color .16s cubic-bezier(.2, .7, .2, 1), box-shadow .16s cubic-bezier(.2, .7, .2, 1);
-}
-.mt-reeded-glass__act:hover { background: #8fe3c9; box-shadow: inset 0 -3px 0 rgb(0 70 60 / .4); }
-.mt-reeded-glass__act:focus-visible { outline: 3px solid #8fe3c9; outline-offset: 3px; }
-.mt-reeded-glass__act:active { box-shadow: inset 0 -1px 0 rgb(0 70 60 / .4); }
-
-/* A narrow box: the words go on top, the flower below, cropped by the edge. */
-@container (max-width: 560px) {
-  .mt-reeded-glass__copy { width: 100%; justify-content: flex-start; padding: 7cqi 7cqi 0; gap: 3.2cqi; }
-  .mt-reeded-glass__title { font-size: max(20px, calc(var(--hs, 1) * 10.5cqi)); }
-  .mt-reeded-glass__note { max-width: 30ch; }
-  .mt-reeded-glass__bloom { right: -20cqi; bottom: -34cqi; width: 104cqi; height: 104cqi; }
-}
+/* ---- The sample behind the glass: somebody at the door, a name and a button. ---- */
+.mt-reeded-glass__demo { position: relative; container-type: size; overflow: hidden; background: #8fc4b7; color: #fbf7ec; font-family: "Schibsted Grotesk", sans-serif; }
+.mt-reeded-glass__bloom { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 52% 62%; pointer-events: none; }
+.mt-reeded-glass__copy { position: absolute; left: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .8cqi 2.4cqi; box-sizing: border-box; max-width: 100%; padding: 1.8cqi 2.6cqi; background: #14211f; }
+.mt-reeded-glass__title { margin: 0; font-family: "Special Gothic Expanded One", sans-serif; font-size: max(19px, calc(var(--hs, 1) * 2.9cqi)); font-weight: 400; line-height: 1.05; letter-spacing: -.012em; overflow-wrap: anywhere; }
+.mt-reeded-glass__note { flex-basis: 100%; order: 3; margin: 0; max-width: 40ch; font-size: max(14px, 1.35cqi); font-weight: 500; line-height: 1.42; color: #b9d8cf; }
+.mt-reeded-glass__act { order: -1; box-sizing: border-box; min-height: 44px; margin: 0; padding: 0 1.1em; border: 0; border-radius: 0; background: #f6b61c; color: #14211f; font: 700 max(15px, 1.35cqi) "Schibsted Grotesk", sans-serif; cursor: pointer; }
+.mt-reeded-glass__act:hover { background: #fbf7ec; }
+.mt-reeded-glass__act:focus-visible { outline: 3px solid #fbf7ec; outline-offset: 3px; }
+.mt-reeded-glass__act:active { background: #e2402b; color: #ffffff; }
+@container (max-width: 560px) { .mt-reeded-glass__copy { padding: 4cqi 5cqi; gap: 3cqi; } }
 @media (prefers-reduced-motion: reduce) {
   .mt-reeded-glass__pane { will-change: auto; }
   .mt-reeded-glass__act { transition-duration: .01ms; }

@@ -1,0 +1,12 @@
+.mt-leaf-rubbing { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-leaf-rubbing :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-leaf-rubbing :is(button, label) { cursor: pointer; } .mt-leaf-rubbing :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-leaf-rubbing :where(ul, ol) { list-style: none; } .mt-leaf-rubbing canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-leaf-rubbing { --wax: #0d6b4a; --paper: #f7f7f4; position: relative; width: 100%; height: 100%; min-height: 240px; overflow: hidden; container-type: size; background: var(--paper); user-select: none; -webkit-user-select: none; }
+.mt-leaf-rubbing canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-leaf-rubbing__title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.mt-leaf-rubbing__field { position: absolute; inset: 0; touch-action: none; cursor: crosshair; outline: 0; }
+.mt-leaf-rubbing__field:focus-visible { box-shadow: inset 0 0 0 5px var(--wax); }
+.mt-leaf-rubbing__new { position: absolute; z-index: 2; right: 0; bottom: 0; max-width: 100%; min-height: 48px; margin: 0; padding: .55em .95em .6em; border: 0; border-radius: 0; background: var(--wax); color: oklch(from var(--wax) clamp(0, (.62 - l) * 100000, 1) .01 h); font: 400 clamp(15px, 1.35cqw, 24px)/1.15 "Gasoek One", sans-serif; cursor: pointer; overflow-wrap: anywhere; }
+.mt-leaf-rubbing__new:hover { padding-right: 1.5em; }
+.mt-leaf-rubbing__new:focus-visible { outline: 4px solid var(--wax); outline-offset: 4px; }
+.mt-leaf-rubbing__new:has(span:empty) { display: none; }
+@media (prefers-reduced-motion: reduce) { .mt-leaf-rubbing { scroll-behavior: auto; } }

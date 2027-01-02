@@ -14,7 +14,7 @@
   ],
   "fit": "fill",
   "size": { "w": 8, "h": 7 },
-  "stage": { "bg": "#230819", "ink": "#ffe4d6" },
+  "stage": { "bg": "#8fc4b7", "ink": "#14211f" },
   "settle": 2200,
   "demoMs": 1500,
   "fonts": ["Special Gothic Expanded One", "Schibsted Grotesk"],
@@ -29,7 +29,7 @@
     { "key": "title", "label": "Heading (up to 40 characters)", "type": "text", "default": "Reeded glass", "target": "text" }
   ],
   "demo": [{ "drag": [".mt-reeded-glass__glass", [-340, 0]], "ms": 900 }],
-  "preview": { "interactive": true, "title": "Ribbed, not frosted.", "text": "Fluted glass cuts a room into upright slices and keeps every one of them sharp.", "action": "Request a pane", "inside": "/assets/parts/reeded-glass/dahlia-room.webp" },
+  "preview": { "interactive": true, "title": "Ribbed, not frosted.", "text": "Fluted glass cuts a room into upright slices and keeps every one of them sharp.", "action": "Request a pane", "inside": "/assets/parts/reeded-glass/caller.webp" },
   "slot": true,
   "page": null,
   "source": {

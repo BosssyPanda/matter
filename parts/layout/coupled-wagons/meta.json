@@ -1,0 +1,127 @@
+{
+  "slug": "coupled-wagons",
+  "name": "Coupled wagons",
+  "library": "layout",
+  "std": "Horizontal scroll",
+  "links": [
+    "sections",
+    "navigation",
+    "interaction"
+  ],
+  "line": "A page that scrolls sideways as a goods train: every section is a wagon, and pulling takes up the couplings one after another.",
+  "why": "A strip of sections that slides has no weight. A train pulls tight wagon by wagon, closes up when it stops, and always comes to rest with one wagon in the frame.",
+  "meantToBe": [
+    "One wagon nearly fills the frame and the next one already shows its buffer at the edge",
+    "Wheel, trackpad, drag, arrow keys or a press pull the train along",
+    "The couplings go tight one after another, and the buffers close up with a small jolt when it stops",
+    "The wheels turn as fast as the wagon moves",
+    "It rests with a wagon in the frame and says which one was chosen"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffd21f",
+    "ink": "#12261c"
+  },
+  "settle": 1000,
+  "demoMs": 900,
+  "fonts": [
+    "Martian Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Words on the wagons, with commas",
+      "type": "text",
+      "default": "Parcels, Milk, Timber, Coal, Flour, Oil",
+      "target": "js"
+    },
+    {
+      "key": "wagon",
+      "label": "Wagon in the frame",
+      "type": "range",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 1,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "jolt",
+      "label": "Slack in the couplings",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "sky",
+      "label": "Sky",
+      "type": "color",
+      "default": "#ffd21f",
+      "target": "css"
+    },
+    {
+      "key": "rust",
+      "label": "Rust red wagons",
+      "type": "color",
+      "default": "#c8401f",
+      "target": "css"
+    },
+    {
+      "key": "chalk",
+      "label": "Chalk white, tank and lettering",
+      "type": "color",
+      "default": "#fbf4e2",
+      "target": "css"
+    },
+    {
+      "key": "pine",
+      "label": "Pine green wagons",
+      "type": "color",
+      "default": "#1f6a45",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "click": [
+        700,
+        380
+      ]
+    },
+    {
+      "wait": 1400
+    },
+    {
+      "click": [
+        700,
+        380
+      ]
+    },
+    {
+      "wait": 1400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A goods yard that lists what it carries by the wagon it loads it on."
+  },
+  "views": {
+    "standout": "The pull that runs down the train wagon by wagon.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

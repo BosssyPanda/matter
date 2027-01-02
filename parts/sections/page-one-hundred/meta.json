@@ -1,0 +1,137 @@
+{
+  "slug": "page-one-hundred",
+  "name": "Page one hundred",
+  "library": "sections",
+  "std": "News list",
+  "links": [
+    "navigation",
+    "interaction",
+    "type"
+  ],
+  "line": "The news of a site as teletext pages: type three digits or press a headline, and the page is looked up and written line by line.",
+  "why": "A list of headlines on a site is usually a list of cards. Here every story is a numbered page that has to be looked up, and the lookup is the delight.",
+  "meantToBe": [
+    "A strict grid of 40 columns and 25 rows, every cell one letter or one 2 by 3 mosaic block",
+    "Type three digits, press a headline or a coloured key: the number counts through the pages, then the page is written from the top",
+    "Headlines are double height, the picture and the rules are made of mosaic blocks, the clock is the real time",
+    "On a phone the grid turns to 24 columns",
+    "The town, the top headline, the teams in the picture, the start page, the ground colour and the search speed are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#000000",
+    "ink": "#ffffff"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Sixtyfour"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "town",
+      "label": "Town (12 letters)",
+      "type": "text",
+      "default": "Westholme",
+      "target": "js"
+    },
+    {
+      "key": "lead",
+      "label": "First headline (34 letters)",
+      "type": "text",
+      "default": "Bridge shut for road works",
+      "target": "js"
+    },
+    {
+      "key": "kit",
+      "label": "Teams in the picture",
+      "type": "select",
+      "options": [
+        "Red v yellow",
+        "Blue v white",
+        "Magenta v cyan"
+      ],
+      "default": "Red v yellow",
+      "target": "js"
+    },
+    {
+      "key": "page",
+      "label": "Page shown",
+      "type": "select",
+      "options": [
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107"
+      ],
+      "default": "100",
+      "target": "js"
+    },
+    {
+      "key": "columns",
+      "label": "Columns",
+      "type": "select",
+      "options": [
+        "Automatic",
+        "40 columns",
+        "24 columns"
+      ],
+      "default": "Automatic",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Ground",
+      "type": "color",
+      "default": "#000000"
+    },
+    {
+      "key": "speed",
+      "label": "Search speed, pages a second",
+      "type": "range",
+      "min": 20,
+      "max": 400,
+      "step": 10,
+      "default": 120,
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-page-one-hundred__hit[data-go=\"104\"]"
+    },
+    {
+      "wait": 1900
+    },
+    {
+      "click": ".mt-page-one-hundred__hit[data-key=\"red\"]"
+    },
+    {
+      "wait": 1900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The news pages of a town, found by number, the way a television used to find them."
+  },
+  "views": {
+    "standout": "Looking a page up by its number.",
+    "pattern": null
+  },
+  "role": "articles",
+  "preview": {
+    "interactive": true
+  }
+}

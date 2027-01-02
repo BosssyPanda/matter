@@ -22,6 +22,45 @@ const SETS = {
   Bright: ['yellow', 'gloss', 'news', 'grey'],
   Dark: ['black', 'green', 'kraft', 'grey'],
 };
+
+// Pages the scraps were cut from. Plain printed English, three kinds: a column of small advertisements, a weather report, a line of a recipe.
+const SNIPS = {
+  ads: {
+    head: 'SMALL ADVERTISEMENTS', cols: 3, papers: ['news', 'grey'],
+    items: [
+      ['FOR SALE.', 'Pine kitchen table with four chairs, seats six. Some marks on the top. Buyer collects from the ground floor flat, Station Road, after six in the evening.'],
+      ['WANTED.', 'Garden shed, any condition, to be taken down and carried away. Can collect within ten miles on a weekday or a Saturday.'],
+      ['LOST.', 'Grey cat with white front paws, last seen near the allotments on Tuesday evening. Please look in sheds and garages.'],
+      ['VACANCY.', 'Kitchen assistant for the school canteen, half past seven until two, term time only. Apply in writing to the head teacher.'],
+      ['TO LET.', 'Lock-up garage behind the chapel, dry, with electric light. Suitable for storage. Rent monthly in advance.'],
+      ['LESSONS.', 'Piano for beginners, children and adults, taught in your own home. The first lesson is half the usual price.'],
+      ['NOTICE.', 'The library will be closed all day on Monday 15 March for stocktaking. Books on loan may be returned through the door as usual.'],
+      ['REPAIRS.', 'Clocks, watches and small radios mended. Estimates given free. Open Wednesday to Saturday from ten until four.'],
+      ['FOR SALE.', "Lady's bicycle, three gears, basket fitted, new tyres in the spring. May be seen on Saturday morning by the bus shelter."],
+      ['WANTED.', 'Sewing machine in working order, for a beginner. Will pay a fair price and collect.'],
+      ['FOR SALE.', 'Coal, logs and kindling, delivered in bags by the van on Fridays. Please order before Wednesday evening.'],
+      ['LOST.', 'Set of four keys on a blue ribbon, somewhere between the market and the bridge. Please hand in at the police counter.'],
+      ['TO LET.', 'Two rooms over the chemist, shared bathroom, suit a quiet tenant in regular work. No pets.'],
+      ['SITUATION.', 'Van driver wanted for furniture removals, clean licence, start at seven. Apply at the yard on Canal Street.'],
+      ['NOTICE.', 'The swimming baths close at four on Fridays for cleaning. The early session on Tuesdays is unchanged.'],
+    ],
+  },
+  weather: {
+    head: 'WEATHER', cols: 1, papers: ['news'], ink: 2,
+    items: [
+      ['Thursday.', 'Dry at first, with cloud thickening from the west by midday and light rain reaching the coast after four. Winds light, north to north east. Highest temperature 9C.'],
+      ['Overnight.', 'Clear spells, with a frost in low lying places and a lowest reading near minus 2C.'],
+      ['Friday.', 'Bright and cold after an early frost, with showers in the east by evening.'],
+    ],
+  },
+  recipe: {
+    head: 'Bean stew for four', cols: 1, papers: ['yellow', 'grey', 'news'], serifHead: true,
+    items: [
+      ['', 'Fry two sliced onions slowly until soft and golden. Add a tin of tomatoes and cook for twenty minutes, then stir in the beans and simmer uncovered until thick.'],
+      ['', 'Season at the end and serve with bread.'],
+    ],
+  },
+};
 const MOST = 30;
 const LAMP = { x: -0.55, y: -0.83 };
 
@@ -55,45 +94,77 @@ const boxHit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y
 const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-/** A hand-cut outline around a piece of ink: straight lines that never quite agree, a snipped corner, a torn one, a corner that stands up. */
-function cutPoly(p, k, R) {
+/** A hand-cut outline around a piece of ink. Straight scissor lines that never quite agree (a step where two strokes met, a tiny burr), a snipped corner,
+ *  a whole side torn by hand (jagged, with a white core painted later), a corner that stands up, a corner folded over, a letter cut through at its foot. */
+function cutPoly(p, k, R, grow = 1) {
   const base = Math.max(3.5, p.ref * (0.1 + R() * 0.11)) * k * (p.kind === 'photo' ? 1.7 : 1);
-  const m = [0, 1, 2, 3].map(() => base * (0.6 + R() * 1.0));
-  const lift = R() < p.liftP ? Math.floor(R() * 4) : -1;
+  const sc = clamp(p.ref / 170, 0.6, 1.6);
+  const m = [0, 1, 2, 3].map(() => base * (0.6 + R() * 1.0) * grow);
+  const lift = p.foldAt >= 0 || p.tearSide >= 0 ? -1 : (R() < p.liftP ? Math.floor(R() * 4) : -1);
   const sides = [[0, 1], [1, 2], [2, 3], [3, 0]];
   if (lift >= 0) sides[lift].forEach((s) => { m[s] *= 1.75; });
+  const marOf = [1, 2, 3, 0]; // margin that belongs to the side that runs from corner c to corner c + 1
+  if (p.tearSide >= 0) m[marOf[p.tearSide]] = Math.max(m[marOf[p.tearSide]], (9 + R() * 5) * sc);
+  if (p.foot) m[3] = -p.ih * (0.13 + R() * 0.06);
+  if (p.coverMax) m[0] = clamp(m[0], p.coverMax * 0.5, p.coverMax);
   const hx = p.iw / 2, hy = p.ih / 2, j = base * (0.3 + p.crook * 1.1) * 0.42;
-  const jit = () => (R() - 0.5) * 2 * j;
+  const jit = () => (R() - 0.5) * 2 * j, jl = p.coverMax ? 0.25 : 1;
   const Q = [
-    { x: -hx - m[0] + jit(), y: -hy - m[1] + jit() }, { x: hx + m[2] + jit(), y: -hy - m[1] + jit() },
-    { x: hx + m[2] + jit(), y: hy + m[3] + jit() }, { x: -hx - m[0] + jit(), y: hy + m[3] + jit() },
+    { x: -hx - m[0] + jit() * jl, y: -hy - m[1] + jit() }, { x: hx + m[2] + jit(), y: -hy - m[1] + jit() },
+    { x: hx + m[2] + jit(), y: hy + m[3] + (p.foot ? jit() * 0.3 : jit()) }, { x: -hx - m[0] + jit() * jl, y: hy + m[3] + (p.foot ? jit() * 0.3 : jit()) },
   ];
   let special = 0;
-  const kinds = [0, 1, 2, 3].map((c) => { const r = R(); if (c === lift) return 'lift'; if (special < 2 && r < 0.15) { special++; return 'snip'; } if (special < 2 && r < 0.27) { special++; return 'torn'; } return 'n'; });
-  const v = []; let flap = null;
+  const kinds = [0, 1, 2, 3].map((c) => {
+    const r = R(); if (c === lift) return 'lift'; if (c === p.foldAt) return 'fold';
+    if (p.foot && (c === 2 || c === 3)) return 'n';
+    if (special < 2 && r < 0.16) { special++; return 'snip'; } return 'n';
+  });
+  const v = []; let flap = null; let fold = null; const last = [0, 0, 0, 0];
   for (let c = 0; c < 4; c++) {
     const P0 = Q[(c + 3) % 4], Qc = Q[c], N = Q[(c + 1) % 4], l1 = dist(P0, Qc), l2 = dist(Qc, N), t = kinds[c];
-    const a = R(), b = R();
+    const a = R(), b = R(), before = v.length;
     if (t === 'n') v.push({ x: Qc.x, y: Qc.y, e: 'cut' });
-    else if (t === 'snip' || t === 'torn') {
+    else if (t === 'snip') {
       const leg = Math.min(base * (0.7 + a * 1.0), l1 * 0.3, l2 * 0.3), A = lerp(Qc, P0, leg / l1), B = lerp(Qc, N, (leg * (0.8 + b * 0.5)) / l2);
-      if (t === 'torn') { const mid = lerp(A, B, 0.45 + a * 0.1), len = dist(A, B), nx = (B.y - A.y) / len, ny = -(B.x - A.x) / len, off = (b - 0.5) * len * 0.22; v.push({ x: A.x, y: A.y, e: 'torn' }, { x: mid.x + nx * off, y: mid.y + ny * off, e: 'torn' }); }
-      else v.push({ x: A.x, y: A.y, e: 'cut' });
-      v.push({ x: B.x, y: B.y, e: 'cut' });
+      v.push({ x: A.x, y: A.y, e: 'cut' }, { x: B.x, y: B.y, e: 'cut' });
+    } else if (t === 'fold') {
+      const leg = Math.min(p.foldLeg || 40, l1 * 0.45, l2 * 0.45), A = lerp(Qc, P0, leg / l1), B = lerp(Qc, N, leg / l2), M = lerp(A, B, 0.5), Qr = { x: 2 * M.x - Qc.x, y: 2 * M.y - Qc.y };
+      fold = { A, B, Qc, Qr }; v.push({ x: A.x, y: A.y, e: 'cut' }, { x: B.x, y: B.y, e: 'cut' });
     } else {
       const f = Math.min(base * (0.95 + a * 0.6), l1 * 0.3, l2 * 0.3), Ea = lerp(Qc, P0, f / l1), Eb = lerp(Qc, N, f / l2), M = lerp(Ea, Eb, 0.5), tip = lerp(Qc, M, 0.5);
       flap = { Ea, Eb, tip, Qc, f };
       v.push({ x: Ea.x, y: Ea.y, e: 'fl' }, { x: tip.x, y: tip.y, e: 'fl' }, { x: Eb.x, y: Eb.y, e: 'cut' });
     }
+    last[c] = v.length - 1; for (let q = before; q < v.length; q++) v[q].c = c;
   }
+  if (p.tearSide >= 0) v[last[p.tearSide]].e = 'torn';
   const out = [];
   for (let i = 0; i < v.length; i++) {
     const A = v[i], B = v[(i + 1) % v.length]; out.push(A);
-    const len = dist(A, B); const r = R(), r2 = R();
-    if (A.e === 'cut' && len > 46 && r < 0.4) { const mid = lerp(A, B, 0.3 + r2 * 0.4), nx = (B.y - A.y) / len, ny = -(B.x - A.x) / len, off = (r2 < 0.5 ? -1 : 1) * (0.5 + r * 1.4) * (0.4 + p.crook); out.push({ x: mid.x + nx * off, y: mid.y + ny * off, e: 'cut' }); }
+    const len = dist(A, B); if (len < 1) continue;
+    const dx = (B.x - A.x) / len, dy = (B.y - A.y) / len, nx = dy, ny = -dx; // outward normal (corners run clockwise on screen)
+    if (A.e === 'torn') {
+      // torn by hand: the edge wanders, it only ever bulges outwards so the ink stays whole, and now and then a larger bite
+      const step = (3 + R() * 2.6) * sc, n = Math.max(3, Math.round(len / step)), amp = clamp(len * 0.03, 2.4, 7.5) * sc; let w = 0;
+      for (let s = 1; s < n; s++) {
+        const t = s / n, taper = Math.min(1, 5 * Math.min(t, 1 - t)); w = w * 0.78 + (R() - 0.5) * amp * 1.5;
+        const off = (Math.abs(w) + R() * 1.4 * sc + (R() < 0.06 ? amp * 1.3 : 0)) * taper;
+        out.push({ x: A.x + (B.x - A.x) * t + nx * off, y: A.y + (B.y - A.y) * t + ny * off, e: 'torn' });
+      }
+    } else if (A.e === 'cut' && len > 40 && A.c !== undefined && B.c !== undefined && A.c !== B.c && R() < (p.jogP ?? 0.45)) {
+      // two scissor strokes that did not quite meet: a small step where the second one started, and a burr left standing
+      const t = 0.28 + R() * 0.44, s0 = clamp(p.ref * (0.012 + R() * 0.016), 1.3, 5.2) * k, s = Math.min(s0, Math.abs(m[marOf[A.c]]) * 0.55 + 0.4);
+      const M1 = lerp(A, B, t), bur = 1.4 + R() * 2.2;
+      out.push({ x: M1.x, y: M1.y, e: 'cut' }, { x: M1.x + dx * bur * 0.4 + nx * bur * 0.9, y: M1.y + dy * bur * 0.4 + ny * bur * 0.9, e: 'cut' },
+        { x: M1.x + dx * bur * 1.3 - nx * s, y: M1.y + dy * bur * 1.3 - ny * s, e: 'cut' });
+    } else if (A.e === 'cut' && len > 46 && R() < 0.3) {
+      const r2 = R(), mid = lerp(A, B, 0.3 + r2 * 0.4), off = (r2 < 0.5 ? -1 : 1) * (0.5 + R() * 1.4) * (0.4 + p.crook);
+      out.push({ x: mid.x + nx * off, y: mid.y + ny * off, e: 'cut' });
+    }
   }
-  return { verts: out, flap, mar: m };
+  return { verts: out, flap, fold, mar: m };
 }
+
 
 export function mount(root, options = {}) {
   let o = { crooked: 50, spread: 60, papers: 'Mixed', cut: 3, ...options };
@@ -168,7 +239,10 @@ export function mount(root, options = {}) {
   const ready = async (chars) => {
     const all = `${chars}${chars.toUpperCase()}${chars.toLowerCase()}ABCDEFGHIJKLMNOPQRSTUVWXYZ`;
     const jobs = [];
-    if (document.fonts?.load) FACES.forEach((fc) => jobs.push(document.fonts.load(fc.font(60), all).catch(() => {})));
+    if (document.fonts?.load) {
+      FACES.forEach((fc) => jobs.push(document.fonts.load(fc.font(60), all).catch(() => {})));
+      ['500 14px "Newsreader"', '800 14px "Newsreader"', '700 14px "Schibsted Grotesk"', '800 14px "Schibsted Grotesk"', '900 14px "Schibsted Grotesk"', '900 40px "Big Shoulders"'].forEach((f) => jobs.push(document.fonts.load(f, 'MARCHabcdefghijklmnopqrstuvwxyz0123456789').catch(() => {})));
+    }
     if (photo && !photoReady() && photo.decode) jobs.push(photo.decode().catch(() => {}));
     await Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, 2600))]);
   };
@@ -182,33 +256,47 @@ export function mount(root, options = {}) {
     for (const w of raw) { if (left <= 0) break; const cs = [...w].slice(0, left); left -= cs.length; words.push(cs); }
     if (!words.length) return { all: [], slots: [], offs: [] };
     const order = words.map((w, i) => i).sort((a, b) => words[b].length - words[a].length); const hero = order[Math.floor(R() * Math.min(2, order.length))];
-    const pool = (SETS[o.papers] || SETS.Mixed).filter((id) => { const d = mixc(hex(PAPERS[id].base), e.floor, 0).reduce((s, v, i) => s + Math.abs(v - e.floor[i]), 0); return d > 90; });
+    const far = (id, d = 90) => hex(PAPERS[id].base).reduce((s, v, i) => s + Math.abs(v - e.floor[i]), 0) > d;
+    const pool = (SETS[o.papers] || SETS.Mixed).filter((id) => far(id));
     const papers = pool.length ? pool : SETS.Mixed;
+    const isLetter = (ch) => /\p{L}/u.test(ch);
     const items = []; let lastF = [-1, -1], lastP = '';
     words.forEach((cs, wi) => {
       const sW = wi === hero ? 1 : Math.max(0.3, Math.pow([0.62, 0.46, 0.34][Math.floor(R() * 3)], S * 1.7));
       cs.forEach((ch, ci) => {
         let fi = Math.floor(R() * FACES.length); for (let t = 0; t < 10 && lastF.includes(fi); t++) fi = Math.floor(R() * FACES.length);
         lastF = [lastF[1], fi];
-        const isL = /\p{L}/u.test(ch); const up = wi === 0 && ci === 0 ? true : R() < 0.72; const c = isL ? (up ? ch.toUpperCase() : ch.toLowerCase()) : ch;
-        const m = metrics(fi, c); const fj = isL ? 1 + (R() - 0.5) * 2 * S * 0.42 : 1; const u = sW * fj;
+        const isL = isLetter(ch); const up = wi === 0 && ci === 0 ? true : R() < 0.72; const c = isL ? (up ? ch.toUpperCase() : ch.toLowerCase()) : ch;
+        const m = metrics(fi, c); const fj = isL ? Math.exp((R() - 0.5) * 2 * S * 0.85) : 1; const u = sW * fj;
         const em = isL ? u / (m.b - m.t) : (u * 0.9) / 0.72;
         let pid = papers[Math.floor(R() * papers.length)]; for (let t = 0; t < 8 && pid === lastP && papers.length > 1; t++) pid = papers[Math.floor(R() * papers.length)];
         lastP = pid; const ink = PAPERS[pid].inks[Math.floor(R() * PAPERS[pid].inks.length)];
-        items.push({ ch: c, orig: ch, word: wi, fi, m, em, iw: (m.r - m.l) * em, ih: (m.b - m.t) * em, sW, paper: pid, ink, gl: Infinity, gr: Infinity, seed: Math.floor(R() * 4e9) });
+        items.push({ ch: c, orig: ch, word: wi, ci, fi, m, u, em, iw: (m.r - m.l) * em, ih: (m.b - m.t) * em, sW, paper: pid, ink, gl: Infinity, gr: Infinity, seed: Math.floor(R() * 4e9), tearSide: -1, foldAt: -1, foot: false, gum: R() < 0.3 });
       });
     });
     // one piece is a cut of a photograph: the largest letter of the big word
-    const heroItems = items.filter((it) => it.word === hero && /\p{L}/u.test(it.ch));
+    const heroItems = items.filter((it) => it.word === hero && isLetter(it.ch));
     if (items.length >= 3 && heroItems.length) { const big = heroItems.reduce((a, b) => (b.ih > a.ih ? b : a)); big.paper = 'photo'; big.ink = PAPERS.photo.inks[0]; big.kind = 'photo';
       // a letter cut out of a picture wants body: a heavy face, in capitals, so that the picture has room
       const heavy = [5, 8, 11, 10], nfi = heavy[hashOf(e.text) % heavy.length], nch = big.ch.toUpperCase(), nm = metrics(nfi, nch), h0 = big.ih;
       Object.assign(big, { ch: nch, fi: nfi, m: nm, em: h0 / (nm.b - nm.t), iw: (nm.r - nm.l) * (h0 / (nm.b - nm.t)) }); }
+    // the faults: one letter upside down that still reads, one cut off at the foot, a few torn, two that lie wrongly on each other
+    const letters = items.filter((it) => isLetter(it.ch) && it.kind !== 'photo'); const hs = letters.map((it) => it.ih).sort((a, b) => a - b), medH = hs.length ? hs[Math.floor(hs.length / 2)] : 0;
+    const pick = (ok) => { const cand = letters.filter((it) => !it.tag && ok(it)); if (!cand.length) return null; const it = cand[Math.floor(R() * cand.length)]; it.tag = true; return it; };
+    const refit = (it, ch, fi = it.fi) => { it.ch = ch; it.fi = fi; it.m = metrics(it.fi, ch); it.em = it.u / (it.m.b - it.m.t); it.iw = (it.m.r - it.m.l) * it.em; it.ih = (it.m.b - it.m.t) * it.em; };
+    // turned round, an S in a serif face is the one that still reads and can be told (its upper bowl is the smaller); otherwise a letter that is the same both ways up
+    const turned = pick((it) => /s/i.test(it.ch) && it.ih >= medH * 0.7) || pick((it) => 'NZOHIX'.includes(it.ch.toUpperCase()) && it.ih >= medH * 0.7);
+    if (turned) { refit(turned, turned.ch.toUpperCase(), /s/i.test(turned.ch) && turned.fi > 3 ? [0, 2, 3][hashOf(e.text) % 3] : turned.fi); turned.turn = true; }
+    const footed = pick((it) => 'HNMTIKRU'.includes(it.ch.toUpperCase()) && it.ih >= medH * 0.85); if (footed) { refit(footed, footed.ch.toUpperCase()); footed.foot = true; }
+    for (let t = 0, nT = letters.length > 10 ? 3 : 2; t < nT; t++) { const it = pick((x) => x.ih >= medH * 0.9); if (it) it.tearSide = Math.floor(R() * 4); }
+    const pr = items.filter((it, i) => it.ci >= 1 && isLetter(it.ch) && it.kind !== 'photo' && !it.foot && !it.turn && it.tearSide < 0 && items[i - 1].kind !== 'photo' && isLetter(items[i - 1].ch) && items[i - 1].iw >= 0.55 * items[i - 1].ih && it.ih / items[i - 1].ih > 0.7 && it.ih / items[i - 1].ih < 1.45);
+    if (pr.length) pr[Math.floor(R() * pr.length)].over = true;
     const wordIdx = words.map((_, wi) => items.filter((it) => it.word === wi));
-    const gapIn = (a, b) => 0.2 * Math.min(a.ih, b.ih) * (0.85 + R() * 0.6);
+    const gapIn = (a, b) => (b.over ? -0.04 * a.iw : 0.2 * Math.min(a.ih, b.ih) * (0.85 + R() * 0.6));
     const wbox = wordIdx.map((its) => { let w = 0; its.forEach((it, i) => { it.dx = w; w += it.iw; if (i < its.length - 1) { const g = gapIn(it, its[i + 1]); it.gr = g; its[i + 1].gl = g; w += g; } }); return { w, h: Math.max(...its.map((it) => it.ih)) }; });
     const wgap = wbox.map((b, i) => 0.6 * Math.max(b.h, (wbox[i + 1] || b).h) * (0.85 + R() * 0.35));
-    const pad = Math.max(14, 0.06 * Math.min(W, H)); const aw = W - pad * 2, ah = H - pad * 2;
+    // the words keep the upper two thirds; the pages they lie on take the rest
+    const pad = Math.max(14, 0.06 * Math.min(W, H)); const aw = W - pad * 2, ah = (H - pad * 2) * 0.7;
     const n = words.length; let best = null;
     const masks = n <= 10 ? 1 << (n - 1) : 1;
     for (let mask = 0; mask < masks; mask++) {
@@ -220,49 +308,56 @@ export function mount(root, options = {}) {
       const k = Math.min(aw / bw, ah / bh); const alone = n > 2 && ls.some((l) => l.ix.length === 1 && l.ix[0] === hero); const score = k * (alone ? 1.22 : 1); if (!best || score > best.score * 1.0001) best = { k, score, ls, vg, bw, bh };
     }
     const { ls, vg, bw, bh } = best; const k = best.k * shrink; const bW = bw * k, bH = bh * k;
-    const ox = pad + (aw - bW) * (0.08 + R() * 0.7), oy = pad + (ah - bH) * (0.1 + R() * 0.8);
+    const ox = pad + (aw - bW) * (0.08 + R() * 0.7), oy = pad + (ah - bH) * (0.0 + R() * 0.55);
     const slotsOut = []; let y = oy; const rotMax = ((1.2 + C * 9) * Math.PI) / 180;
     const shift = [0, 0.85, 0.2, 0.62]; let sp = Math.floor(R() * 4);
     ls.forEach((l, li) => {
       y += vg[li] * k; const slack = bW - l.w * k; const lx = ox + slack * shift[(sp++) % 4] * (0.7 + R() * 0.3); let xx = lx; const cyl = y + (l.h * k) / 2;
+      const la = (R() - 0.5) * 2 * C * 0.05; // the line is not level
       l.ix.forEach((wi, q) => {
         if (q) xx += wgap[l.ix[q - 1]] * k;
+        const wdy = (R() - 0.5) * 2 * C * 0.13 * l.h * k; // each word sits a little higher or lower than the last
         wordIdx[wi].forEach((it) => {
           const gH = Math.min(it.gl, it.gr) * k, gV = Math.min(vg[li] ? vg[li] * k : 1e9, vg[li + 1] ? vg[li + 1] * k : 1e9);
           const tmax = Math.max(0.03, Math.min(rotMax, Math.asin(clamp((0.45 * gH) / ((it.ih * k) / 2), 0, 1)), Math.asin(clamp((0.5 * gV) / ((it.iw * k) / 2), 0, 1))));
-          const jy = (R() - 0.5) * 2 * C * 0.12 * it.ih * k; const th = (R() - 0.5) * 2 * tmax * (0.4 + R() * 0.6);
-          Object.assign(it, { cx: xx + (it.dx + it.iw / 2) * k, cy: cyl + jy, iw: it.iw * k, ih: it.ih * k, em: it.em * k, th, line: li, crook: 0.3 + C * 1.1 });
+          const cxv = xx + (it.dx + it.iw / 2) * k, room0 = (l.h * k - it.ih * k) / 2, al = -0.35 + R() * 1.35;
+          const jy = room0 * al + (R() - 0.5) * 2 * C * 0.1 * it.ih * k; const th = (R() - 0.5) * 2 * tmax * (0.4 + R() * 0.6) + (it.turn ? Math.PI : 0);
+          Object.assign(it, { cx: cxv, cy: cyl + wdy + jy + (cxv - lx) * Math.tan(la), iw: it.iw * k, ih: it.ih * k, em: it.em * k, th, line: li, crook: 0.3 + C * 1.1 });
           it.ref = Math.max(it.ih, 0.38 * l.h * k * it.sW); it.liftP = 0.22; it.kind = it.kind || 'letter'; it.layers = []; it.count = 0; it.idx = slotsOut.length; slotsOut.push(it);
         });
         xx += wbox[wi].w * k;
       });
       y += l.h * k;
     });
-    slotsOut.forEach((s) => { s.crook = 0.3 + C * 1.1; s.lineCount = ls.length; });
-    // leftovers on the table
-    const offs = []; const spots = [[0.9, 0.09], [0.08, 0.93], [0.99, 0.74], [0.42, 0.99], [0.03, 0.16]]; const nOff = Math.min(3, spots.length);
-    for (let i = 0; i < nOff; i++) {
-      const sp2 = spots.splice(Math.floor(R() * spots.length), 1)[0]; const s0 = Math.min(W, H) * (0.13 + R() * 0.12); const a = s0 * (1.9 + R() * 1.1), b = s0 * (0.4 + R() * 0.3);
-      const pid = R() < 0.18 ? 'photo' : papers[Math.floor(R() * papers.length)]; const fi = Math.floor(R() * FACES.length);
-      const ink = PAPERS[pid].inks[Math.floor(R() * PAPERS[pid].inks.length)];
-      offs.push({ kind: 'off', paper: pid, ink, fi, ch: 'AEGKRSM'[Math.floor(R() * 7)], big: R() < 0.5, seed: Math.floor(R() * 4e9), cx: sp2[0] * W, cy: sp2[1] * H, iw: a, ih: b, th: (R() * 2 - 1) * 0.5, crook: 0.9, ref: b, liftP: 0.3, em: b * 1.6, idx: -1 });
-    }
+    slotsOut.forEach((s) => { s.crook = 0.3 + C * 1.1; s.lineCount = ls.length; if (s.over) { const a = slotsOut[s.idx - 1]; s.pair = a.idx; a.pair = s.idx; s.coverMax = 0.2 * a.iw; } });
+    // the pages the scraps were cut from: one large, cut by the edge of the table, and one small
+    const offs = []; const cover = (cx, cy, w, h) => slotsOut.reduce((s, q) => s + Math.max(0, Math.min(cx + w / 2, q.cx + q.iw / 2) - Math.max(cx - w / 2, q.cx - q.iw / 2)) * Math.max(0, Math.min(cy + h / 2, q.cy + q.ih / 2) - Math.max(cy - h / 2, q.cy - q.ih / 2)), 0);
+    const snipPaper = (doc) => { const ok = SNIPS[doc].papers.filter((id) => far(id, 60)); const id = (ok.length ? ok : papers)[Math.floor(R() * (ok.length || papers.length))]; const inks = PAPERS[id].inks; return { id, ink: inks[Math.min(inks.length - 1, SNIPS[doc].ink ?? 0)] }; };
+    const fs0 = clamp(W * 0.0102, 9.5, 15.5), rf = 30 * clamp(W / 1440, 0.6, 1.3);
+    const bwid = W * 0.6, bhei = H * 0.46, right = cover(W * 0.72, H * 0.86, bwid, bhei) <= cover(W * 0.28, H * 0.86, bwid, bhei) * 1.3;
+    const pb = snipPaper('ads');
+    offs.push({ kind: 'off', doc: 'ads', docStart: Math.floor(R() * 8), paper: pb.id, ink: pb.ink, fi: 0, ch: 'A', seed: Math.floor(R() * 4e9), cx: right ? W * 0.735 : W * 0.265, cy: H * 0.885, iw: bwid, ih: bhei, th: (R() - 0.5) * 0.06, crook: 0.9, ref: rf, liftP: 0, em: 10, idx: -1, fs: fs0, crop: true, tearSide: 0, foldAt: -1, gum: true, jogP: 0.9, foot: false });
+    const sdoc = R() < 0.5 ? 'weather' : 'recipe', ps = snipPaper(sdoc), sw = W * 0.27, sh = H * (sdoc === 'weather' ? 0.2 : 0.15);
+    const spots = [[0.86, 0.09], [0.13, 0.085], [right ? 0.14 : 0.86, 0.66]].map(([fx, fy]) => ({ fx, fy, c: cover(fx * W, fy * H, sw, sh) })).sort((a, b) => a.c - b.c)[0];
+    offs.push({ kind: 'off', doc: sdoc, docStart: 0, paper: ps.id, ink: ps.ink, fi: 0, ch: 'A', seed: Math.floor(R() * 4e9), cx: spots.fx * W, cy: spots.fy * H, iw: sw, ih: sh, th: (R() < 0.5 ? -1 : 1) * (0.05 + R() * 0.09), crook: 0.9, ref: rf, liftP: 0.3, em: 10, idx: -1, fs: fs0 * 0.94, tearSide: -1, foldAt: spots.fy < 0.3 ? 1 : 3, foldLeg: Math.min(sw, sh) * 0.26, gum: false, jogP: 0.6, foot: false });
     return { all: [...offs, ...slotsOut], slots: slotsOut, offs };
   }
 
   // ---- placing a scrap's outline in the world, and keeping neighbours' ink safe ----
   function geo(p, k) {
-    let kk = k, cut = null;
+    let kk = k, cut = null, grow = 1;
     for (let t = 0; t < 8; t++) {
-      cut = cutPoly(p, kk, rng(p.seed));
-      const c = Math.cos(0), hx = p.iw / 2 + 0.5, hy = p.ih / 2 + 0.5;
-      if (p.kind === 'off' || [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]].every(([x, y]) => inPoly(x, y, cut.verts))) break; kk *= 1.22; void c;
+      cut = cutPoly(p, kk, rng(p.seed), grow);
+      const hx = p.iw / 2 + 0.5, hy = p.ih / 2 + 0.5, corners = [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]];
+      if (p.kind === 'off' || (p.foot ? corners.slice(0, 2) : corners).every(([x, y]) => inPoly(x, y, cut.verts))) break; grow *= 1.2; // the ink must stay whole: widen the margins, not the wobble
     }
     p.k = kk; p.mar = cut.mar; p.localV = cut.verts; p.flapL = cut.flap;
     const c = Math.cos(p.th), s = Math.sin(p.th), W = (q) => ({ x: p.cx + q.x * c - q.y * s, y: p.cy + q.x * s + q.y * c });
     p.poly = cut.verts.map((v) => ({ ...W(v), e: v.e }));
     if (cut.flap) p.flap = { Ea: W(cut.flap.Ea), Eb: W(cut.flap.Eb), tip: W(cut.flap.tip), Qc: W(cut.flap.Qc), f: cut.flap.f };
     else p.flap = null;
+    if (cut.fold) p.fold = { A: W(cut.fold.A), B: W(cut.fold.B), Qc: W(cut.fold.Qc), Qr: W(cut.fold.Qr) };
+    else p.fold = null;
     const pad = p.ih * 0.01 + 0.5, hx = p.iw / 2 + pad, hy = p.ih / 2 + pad;
     p.inkQ = [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]].map(([x, y]) => W({ x, y }));
     p.bb = boxOf(p.poly);
@@ -274,7 +369,7 @@ export function mount(root, options = {}) {
       for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
         const a = list[i], b = list[j]; if (!boxHit(a.bb, b.bb)) continue;
         const ab = overlap(a.poly, b.inkQ), ba = overlap(b.poly, a.inkQ);
-        if (ab && ba) { if (!last) { geo(a, a.k * 0.8); geo(b, b.k * 0.8); bad = true; } } else if (ab) below[j].add(i); else if (ba) below[i].add(j);
+        if (ab && ba) { if (a.pair === b.idx && b.pair === a.idx && a.kind !== 'off') below[j].add(i); else if (!last) { geo(a, a.k * 0.8); geo(b, b.k * 0.8); bad = true; } } else if (ab) below[j].add(i); else if (ba) below[i].add(j);
       }
       if (bad) continue;
       // order: whoever lies under another piece's ink goes lower; a knot of mutual covers is cut at its loosest piece
@@ -313,51 +408,77 @@ export function mount(root, options = {}) {
   }
 
   // ---- painting one scrap ----
-  function halftone(ctx, p, bx0, by0, bw, bh, dpr, Rp) {
-    const cell = clamp(p.ih * 0.028, 3, 5.6), cols = Math.ceil(bw / cell) + 2, rows = Math.ceil(bh / cell) + 2; let lum = null;
-    if (photoReady()) {
-      try {
-        const sw = photo.naturalWidth * (0.3 + Rp() * 0.25), sh = Math.min(photo.naturalHeight, sw * (bh / bw)), sx = Rp() * (photo.naturalWidth - sw), sy = Rp() * (photo.naturalHeight - sh);
-        const c = mk(cols, rows), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(photo, sx, sy, sw, sh, 0, 0, cols, rows);
-        const d = x.getImageData(0, 0, cols, rows).data; lum = new Float32Array(cols * rows); let lo = 1, hi = 0;
-        for (let i = 0; i < lum.length; i++) { const v = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255; lum[i] = v; lo = Math.min(lo, v); hi = Math.max(hi, v); }
-        for (let i = 0; i < lum.length; i++) lum[i] = clamp((lum[i] - lo) / Math.max(0.08, hi - lo), 0, 1);
-      } catch { lum = null; }
-    }
-    if (!lum) { lum = new Float32Array(cols * rows); const a = Rp() * 6, b = 0.05 + Rp() * 0.05; for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) lum[y * cols + x] = clamp(0.5 + 0.34 * Math.sin(x * b + Math.sin(y * 0.09 + a) * 2.4) + 0.12 * Math.sin(y * 0.21 + x * 0.04), 0, 1); }
-    ctx.fillStyle = '#17181c'; ctx.beginPath();
-    const st = cell / Math.SQRT2, R0 = Math.hypot(bw, bh) / 2 + cell, N = Math.ceil(R0 / st) + 1, cx = bx0 + bw / 2, cy = by0 + bh / 2;
-    for (let u = -N; u <= N; u++) for (let v = -N; v <= N; v++) {
-      const x = cx + (u - v) * st, y = cy + (u + v) * st; if (x < bx0 - cell || x > bx0 + bw + cell || y < by0 - cell || y > by0 + bh + cell) continue;
-      const gx = clamp(Math.floor(((x - bx0) / bw) * (cols - 2)) + 1, 0, cols - 1), gy = clamp(Math.floor(((y - by0) / bh) * (rows - 2)) + 1, 0, rows - 1);
-      const cover = 0.3 + 0.62 * (1 - lum[gy * cols + gx]), r = cell * Math.sqrt(cover / Math.PI);
-      ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
-    }
-    ctx.fill(); void dpr;
-  }
-
-  // ---- a printed page that is not ours: a headline and columns of small print, no two lines alike ----
-  const FILLER = 'the of and to in a is that for it as was with be by on not this are or from at which but have an had they you were their one all can has there been more when will would who so no road harbour council market station winter school river county bridge morning price street water season train garden field company week evening north south east west new old first last large small public local open closed late early heavy short long hours near after before between during until every most other'.split(' ');
-  function newsprint(ctx, p, lb, Rp) {
-    const w = lb.x1 - lb.x0, h = lb.y1 - lb.y0, size = 6.2 + Rp() * 1.8, lead = size * 1.3, cols = w > h * 1.6 ? 2 : 1, gut = size * 1.6, cw = (w - gut * (cols - 1) - size * 1.2) / cols;
-    const word = () => FILLER[Math.floor(Rp() * FILLER.length)];
-    ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.fillStyle = p.ink;
-    for (let c = 0; c < cols; c++) {
-      const x0 = lb.x0 + size * 0.6 + c * (cw + gut); let y = lb.y0 + lead * (0.8 + Rp() * 0.6);
-      ctx.save(); ctx.beginPath(); ctx.rect(x0 - 1, lb.y0, cw + 2, h); ctx.clip();
-      // a headline in heavy capitals, one or two lines
-      ctx.globalAlpha = 0.9; ctx.font = `800 ${size * 1.9}px "Newsreader", serif`;
-      for (let i = 0, n = 1 + Math.floor(Rp() * 2); i < n; i++) { let t = ''; while (ctx.measureText(`${t} ${word()}`.toUpperCase().trim()).width < cw * (0.62 + Rp() * 0.3)) t += ` ${word()}`; ctx.fillText(t.trim().toUpperCase(), x0, y); y += size * 2.15; }
-      y += size * 0.2; ctx.globalAlpha = 0.74; ctx.font = `500 ${size}px "Newsreader", serif`; let para = 0;
-      while (y < lb.y1 + lead) {
-        const last = ++para > 4 + Math.floor(Rp() * 5); let line = ''; const target = last ? cw * (0.2 + Rp() * 0.6) : cw;
-        while (ctx.measureText(`${line} ${word()}`.trim()).width < target - size * 0.4) line += ` ${word()}`;
-        ctx.fillText(line.trim(), x0 + (para === 1 ? size : 0), y); y += lead; if (last) { para = 0; y += lead * 0.35; }
+  // ---- a printed page that is not ours: real sentences set in columns, cut off wherever the scissors went ----
+  function printSnippet(ctx, p, lb, Rp) {
+    const doc = SNIPS[p.doc], fs = p.fs, lead = fs * 1.34, gut = fs * 1.3, padX = fs * 0.9, padY = fs * 1.3, w = lb.x1 - lb.x0;
+    const cols = Math.max(1, Math.min(doc.cols, Math.floor((w - padX * 2 + gut) / (fs * 12 + gut)))), cw = (w - padX * 2 - gut * (cols - 1)) / cols, fullW = cw * cols + gut * (cols - 1);
+    const body = `500 ${fs}px "Newsreader", serif`, bold = `800 ${fs * 0.96}px "Newsreader", serif`;
+    ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillStyle = p.ink; ctx.strokeStyle = p.ink;
+    const x0 = lb.x0 + padX; let y = lb.y0 + padY + fs * 1.5;
+    // the heading, in heavy capitals across the whole measure (or in the recipe's own serif)
+    let hs = fs * (doc.serifHead ? 1.85 : 1.55); ctx.font = `800 ${hs}px "Newsreader", serif`;
+    const hw = ctx.measureText(doc.head).width; if (cols > 1) hs = clamp(hs * (fullW / hw), fs * 1.2, fs * 2.7); else if (hw > fullW) hs *= fullW / hw;
+    ctx.font = `800 ${hs}px "Newsreader", serif`; ctx.globalAlpha = 0.9; ctx.fillText(doc.head, x0, y);
+    y += fs * 0.55; ctx.globalAlpha = 0.8; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + fullW, y + (Rp() - 0.5) * 0.8); ctx.stroke();
+    const top = y + lead * 0.95; let col = 0, yy = top; const sp = (ctx.font = body, ctx.measureText(' ').width);
+    const n = doc.items.length; let at = p.docStart % n;
+    for (let it = 0; it < n && col < cols; it++, at = (at + 1) % n) {
+      const [lh, tx] = doc.items[at], toks = [];
+      if (lh) toks.push({ t: lh, f: bold }); tx.split(' ').forEach((s) => toks.push({ t: s, f: body }));
+      toks.forEach((k) => { ctx.font = k.f; k.w = ctx.measureText(k.t).width; });
+      let line = [], lw = 0; const lines = [];
+      toks.forEach((k) => { if (line.length && lw + sp + k.w > cw) { lines.push({ line, lw, last: false }); line = []; lw = 0; } lw += (line.length ? sp : 0) + k.w; line.push(k); });
+      lines.push({ line, lw, last: true });
+      for (const L of lines) {
+        if (yy + lead * 0.3 > lb.y1 + 2) { col++; yy = top; if (col >= cols) break; }
+        const extra = cw - L.lw, gap = !L.last && L.line.length > 1 && extra < cw * 0.22 ? sp + extra / (L.line.length - 1) : sp;
+        let xx = x0 + col * (cw + gut); ctx.globalAlpha = 0.76 + Rp() * 0.14;
+        L.line.forEach((k) => { ctx.font = k.f; ctx.fillText(k.t, xx, yy + (Rp() - 0.5) * 0.35); xx += k.w + gap; });
+        yy += lead;
       }
-      ctx.restore();
+      yy += lead * 0.28;
     }
     ctx.restore();
   }
+
+  // ---- the ground: a page torn off a wall calendar, printed in one ink and one red, with the days crossed out by hand ----
+  function drawGround(W, H, dpr, floor) {
+    const c = mk(W * dpr, H * dpr), x = c.getContext('2d'); x.scale(dpr, dpr);
+    const light = floor[0] * 0.299 + floor[1] * 0.587 + floor[2] * 0.114 > 118;
+    const ink = light ? [28, 24, 22] : [244, 239, 227], red = light ? [172, 34, 28] : [255, 134, 110], pen = light ? [30, 44, 124] : [168, 190, 255];
+    const tex = texture('thin', dpr), T = 256; for (let tx = 0; tx < W; tx += T) for (let ty = 0; ty < H; ty += T) x.drawImage(tex, tx, ty, T, T);
+    const Rg = rng(20270301), mx = W * 0.045, cw = (W - mx * 2) / 7, gy = H * 0.37, rh = (H - gy - H * 0.04) / 5, fs = Math.min(cw * 0.46, rh * 0.5), lw = clamp(H * 0.0034, 1.5, 3.4);
+    const face = (wt, px, f = 'Schibsted Grotesk') => `${wt} ${px}px "${f}", sans-serif`;
+    x.textBaseline = 'alphabetic';
+    // month, in the calendar's one red, cut by the top edge; the year small beside it
+    x.textAlign = 'left'; x.fillStyle = rgba(red, 0.96); x.font = face(900, H * 0.4, 'Big Shoulders'); x.fillText('MARCH', mx * 0.7, H * 0.235);
+    x.textAlign = 'right'; x.fillStyle = rgba(ink, 0.82); x.font = face(900, H * 0.06); x.fillText('2027', W - mx, H * 0.095);
+    // week days
+    x.font = face(800, fs * 0.36); x.fillStyle = rgba(ink, 0.8);
+    ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'].forEach((d, i) => { x.textAlign = 'right'; x.fillStyle = i > 4 ? rgba(red, 0.95) : rgba(ink, 0.78); x.fillText(d, mx + (i + 1) * cw - cw * 0.14, gy - fs * 0.5); });
+    // days, 1 March 2027 is a Monday
+    x.font = face(700, fs); x.textAlign = 'right'; const spot = {};
+    for (let d = 1; d <= 31; d++) {
+      const i = d - 1, col = i % 7, row = Math.floor(i / 7), xr = mx + (col + 1) * cw - cw * 0.14, yb = gy + row * rh + fs * 0.95;
+      x.fillStyle = col > 4 ? rgba(red, 0.95) : rgba(ink, 0.84); x.fillText(String(d), xr, yb); spot[d] = { xr, yb, w: x.measureText(String(d)).width };
+    }
+    // the days that have gone, each with its own stroke of biro; a second stroke on one of them
+    x.strokeStyle = rgba(pen, 0.88); x.lineCap = 'round'; x.lineJoin = 'round';
+    for (let d = 1; d <= 12; d++) {
+      const s = spot[d], j = () => (Rg() - 0.5) * fs * 0.16, a = { x: s.xr + fs * 0.16 + j(), y: s.yb - fs * 0.86 + j() }, b = { x: s.xr - s.w - fs * 0.14 + j(), y: s.yb + fs * 0.12 + j() };
+      const stroke = (w, bend) => { x.lineWidth = w; x.beginPath(); x.moveTo(a.x, a.y); x.quadraticCurveTo((a.x + b.x) / 2 + bend, (a.y + b.y) / 2 + bend * 0.3, b.x, b.y); x.stroke(); };
+      stroke(lw * (0.85 + Rg() * 0.3), (Rg() - 0.5) * fs * 0.2); if (d === 8) stroke(lw * 0.8, (Rg() - 0.5) * fs * 0.3);
+    }
+    // the day that matters, ringed in red felt pen: one and a quarter turns that do not close
+    { const s = spot[15], cx = s.xr - s.w / 2, cy = s.yb - fs * 0.34, rx = s.w / 2 + fs * 0.5, ry = fs * 0.78; x.strokeStyle = rgba(red, 0.9); x.lineWidth = lw * 1.7; x.beginPath();
+      for (let q = 0; q <= 64; q++) { const t = q / 64, th = -0.5 + t * Math.PI * 2.55, gr = 1 + 0.09 * t + 0.035 * Math.sin(th * 2.3 + 1), px = cx + Math.cos(th) * rx * gr, py = cy + Math.sin(th) * ry * gr; q ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); }
+    // the hole it hangs by
+    const hr = clamp(H * 0.0095, 4, 9.5), hxp = W * 0.5, hyp = H * 0.03; x.fillStyle = 'rgba(14,10,8,.86)'; x.beginPath(); x.arc(hxp, hyp, hr, 0, 6.3); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.4)'; x.lineWidth = 1; x.beginPath(); x.arc(hxp, hyp, hr + 0.7, 0.2 * Math.PI, 0.8 * Math.PI); x.stroke();
+    return c;
+  }
+
+
   // ---- a picture, printed in the scrap's colours: what a letter cut from a photograph is made of ----
   function photoTone(w, h, dpr, Rp) {
     const W = Math.max(2, Math.round(w * dpr)), H = Math.max(2, Math.round(h * dpr)), c = mk(W, H), x = c.getContext('2d', { willReadFrequently: true });
@@ -379,19 +500,19 @@ export function mount(root, options = {}) {
       for (let i = 0; i < d.length; i += 4) hist[Math.round(d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11)]++;
       const total = W * H; let acc = 0, lo = 0, hi = 255; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc > total * 0.02) { lo = v; break; } } acc = 0; for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc > total * 0.02) { hi = v; break; } }
       const span = Math.max(40, hi - lo), lut = new Uint8ClampedArray(256); for (let v = 0; v < 256; v++) { const t = clamp((v - lo) / span, 0, 1), sc = t * t * (3 - 2 * t); lut[v] = Math.round(255 * (t * 0.45 + sc * 0.55) * 0.96 + 4); }
-      for (let i = 0; i < d.length; i += 4) { d[i] = lut[d[i]]; d[i + 1] = lut[d[i + 1]]; d[i + 2] = lut[d[i + 2]]; }
+      for (let i = 0; i < d.length; i += 4) { const r = lut[d[i]], g = lut[d[i + 1]], b = lut[d[i + 2]], l = r * 0.3 + g * 0.59 + b * 0.11; d[i] = (r + (l - r) * 0.26) * 0.93 + 15; d[i + 1] = (g + (l - g) * 0.26) * 0.93 + 14; d[i + 2] = (b + (l - b) * 0.26) * 0.93 + 12; } // printed, not photographed: a little less colour, blacks lifted
       x.putImageData(im, 0, 0);
     } catch { /* a picture that may not be read stays as it is */ }
     return c;
   }
 
   function paint(p, dpr) {
-    const paper = PAPERS[p.paper], base = hex(paper.base), Rp = rng(p.seed ^ 0x5bd1e995);
+    const paper = PAPERS[p.paper], Rp = rng(p.seed ^ 0x5bd1e995), base = tone(hex(paper.base), (Rp() - 0.5) * 0.1);
     const bb = p.bb, pad = 30, x0 = Math.floor(bb.x0) - pad, y0 = Math.floor(bb.y0) - pad, w = Math.ceil(bb.x1 + pad) - x0, h = Math.ceil(bb.y1 + pad) - y0;
     const cv = mk(w * dpr, h * dpr), ctx = cv.getContext('2d'); ctx.scale(dpr, dpr); ctx.translate(-x0, -y0);
     const path = (c, P) => { c.beginPath(); P.forEach((q, i) => (i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y))); c.closePath(); };
     ctx.save(); path(ctx, p.poly); ctx.clip();
-    ctx.fillStyle = paper.base; ctx.fillRect(x0, y0, w, h);
+    ctx.fillStyle = rgba(base); ctx.fillRect(x0, y0, w, h);
     // grain of the sheet, turned at random
     const tex = texture(paper.tex, dpr), T = 256, D = Math.ceil(Math.hypot(w, h) / 2 / T) * T, ta = Rp() * 6.283, tdx = Rp() * T, tdy = Rp() * T;
     ctx.save(); ctx.translate(p.cx, p.cy); ctx.rotate(ta); for (let tx = -D; tx < D; tx += T) for (let ty = -D; ty < D; ty += T) ctx.drawImage(tex, tx + tdx - T, ty + tdy - T, T, T); ctx.restore();
@@ -402,19 +523,10 @@ export function mount(root, options = {}) {
     ctx.save(); ctx.translate(p.cx, p.cy); ctx.rotate(p.th);
     const hx = p.iw / 2, hy = p.ih / 2, mar = p.mar;
     const lb = boxOf(p.localV);
-    if (paper.photo && p.kind === 'off') halftone(ctx, p, lb.x0, lb.y0, lb.x1 - lb.x0, lb.y1 - lb.y0, dpr, Rp);
     const fc = FACES[p.fi];
     const glyph = (c, em, ink, gx, gy, alpha) => { ctx.font = fc.font(em); ctx.textBaseline = 'alphabetic'; ctx.fillStyle = ink; ctx.globalAlpha = alpha; ctx.fillText(c, gx, gy); ctx.globalAlpha = 1; };
     if (p.kind === 'off') {
-      const bw0 = lb.x1 - lb.x0, bh0 = lb.y1 - lb.y0;
-      if (!paper.photo && (p.big || !paper.print)) {
-        // a piece of somebody else's page: one huge letter, mostly cut away
-        const sc = p.ch, ms = metrics(p.fi, sc), emB = bh0 * (2.3 + Rp() * 1.3), along = (Rp() - 0.5) * bw0 * 0.5, up = (Rp() - 0.5) * bh0 * 0.5;
-        glyph(sc, emB, p.ink, along - (ms.l + ms.r) / 2 * emB, up - (ms.t + ms.b) / 2 * emB, 1);
-      } else if (!paper.photo) {
-        // the rest of somebody's page: a headline and columns of small print, every line filled to the column
-        newsprint(ctx, p, lb, Rp);
-      }
+      printSnippet(ctx, p, lb, Rp);
     } else if (!paper.photo && paper.print && Rp() < 0.5) {
       const sc = 'HEIANOTRSLMB'[Math.floor(Rp() * 12)], ms = metrics(p.fi, sc), emS = p.em * (0.85 + Rp() * 0.3), side = Math.floor(Rp() * 4), into = 0.3 + Rp() * 0.4, off = (Rp() - 0.5) * 0.6;
       if (side === 0) glyph(sc, emS, p.ink, hx + mar[2] * into - ms.l * emS, off * p.ih - (ms.t + ms.b) / 2 * emS, 0.92);
@@ -455,12 +567,47 @@ export function mount(root, options = {}) {
       sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(Math.max(0.01, pp - 0.015), 'rgba(255,255,255,0)'); sg.addColorStop(pp, `rgba(255,255,255,${0.34 * k})`); sg.addColorStop(Math.min(0.99, pp + 0.34), 'rgba(255,255,255,0)'); sg.addColorStop(1, p.paper === 'gloss' ? 'rgba(70,80,100,.09)' : 'rgba(255,255,255,0)');
       ctx.fillStyle = sg; ctx.fillRect(x0, y0, w, h);
     }
+    // how the edges were made: torn ones show the white core of the paper, glue has darkened a strip of the sheet, one corner is folded over
+    const ar = p.poly.reduce((s, a, i) => { const b = p.poly[(i + 1) % p.poly.length]; return s + a.x * b.y - b.x * a.y; }, 0), sg0 = ar > 0 ? 1 : -1, nP = p.poly.length, scE = Math.max(0.9, clamp(p.ref / 170, 0.6, 1.6));
+    const inN = (A, B) => { const l = Math.hypot(B.x - A.x, B.y - A.y) || 1; return { x: (-sg0 * (B.y - A.y)) / l, y: (sg0 * (B.x - A.x)) / l }; };
+    const band = (pts, depth, fill, blend) => {
+      const inner = pts.map((q, i) => { const nn = inN(pts[Math.max(0, i - 1)], pts[Math.min(pts.length - 1, i + 1)]), d = depth(i / (pts.length - 1), i); return { x: q.x + nn.x * d, y: q.y + nn.y * d }; });
+      ctx.save(); if (blend) ctx.globalCompositeOperation = blend; ctx.fillStyle = fill; ctx.beginPath(); pts.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); for (let i = inner.length - 1; i >= 0; i--) ctx.lineTo(inner[i].x, inner[i].y); ctx.closePath(); ctx.fill(); ctx.restore(); return inner;
+    };
+    for (let s = 0; s < nP; s++) {
+      if (p.poly[s].e !== 'torn' || p.poly[(s - 1 + nP) % nP].e === 'torn') continue;
+      const pts = []; let q = s; while (p.poly[q % nP].e === 'torn') { pts.push(p.poly[q % nP]); q++; } pts.push(p.poly[q % nP]);
+      const nz = pts.map(() => Rp()), core = paper.photo ? 'rgba(246,243,235,.97)' : 'rgba(243,240,230,.97)';
+      const inner = band(pts, (t, i) => (2.4 + nz[i] * 3.6 + (Math.sin(t * 19 + s) + 1) * 0.6) * scE * Math.min(1, 6 * Math.min(t, 1 - t) + 0.25), core);
+      ctx.strokeStyle = 'rgba(60,45,30,.16)'; ctx.lineWidth = 0.8; ctx.beginPath(); inner.forEach((z, i) => (i ? ctx.lineTo(z.x, z.y) : ctx.moveTo(z.x, z.y))); ctx.stroke();
+      ctx.lineWidth = 0.7; for (let i = 1; i < pts.length - 1; i += 1) { if (Rp() < 0.55) continue; const z = pts[i], nn = inN(pts[i - 1], pts[i + 1]), L = (1.5 + Rp() * 3.5) * scE; ctx.strokeStyle = Rp() < 0.5 ? 'rgba(255,255,255,.7)' : 'rgba(120,100,70,.35)'; ctx.beginPath(); ctx.moveTo(z.x, z.y); ctx.lineTo(z.x + nn.x * L + (Rp() - 0.5) * 2, z.y + nn.y * L + (Rp() - 0.5) * 2); ctx.stroke(); }
+    }
+    if (p.gum && p.paper !== 'black') {
+      // glue that has gone through the paper: a dull brown strip along one cut edge, uneven, darker at its outer line
+      const cands = []; for (let i = 0; i < nP; i++) { const a = p.poly[i], b = p.poly[(i + 1) % nP]; if (a.e === 'cut' && b.e !== 'torn' && dist(a, b) > Math.max(18, p.ref * 0.4)) cands.push(i); }
+      if (cands.length) {
+        const i = cands[Math.floor(Rp() * cands.length)], a = p.poly[i], b = p.poly[(i + 1) % nP], L = dist(a, b), n8 = Math.max(6, Math.round(L / 9)), pts = []; for (let t = 0; t <= n8; t++) pts.push(lerp(a, b, t / n8));
+        const w0 = clamp(p.ref * 0.08 + Rp() * 5, 5, 20), nz = pts.map(() => Rp());
+        band(pts, (t, j) => w0 * (0.55 + nz[j] * 0.7) * (0.6 + 0.4 * Math.sin(t * 3.1 + i)), 'rgba(150,98,24,.36)', 'multiply');
+        ctx.strokeStyle = 'rgba(92,58,14,.3)'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    if (p.fold) {
+      // the corner turned over: the back of the sheet, a crease, and a shadow on the page under it
+      const f = p.fold, M = lerp(f.A, f.B, 0.5), tri = (c, s = 0, s2 = 0) => { c.beginPath(); c.moveTo(f.A.x + s, f.A.y + s2); c.lineTo(f.B.x + s, f.B.y + s2); c.lineTo(f.Qr.x + s, f.Qr.y + s2); c.closePath(); };
+      const BIGF = 4000; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 7 * dpr; ctx.shadowOffsetX = (BIGF + 0.2) * dpr; ctx.shadowOffsetY = 0; ctx.translate(-BIGF, 0); ctx.fillStyle = '#000'; tri(ctx, 3.2, 5.2); ctx.fill(); ctx.restore();
+      const back = tone(base, p.paper === 'black' ? 0.3 : 0.34), fg = ctx.createLinearGradient(M.x, M.y, f.Qr.x, f.Qr.y);
+      fg.addColorStop(0, rgba(tone(back, -0.16))); fg.addColorStop(0.35, rgba(tone(back, 0.02))); fg.addColorStop(1, rgba(tone(back, 0.13))); ctx.fillStyle = fg; tri(ctx); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.A.x, f.A.y); ctx.lineTo(f.B.x, f.B.y); ctx.stroke();
+      ctx.strokeStyle = rgba(tone(base, -0.5), 0.34); ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(f.A.x + 0.8, f.A.y + 1); ctx.lineTo(f.B.x + 0.8, f.B.y + 1); ctx.stroke();
+      ctx.strokeStyle = rgba(tone(base, -0.5), 0.42); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(f.B.x, f.B.y); ctx.lineTo(f.Qr.x, f.Qr.y); ctx.lineTo(f.A.x, f.A.y); ctx.stroke();
+    }
     // the cut edge: light where it faces the lamp, dark where it turns away, pale fibres where it was torn
     const n = p.poly.length; let area = 0; for (let i = 0; i < n; i++) { const a = p.poly[i], b = p.poly[(i + 1) % n]; area += a.x * b.y - b.x * a.y; } const sgn = area > 0 ? 1 : -1;
     for (let i = 0; i < n; i++) {
       const a = p.poly[i], b = p.poly[(i + 1) % n]; if (a.e === 'fl') continue; const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, face = (sgn * dy / len) * LAMP.x + (-sgn * dx / len) * LAMP.y;
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-      if (a.e === 'torn') { ctx.strokeStyle = rgba(tone(base, 0.55), 0.9); ctx.lineWidth = 3; ctx.stroke(); continue; }
+      if (a.e === 'torn') continue;
       if (face > 0.2) { ctx.strokeStyle = rgba(tone(base, 0.5), Math.min(1, face * 1.2) * 0.85); ctx.lineWidth = 1.7; ctx.stroke(); }
       else if (face < -0.05) { ctx.strokeStyle = rgba(tone(base, -0.55), Math.min(1, -face * 1.3) * 0.6); ctx.lineWidth = 2.1; ctx.stroke(); }
     }
@@ -531,7 +678,7 @@ export function mount(root, options = {}) {
     size = { w: W, h: H }; metricCache.clear();
     let pl = null, shrink = 1;
     for (let tries = 0; tries < 4; tries++) { pl = plan(env, shrink); settle(pl.slots); const f = fitGroup(pl.slots); if (f === 1) break; shrink *= f * 0.985; }
-    pl.offs.forEach((p) => { geo(p, 1); tuck(p); });
+    pl.offs.forEach((p) => { geo(p, 1); if (!p.crop) tuck(p); });
     const focusIdx = stage.contains(document.activeElement) ? slots.findIndex((s) => s.layers.at(-1)?.els.btn === document.activeElement) : -1;
     const made = []; const t0 = performance.now(); let mark = t0;
     for (const p of [...pl.offs, ...pl.slots]) {
@@ -539,7 +686,8 @@ export function mount(root, options = {}) {
     }
     // put them on the table in one go
     stage.replaceChildren(); pieces = []; slots = pl.slots; zTop = 0;
-    const frag = document.createDocumentFragment(); const Rt = rng(hashOf(t) + 5); const n = Math.max(1, pl.slots.length); const step = clamp((fast ? 380 : 620) / n, 12, 46); let at = 24;
+    const frag = document.createDocumentFragment(); const gc = drawGround(W, H, dpr, floor); gc.className = 'mt-cut-letters__ground'; gc.setAttribute('aria-hidden', 'true'); frag.append(gc);
+    const Rt = rng(hashOf(t) + 5); const n = Math.max(1, pl.slots.length); const step = clamp((fast ? 380 : 620) / n, 12, 46); let at = 24;
     const offsN = pl.offs.length; let li = -1;
     made.forEach(({ p, art }, i) => {
       const isOff = p.kind === 'off'; const z = isOff ? i * 2 : 10 + p.z * 2; const els = dress(p, art, z, !isOff); els.nodes.forEach((nn) => frag.append(nn)); zTop = Math.max(zTop, z + 2);
@@ -565,8 +713,8 @@ export function mount(root, options = {}) {
     const up = isL ? Rn() < 0.6 : false; const ch = isL ? (up ? slot.orig.toUpperCase() : slot.orig.toLowerCase()) : slot.orig; const m = metrics(fi, ch);
     const ih0 = slot.ih * (0.92 + Rn() * 0.2), em = isL ? ih0 / (m.b - m.t) : slot.em; const C = clamp(+o.crooked / 100, 0, 1);
     const np = { ...slot, kind: 'letter', ch, fi, m, em, iw: (m.r - m.l) * em, ih: isL ? ih0 : slot.ih, paper: pid, ink, seed: Math.floor(Rn() * 4e9), th: (Rn() < 0.5 ? -1 : 1) * (0.05 + Rn() * 0.1) * (0.5 + C), cx: slot.cx + (Rn() - 0.5) * slot.ih * 0.2, cy: slot.cy + (Rn() - 0.5) * slot.ih * 0.14, layers: undefined };
-    np.ref = Math.max(np.ih, slot.ref); np.liftP = 0.3;
-    const others = slots.filter((s) => s !== slot).map((s) => s.layers.at(-1).p);
+    np.ref = Math.max(np.ih, slot.ref); np.liftP = 0.3; Object.assign(np, { foot: false, tearSide: -1, foldAt: -1, coverMax: 0, gum: Rn() < 0.25, jogP: 0.45 });
+    const others = slots.filter((s) => s !== slot && s.idx !== slot.pair).map((s) => s.layers.at(-1).p);
     let k = 1; for (let t = 0; t < 7; t++) { geo(np, k); tuck(np); if (!others.some((q) => boxHit(np.bb, q.bb) && overlap(np.poly, q.inkQ))) break; k *= 0.78; }
     const art = paint(np, env.dpr); zTop += 2; const els = dress(np, art, zTop, true);
     const old = slot.layers.at(-1); const hadKeys = old.els.btn === document.activeElement && old.els.btn.matches(':focus-visible'); const wasTab = old.els.btn.tabIndex;

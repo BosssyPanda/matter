@@ -1,0 +1,128 @@
+{
+  "slug": "letter-hunt",
+  "name": "Letter hunt",
+  "library": "sections",
+  "std": "Search",
+  "links": [
+    "interaction",
+    "type",
+    "navigation"
+  ],
+  "line": "The search of a site as a puzzle: every page is hidden in a wall of letters, and what you type is marked with a fat pen.",
+  "why": "An empty search field says nothing about what there is to find. Here all pages are on the table already, and the first two letters make them jump out.",
+  "meantToBe": [
+    "Type and the letters are marked wherever a page with these letters hides",
+    "Arrow keys go along the pages that are left, Enter opens one",
+    "Or hunt by hand: pull the pen across a word, or press one of its letters",
+    "The pages that fit also stand as plain links",
+    "Pages, first word, paper, pen and size of the letters are settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#ffc2d4",
+    "ink": "#1d1216"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [
+    "Atkinson Hyperlegible Next"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pages",
+      "label": "Pages, with commas",
+      "type": "text",
+      "default": "Opening hours, Prices, Swimming lessons, Sauna, Jobs, Lost property, Contact, How to get here, Birthday parties, Swimming club",
+      "target": "js"
+    },
+    {
+      "key": "value",
+      "label": "What is typed already",
+      "type": "text",
+      "default": "swim",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#ffc2d4",
+      "target": "css"
+    },
+    {
+      "key": "pen",
+      "label": "Pen",
+      "type": "color",
+      "default": "#ff6a13",
+      "target": "css"
+    },
+    {
+      "key": "cell",
+      "label": "Size of the letters",
+      "type": "range",
+      "min": 30,
+      "max": 90,
+      "step": 1,
+      "default": 47,
+      "target": "js"
+    },
+    {
+      "key": "mix",
+      "label": "Another mixture",
+      "type": "range",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-letter-hunt__in"
+    },
+    {
+      "key": "Backspace"
+    },
+    {
+      "key": "Backspace"
+    },
+    {
+      "key": "Backspace"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "key": "a"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "key": "ArrowDown"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The puzzle page of a magazine in a waiting room, half solved by somebody else."
+  },
+  "views": {
+    "standout": "Typing two letters marks every place they hide.",
+    "pattern": null
+  },
+  "role": "questions",
+  "preview": {
+    "interactive": true
+  }
+}
