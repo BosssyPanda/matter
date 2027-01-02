@@ -21,7 +21,7 @@ const MIXED = ['oval', 'shield', 'round', 'bar', 'oval', 'round', 'shield', 'bar
 const TILT = [-2.2, 1.6, -1.1, 2.4, -1.7, 1.2, -2.0, 0.9];
 const NAME_FACE = '"Tilt Warp", sans-serif';
 const JOB_FACE = '"Familjen Grotesk", sans-serif';
-const SAMPLE = 'Your name: Your job: citrus | Second name: Their job | Third name: Another job: gear | Fourth name: A short job | Fifth name: One more job: leaf | Sixth name: Last job';
+const SAMPLE = 'Marta: Bakery: citrus | Yusuf: Deliveries | Ines: Repairs: gear | Tom: Front desk | Lea: Garden: leaf | Noor: Accounts';
 const MAXP = 8;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const hex = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h).trim()); const n = m ? parseInt(m[1], 16) : 0; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };

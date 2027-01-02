@@ -134,7 +134,7 @@ export function mount(root, options = {}) {
     img.src = src;
   }
   function paintNote(img) {
-    const k = 0.125, cw = Math.max(8, Math.round(W * k)), ch = Math.max(8, Math.round(H * k)), cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const x = cv.getContext('2d', { willReadFrequently: true }), maps = [];
+    const k = 0.25, cw = Math.max(8, Math.round(W * k)), ch = Math.max(8, Math.round(H * k)), cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const x = cv.getContext('2d', { willReadFrequently: true }), maps = [];
     try {
       for (const z of [1, 1.14]) {
         x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cw, ch); const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
@@ -154,7 +154,7 @@ export function mount(root, options = {}) {
       const b = boxAt(x0); if (b.x < to && b.x + b.w > from) continue; // never under the standing letter
       for (const c of [ca, cb, paper, inkc]) { const sc = share(c, b) + (c === ca || c === cb ? 0.03 : 0) - 0.03 * Math.abs(x0 / W - 0.07); if (!best || sc > best.sc) best = { sc, x0, c }; }
     }
-    if (!best || best.sc < 0.78) { note.dataset.strip = ''; root.style.removeProperty('--note'); setNote(best ? best.x0 : pad, true); return; }
+    if (!best || best.sc < 0.9) { note.dataset.strip = ''; root.style.removeProperty('--note'); setNote(best ? best.x0 : pad, true); return; }
     delete note.dataset.strip; root.style.setProperty('--note', css(best.c)); setNote(best.x0, true);
   }
 

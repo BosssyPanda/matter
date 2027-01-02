@@ -13,7 +13,7 @@
     "Letters run through the drum in order until they reach theirs, at uneven moments from the top left, and the last one has landed within about 700 ms",
     "One lamp at the top left: steel, plates and flap edges are lit on top and left, a falling flap shades the one below it, shadows lie bottom right",
     "Columns sort by click, Enter or Space; the direction is shown on the heading and announced; a second click reverses and a third restores the order given",
-    "To a screen reader it is a real table with the final values and every column; the board itself is hidden from it. The rows say on the board that they are sample data",
+    "To a screen reader it is a real table with the final values and every column; the board itself is hidden from it.",
     "It fills its block from 300 by 240 px up: columns drop out before flaps get small, every word is 14 px or more and sits on a black plate that stays readable on any colours; new rows come as data, long words end in a dot-dot-dot flap and short ones sit in their column"
   ],
   "fit": "fill",
@@ -36,14 +36,14 @@
       "key": "title",
       "label": "Heading",
       "type": "text",
-      "default": "Workshop board",
+      "default": "Departures",
       "target": "text"
     },
     {
       "key": "rows",
       "label": "Rows: columns split by |, rows by ;",
       "type": "text",
-      "default": "06:40 | Terrazzo slab | B4 | Curing; 07:15 | Brass dial | A1 | Casting; 08:05 | Walnut shelf | C2 | Drying; 09:30 | Linen sample | A3 | Ready; 10:10 | Oak door | B1 | Cutting; 11:45 | Glass panel | C4 | Waiting",
+      "default": "06:40 | Harbour | 4 | On time; 07:15 | Old Town | 2 | Boarding; 08:05 | Airport | 6 | On time; 09:30 | Lakeside | 1 | 8 min late; 10:10 | North Pier | 3 | On time; 11:45 | Hillview | 5 | Cancelled",
       "target": "js"
     },
     {

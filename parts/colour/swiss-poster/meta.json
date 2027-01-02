@@ -9,10 +9,10 @@
     "materials",
     "controls"
   ],
-  "line": "Swiss Style: one hard black and white photograph, one line of white letters set on its side, and small words on a strict grid.",
+  "line": "Swiss Style: one photograph printed in a single hard red, one line of white letters set on its side, and small words on a strict grid.",
   "why": "The posters from Basel in the 1950s used one picture, one typeface and nothing that was not needed. Turning the headline on its side gives it the full height of the page without touching the lamp.",
   "meantToBe": [
-    "Black and white only, with hardly any grey between them",
+    "Two inks only, red and white, with hardly anything between them",
     "The headline is turned a quarter and runs from the lower edge to the upper edge",
     "All small words begin on the same four lines from top to bottom",
     "No box, no frame and no round corner",
@@ -24,7 +24,7 @@
     "h": 8
   },
   "stage": {
-    "bg": "#0a0a0a",
+    "bg": "#d4281a",
     "ink": "#ffffff"
   },
   "settle": 1400,
@@ -60,16 +60,16 @@
     },
     {
       "key": "dark",
-      "label": "Black",
+      "label": "Ink",
       "type": "color",
-      "default": "#0b0b0c",
+      "default": "#d4281a",
       "target": "js"
     },
     {
       "key": "light",
-      "label": "White",
+      "label": "Paper",
       "type": "color",
-      "default": "#f6f6f2",
+      "default": "#ffffff",
       "target": "js"
     },
     {
@@ -79,7 +79,7 @@
       "min": 0,
       "max": 100,
       "step": 1,
-      "default": 64,
+      "default": 80,
       "unit": "%",
       "target": "js"
     },
@@ -133,7 +133,7 @@
     "layer": false
   },
   "mix": {
-    "why": "Only black and white, in very unequal parts: about four fifths are black, so the lamp and the letters are all the light there is.",
+    "why": "Only red and white, in very unequal parts: about four fifths are red, so the lamp and the letters are all the light there is.",
     "feeling": "Still, exact and sure of itself.",
     "fits": "Theatres, architects, museums, music, studios. Not for shops with many small offers or for children."
   },
@@ -142,7 +142,7 @@
     "observation": "Posters by Armin Hofmann and others in Basel, late 1950s: one photograph, one turned word."
   },
   "views": {
-    "standout": "Switch the lamp off and the picture sinks into the black until only the turned headline is left.",
+    "standout": "Switch the lamp off and the picture sinks into the red until only the turned headline is left.",
     "pattern": null
   },
   "preview": {

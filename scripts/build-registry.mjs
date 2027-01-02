@@ -100,4 +100,7 @@ process.stdout.write(`${parts.length} parts ready (${count}). ${pictures.length}
 if (waiting.length) process.stdout.write(`Not judged yet, left out: ${waiting.join(', ')}\n`);
 for (const b of broken) process.stdout.write(`Left out ${b.id}: ${b.errors.slice(0, 3).join(' · ')}${b.errors.length > 3 ? ` · and ${b.errors.length - 3} more` : ''}\n`);
 if (mashups.length !== usable.length) process.stdout.write(`${mashups.length - usable.length} mashups wait for missing parts\n`);
-process.exit(strict && broken.length ? 1 : 0);
+// An address that was given up leads to its kind (next.config.ts). A new part may not take it, or nobody would ever reach it.
+const gone = JSON.parse(readFileSync(new URL('../content/gone.json', import.meta.url), 'utf8')), back = parts.map((p) => p.slug).filter((s) => gone[s]);
+if (back.length) console.error(`Also in content/gone.json, so their addresses lead elsewhere. Take them out of that file: ${back.join(', ')}`);
+process.exit(strict && (broken.length || back.length) ? 1 : 0);

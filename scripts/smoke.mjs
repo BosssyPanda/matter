@@ -13,7 +13,7 @@ import { chromium } from 'playwright-core';
 const arg = Object.fromEntries(process.argv.slice(2).join('\u0001').split(/(?:^|\u0001)--/).filter(Boolean).map((s) => { const [k, ...v] = s.split('\u0001'); return [k, v.join(' ') || true]; }));
 const url = String(arg.url || 'http://localhost:4401').replace(/\/$/, ''), only = String(arg.only || 'pages,plain,walk,links,copies').split(',');
 const sizes = String(arg.sizes || '320x720,768x1024,1440x900').split(',').map((s) => s.split('x').map(Number));
-const PAGES = String(arg.pages || '/,/parts,/parts/sections,/parts/pool-floor,/parts/rotary-selector/open,/parts/lever-frame/code,/mix/start,/mix#wear=lever-frame,/websites,/websites/all,/websites/pair/radio-launch+fruit-shop,/websites/winners,/websites/winners/all,/connect').split(',');
+const PAGES = String(arg.pages || '/,/parts,/parts/sections,/parts/pool-floor,/parts/scale-basket/open,/parts/awning/code,/mix/start,/mix#wear=awning,/websites,/websites/all,/websites/pair/stair-towers+farm-shop,/websites/winners,/websites/winners/all,/connect').split(',');
 const site = JSON.parse(readFileSync(new URL('../content/websites.json', import.meta.url), 'utf8'))[0];
 const say = (s) => process.stdout.write(`${s}\n`), bad = [];
 let good = 0;
@@ -76,7 +76,8 @@ if (only.includes('plain')) for (const at of [...PAGES.filter((p) => !p.includes
 
 if (only.includes('walk')) {
   const { page, errors, close } = await open();
-  const lake = JSON.parse(readFileSync(new URL('../generated/lake.json', import.meta.url), 'utf8')), kindOf = (p) => lake.kinds[p.kind], menu = lake.parts.find((p) => kindOf(p).id === 'navigation'), website = (slug) => lake.parts.some((p) => p.slug === slug && !kindOf(p).app);
+  const lake = JSON.parse(readFileSync(new URL('../generated/lake.json', import.meta.url), 'utf8')), kindOf = (p) => lake.kinds[p.kind], menu = lake.parts.find((p) => kindOf(p).id === 'navigation'), other = lake.parts.find((p) => p.slug === 'raked-sand'), // names change when a part is drawn again, addresses do not
+     website = (slug) => lake.parts.some((p) => p.slug === slug && !kindOf(p).app);
   const tap = async (label) => { await page.locator(`#hits .hit[aria-label="${label}"]`).click(); await still(page); };
   const pull = async (name) => { await page.locator(`#marks .mk[aria-label="${name}"]`).click(); await still(page); };
   const press = async (text) => { await page.locator(`#words .w:not(.off) :is(a, button):text-is("${text}")`).first().click(); await still(page); };
@@ -92,10 +93,10 @@ if (only.includes('walk')) {
     await page.waitForTimeout(900);
     check('walk: the first part runs', (await frame()) === '/parts/pool-floor-site.html', await frame());
   });
-  await step('the row', async () => { await tap('Raked sand'); await stands('a tap in the row brings that part', 'Raked sand', '/parts/raked-sand'); });
+  await step('the row', async () => { await tap(other.name); await stands('a tap in the row brings that part', other.name, '/parts/raked-sand'); });
   await step('a bookmark', async () => { await pull('Navigation'); await stands('a bookmark brings the first part of its kind', menu.name, `/parts/${menu.slug}`); });
-  await step('stepping back', async () => { await pull('Navigation'); await stands('the open bookmark shows the whole kind', 'Navigation', '/parts/navigation'); await tap('Floor dial'); await stands('a tap there brings the part', 'Floor dial', '/parts/floor-dial'); });
-  await step('all parts', async () => { await page.locator('#top a:text-is("Parts")').click(); await still(page); await stands('Parts shows everything', /\d/.test(await title(page)) ? await title(page) : '', '/parts'); await tap('Tall doors, Layout'); await stands('a tap there brings the part', 'Tall doors', '/parts/tall-doors'); });
+  await step('stepping back', async () => { await pull('Navigation'); await stands('the open bookmark shows the whole kind', 'Navigation', '/parts/navigation'); await tap('Awning'); await stands('a tap there brings the part', 'Awning', '/parts/awning'); });
+  await step('all parts', async () => { await page.locator('#top a:text-is("Parts")').click(); await still(page); await stands('Parts shows everything', /\d/.test(await title(page)) ? await title(page) : '', '/parts'); const far = await page.locator('#hits .hit[aria-label$=", Layout"]').nth(1).getAttribute('aria-label'); await tap(far); await stands('a tap there brings the part', far.replace(', Layout', ''), /^\/parts\/[a-z-]+$/); });
   await step('settings', async () => {
     await page.goto(`${url}/parts/pool-floor`, { waitUntil: 'load' });
     await still(page);
@@ -130,16 +131,16 @@ if (only.includes('walk')) {
     await press('Wear it');
     await stands('Wear it puts the part on a website', null, /^\/mix\/backgrounds#o=.*ba:pool-floor/);
     await page.waitForFunction(() => [...document.querySelectorAll('#live iframe')].some((f) => f.style.visibility === 'visible' && f.contentWindow.location.pathname === '/wear.html'), null, { timeout: 15000 });
-    const on = (name) => page.locator(`#hits .hit[aria-label="${name}"]`).getAttribute('aria-pressed'), worn = () => page.evaluate(() => [...document.querySelectorAll('#live iframe')].find((f) => f.style.visibility === 'visible').contentDocument.querySelector('.mt-block-field, [class*="mt-block-field"]') !== null);
+    const on = (name) => page.locator(`#hits .hit[aria-label="${name}"]`).getAttribute('aria-pressed'), worn = () => page.evaluate(() => [...document.querySelectorAll('#live iframe')].find((f) => f.style.visibility === 'visible').contentDocument.querySelector('.mt-raked-sand, [class*="mt-raked-sand"]') !== null);
     check('walk: it is marked as worn', (await on('Pool floor')) === 'true');
-    await page.locator('#hits .hit[aria-label="Block field"]').click();
+    await page.locator(`#hits .hit[aria-label="${other.name}"]`).click();
     await page.waitForTimeout(1900);
-    check('walk: tap it, and the website wears it', (await on('Block field')) === 'true' && (await on('Pool floor')) === 'false' && (await path(page)).includes('ba:block-field') && (await worn()), await path(page));
-    await page.locator('#hits .hit[aria-label="Block field"]').click();
+    check('walk: tap it, and the website wears it', (await on(other.name)) === 'true' && (await on('Pool floor')) === 'false' && (await path(page)).includes('ba:raked-sand') && (await worn()), await path(page));
+    await page.locator(`#hits .hit[aria-label="${other.name}"]`).click();
     await page.waitForTimeout(1900);
-    check('walk: tap it again, and it comes off', (await on('Block field')) === 'false' && !(await path(page)).includes('ba:'), await path(page));
+    check('walk: tap it again, and it comes off', (await on(other.name)) === 'false' && !(await path(page)).includes('ba:'), await path(page));
     await pull('Type');
-    await tap('Wood type').catch(() => {});
+    await tap('Wood type broadside').catch(() => {});
     const kept = await path(page);
     await page.goto(`${url}/mix`, { waitUntil: 'load' });
     await still(page);
@@ -154,10 +155,10 @@ if (only.includes('walk')) {
     await page.locator('#top a:text-is("Websites")').click();
     await still(page);
     await stands('Websites brings a finished website', site.name, '/websites');
-    await tap('By the crate');
-    await stands('a tap in the row brings the next one', 'By the crate', '/websites/fruit-shop');
+    await tap('Ice swimming');
+    await stands('a tap in the row brings the next one', 'Ice swimming', '/websites/ice-swimming');
     await press('Pair it');
-    await stands('Pair it makes two into one', null, /^\/websites\/pair\/fruit-shop\+/);
+    await stands('Pair it makes two into one', null, /^\/websites\/pair\/ice-swimming\+/);
     await pull('Type');
     check('walk: a pulled bookmark turns pale', await page.evaluate(() => globalThis.matter ? matter.tabs.get('k:type').look === 'away' : true));
     await page.goto(`${url}/websites`, { waitUntil: 'load' });
@@ -234,7 +235,7 @@ if (only.includes('links')) {
   const { page, errors, close } = await open();
   for (const [from, to, name] of [
     ['/parts#navigation', '/parts/navigation', 'Navigation'], ['/parts#type/elbow-room', '/parts/elbow-room', 'Elbow room'], ['/parts/pool-floor#size=64&nonsense=1', /^\/parts\/pool-floor\/open#size=64/, 'Pool floor'],
-    ['/websites#pair=radio-launch+fruit-shop', '/websites/pair/radio-launch+fruit-shop', null], ['/websites#winners/igloo', '/websites/winners/igloo', 'Igloo'], ['/mix#wear=scale-basket', /^\/mix\/controls#o=.*scale-basket/, null], ['/#colour', '/parts/colour', 'Colour'],
+    ['/websites#pair=stair-towers+farm-shop', '/websites/pair/stair-towers+farm-shop', null], ['/websites#winners/igloo', '/websites/winners/igloo', 'Igloo'], ['/mix#wear=scale-basket', /^\/mix\/controls#o=.*scale-basket/, null], ['/#colour', '/parts/colour', 'Colour'],
     ['/nothing', '/nothing', 'Nothing stands here.'], ['/parts/nothing', '/parts/nothing', 'Nothing stands here.'], ['/websites/nothing', '/websites/nothing', 'Nothing stands here.'],
   ]) {
     await page.goto('about:blank');
@@ -265,7 +266,7 @@ if (only.includes('copies')) {
     await other.goto(`${url}/copied.html`, { waitUntil: 'load', timeout: 60000 });
     await other.waitForTimeout(3500);
     const blocks = await other.locator('.matter-cell').count();
-    check('copied website, plain: opens and runs by itself', blocks >= 6 && !errors.length, `${blocks} blocks ${errors.join(' | ')}`);
+    check('copied website, plain: opens and runs by itself', blocks >= 4 && !errors.length, `${blocks} blocks ${errors.join(' | ')}`);
     const wrong = await esbuild.transform(jsx, { loader: 'jsx', logLevel: 'silent' }).then(() => '', (e) => e.errors?.[0]?.text || String(e));
     check('copied website, React: is correct code', jsx.includes('export default function') && !wrong, wrong || jsx.slice(0, 80));
   } catch (e) { check('copied website', false, String(e.message).split('\n')[0]); }

@@ -1,6 +1,6 @@
 # MATTER
 
-A library of ready-made website parts that feel like real things: heavy, lit, alive. Twelve kinds of part, each part a small working piece you can use as it is. Come back to it whenever you make a website.
+A library of ready-made website parts that feel like real things: heavy, lit, alive. Parts for websites (twelve kinds and seven shelves) and parts for apps (seventeen kinds), each a small working piece you can use as it is. All names, words, dates and prices in them are examples to replace. Come back to it whenever you make a website.
 
 ## Open it
 

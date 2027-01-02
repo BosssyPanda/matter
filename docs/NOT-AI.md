@@ -83,3 +83,33 @@ What the judges of the fifth test still found, with numbers from 50 to 68:
 - **A small word in a large empty field.** The word is as tall as the figure or it is not there.
 
 **Two of three judges said: these eight come from one hand** (flat drawing, cream, dark brown, teal, mustard, red, fat letters). One recipe for everything becomes the next fingerprint. So a round never has more than two parts of the same technique. Change between: cut paper, linocut, one brush line, type alone, a grid of dots or characters, black and one colour, our own photographs cropped hard, a technical drawing, woven or stitched lines.
+
+## The last look at everything, 2 January 2027, and what was taken out
+
+All 535 parts of that day were laid on 39 sheets without names, each sheet with one award winner of 2026 and one page from an AI builder among them, and every sheet was scored twice by different judges (0 = surely a person, 100 = surely AI; looks from 0 to 10):
+
+| | how AI-made | looks |
+|---|---|---|
+| our website parts | about 25 | about 7.3 |
+| our app parts | about 47 | about 4.6 |
+| 39 award winners | 27 | 6.3 |
+| 39 pages from AI builders | 79 | 3.9 |
+
+Judges give website parts about the same marks as the winners. They find the app parts plain ("a stock component in a black block"), not AI-made; the founder chose that look (Signal) on the same day. The numbers are of pictures, not of movement, and a judge is not a visitor: they are a sieve, not a proof.
+
+**64 website parts were taken out** by these marks and by eye (`content/gone.json`; the folders stand in the history of this repository before the commit that took them out). What they had in common, so that it does not come back:
+
+- a shiny rendered object in the middle of a dark ground with one light on it: a badge, a lock, a tape machine, a knob, a passport, a television, a manhole cover;
+- a stock scene: misty mountains, a sunset with birds, a spotlight on a stage, tall grass, contour lines, isometric cubes;
+- brown wood, brass, marble, embossed letters nobody can read;
+- a card with a headline, one sentence and a key, whatever it was made to look like;
+- "Sample number", "Your name", "Three plans", "Workshop board": words that say that nobody has thought about it yet.
+
+## Whole websites
+
+The example websites used to be twelve parts squeezed onto one screen, each in a frame. That looked like a machine had been asked for "everything". Since 2 January a website that wears an **opening** is built another way (`lib/outfit.mjs`, `toPage`): the opening is the first screen, whole, and everything after it runs from edge to edge, with its own colours and no gap. The seven websites in `content/websites.json` are made like that. What makes them look like one page: two or three colours set by hand in every block, words that belong to one place, and no more than five blocks. A bare page (no opening worn) is one flat yellow with a very large headline and a black key without an arrow.
+
+## The short version
+
+**People:** one strong picture or one enormous typeface of their own, a calm ground, an uneven layout, hardly any boxes, few and plain words.
+**AI:** cream with a serif, a headline half in colour, rounded cards in rows, small capital labels, a glowing thing on a dark ground, three steps with small icons.

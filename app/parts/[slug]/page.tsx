@@ -5,7 +5,7 @@ import { Kinds, List, Plain, counted, isApp, kinds, partBy, partsOf, sideOf } fr
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** Kinds and parts share one address: /parts/navigation, /parts/lever-frame, and /parts/app shows every app part. No part may carry the name of a kind. */
+/** Kinds and parts share one address: /parts/navigation, /parts/awning, and /parts/app shows every app part. No part may carry the name of a kind. */
 export const dynamicParams = false;
 export const generateStaticParams = () => [...(sideOf(true).length ? ['app'] : []), ...kinds.map((k) => k.id), ...registry.parts.map((p) => p.slug)].map((slug) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

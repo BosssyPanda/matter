@@ -10,6 +10,10 @@ const pictures: string[] = existsSync(registry) ? JSON.parse(readFileSync(regist
 const EVERYONE = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://ktdbcjzrttzpslaltafz.supabase.co; frame-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'";
 const ROOM = "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'";
 
+/** Parts and websites that were taken out: their old addresses lead to what stands there now. */
+const gone: Record<string, string> = JSON.parse(readFileSync(`${import.meta.dirname}/content/gone.json`, 'utf8'));
+const OLD_SITES = ['radio-launch', 'fruit-shop', 'pot-shop', 'lamp-launch', 'chair-study', 'studio-notes'];
+
 const config: NextConfig = {
   // A second build beside the running one: MATTER_BUILD=.next-lake npm run build
   distDir: process.env.MATTER_BUILD || '.next',
@@ -26,6 +30,9 @@ const config: NextConfig = {
   // Copied code links its pictures here, so other sites must be allowed to load them.
   // Search engines may find the whole site, the parts from everyone included (decided 27 December 2026).
   // "From everyone" is one page of its own beside the lake (public/everyone/).
+  async redirects() {
+    return [...Object.entries(gone).map(([slug, kind]) => ({ source: `/parts/${slug}/:rest*`, destination: `/parts/${kind}`, permanent: false })), ...OLD_SITES.map((slug) => ({ source: `/websites/${slug}/:rest*`, destination: '/websites', permanent: false })), { source: `/websites/pair/:two(.*(?:${OLD_SITES.join('|')}).*)`, destination: '/websites', permanent: false }];
+  },
   async rewrites() {
     return [{ source: '/everyone/:path*', destination: '/everyone/index.html' }];
   },

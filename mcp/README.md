@@ -40,9 +40,9 @@ What this does, in plain words:
 Say what you want, in your own words, and where it goes. If the AI does not reach for MATTER by itself, begin with "Use the MATTER library". For example:
 
 - "Use the MATTER library: find me a menu that feels physical, show it to me, then put it in this folder as index.html."
-- "Use MATTER: take the finished website lamp-launch and save it here."
-- "Use MATTER: mix the look of lamp-launch with the build of pot-shop and give me the files."
-- "Use MATTER: add the hanging signs to my Next.js app, with the title Zorba."
+- "Use MATTER: take the finished website iron-pans and save it here."
+- "Use MATTER: mix the look of iron-pans with the build of fish-counter and give me the files."
+- "Use MATTER: add the awning to my Next.js app, with the title Zorba."
 
 The AI may judge that no part fits and write its own. A good AI says so.
 
@@ -56,7 +56,7 @@ The AI may judge that no part fits and write its own. A good AI says so.
 
 ## The twelve kinds
 
-MATTER sorts every part into one of twelve kinds: type, colour, materials, backgrounds, layout, sections, navigation, controls, imagery, effects, motion, interaction. A whole website is one choice per kind. Some kinds may stay empty; the answer says which.
+MATTER sorts every part into one of twelve kinds: type, colour, materials, backgrounds, layout, sections, navigation, controls, imagery, effects, motion, interaction. A whole website is one choice per kind. Some kinds may stay empty; the answer says which. Seven shelves (styles, openings, stories, page changes, pointers, loading screens, website buttons) belong to one of the twelve. The parts for apps have seventeen kinds of their own. All names, words, dates and prices in the parts are examples to replace.
 
 ---
 

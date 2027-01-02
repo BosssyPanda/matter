@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
-import { pack, pair, starter, wear } from '../lib/outfit.mjs';
+import { STARTERS, pack, pair, starter, wear } from '../lib/outfit.mjs';
 import { APP, shelfOf } from '../lib/keys/kinds.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url)), OUT = join(ROOT, 'public', 'lake');
@@ -26,7 +26,7 @@ const sheetsOnly = args.includes('--sheets'), named = args.filter((a) => !a.star
 const { parts, libraries } = read('generated/registry.json'), websites = read('content/websites.json');
 const file = (name) => join(OUT, `${name}.webp`);
 const find = (slug) => { const p = parts.find((x) => x.slug === slug); return p ? { library: p.library, role: p.role, own: (p.library === 'interaction' || p.library === 'motion') && !p.slot } : null; };
-const dressed = (kind, ...slugs) => slugs.reduce((o, slug) => wear(o, find(slug).library, { part: slug }, find), starter(kind));
+const dressed = (kind, some) => STARTERS[kind].wears.slice(0, some).reduce((o, c) => wear(o, find(c.part).library, c, find), starter(kind));
 const say = (s) => process.stdout.write(`${s}\n`);
 /** How much of the picture is different, in per cent. */
 const changed = async (a, b) => {
@@ -43,18 +43,19 @@ const nearer = (slug) => {
   return { x: Math.max(0, Math.min(W - width, (x + r - width) / 2)), y: Math.max(0, Math.min(H - height, (y + b - height) / 2)), width, height };
 };
 
+/** The two websites that the page /connect talks about (app/lake/connect.js). */
+const called = (slug) => websites.find((w) => w.slug === slug) ?? websites[0];
 /** Everything that needs a camera: its name, its address, and how it is saved. */
 const jobs = [
   ...parts.flatMap((p) => [
     { name: p.slug, src: p.view.site.src, small: true, slug: p.slug, near: APP.includes(p.library) },
     // a website wears no app part
-    ...(APP.includes(p.library) ? [] : [{ name: `${p.slug}-worn`, src: `/wear.html#${pack(wear(dressed('launch', 'elbow-room', 'enamel-chart'), p.library, { part: p.slug }, find))}`, slug: p.slug }]),
+    ...(APP.includes(p.library) ? [] : [{ name: `${p.slug}-worn`, src: `/wear.html#${pack(wear(dressed('portfolio', 1), p.library, { part: p.slug }, find))}`, slug: p.slug }]),
   ]),
   ...websites.map((w) => ({ name: `site-${w.slug}`, src: `/wear.html#${pack(w)}`, small: true, slug: w.slug })),
-  ...[['launch', 'elbow-room', 'enamel-chart', 'annotated-object'], ['shop', 'wood-type', 'neighbours', 'scale-basket'], ['portfolio', 'chiselled', 'raked-sand', 'depth-photograph']]
-    .map(([kind, ...l]) => ({ name: `start-${kind}`, src: `/wear.html#${pack(dressed(kind, ...l))}`, small: true, slug: `start-${kind}` })),
-  { name: 'answer-pair', src: `/wear.html#${pack(pair(websites[0], websites[1], { look: 'a', build: 'b' }))}`, slug: 'answer-pair' },
-  { name: 'answer-copper', src: `/wear.html#${pack(wear(websites[1], 'materials', { part: 'hammered-copper' }, find))}`, slug: 'answer-copper' },
+  ...Object.keys(STARTERS).map((kind) => ({ name: `start-${kind}`, src: `/wear.html#${pack(dressed(kind))}`, small: true, slug: `start-${kind}` })),
+  { name: 'answer-pair', src: `/wear.html#${pack(pair(called('ice-swimming'), called('farm-shop'), { look: 'a', build: 'b' }))}`, slug: 'answer-pair' },
+  { name: 'answer-copper', src: `/wear.html#${pack(wear(called('farm-shop'), 'materials', { part: 'hammered-copper' }, find))}`, slug: 'answer-copper' },
 ];
 const files = (j) => (j.small ? [j.name, `${j.name}-big`] : [j.name]);
 const todo = sheetsOnly ? [] : jobs.filter((j) => (named.length ? named.includes(j.slug) : files(j).some((f) => !existsSync(file(f)))));
@@ -71,7 +72,9 @@ if (todo.length) {
         await page.waitForTimeout(j.src.startsWith('/wear') ? 4200 : 2200);
         // a part that stands further down is brought into the window, as the live page does when somebody wears it
         const moved = j.name.endsWith('-worn') && await page.evaluate((slug) => {
-          const e = document.querySelector(`.mt-${slug}`), r = e?.getBoundingClientRect(); if (!r || r.top + Math.min(r.height, 200) <= innerHeight - 40) return false;
+          const e = document.querySelector(`.mt-${slug}`), on = e?.closest('.matter-layer') && document.querySelector('.mt-page-headline')?.closest('.matter-cell'), r = (on || e)?.getBoundingClientRect(); // a ground or a material lies behind everything: the page's own sentence stands open on it
+          if (on && r.top > innerHeight * .6) { scrollTo({ top: scrollY + r.top - 232, behavior: 'instant' }); return true; }
+          if (!r || r.top + Math.min(r.height, 200) <= innerHeight - 40) return false;
           scrollTo({ top: scrollY + r.top - 96, behavior: 'instant' }); return true;
         }, j.slug);
         if (moved) await page.waitForTimeout(3200);
@@ -96,7 +99,7 @@ if (todo.length) {
 // ---- the sheets ----
 const W = 256, H = 160, COLS = 8;
 /** The pages that rise in the entrance, nearest first. The page that stays in the end is the last one. */
-const NEAR = ['torn-collage', 'last-domino', 'window-light', 'raked-sand', 'liquid-metal', 'cast-weights', 'two-inks', 'block-field', 'letter-windows', 'reeded-glass', 'gilded-shopfront', 'depth-photograph', 'poured-terrazzo'], HOME = 'pool-floor', RISING = 51;
+const NEAR = ['torn-collage', 'wide-open', 'window-light', 'raked-sand', 'sardine-tin', 'butterfly-case', 'two-inks', 'back-bar', 'letter-windows', 'reeded-glass', 'gilded-shopfront', 'high-five', 'ploughed-in'], HOME = 'pool-floor', RISING = 51;
 const has = (slug) => parts.some((p) => p.slug === slug) && existsSync(file(slug));
 const first = NEAR.filter(has), web = parts.filter((p) => !APP.includes(p.library)); // app parts are dark and would hardly be seen on the black water
 let leap = 23; while (web.length % leap === 0) leap += 6; // a prime that does not divide their number: every part has its turn

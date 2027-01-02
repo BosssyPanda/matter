@@ -299,7 +299,7 @@ export function mount(root, options = {}) {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, r.cv.width, r.cv.height); g.setTransform(TX, 0, 0, TX, 0, 0);
     g.fillStyle = ink; g.strokeStyle = ink; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.setLineDash([]);
     fitFont(g, heads[rec].toUpperCase(), 800, 42, BIG, PW - 2 * M); g.fillText(heads[rec].toUpperCase(), M, 48);
-    g.font = `500 19px ${MONO}`; g.fillText('Sample prices', M, 72);
+    g.font = `500 19px ${MONO}`; g.fillText('One order, in dollars', M, 72);
     const rule = (y) => { g.save(); g.setLineDash([5, 4]); g.lineWidth = 1.2; g.beginPath(); g.moveTo(M, y); g.lineTo(PW - M, y); g.stroke(); g.restore(); };
     rule(86);
     const line = (i, name, price, key) => {

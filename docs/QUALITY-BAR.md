@@ -43,7 +43,7 @@ A part also fails if it is not what `meantToBe` says it is.
 - **Movement has mass.** Starts a little late, arrives hard, settles once. Big things are slower. Nothing moves for decoration.
 - **Two typefaces at most,** far apart in character, or one typeface in two sizes. Spacing set by hand: tight for display, true sizes for reading, figures aligned.
 - **Empty space on purpose.** At least a third of the picture is calm.
-- **Words that say something.** Short, plain, specific, a little dry. No slogans.
+- **Words that say something.** Short, plain, specific: what would really be printed there. No slogans, no jokes (`docs/NOT-AI.md`).
 
 ## The colour test
 

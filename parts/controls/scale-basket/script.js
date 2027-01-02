@@ -108,7 +108,7 @@ export function mount(root, options = {}) {
   }
   function flash(msg, hard) {
     clearTimeout(noteTimer); note.firstChild.textContent = msg; note.classList.toggle('is-full', !!hard);
-    noteTimer = setTimeout(() => { note.firstChild.textContent = 'Sample prices. The scale is full at '; note.classList.remove('is-full'); }, 2200);
+    noteTimer = setTimeout(() => { note.firstChild.textContent = 'The scale is full at '; note.classList.remove('is-full'); }, 2200);
   }
 
   // ---- change the basket ----------------------------------------------------------------------------------------------
@@ -250,7 +250,7 @@ export function mount(root, options = {}) {
     if (first) { nd.x = nd.t; pan.x = pan.t; }
     symEl.textContent = cur(); numEl.textContent = (shown / 100).toFixed(2); lengthOf(); numSig = ''; measure(); syncUi();
     if (!first) { for (const r of it) { r.dirty = true; } kick(); }
-    note.firstChild.textContent = 'Sample prices. The scale is full at ';
+    note.firstChild.textContent = 'The scale is full at ';
   }
   const ro = new ResizeObserver(() => measure()); ro.observe(root); ro.observe(scaleEl); ro.observe(stage);
   const io = new IntersectionObserver((es) => { for (const e of es) { seen = e.isIntersecting; if (seen && !running && !resting()) kick(); } }); io.observe(root);

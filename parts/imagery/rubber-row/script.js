@@ -86,8 +86,8 @@ export function mount(root, options = {}) {
   }
   /** The biggest type that lets every line stand inside the box. */
   function fit(c, items, boxW, boxH, max, min, lead, set) {
-    let s = max, lines = [];
-    for (; s >= min; s *= 0.95) { set(s); lines = items.map((t) => wrap(c, t, boxW)); if (lines.flat().length * s * lead <= boxH) break; }
+    let s = max, lines = []; const words = items.join(' ').split(/\s+/), whole = () => s < 70 || words.every((w) => c.measureText(w).width <= boxW); // smaller letters before a broken word
+    for (; s >= min; s *= 0.95) { set(s); lines = items.map((t) => wrap(c, t, boxW)); if (lines.flat().length * s * lead <= boxH && whole()) break; }
     s = Math.max(s, min); set(s); return { s, lines: lines.flat() };
   }
   const bare = (f, w) => { const i = f.inset || {}; return { x: i.l || 0, y: i.t || 0, w: w - (i.l || 0) - (i.r || 0) - (f.gap || 0), h: TH - (i.t || 0) - (i.b || 0) }; };

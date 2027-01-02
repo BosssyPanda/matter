@@ -12,22 +12,22 @@ Part (one component), Type, Colour … (the twelve kinds), Website (a complete s
 ```json
 {
   "v": 1,
-  "slug": "first-light",
-  "name": "First light",
+  "slug": "stair-towers",
+  "name": "Stair towers",
   "kind": "launch",
   "line": "One plain sentence: what this website is for and what it feels like.",
   "choices": {
     "type":        { "part": "elbow-room", "values": {} },
-    "colour":      { "part": "enamel-chart", "values": {} },
+    "colour":      { "part": "swiss-poster", "values": {} },
     "materials":   { "part": "hammered-copper" },
     "backgrounds": { "part": "pool-floor" },
     "layout":      { "part": "tall-doors" },
-    "sections":    [{ "part": "one-room-one-day" }, { "part": "cast-weights" }],
-    "navigation":  { "part": "hanging-signs" },
-    "controls":    { "part": "rotary-selector" },
+    "sections":    [{ "part": "wide-open" }, { "part": "fence-holes" }, { "part": "lit-hours" }],
+    "navigation":  { "part": "awning" },
+    "controls":    { "part": "scale-basket" },
     "imagery":     { "part": "letter-windows" },
     "effects":     { "part": "reeded-glass" },
-    "motion":      { "part": "dead-drop" },
+    "motion":      { "part": "blast-doors" },
     "interaction": { "part": "heavy-tilt" }
   },
   "words": { "name": "", "kicker": "", "title": "", "text": "", "action": "", "caption": "", "image": "/assets/pictures/….webp", "more": {} }
@@ -38,6 +38,7 @@ Part (one component), Type, Colour … (the twelve kinds), Website (a complete s
 - Any of the twelve may be missing (nothing worn there; the fitting room calls it **Its own**, never "Nothing"). The page must still look whole.
 - `sections` is a list: like hats in the avatar shop, several can be worn at once, one per role, always in the order of `ROLES` in `lib/outfit.mjs`: notice, opening, article, names, story, how, details, compare, gallery, numbers, voices, team, history, price, articles, events, jobs, questions, letter, contact, cookies, lost, ending, footer.
 - `values` only holds settings that differ from the part's own defaults.
+- **A section with the role `opening` changes the whole page** (since 2 January 2027): it stands first, at full size, and everything after it runs from edge to edge without gaps, in the colours each part was made with. The finished websites in `content/websites.json` are made like that. Five blocks at most, two or three colours set by hand in every block.
 - `words` belong to the website, not to the parts. They stay when a part is swapped (`carry()` in `lib/export.mjs` and the shared names kicker, title, text, action, caption, image).
 - `more` holds words for a part that has its own text controls, by slug.
 
@@ -82,7 +83,7 @@ Layer order, bottom to top: ground, Backgrounds layer, cut, material. Tokens `--
 ## The first screen (1440 by 900)
 - Row 1 of the grid is the menu: its height is the token `--mt-menu-h`, never more than 236 px (28 percent of 900 less the 16 px above it; with a material the rim is inside that). A worn menu with a `height` setting in px is scaled to fit (the shutter menu: 236 px closed, 200 inside a rim); it opens over the page (its cell is not clipped and stands above the others).
 - The 8 rows of the plan after it share what is left of the screen: `clamp(44px, (100svh - menu - 16 px x (rows + 2)) / rows, 80px)`, so headline, picture and main button always end inside the first screen. Under 1200 px the rows are 52 px; under 760 px the page is one column.
-- Text of the page itself is at least 17 px at 1440 (15 px under 1200). The headline is set as large as its block allows (`page-headline` fits it, kicker dropped when there is no room); the words are set as large as 28 px and as small as 17 px so that the plate ends 18 to 30 px after its last line and never overflows; the button fills its plate.
+- Text of the page itself is at least 17 px at 1440 (15 px under 1200). The headline is set as large as its block allows (`page-headline` fits it; `kicker` stands only on a notice strip, never above a headline); the words are set as large as 28 px and as small as 17 px so that the plate ends 18 to 30 px after its last line and never overflows; the button fills its plate.
 - Plain links (no Navigation part) and every piece of the page get a solid face plate whenever the ground is busy (a Backgrounds layer or a material).
 
 ## How a change moves (the big moment)
@@ -108,7 +109,7 @@ Reduced motion: everything changes in place at once.
 - Nothing pretends to be a real company. Words are about the thing being made; no invented numbers, quotes or awards.
 
 ## Words that belong to one part
-`words.more.<slug>.<key>` carries the text settings of a single part (the questions on the cellar doors, the price list on the weights). They travel with the part: `pair()` brings them along when a part comes from the other website.
+`words.more.<slug>.<key>` carries the text settings of a single part (the questions in the five drawers, the prices on the receipt). They travel with the part: `pair()` brings them along when a part comes from the other website.
 
 ## Settings a part takes when it is worn
 

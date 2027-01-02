@@ -29,7 +29,7 @@
       "key": "title",
       "label": "Title",
       "type": "text",
-      "default": "Cobalt oxide, one kilo",
+      "default": "Coffee, one sack",
       "target": "text"
     },
     {

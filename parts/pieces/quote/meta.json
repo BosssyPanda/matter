@@ -29,21 +29,21 @@
       "key": "words",
       "label": "What was said",
       "type": "text",
-      "default": "A handle should feel as if it had always been there.",
+      "default": "Measure twice, cut once.",
       "target": "text"
     },
     {
       "key": "who",
       "label": "Who",
       "type": "text",
-      "default": "Hana",
+      "default": "Carpenters’ proverb",
       "target": "text"
     },
     {
       "key": "role",
       "label": "What they do",
       "type": "text",
-      "default": "Swimmer",
+      "default": "Old saying",
       "target": "text"
     },
     {

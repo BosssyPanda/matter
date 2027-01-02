@@ -13,7 +13,7 @@ The look is **Black water** (approved by the founder on 26 December 2026; the ro
 - **Tap it, wear it.** "Wear it" stands on every page with a part, and in the fitting room a tap is enough. No settings and no code before that.
 - **Parts run live.** What stands large is the real part, not a film.
 - **Fixed places.** The twelve bookmarks have one order everywhere (`content/libraries.json`). They never move.
-- **It has to work with hundreds of parts.** You switch in the row in front of the large page; the open bookmark or "All 51" steps back and shows a whole kind at once. A kind with 50 parts only gets a longer row.
+- **It has to work with hundreds of parts.** You switch in the row in front of the large page; the open bookmark steps back and shows a whole kind at once. A kind with many parts only gets a longer row (72 sections today).
 - **It starts for me.** Nobody meets an empty fitting room: it asks "What are you making?"
 
 ## The lake, in numbers
@@ -30,7 +30,7 @@ The look is **Black water** (approved by the founder on 26 December 2026; the ro
 | Address | What stands there |
 | --- | --- |
 | `/` | The entrance, then the first part |
-| `/parts` | All parts, the twelve kinds side by side |
+| `/parts`, `/parts/app` | All website parts, all app parts, kind by kind. Seven shelves (styles, openings, stories, page changes, pointers, loading screens, website buttons) stand as kinds of their own here; on a website they count as the kind they belong to (`"shelf"` in `content/libraries.json`) |
 | `/parts/<kind>` | One kind, all its parts |
 | `/parts/<part>` | One part, running, its kind in the row |
 | `/parts/<part>/open` | Close, with its settings (they stand in the address after `#`) |
@@ -41,7 +41,7 @@ The look is **Black water** (approved by the founder on 26 December 2026; the ro
 | `/websites/winners`, `/websites/winners/<name>` | 21 award winners. Only links, never copies |
 | `/connect`, `/connect/<question>` | The address for AI tools, and five things to ask |
 
-`/mix#o=<pack(outfit)>` opens exactly this website, `/mix#wear=<part>` puts one part on. Addresses of the look before this one still work (`app/lake/address.js` turns them round).
+`/mix#o=<pack(outfit)>` opens exactly this website, `/mix#wear=<part>` puts one part on. Addresses of the look before this one still work (`app/lake/address.js` turns them round). Parts and websites that were taken out lead to their kind (`content/gone.json`, `next.config.ts`).
 
 ## The code
 

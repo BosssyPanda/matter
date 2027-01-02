@@ -36,7 +36,7 @@
       "key": "film",
       "label": "Address of the film",
       "type": "text",
-      "default": "/assets/parts/small-television/film.mp4",
+      "default": "/assets/parts/film-player/film.mp4",
       "target": "js",
       "acts": "motion"
     },

@@ -10,14 +10,14 @@ import { SITES } from './webs.js';
 /** The address of the connector is the address this site runs on, so what is copied here is what really answers. */
 const ADDRESS = `${location.origin}/mcp`;
 const TOOLS = [['Any tool', ADDRESS], ['Claude Code', `claude mcp add --transport http matter ${ADDRESS}`], ['Cursor', `{"mcpServers":{"matter":{"url":"${ADDRESS}"}}}`]];
-const site = (slug) => SITES.find((s) => s.slug === slug), loud = site('radio-launch'), crate = site('fruit-shop');
+const site = (slug) => SITES.find((s) => s.slug === slug), loud = site('ice-swimming'), crate = site('farm-shop');
 /** What you can say. picture: what the answer looks like, until it runs. */
 const ASKS = [
   { id: 'find', tab: 'Find a part', say: 'Find me a menu that feels heavy', tool: 'search_parts', args: { words: 'a menu that feels heavy' } },
-  { id: 'add', tab: 'Add it', say: 'Put the hanging signs menu on my page', tool: 'add_part', args: { slug: 'hanging-signs', framework: 'html' } },
+  { id: 'add', tab: 'Add it', say: 'Put the awning menu on my page', tool: 'add_part', args: { slug: 'awning', framework: 'html' } },
   { id: 'list', tab: 'See websites', say: 'Which finished websites do you have?', tool: 'list_websites', args: {}, picture: `site-${SITES[0].slug}-big` },
   { id: 'pair', tab: 'Pair two', say: `Pair ${loud.name} with ${crate.name}`, tool: 'pair_websites', args: { a: loud.slug, b: crate.slug, take: { look: 'a', build: 'b' } }, picture: 'answer-pair' },
-  { id: 'copper', tab: 'Change one', say: `Make ${crate.name} in hammered copper`, tool: 'assemble_website', args: { from: crate.slug, choices: { materials: 'hammered-copper' } }, picture: 'answer-copper' },
+  { id: 'copper', tab: 'Change one', say: `Make ${crate.name} look like a locker door`, tool: 'assemble_website', args: { from: crate.slug, choices: { materials: 'hammered-copper' } }, picture: 'answer-copper' },
 ];
 const ask = async (q) => {
   const r = await fetch('/mcp', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: q.tool, arguments: q.args } }) });

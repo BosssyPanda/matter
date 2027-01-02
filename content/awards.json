@@ -35,9 +35,8 @@
    "backgrounds"
   ],
   "parts": [
-   "block-field",
-   "depth-photograph",
-   "dead-drop"
+   "paper-diorama",
+   "cloud-sea"
   ],
   "checked": "2026-12-23"
  },
@@ -56,9 +55,8 @@
    "backgrounds"
   ],
   "parts": [
-   "depth-photograph",
-   "block-field",
-   "shatter"
+   "shatter",
+   "star-trails"
   ],
   "checked": "2026-12-23"
  },
@@ -78,7 +76,6 @@
   ],
   "parts": [
    "iron-filings",
-   "liquid-metal",
    "heavy-tilt"
   ],
   "checked": "2026-12-23"
@@ -98,7 +95,6 @@
    "interaction"
   ],
   "parts": [
-   "weighted-tiles",
    "diagonal-axis",
    "shifted-plates"
   ],
@@ -121,7 +117,7 @@
   "parts": [
    "halftone-press",
    "torn-collage",
-   "one-room-one-day"
+   "flask-in-layers"
   ],
   "checked": "2026-12-23"
  },
@@ -141,7 +137,6 @@
   ],
   "parts": [
    "pool-floor",
-   "liquid-metal",
    "brushed-velvet"
   ],
   "checked": "2026-12-23"
@@ -182,8 +177,7 @@
   ],
   "parts": [
    "tall-doors",
-   "weighted-tiles",
-   "prism-billboard"
+   "coupled-wagons"
   ],
   "checked": "2026-12-23"
  },
@@ -202,9 +196,9 @@
    "imagery"
   ],
   "parts": [
-   "weighted-tiles",
    "tall-doors",
-   "annotated-object"
+   "annotated-object",
+   "book-spread"
   ],
   "checked": "2026-12-23"
  },
@@ -244,7 +238,6 @@
    "sections"
   ],
   "parts": [
-   "neighbours",
    "two-inks",
    "colour-by-the-hour"
   ],
@@ -265,9 +258,8 @@
    "imagery"
   ],
   "parts": [
-   "block-field",
-   "last-domino",
-   "heavy-tilt"
+   "heavy-tilt",
+   "gum-machine"
   ],
   "checked": "2026-12-23"
  },
@@ -286,7 +278,6 @@
    "imagery"
   ],
   "parts": [
-   "one-room-one-day",
    "raked-sand",
    "torn-collage"
   ],
@@ -307,7 +298,6 @@
    "interaction"
   ],
   "parts": [
-   "depth-photograph",
    "pool-floor",
    "window-light"
   ],
@@ -328,9 +318,8 @@
    "layout"
   ],
   "parts": [
-   "one-room-one-day",
    "wood-type",
-   "dead-drop"
+   "two-inks"
   ],
   "checked": "2026-12-23"
  },
@@ -392,7 +381,6 @@
   ],
   "parts": [
    "iron-filings",
-   "reel-deck",
    "annotated-object"
   ],
   "checked": "2026-12-23"
@@ -412,9 +400,8 @@
    "interaction"
   ],
   "parts": [
-   "reel-deck",
-   "rotary-selector",
-   "annotated-object"
+   "annotated-object",
+   "seesaw"
   ],
   "checked": "2026-12-23"
  },
@@ -434,8 +421,7 @@
   ],
   "parts": [
    "window-light",
-   "colour-by-the-hour",
-   "depth-photograph"
+   "colour-by-the-hour"
   ],
   "checked": "2026-12-23"
  }

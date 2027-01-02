@@ -22,8 +22,8 @@
     "h": 6
   },
   "stage": {
-    "bg": "#1d0f26",
-    "ink": "#f3eadb"
+    "bg": "#f4a9bb",
+    "ink": "#1c1420"
   },
   "fonts": [
     "Rubik Mono One",
@@ -95,7 +95,7 @@
       "key": "action",
       "label": "Words on the button (12 letters fit)",
       "type": "text",
-      "default": "Celebrate",
+      "default": "Once more",
       "target": "text"
     }
   ],

@@ -40,7 +40,7 @@
       "key": "people",
       "label": "People, 1 to 8: Name: Job: sign (sign: citrus, gear, leaf, flame, drop, star)",
       "type": "text",
-      "default": "Your name: Your job: citrus | Second name: Their job | Third name: Another job: gear | Fourth name: A short job | Fifth name: One more job: leaf | Sixth name: Last job",
+      "default": "Marta: Bakery: citrus | Yusuf: Deliveries | Ines: Repairs: gear | Tom: Front desk | Lea: Garden: leaf | Noor: Accounts",
       "target": "js"
     },
     {

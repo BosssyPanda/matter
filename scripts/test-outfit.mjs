@@ -74,7 +74,7 @@ const unit = [];
   const canon = (v) => (Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v);
   const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
   // a mix carries choices and a few words; a finished website also carries the words of its parts, and an address of 2000 characters still opens everywhere
-  const most = (o) => (Object.keys(o.words?.more || {}).length ? 2000 : 300);
+  const most = (o) => (drafts.includes(o) || Object.keys(o.words?.more || {}).length ? 2000 : 300);
   const tooLong = outfits.filter((o) => pack(o).length > most(o)).map((o) => `${o.slug} ${pack(o).length}`);
   // a link leaves out what is the part's own default anyway: both sides are compared without it
   const worn = (o) => { const x = canon(JSON.parse(JSON.stringify({ choices: o.choices || {}, words: o.words || {} }))); const own = (slug, k, v) => { const c = defs[slug]?.controls?.find((d) => d.key === k); return c && String(c.default ?? '') === String(v); };
@@ -93,8 +93,8 @@ const unit = [];
   unit.push(['every outfit comes back from its link the same', lost.length === 0, lost.join(', ')]);
   const base = pack(starter('launch'));
   const bad = [
-    ['an unknown part', `${base}~ty:no-such-part`], ['a part of another kind', `${base}~ty:enamel-chart`], ['an unknown kind code', `${base}~zz:elbow-room`],
-    ['a number outside its limits', `${base}~ty:elbow-room(push=999999)`], ['a colour that is not a colour', `${base}~co:enamel-chart(bg=red;x)`],
+    ['an unknown part', `${base}~ty:no-such-part`], ['a part of another kind', `${base}~ty:two-inks`], ['an unknown kind code', `${base}~zz:elbow-room`],
+    ['a number outside its limits', `${base}~ty:elbow-room(push=999999)`], ['a colour that is not a colour', `${base}~co:two-inks(bg=red;x)`],
     ['a picture from another site', `${base}~wi:https%3A%2F%2Fevil.example%2Fa.webp`], ['a picture path that climbs', `${base}~wi:%2Fassets%2Fpictures%2F..%2F..%2Fsecret.webp`],
     ['markup in the words', `${base}~wt:%3Cscript%3Ealert(1)%3C%2Fscript%3E`], ['junk', '%%%%~~~~'], ['a very long text', `1~launch~wt:${'a'.repeat(6000)}`],
   ];
@@ -104,7 +104,7 @@ const unit = [];
     const dirty = o && (JSON.stringify(o.choices).includes('no-such-part') || JSON.stringify(o.choices).includes('999999') || /red;x|evil|\.\.\//.test(JSON.stringify(o)));
     unit.push([`a link with ${what} is cleaned or refused`, !threw && !dirty, threw ? 'threw' : dirty ? 'kept it' : '']);
   }
-  const kept = unpack(`${base}~ty:enamel-chart`, find);
+  const kept = unpack(`${base}~ty:two-inks`, find);
   unit.push(['a part worn in the wrong kind is dropped', !kept?.choices?.type, '']);
   const words = unpack(`${base}~wt:${encodeURIComponent('<b>x</b>')}`, find);
   unit.push(['words stay text (escaping happens when the page is written)', typeof words?.words?.text === 'string', '']);

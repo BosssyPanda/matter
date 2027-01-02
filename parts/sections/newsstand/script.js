@@ -296,7 +296,6 @@ export function mount(root, options = {}) {
     const make = (label, value) => { const b = ce('button', 'plate'); b.appendChild(ce('span', 'label', label)); b.type = 'button'; b.dataset.topic = value; b.setAttribute('aria-pressed', String(value === topic)); return b; };
     bar.appendChild(make('All', ''));
     for (const t of uniqueTopics()) bar.appendChild(make(t, t));
-    if (sampled) { const smp = ce('span', 'sample'); smp.appendChild(ce('span', 'label', 'Sample articles')); bar.appendChild(smp); }
     topicsBox.appendChild(bar);
   }
   function setPressed() { topicsBox.querySelectorAll(`.${P}__plate`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === topic))); }

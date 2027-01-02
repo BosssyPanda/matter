@@ -65,7 +65,7 @@
       "key": "grid",
       "label": "Grid",
       "type": "toggle",
-      "default": true,
+      "default": false,
       "target": "js"
     }
   ],

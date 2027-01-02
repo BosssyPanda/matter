@@ -1,7 +1,7 @@
 const WHICH = ['None', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'], NS = 'http://www.w3.org/2000/svg', LH = .86, SX = 1.2, LOOK = [{ wc: 1.04, dx: 0, off: 0, st: 1, vm: 1, sock: 0, side: 0 }, { wc: .97, dx: .05, off: -.95, st: .94, vm: .95, sock: 0, side: 1 }, { wc: 1, dx: -.05, off: .55, st: 1.06, vm: 1.05, sock: .5, side: 0 }];
 export function mount(root, options = {}) {
   let o = { words: 'Hours, Rates, Height, Lost ticket', notes: '', open: 'Third', people: '3', gap: 60, ...options }, W = 0, H = 0, open = WHICH.indexOf(o.open) - 1, rows = [], pairs = [], G = {}, M = { cap: .7, off: .1 }, beat = 0, last = 0, near = true, gone = false, lx = -99, ly = -99;
-  const q = (k) => root.querySelector('.mt-street-crossing__' + k), road = q('road'), list = q('list'), notes = q('notes'), meas = q('m'), still = matchMedia('(prefers-reduced-motion: reduce)'), stop = new AbortController(), uid = 'sc' + Math.random().toString(36).slice(2, 7), n = (v) => v.toFixed(1), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, rnd = (i, k) => { const v = Math.sin(i * 53.9 + k * 31.1) * 43758.5; return v - Math.floor(v); }, ease = (u) => u * u * (3 - 2 * u);
+  const q = (k) => root.querySelector('.mt-street-crossing__' + k), road = q('road'), list = q('list'), notes = q('notes'), meas = q('m'), still = matchMedia('(prefers-reduced-motion: reduce)'), stop = new AbortController(), nameId = 'sc' + Math.random().toString(36).slice(2, 7), n = (v) => v.toFixed(1), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, rnd = (i, k) => { const v = Math.sin(i * 53.9 + k * 31.1) * 43758.5; return v - Math.floor(v); }, ease = (u) => u * u * (3 - 2 * u);
   const el = (tag, cls, into) => { const e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); into.append(e); return e; };
   const gStripes = el('g', '', road), gShade = el('g', 'mt-street-crossing__sh', road), gLegs = el('g', '', road);
   const path = (pts) => 'M' + pts.map((a) => n(a[0]) + ' ' + n(a[1])).join('L') + 'Z';
@@ -15,7 +15,7 @@ export function mount(root, options = {}) {
     while (rows.length > count) { const r = rows.pop(); r.b.remove(); r.p.remove(); r.grp.remove(); }
     while (rows.length < count) {
       const i = rows.length, b = document.createElement('button'), w = document.createElement('span'), p = document.createElement('p'), grp = el('g', '', gStripes), s = el('path', 's', grp), c = el('path', 'c', grp);
-      b.type = 'button'; b.id = uid + 'b' + i; p.id = uid + 'p' + i; b.setAttribute('aria-controls', p.id); b.setAttribute('aria-expanded', 'false'); p.setAttribute('role', 'region'); p.setAttribute('aria-labelledby', b.id); w.className = 'mt-street-crossing__w'; b.append(w);
+      b.type = 'button'; b.id = nameId + 'b' + i; p.id = nameId + 'p' + i; b.setAttribute('aria-controls', p.id); b.setAttribute('aria-expanded', 'false'); p.setAttribute('role', 'region'); p.setAttribute('aria-labelledby', b.id); w.className = 'mt-street-crossing__w'; b.append(w);
       b.addEventListener('click', (e) => { const by = e.detail === 0 ? 'key' : (e.pointerType || 'mouse'); if (by === 'mouse' || i !== open) choose(i); else choose(-1); }, { signal: stop.signal });
       list.append(b); notes.append(p);
       rows.push({ b, w, p, grp, s, c, k: 1, kv: 0, g: 1.3, chips: [] });

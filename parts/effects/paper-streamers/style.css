@@ -17,8 +17,8 @@
 .mt-paper-streamers__canvas { position: absolute; inset: 0; z-index: 8; display: block; width: 100%; height: 100%; pointer-events: none; }
 
 .mt-paper-streamers__stage {
-  --ground: #1d0f26;
-  --paper: #f3eadb;
+  --ground: #f4a9bb;
+  --paper: #1c1420;
   container-type: size;
   position: relative;
   display: grid;
@@ -50,9 +50,9 @@
   min-height: clamp(56px, 11cqb, 112px);
   padding: .5em 1.6em;
   border: 0;
-  border-radius: 14px;
-  background: #ece2cf;
-  color: var(--ground);
+  border-radius: 0;
+  background: #1c1420;
+  color: #f4a9bb;
   font: 700 clamp(18px, min(2.1cqi, 4.2cqb), 32px)/1 "Schibsted Grotesk", sans-serif;
   letter-spacing: -.01em;
   cursor: pointer;

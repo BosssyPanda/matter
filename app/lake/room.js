@@ -11,18 +11,20 @@ import { screen, kindTabs, kindOfTab, inRow, tabAt, was, runs, BIG, HILL, PAGE, 
 import * as row from './row.js';
 import * as field from './field.js';
 
-const wear = (o, slug) => O.wear(o, find(slug).library, { part: slug }, find), dressed = (kind, ...l) => l.reduce(wear, O.starter(kind));
+const wear = (o, slug) => O.wear(o, find(slug).library, { part: slug }, find);
+/** A beginning with what it wears (STARTERS in lib/outfit.mjs), or with only the first of it. */
+const dressed = (kind, all = true) => O.STARTERS[kind].wears.slice(0, all ? undefined : 1).reduce((o, c) => O.wear(o, find(c.part).library, c, find), O.starter(kind));
 /** The parts of one kind that a website wears. */
 export const wornOf = (o, kind) => [o?.choices?.[kind]].flat().filter(Boolean).map((c) => c.part);
 const allWorn = (o) => KINDS.flatMap((k) => wornOf(o, k.id));
 /** Three finished, calm websites to begin with. */
 const STARTS = [
-  { id: 'launch', name: 'A launch', wears: ['elbow-room', 'enamel-chart', 'annotated-object'] },
-  { id: 'shop', name: 'A shop', wears: ['wood-type', 'neighbours', 'scale-basket'] },
-  { id: 'portfolio', name: 'A portfolio', wears: ['chiselled', 'raked-sand', 'depth-photograph'] },
+  { id: 'launch', name: 'A launch' },
+  { id: 'shop', name: 'A shop' },
+  { id: 'portfolio', name: 'A portfolio' },
 ];
 /** What a part is put on when somebody taps "Wear it" before there is a website. */
-const base = () => dressed('launch', 'elbow-room', 'enamel-chart');
+const base = () => dressed('portfolio', false);
 
 // ---- your website: this computer remembers it, and its address carries it ----
 const STORE = 'matter.mix.v1';
@@ -89,8 +91,8 @@ const dress = async (o, hit) => {
 /** The place that changes comes into view when it is out of sight. Colour, materials and backgrounds change the whole page. */
 const CELL = { type: 'headline', layout: 'headline', navigation: 'menu', controls: 'control', imagery: 'picture', effects: 'picture', interaction: 'picture', motion: 'picture' };
 const show = (kind, slug, tries = 40) => {
-  const l = wornOf(mine, 'sections'), key = kind === 'sections' ? (l.includes(slug) ? `section-${l.indexOf(slug) + 1}` : '') : find(slug).own ? kind : CELL[kind];
-  const w = site.el.contentWindow, e = key && site.el.contentDocument?.querySelector(`[data-cell="${key}"]:not([data-leaving])`), r = e?.getBoundingClientRect();
+  const l = wornOf(mine, 'sections'), key = kind === 'sections' ? (l.includes(slug) ? `section-${find(slug).role}` : '') : find(slug).own ? kind : CELL[kind];
+  const w = site.el.contentWindow, cell = (k) => site.el.contentDocument?.querySelector(`[data-cell="${k}"]:not([data-leaving])`), e = key && (cell(key) ?? cell(kind === 'layout' ? 'arrangement' : kind)), r = e?.getBoundingClientRect();
   if (r && (r.bottom < 60 || r.top > w.innerHeight - 60)) site.say({ type: 'wear:show', place: key });
   else if (key && !e && tries) setTimeout(show, 40, kind, slug, tries - 1);
 };
@@ -118,8 +120,8 @@ export const start = () => {
   };
   const pick = (id) => {
     const s = STARTS.find((q) => `m:${q.id}` === id);
-    adopt(dressed(s.id, ...s.wears), pg(s), pic(`start-${s.id}-big`));
-    go('/mix/type');
+    adopt(dressed(s.id), pg(s), pic(`start-${s.id}-big`));
+    go('/mix/sections');
   };
   for (const s of STARTS) {
     want(pic(`start-${s.id}`));
@@ -164,7 +166,7 @@ export const room = (id) => {
     tabs: looks(k.k), eye, late: stood ? 420 : 820, rest: 1250, kind: spread ? 'far' : '',
     pull: (t) => {
       const next = kindOfTab(t);
-      if (next !== k) return go(`/mix/${next.id}`);
+      if (next.k !== k.k) return go(`/mix/${next.id}`);
       if (TALL && k.parts.length <= 5) return said(`${k.name} is open.`); // on a phone the row shows them all
       spread = !spread;
       room(k.id);

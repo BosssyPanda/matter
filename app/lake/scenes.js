@@ -110,7 +110,7 @@ const other = (id) => (id === 'to:app' ? APP : id === 'to:web' ? WEB : null);
 const pulled = (to, over = (side) => (side === APP ? '/parts/app' : '/parts')) => (id) => (id === 'to:everyone' ? location.assign('/everyone') : go(other(id) ? over(other(id)) : to(kindOfTab(id))));
 /** The parts of a kind for the row. */
 export const inRow = (k) => {
-  sheet(k.id);
+  for (const i of new Set([k.k, ...k.parts.map((p) => p.kind)])) sheet(KINDS[i].id); // on a website a kind also holds the parts of its shelves
   return k.parts.map((p) => ({ id: p.slug, name: p.name, tex: smallTex(p.slug), load: () => want(small(p.slug)), part: p }));
 };
 /** While nothing moves, the pages that can come next are fetched, so that no move waits for one. */

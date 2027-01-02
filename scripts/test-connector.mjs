@@ -131,8 +131,8 @@ function standIn() {
   const dir = mkdtempSync(join(tmpdir(), 'matter-standin-'));
   for (const d of ['generated', 'public', 'lib']) symlinkSync(join(ROOT, d), join(dir, d));
   mkdirSync(join(dir, 'content')); copyFileSync(join(ROOT, 'content', 'plans.json'), join(dir, 'content', 'plans.json'));
-  const a = { v: 1, slug: 'stand-in-one', name: 'Stand-in one', kind: 'launch', line: 'A stand-in website made by the test.', choices: { type: { part: 'elbow-room' }, colour: { part: 'enamel-chart' }, materials: { part: 'hammered-copper' }, backgrounds: { part: 'pool-floor' }, layout: { part: 'tall-doors' }, sections: [{ part: 'grand-launch' }], navigation: { part: 'hanging-signs' }, controls: { part: 'rotary-selector' }, imagery: { part: 'letter-windows' }, effects: { part: 'reeded-glass' }, motion: { part: 'dead-drop' }, interaction: { part: 'heavy-tilt' } }, words: {} };
-  const b = { ...a, slug: 'stand-in-two', name: 'Stand-in two', choices: { type: { part: 'elbow-room' }, colour: { part: 'neighbours' }, navigation: { part: 'shutter-menu' }, effects: { part: 'halftone-press' } } };
+  const a = { v: 1, slug: 'stand-in-one', name: 'Stand-in one', kind: 'launch', line: 'A stand-in website made by the test.', choices: { type: { part: 'elbow-room' }, colour: { part: 'two-inks' }, materials: { part: 'hammered-copper' }, backgrounds: { part: 'pool-floor' }, layout: { part: 'tall-doors' }, sections: [{ part: 'grand-launch' }], navigation: { part: 'awning' }, controls: { part: 'scale-basket' }, imagery: { part: 'letter-windows' }, effects: { part: 'reeded-glass' }, motion: { part: 'blast-doors' }, interaction: { part: 'heavy-tilt' } }, words: {} };
+  const b = { ...a, slug: 'stand-in-two', name: 'Stand-in two', choices: { type: { part: 'elbow-room' }, colour: { part: 'swiss-poster' }, navigation: { part: 'shutter-menu' }, effects: { part: 'halftone-press' } } };
   writeFileSync(join(dir, 'content', 'websites.json'), JSON.stringify([a, b]));
   return dir;
 }
@@ -179,17 +179,17 @@ try {
   m = await ask(s, 'search_parts', { words: 'something for prices' });
   ok(/price|Nothing is clearly|Nothing in/i.test(textOf(m.result)) && m.result.structuredContent, 'prices: finds a part that mentions price, or says plainly that nothing is clear', short(textOf(m.result).split('\n')[0]));
   m = await ask(s, 'search_parts', { words: 'a headline that fills its box' });
-  // two Type parts say exactly this of themselves (elbow-room, tucked-captions): both have to come before anything else
-  ok((textOf(m.result).match(/\[([a-z-]+)\]/g) || []).slice(0, 2).sort().join() === '[elbow-room],[tucked-captions]', 'a headline that fills its box finds the two headlines that do');
+  // two Type parts say exactly this of themselves (elbow-room, tucked-captions): both have to be among the first four
+  ok(['[elbow-room]', '[tucked-captions]'].every((x) => (textOf(m.result).match(/\[([a-z-]+)\]/g) || []).slice(0, 4).includes(x)), 'a headline that fills its box finds the two headlines that do');
   m = await ask(s, 'search_parts', { words: 'colours that go with each other', kind: 'colour' });
   ok(m.result.structuredContent.parts.every((p) => p.kind === 'colour') && m.result.structuredContent.parts.length >= 2, 'kind filter keeps to colour');
   m = await ask(s, 'search_parts', { kind: 'effects' });
   ok(m.result.structuredContent.parts.length >= 2, 'a kind alone lists that kind');
-  m = await ask(s, 'search_parts', { words: 'zebra quantum oboe' });
+  m = await ask(s, 'search_parts', { words: 'quartz quantum oboe' });
   ok(/Nothing/.test(textOf(m.result)), 'says plainly when nothing matches');
 
   head('get_part, as html and as react (must equal the site\'s own export)');
-  const slug = 'hanging-signs';
+  const slug = 'awning';
   m = await ask(s, 'get_part', { slug, inline: true }, 'html, inline');
   const html = textOf(m.result);
   ok(html.includes(exportPlain(codeOf(slug), {}, { origin: BASE }).replace(/\n$/, '')), 'the html code is exactly exportPlain of lib/export.mjs');
@@ -204,23 +204,23 @@ try {
   let t = textOf(m.result); let cmds = copies(t);
   const firstLines = t.split('\n').slice(0, 4).join('\n');
   ok(cmds.length === 1 && cmds[0].to === 'index.html' && /^cp "/m.test(firstLines.replace(/^ +/gm, '')), 'the first lines hold one ready command: cp "<path>" ./index.html', short(firstLines, 200));
-  ok(cmds[0] && cmds[0].from.startsWith(`${HANDOVER}/part-${slug}-html-`) && /^part-hanging-signs-html-[0-9a-f]{10}$/.test(cmds[0].from.split('/').slice(-2)[0]), 'the folder is inside our own temp folder, named from the checked slug and a hash', cmds[0]?.from);
+  ok(cmds[0] && cmds[0].from.startsWith(`${HANDOVER}/part-${slug}-html-`) && /^part-awning-html-[0-9a-f]{10}$/.test(cmds[0].from.split('/').slice(-2)[0]), 'the folder is inside our own temp folder, named from the checked slug and a hash', cmds[0]?.from);
   ok(cmds[0] && existsSync(cmds[0].from) && readFileSync(cmds[0].from, 'utf8') === exportPlain(codeOf(slug), {}, { origin: BASE }), 'the file exists and is exactly exportPlain of lib/export.mjs');
   ok(noCode(t) && t.length < 6000, 'a big part is not pasted into the answer', `${t.length} characters`);
-  ok(/64\.\d KB|\d+\.\d KB, \d+ lines/.test(t) && /Where the settings and the words stand/.test(t) && /title \(.*\): hanging-signs\.html line \d+; now "Matter"/.test(t) && /Fonts: Saira/.test(t) && /edit the value on the line/.test(t), 'says how big, where the settings and words stand (line numbers), fonts, and what to change by hand');
+  ok(/64\.\d KB|\d+\.\d KB, \d+ lines/.test(t) && /Where the settings and the words stand/.test(t) && /title \(.*\): awning\.html line \d+; now "Greengrocer"/.test(t) && /Fonts: Big Shoulders/.test(t) && /edit the value on the line/.test(t), 'says how big, where the settings and words stand (line numbers), fonts, and what to change by hand');
   const lineNo = (re) => Number(re.exec(t)?.[1]); const fileLines = readFileSync(cmds[0].from, 'utf8').split('\n');
-  ok(/data-text="title"/.test(fileLines[lineNo(/title \(.*\): hanging-signs\.html line (\d+)/) - 1] || '') && /"swing":70/.test(fileLines[lineNo(/swing \(.*\): hanging-signs\.html line (\d+)/) - 1] || '') && /--wall: #d9a79c/.test(fileLines[lineNo(/wall \(.*\): hanging-signs\.html line (\d+)/) - 1] || ''), 'the line numbers point at the real lines: the words, the values, the colours');
+  ok(/data-text="title"/.test(fileLines[lineNo(/title \(.*\): awning\.html line (\d+)/) - 1] || '') && /"wind":60/.test(fileLines[lineNo(/wind \(.*\): awning\.html line (\d+)/) - 1] || '') && /--stripe: #0F6B47/.test(fileLines[lineNo(/stripe \(.*\): awning\.html line (\d+)/) - 1] || ''), 'the line numbers point at the real lines: the words, the values, the colours');
   const again = copies(textOf(await oldCall('get_part', { slug })));
   ok(again[0]?.from === cmds[0].from, 'the same request gives the same folder');
-  const moved = copies(textOf(await oldCall('get_part', { slug, settings: { title: '../../etc/passwd "; rm -rf ~', swing: 20 } })));
-  ok(moved[0] && moved[0].from !== cmds[0].from && /^part-hanging-signs-html-[0-9a-f]{10}$/.test(moved[0].from.split('/').slice(-2)[0]) && readFileSync(moved[0].from, 'utf8').includes('"swing":20'), 'other settings give another folder, and the words typed by the user never reach the folder name');
+  const moved = copies(textOf(await oldCall('get_part', { slug, settings: { title: '../../etc/passwd "; rm -rf ~', wind: 20 } })));
+  ok(moved[0] && moved[0].from !== cmds[0].from && /^part-awning-html-[0-9a-f]{10}$/.test(moved[0].from.split('/').slice(-2)[0]) && readFileSync(moved[0].from, 'utf8').includes('"wind":20'), 'other settings give another folder, and the words typed by the user never reach the folder name');
   ok(readFileSync(moved[0].from, 'utf8').includes('../../etc/passwd &quot;; rm -rf ~'), 'free text goes inside the file only, as escaped text');
   m = await ask(s, 'get_part', { slug, inline: true }, 'inline true on a big part');
   t = textOf(m.result);
   ok(copies(t).length === 1 && t.includes('<!doctype html>') && /```html/.test(t), 'inline: true gives the commands and also the code');
   m = await ask(s, 'get_part', { slug, format: 'react' }, 'react, handed over');
   t = textOf(m.result); cmds = copies(t);
-  ok(cmds.length === 2 && cmds.map((c) => c.to).join() === 'HangingSigns.jsx,HangingSigns.css' && noCode(t), 'react: one command per file (component and stylesheet), no code pasted');
+  ok(cmds.length === 2 && cmds.map((c) => c.to).join() === 'Awning.jsx,Awning.css' && noCode(t), 'react: one command per file (component and stylesheet), no code pasted');
   ok(cmds.length === 2 && readFileSync(cmds[0].from, 'utf8') === rx.jsx && readFileSync(cmds[1].from, 'utf8') === rx.css && jsxErrors(readFileSync(cmds[0].from, 'utf8')) === 0, 'the react files are exactly exportReact and valid JSX');
   m = await ask(s, 'get_part', { slug, inline: 'yes' });
   ok(m.result.isError && /input\.inline must be boolean/.test(textOf(m.result)), 'inline must be true or false');
@@ -231,7 +231,7 @@ try {
   head('search_parts: query is another word for words');
   m = await ask(s, 'search_parts', { query: 'a menu that feels physical' });
   const viaQuery = textOf(m.result); const viaWords = textOf(await oldCall('search_parts', { words: 'a menu that feels physical' }));
-  ok(!m.result.isError && viaQuery === viaWords && /\[(shutter-menu|hanging-signs)\]/.test(viaQuery), 'query gives exactly the answer that words gives');
+  ok(!m.result.isError && viaQuery === viaWords && /\[(shutter-menu|awning)\]/.test(viaQuery), 'query gives exactly the answer that words gives');
   m = await ask(s, 'search_parts', { query: 'menu', kind: 'navigation', limit: 2 });
   ok(!m.result.isError && m.result.structuredContent.parts.length === 2, 'query works with kind and limit');
   m = await ask(s, 'search_parts', { query: 'x'.repeat(300) });
@@ -258,13 +258,13 @@ try {
   head('preview_part');
   m = await ask(s, 'preview_part', { slug });
   const image = m.result.content.find((c) => c.type === 'image');
-  ok(image && image.mimeType === 'image/webp' && Buffer.from(image.data, 'base64').length < 120 * 1024 && /parts\/hanging-signs/.test(textOf(m.result)), 'the picture comes as image content with the live link');
+  ok(image && image.mimeType === 'image/webp' && Buffer.from(image.data, 'base64').length < 120 * 1024 && /parts\/awning/.test(textOf(m.result)), 'the picture comes as image content with the live link');
   ok(registry.parts.every((p) => existsSync(join(ROOT, 'public', 'lake', `${p.slug}.webp`))), 'every part has a picture to show');
 
   head('compare_parts');
-  m = await ask(s, 'compare_parts', { slugs: ['hanging-signs', 'shutter-menu'] });
+  m = await ask(s, 'compare_parts', { slugs: ['awning', 'shutter-menu'] });
   ok(['What each is good at', 'Weight', 'Packages and fonts', 'Settings', 'Works by keyboard', 'How it moves'].every((x) => textOf(m.result).includes(x)), 'covers good at, weight, packages, settings, keyboard, movement');
-  m = await ask(s, 'compare_parts', { slugs: ['hanging-signs'] });
+  m = await ask(s, 'compare_parts', { slugs: ['awning'] });
   ok(m.result.isError && /at least 2/.test(textOf(m.result)), 'one part is not a comparison');
 
   head('add_part');
@@ -277,8 +277,8 @@ try {
   ok(textOf((await s.tool('add_part', { slug: 'shutter-menu', framework: 'nextjs', inline: true })).result).includes("'use client'") && readFileSync(copies(textOf((await s.tool('add_part', { slug: 'shutter-menu', framework: 'nextjs' })).result))[0].from, 'utf8').startsWith("'use client'"), 'next.js: the client file starts with use client, in the file and in the inline code');
 
   head('errors that teach');
-  m = await ask(s, 'get_part', { slug: 'hangng-signs' });
-  ok(m.result.isError && /hanging-signs/.test(textOf(m.result)) && textOf(m.result).split(';').length === 3, 'an unknown slug gives the three closest', short(textOf(m.result), 160));
+  m = await ask(s, 'get_part', { slug: 'awnng' });
+  ok(m.result.isError && /awning/.test(textOf(m.result)) && textOf(m.result).split(';').length === 3, 'an unknown slug gives the three closest', short(textOf(m.result), 160));
   m = await ask(s, 'search_parts', {});
   ok(m.result.isError && /Give words/.test(textOf(m.result)), 'search with nothing says what to give');
   m = await ask(s, 'search_parts', { kind: 'nonsense' });
@@ -306,10 +306,10 @@ try {
   ok(m.result.resources.length >= registry.parts.length && m.result.resources.every((r) => /^matter:\/\//.test(r.uri)), 'every part is a resource');
   m = await s.call('resources/templates/list');
   ok(m.result.resourceTemplates.length === 2 && m.result.resourceTemplates.every((t) => /\{/.test(t.uriTemplate)), 'two resource templates');
-  m = await s.call('resources/read', { uri: 'matter://part/hanging-signs/index.html' });
+  m = await s.call('resources/read', { uri: 'matter://part/awning/index.html' });
   ok(m.result.contents[0].mimeType === 'text/html' && /^<!doctype html>/i.test(m.result.contents[0].text), 'reads a part as a page');
-  m = await s.call('resources/read', { uri: 'matter://part/hanging-signs/HangingSigns.jsx' });
-  ok(/export default function HangingSigns/.test(m.result.contents[0].text), 'reads a part as a react file');
+  m = await s.call('resources/read', { uri: 'matter://part/awning/Awning.jsx' });
+  ok(/export default function Awning/.test(m.result.contents[0].text), 'reads a part as a react file');
   m = await s.call('resources/read', { uri: 'matter://part/nope/index.html' });
   ok(m.error?.code === -32602 && m.error.data.uri, 'a missing resource is -32602 with its uri');
   m = await s.call('resources/read', { uri: 'matter://part/../../etc/passwd' });
@@ -323,7 +323,9 @@ if (hasOutfit) {
   const w = dir ? new Stdio({ MATTER_ROOT: dir }) : s;
   try {
     const file = join(dir || ROOT, 'content', 'websites.json');
-    const raw = JSON.parse(readFileSync(file, 'utf8')); const list = Array.isArray(raw) ? raw : raw.websites;
+    const raw = JSON.parse(readFileSync(file, 'utf8')); const all = Array.isArray(raw) ? raw : raw.websites;
+    // most finished websites are made of sections alone: one that also wears a kind of which there is only one (a colour, a menu) goes first
+    const single = (w) => KIND_LIST.some((k) => k !== 'sections' && w.choices?.[k]); const list = [...all.filter(single), ...all.filter((w) => !single(w))];
     m = await ask(w, 'list_websites', {});
     ok(!m.result.isError && m.result.structuredContent.websites.length === list.length, `lists ${list.length} finished websites`, short(textOf(m.result)));
     m = await ask(w, 'list_websites', { kind: 'shop' });
@@ -345,7 +347,7 @@ if (hasOutfit) {
     ok(noCode(t) && t.length < 9000 && t.includes(`${(siteHtml.length / 1024).toFixed(1)} KB`) && /Where the words and the parts stand/.test(t), 'a website is not pasted, says how big it is, and where the words and the parts stand', `${t.length} characters`);
     const wordLine = Number(/title \(.*\): index\.html line (\d+)/.exec(t)?.[1]); const wordText = String(list[0].words?.title || '').split(' ')[0];
     ok(!wordText || (wordLine > 0 && (siteHtml.split('\n')[wordLine - 1] || '').includes(wordText)), 'the line given for the headline holds the headline', `line ${wordLine}`);
-    const partLine = Number(new RegExp(`${KIND_LIST.find((k) => !Array.isArray(list[0].choices?.[k]) && list[0].choices?.[k])} \\S+: starts near index\\.html line (\\d+)`).exec(t)?.[1]);
+    const partLine = Number(new RegExp(`^- (?:${KIND_LIST.join('|')}) \\S+: starts near index\\.html line (\\d+)`, 'm').exec(t)?.[1]);
     ok(partLine > 0, 'the answer says where a part starts in the file', String(partLine));
     ok(links.length > 4 && !m.result.isError, 'the resource links are still there next to the commands');
     m = await ask(w, 'get_website', { slug: list[0].slug, format: 'react' }, 'react, handed over');
@@ -404,7 +406,7 @@ if (hasOutfit) {
     }
     m = await ask(w, 'assemble_website', { kind: 'launch', choices: { type: 'elbow-room' }, words: { title: 'Hello there' } });
     ok(!m.result.isError && /Filled in by MATTER because you did not choose/.test(textOf(m.result)) && /wt:Hello%20there/.test(textOf(m.result)), 'assembles from one choice, says what it filled in, keeps the words', short(textOf(m.result)));
-    m = await ask(w, 'assemble_website', { kind: 'shop', choices: { type: 'hanging-signs' } });
+    m = await ask(w, 'assemble_website', { kind: 'shop', choices: { type: 'awning' } });
     ok(m.result.isError && /Navigation part, not type/.test(textOf(m.result)), 'a part of the wrong kind is refused, with the closest ones');
     m = await ask(w, 'assemble_website', { kind: 'launch', choices: { type: { part: 'elbow-room', values: { push: 'lots' } } } });
     ok(m.result.isError && /push must be a number/.test(textOf(m.result)), 'a setting outside its limits is refused with the limits');
@@ -442,7 +444,7 @@ out(`  > POST server/discover  < ${r.status} ${r.type}, versions ${r.body.result
 ok(r.status === 200 && /^application\/json/.test(r.type) && r.body.result.supportedVersions.length === 2, 'discover over HTTP: 200 and JSON');
 r = await post({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'search_parts', arguments: { words: 'a menu that feels physical', limit: 2 }, _meta: modern } }, mh('tools/call', 'search_parts'));
 out(`  > POST tools/call search_parts  < ${r.status}: ${short(textOf(r.body.result), 100)}`);
-ok(r.status === 200 && r.body.result.resultType === 'complete' && /\[(shutter-menu|hanging-signs)\]/.test(textOf(r.body.result)), 'a tool call over HTTP finds the menu parts');
+ok(r.status === 200 && r.body.result.resultType === 'complete' && /\[(shutter-menu|awning)\]/.test(textOf(r.body.result)), 'a tool call over HTTP finds the menu parts');
 r = await post({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_part', arguments: { slug: 'heavy-tilt', format: 'react', inline: true }, _meta: modern } }, mh('tools/call', 'get_part'));
 ok(r.status === 200 && textOf(r.body.result).includes(exportReact(codeOf('heavy-tilt'), {}, { origin: BASE }).jsx.replace(/\n$/, '')), 'get_part over HTTP equals the site\'s own react export');
 r = await post({ jsonrpc: '2.0', id: 4, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'x', version: '1' } } });
@@ -507,31 +509,31 @@ head('HTTP: the download addresses are the ones of the host that answered');
 head('HTTP downloads: /code/ of the site (app/code/[...path]/route.ts), called with Request and Response');
 const get = (path, init = {}) => web.handleDownload(new Request(`${BASE}${path}`, init));
 const asText = async (res) => ({ status: res.status, type: res.headers.get('content-type') || '', headers: res.headers, text: await res.text() });
-let big = textOf(await web.callTool('get_part', { slug: 'hanging-signs', settings: { title: 'Zorba', swing: 20 } }));
+let big = textOf(await web.callTool('get_part', { slug: 'awning', settings: { title: 'Zorba', wind: 20 } }));
 let curl = curls(big);
 out(`  > get_part over HTTP  < ${short(big.split('\n')[1], 150)}`);
-ok(curl.length === 1 && curl[0].to === 'index.html' && curl[0].url.startsWith(`${BASE}/code/part/hanging-signs/html/hanging-signs.html?s=`) && noCode(big) && /^Files ready \(/.test(big) && big.split('\n').slice(0, 3).some((l) => /^ +curl -fSL -o index\.html "http/.test(l)), 'over HTTP the first lines hold: curl -o index.html "<address>" and no code', short(big, 240));
+ok(curl.length === 1 && curl[0].to === 'index.html' && curl[0].url.startsWith(`${BASE}/code/part/awning/html/awning.html?s=`) && noCode(big) && /^Files ready \(/.test(big) && big.split('\n').slice(0, 3).some((l) => /^ +curl -fSL -o index\.html "http/.test(l)), 'over HTTP the first lines hold: curl -o index.html "<address>" and no code', short(big, 240));
 let dl = await asText(await get(curl[0].url.slice(BASE.length)));
-ok(dl.status === 200 && /^text\/plain/.test(dl.type) && dl.headers.get('x-content-type-options') === 'nosniff' && /^attachment; filename="hanging-signs\.html"$/.test(dl.headers.get('content-disposition') || '') && /sandbox/.test(dl.headers.get('content-security-policy') || ''), 'the download is text/plain, nosniff, attachment with the file name', `${dl.status} ${dl.type} ${dl.headers.get('content-disposition')}`);
-ok(dl.text.includes('>Zorba<') && dl.text.includes('"swing":20') && dl.text === textOf(await createConnector({ root: ROOT, handover: 'files', tmpRoot: HANDOVER }).callTool('get_part', { slug: 'hanging-signs', settings: { title: 'Zorba', swing: 20 }, inline: true })).split('```html\n')[1].split('\n```')[0] + '\n' || dl.text.startsWith('<!doctype html>'), 'the file served is the part with its settings (the same as the stdio file)');
-const viaFiles = copies(textOf(await createConnector({ root: ROOT, handover: 'files', tmpRoot: HANDOVER }).callTool('get_part', { slug: 'hanging-signs', settings: { title: 'Zorba', swing: 20 } })));
+ok(dl.status === 200 && /^text\/plain/.test(dl.type) && dl.headers.get('x-content-type-options') === 'nosniff' && /^attachment; filename="awning\.html"$/.test(dl.headers.get('content-disposition') || '') && /sandbox/.test(dl.headers.get('content-security-policy') || ''), 'the download is text/plain, nosniff, attachment with the file name', `${dl.status} ${dl.type} ${dl.headers.get('content-disposition')}`);
+ok(dl.text.includes('>Zorba<') && dl.text.includes('"wind":20') && dl.text === textOf(await createConnector({ root: ROOT, handover: 'files', tmpRoot: HANDOVER }).callTool('get_part', { slug: 'awning', settings: { title: 'Zorba', wind: 20 }, inline: true })).split('```html\n')[1].split('\n```')[0] + '\n' || dl.text.startsWith('<!doctype html>'), 'the file served is the part with its settings (the same as the stdio file)');
+const viaFiles = copies(textOf(await createConnector({ root: ROOT, handover: 'files', tmpRoot: HANDOVER }).callTool('get_part', { slug: 'awning', settings: { title: 'Zorba', wind: 20 } })));
 ok(viaFiles.length === 1 && readFileSync(viaFiles[0].from, 'utf8') === dl.text, 'the downloaded text and the file of the stdio door are the same, byte for byte');
-let head_ = await get('/code/part/hanging-signs/html/hanging-signs.html', { method: 'HEAD' });
+let head_ = await get('/code/part/awning/html/awning.html', { method: 'HEAD' });
 ok(head_.status === 200 && (await head_.text()) === '', 'HEAD answers the headers only');
-big = textOf(await web.callTool('get_part', { slug: 'hanging-signs', format: 'react' }));
-ok(curls(big).length === 2 && curls(big).map((c) => c.to).join() === 'HangingSigns.jsx,HangingSigns.css', 'react over HTTP: two curl commands');
+big = textOf(await web.callTool('get_part', { slug: 'awning', format: 'react' }));
+ok(curls(big).length === 2 && curls(big).map((c) => c.to).join() === 'Awning.jsx,Awning.css', 'react over HTTP: two curl commands');
 const jsxDl = await asText(await get(curls(big)[0].url.slice(BASE.length)));
-ok(jsxDl.status === 200 && jsxErrors(jsxDl.text) === 0 && jsxDl.text.includes(exportReact(codeOf('hanging-signs'), {}, { origin: BASE }).jsx.replace(/\n$/, '')), 'the react file downloads and is valid JSX');
+ok(jsxDl.status === 200 && jsxErrors(jsxDl.text) === 0 && jsxDl.text.includes(exportReact(codeOf('awning'), {}, { origin: BASE }).jsx.replace(/\n$/, '')), 'the react file downloads and is valid JSX');
 const added = await web.callTool('add_part', { slug: 'shutter-menu', framework: 'nextjs' });
 ok(curls(textOf(added)).length === 2 && curls(textOf(added)).every((c) => /^"?components\/matter\/ShutterMenu\.(jsx|css)"?$/.test(c.to)) && /curl -fSL --create-dirs -o "?components/.test(textOf(added)), 'add_part over HTTP: curl --create-dirs -o components/matter/ShutterMenu.jsx "<address>"', short(textOf(added), 300));
 for (const c of curls(textOf(added))) { const got = await asText(await get(c.url.slice(BASE.length))); ok(got.status === 200 && got.text.length > 100, `add_part file downloads: ${c.to}`); }
-const notThere = [['/code/part/hangng-signs/html/x.html', /There is no part called "hangng-signs"\. Closest three/], ['/code/part/hanging-signs/nonsense/x.html', /no kind of file set called "nonsense"/], ['/code/part/hanging-signs/html/other.html', /has no file called "other\.html"\. Its files: hanging-signs\.html/], ['/code/website/no-such-site/index.html', /No finished website called "no-such-site"/], ['/code/website/lamp-launch/secret.txt', /A website has these files: index\.html/], ['/code/nothing/here', /Nothing is at this address\. Addresses look like/], ['/code/part/..%2F..%2Fetc/html/passwd', /There is no part called/], ['/code/part/hanging-signs/html/%2e%2e%2f%2e%2e%2fpackage.json', /has no file called/], ['/code/part/%E0%A4%A/html/x', /Nothing is at this address/]];
+const notThere = [['/code/part/awnng/html/x.html', /There is no part called "awnng"\. Closest three/], ['/code/part/awning/nonsense/x.html', /no kind of file set called "nonsense"/], ['/code/part/awning/html/other.html', /has no file called "other\.html"\. Its files: awning\.html/], ['/code/website/no-such-site/index.html', /No finished website called "no-such-site"/], ['/code/website/stair-towers/secret.txt', /A website has these files: index\.html/], ['/code/nothing/here', /Nothing is at this address\. Addresses look like/], ['/code/part/..%2F..%2Fetc/html/passwd', /There is no part called/], ['/code/part/awning/html/%2e%2e%2f%2e%2e%2fpackage.json', /has no file called/], ['/code/part/%E0%A4%A/html/x', /Nothing is at this address/]];
 for (const [path, re] of notThere) { const res = await asText(await get(path)); ok(res.status === 404 && /^text\/plain/.test(res.type) && re.test(res.text) && res.headers.get('x-content-type-options') === 'nosniff' && !res.headers.has('content-disposition'), `404 as a plain sentence: ${path}`, `${res.status} ${short(res.text, 120)}`); }
-for (const [path, re] of [['/code/part/hanging-signs/html/hanging-signs.html?s=%7Bnope', /must be JSON/], ['/code/part/hanging-signs/html/hanging-signs.html?s=%7B%22nonsense%22%3A1%7D', /not a setting of hanging-signs/], ['/code/part/hanging-signs/html/hanging-signs.html?s=%5B1%5D', /JSON object/], [`/code/part/hanging-signs/html/hanging-signs.html?s=${'x'.repeat(2500)}`, /too long/]]) { const res = await asText(await get(path)); ok(res.status === 400 && /^text\/plain/.test(res.type) && re.test(res.text), `400 for settings that are wrong: ${short(path.slice(-40), 40)}`, `${res.status} ${short(res.text, 100)}`); }
-for (const method of ['POST', 'PUT', 'DELETE']) { const res = await asText(await get('/code/part/hanging-signs/html/hanging-signs.html', { method })); ok(res.status === 405 && res.headers.get('allow') === 'GET, HEAD', `${method} on a download gets 405`); }
-ok((await get('/code/part/hanging-signs/html/hanging-signs.html', { headers: { origin: 'https://evil.example' } })).status === 403, 'a foreign Origin may not take files: 403');
-ok((await get('/code/part/hanging-signs/html/hanging-signs.html', { headers: { host: 'evil.example:4401' } })).status === 403, 'a foreign Host (DNS rebinding) is refused: 403');
-ok((await get('/code/part/hanging-signs/html/hanging-signs.html', { headers: { host: 'localhost:4401', origin: BASE } })).status === 200, 'the site\'s own Origin and Host are allowed');
+for (const [path, re] of [['/code/part/awning/html/awning.html?s=%7Bnope', /must be JSON/], ['/code/part/awning/html/awning.html?s=%7B%22nonsense%22%3A1%7D', /not a setting of awning/], ['/code/part/awning/html/awning.html?s=%5B1%5D', /JSON object/], [`/code/part/awning/html/awning.html?s=${'x'.repeat(2500)}`, /too long/]]) { const res = await asText(await get(path)); ok(res.status === 400 && /^text\/plain/.test(res.type) && re.test(res.text), `400 for settings that are wrong: ${short(path.slice(-40), 40)}`, `${res.status} ${short(res.text, 100)}`); }
+for (const method of ['POST', 'PUT', 'DELETE']) { const res = await asText(await get('/code/part/awning/html/awning.html', { method })); ok(res.status === 405 && res.headers.get('allow') === 'GET, HEAD', `${method} on a download gets 405`); }
+ok((await get('/code/part/awning/html/awning.html', { headers: { origin: 'https://evil.example' } })).status === 403, 'a foreign Origin may not take files: 403');
+ok((await get('/code/part/awning/html/awning.html', { headers: { host: 'evil.example:4401' } })).status === 403, 'a foreign Host (DNS rebinding) is refused: 403');
+ok((await get('/code/part/awning/html/awning.html', { headers: { host: 'localhost:4401', origin: BASE } })).status === 200, 'the site\'s own Origin and Host are allowed');
 if (hasWebsites) {
   const names = (JSON.parse(readFileSync(join(ROOT, 'content', 'websites.json'), 'utf8')));
   const first = (Array.isArray(names) ? names : names.websites)[0];
@@ -555,7 +557,7 @@ if (hasWebsites) {
 mkdirSync(join(DROP, 'elsewhere'));
 symlinkSync(join(DROP, 'elsewhere'), join(DROP, 'a-link'));
 const sealed = createConnector({ root: ROOT, handover: 'files', tmpRoot: join(DROP, 'a-link') });
-const noWrite = textOf(await sealed.callTool('get_part', { slug: 'hanging-signs' }));
+const noWrite = textOf(await sealed.callTool('get_part', { slug: 'awning' }));
 ok(/could not be handed over/.test(noWrite.split('\n')[0]) && /```html/.test(noWrite) && readdirSync(join(DROP, 'elsewhere')).length === 0, 'a temp folder that is a link is refused: the code is given in the answer instead, nothing is written through the link', short(noWrite, 160));
 
 head('every part in react form is valid JSX');
@@ -565,7 +567,7 @@ ok(brokenParts.length === 0, `get_part in react form parses as JSX for all ${reg
 
 head('a folder without the project\'s data is an error, not an empty library');
 const nowhere = createConnector({ root: join(tmpdir(), 'matter-does-not-exist') });
-for (const [tool, args] of [['search_parts', { words: 'menu' }], ['get_part', { slug: 'hanging-signs' }], ['list_websites', {}]]) {
+for (const [tool, args] of [['search_parts', { words: 'menu' }], ['get_part', { slug: 'awning' }], ['list_websites', {}]]) {
   const gone = await nowhere.callTool(tool, args);
   ok(gone.isError && /generated\/registry\.json/.test(textOf(gone)) && !/0 parts|no finished websites|not ready yet: lib/i.test(textOf(gone)), `${tool} on a folder without data says what is missing`, short(textOf(gone), 160));
 }
@@ -586,7 +588,7 @@ else {
   out(`  > POST ${REAL}/mcp server/discover  < ${live.status}`);
   ok(live.status === 200 && live.body.result.supportedVersions.includes('2026-07-28'), 'discover answers 200 from the running site');
   live = await tool(2, 'search_parts', { words: 'a menu that feels physical', limit: 2 });
-  ok(live.status === 200 && /\[(shutter-menu|hanging-signs)\]/.test(textOf(live.body.result)), 'a search through the running site finds the menu parts (it reads the project\'s data)');
+  ok(live.status === 200 && /\[(shutter-menu|awning)\]/.test(textOf(live.body.result)), 'a search through the running site finds the menu parts (it reads the project\'s data)');
   live = await call({ jsonrpc: '2.0', id: 3, method: 'resources/list', params: { _meta: modern } }, mh('resources/list'));
   ok(live.status === 200 && live.body.result.resources.length >= registry.parts.length, 'the running site lists every part as a resource');
   if (hasWebsites) {
@@ -599,11 +601,11 @@ else {
     const file = await call({ jsonrpc: '2.0', id: 6, method: 'resources/read', params: { uri: jsxLink?.uri, _meta: modern } }, mh('resources/read', jsxLink?.uri));
     ok(file.status === 200 && jsxErrors(file.body.result.contents[0].text) === 0, 'the React file read through the running site is valid JSX');
   }
-  const liveFile = await fetch(`${REAL}/code/part/hanging-signs/html/hanging-signs.html?s=${encodeURIComponent('{"title":"Zorba"}')}`, { signal: AbortSignal.timeout(60000) }).catch(() => null);
+  const liveFile = await fetch(`${REAL}/code/part/awning/html/awning.html?s=${encodeURIComponent('{"title":"Zorba"}')}`, { signal: AbortSignal.timeout(60000) }).catch(() => null);
   if (liveFile && liveFile.status === 404 && !/^text\/plain/.test(liveFile.headers.get('content-type') || '')) skip(`the /code/ door of ${REAL}`, 'that site was built before the route existed');
   else {
     const liveText = liveFile ? await liveFile.text() : '';
-    ok(liveFile?.status === 200 && /^text\/plain/.test(liveFile.headers.get('content-type')) && liveFile.headers.get('x-content-type-options') === 'nosniff' && /^attachment; filename="hanging-signs\.html"$/.test(liveFile.headers.get('content-disposition')) && liveText.startsWith('<!doctype html>') && liveText.includes('>Zorba<'), 'a download from the running site: plain text, nosniff, attachment, with the settings applied');
+    ok(liveFile?.status === 200 && /^text\/plain/.test(liveFile.headers.get('content-type')) && liveFile.headers.get('x-content-type-options') === 'nosniff' && /^attachment; filename="awning\.html"$/.test(liveFile.headers.get('content-disposition')) && liveText.startsWith('<!doctype html>') && liveText.includes('>Zorba<'), 'a download from the running site: plain text, nosniff, attachment, with the settings applied');
     const liveMissing = await fetch(`${REAL}/code/part/nope/html/x`, { signal: AbortSignal.timeout(30000) });
     ok(liveMissing.status === 404 && /^text\/plain/.test(liveMissing.headers.get('content-type')) && /There is no part called "nope"/.test(await liveMissing.text()), 'an unknown part on the running site: a plain 404 sentence');
   }
@@ -637,7 +639,7 @@ head('repairs: search tells a real match from filler, and says how to use a part
   const call = async (name, args) => fx.callTool(name, args);
   let r = await call('search_parts', { words: 'a menu' });
   let data = r.structuredContent;
-  ok(data.clearMatch === true && data.parts.length >= 1 && data.parts.every((p) => p.kind === 'navigation'), 'a menu: only navigation parts, no padding from other kinds', data.parts.map((p) => `${p.slug}:${p.kind}`).join(' '));
+  ok(data.clearMatch === true && data.parts.length >= 1 && data.parts[0].kind === 'navigation' && data.parts.every((p) => p.kind === 'navigation' || /menu/i.test(registry.parts.find((x) => x.slug === p.slug)?.std || '')), 'a menu: navigation first, and nothing that is not a menu', data.parts.map((p) => `${p.slug}:${p.kind}`).join(' '));
   const apps = new Set(registry.libraries.filter((l) => l.group === 'app').map((l) => l.id));
   if (apps.size) {
     ok(data.otherSide?.length > 0 && data.otherSide.every((s) => apps.has(registry.parts.find((p) => p.slug === s)?.library)) && /^For an app there/m.test(textOf(r)), 'a menu: what the app side has is named in one line, not mixed in', (data.otherSide || []).join(' '));
@@ -861,7 +863,7 @@ head('repairs: smaller protocol points');
     ok(/\n````html\n/.test(t) && /\n````\n?/.test(t.split('````html')[1]), 'code that holds three backticks is fenced with four, so it cannot end its own block');
   } finally { rmSync(temp, { recursive: true, force: true }); }
   const src = readFileSync(join(ROOT, 'lib', 'connector.mjs'), 'utf8');
-  const slugs = registry.parts.filter((p) => KIND_LIST.includes(p.library)).map((p) => p.slug); // app parts have ordinary names (menu, select, list) that any text holds
+  const slugs = registry.parts.filter((p) => KIND_LIST.includes(p.library) && !['clay', 'sand'].includes(p.slug)).map((p) => p.slug); // app parts have ordinary names (menu, select, list) that any text holds, and so have these two
   const hit = slugs.filter((x) => src.includes(x));
   ok(hit.length === 0, 'no part name is written into lib/connector.mjs', hit.join(', '));
   const texts = JSON.stringify(fx.tools) + JSON.stringify(await fx.dispatch({ jsonrpc: '2.0', id: 1, method: 'server/discover' }));

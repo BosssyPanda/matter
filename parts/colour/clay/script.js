@@ -1,8 +1,32 @@
+/** How bright a colour is (0 to 1); a paper that is never darker than `m`; an ink that can be read on `b`. */
+const shade = (h) => { const [r, g, b] = [1, 3, 5].map((i) => (parseInt(String(h).slice(i, i + 2), 16) / 255) ** 2.2); return .21 * r + .72 * g + .07 * b; };
+const lift = (h, m) => { let c = [1, 3, 5].map((i) => parseInt(String(h).slice(i, i + 2), 16)), x = h; for (let i = 0; i < 20 && shade(x) < m; i++) { c = c.map((v) => v + (255 - v) * .12); x = `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`; } return x; };
+const apart = (a, b, dark = '#121212', light = '#fafafa') => { const x = shade(a), y = shade(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05) >= 4.5 ? a : y > .18 ? dark : light; };
+
 /** The letters one by one, each a little crooked in its own way. The headline itself stays in the page for everybody who reads with their ears. */
 function paint(root, $) {
   const title = $('title'), box = $('letters'), lean = [-1, .7, -.4, 1, .3, -.8, .55, -.25, .9, -.6];
-  function set() { const t = title.textContent.trim(); if (box.dataset.t === t) return; box.dataset.t = t; box.replaceChildren(); let n = 0; for (const word of t.split(/\s+/)) { const w = document.createElement('span'); for (const ch of word) { const b = document.createElement('b'); b.textContent = ch; b.style.setProperty('--l', lean[n % 10]); b.style.setProperty('--y', lean[(n * 7 + 3) % 10]); n++; w.append(b); } box.append(w, ' '); } }
-  set(); return { update() { set(); requestAnimationFrame(set); }, destroy() { box.replaceChildren(); delete box.dataset.t; } };
+  // Safari works an SVG filter out on the processor, many seconds for this one. There the clay is shaded with two soft shadows that fall into each letter.
+  const soft = 'GestureEvent' in window; if (soft) { root.dataset.soft = ''; box.style.filter = 'none'; }
+  let drawn = '', frame = 0;
+  const plate = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  function shade() {
+    frame = 0; const s = getComputedStyle(box), em = parseFloat(s.fontSize) || 100, font = s.fontWeight + ' ' + em + 'px ' + s.fontFamily, now = [font, s.color, box.dataset.t, s.textTransform].join(); if (now === drawn) return; drawn = now;
+    const k = Math.min(2, devicePixelRatio || 1), pad = em * .3;
+    for (const b of box.querySelectorAll('b')) {
+      const wide = Math.ceil((b.offsetWidth + pad * 2) * k), high = Math.ceil((b.offsetHeight + pad * 2) * k), ch = s.textTransform === 'uppercase' ? b.dataset.c.toUpperCase() : b.dataset.c; if (wide < 2 || high < 2 || wide > 4000) continue;
+      const [c, x] = plate(wide, high), [hole, hx] = plate(wide, high), [top, tx] = plate(wide, high), put = (g) => { g.font = font.replace(em + 'px', em * k + 'px'); g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(ch, wide / 2, pad * k + b.offsetHeight * k * .5 + em * k * .34); };
+      hx.fillStyle = '#000'; hx.fillRect(0, 0, wide, high); hx.globalCompositeOperation = 'destination-out'; put(hx);
+      tx.fillStyle = s.color; put(tx); tx.globalCompositeOperation = 'source-atop';
+      for (const [ink, by, dx, dy] of [['rgb(84 24 10 / .62)', .17, -.055, -.085], ['rgb(84 24 10 / .5)', .05, -.018, -.026], ['rgb(255 255 255 / .8)', .09, .03, .04]]) { tx.shadowColor = ink; tx.shadowBlur = em * k * by; tx.shadowOffsetX = em * k * dx; tx.shadowOffsetY = em * k * dy; tx.drawImage(hole, 0, 0); }
+      x.shadowColor = 'rgb(60 7 22 / .62)'; x.shadowBlur = em * k * .1; x.shadowOffsetX = em * k * .045; x.shadowOffsetY = em * k * .06; x.drawImage(top, 0, 0);
+      c.style.cssText = 'position:absolute;left:' + -pad + 'px;top:' + -pad + 'px;width:' + wide / k + 'px;height:' + high / k + 'px;max-width:none;pointer-events:none'; b.querySelector('canvas')?.remove(); b.append(c);
+    }
+  }
+  const later = () => { if (soft && !frame) frame = requestAnimationFrame(shade); };
+  function set() { const t = title.textContent.trim(); if (box.dataset.t === t) return later(); box.dataset.t = t; drawn = ''; box.replaceChildren(); let n = 0; for (const word of t.split(/\s+/)) { const w = document.createElement('span'); for (const ch of word) { const b = document.createElement('b'); b.textContent = ch; b.dataset.c = ch; b.style.setProperty('--l', lean[n % 10]); b.style.setProperty('--y', lean[(n * 7 + 3) % 10]); n++; w.append(b); } box.append(w, ' '); } later(); }
+  const size = soft ? new ResizeObserver(later) : null; size?.observe(root); if (soft) document.fonts?.ready.then(() => { drawn = ''; later(); });
+  set(); return { light: later, update() { set(); requestAnimationFrame(set); }, destroy() { cancelAnimationFrame(frame); size?.disconnect(); delete root.dataset.soft; box.replaceChildren(); delete box.dataset.t; } };
 }
 
 /** The same lamp in every style. Its switch, its dimmer and the three bulbs work; the light they give goes to the stylesheet as --lv (0 to 1) and --tint, and to paint() above where there is one. */

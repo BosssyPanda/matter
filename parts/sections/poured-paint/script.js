@@ -720,10 +720,13 @@ export function mount(root, options = {}) {
   }
 
   // ---- the frame
+  let most = MAXSTEP;
   function frame(now) {
     raf = 0;
     if (!alive || !gl || !ready || !visible || ffOn) return;
-    const dt = Math.min(0.05, Math.max(0, now - last) / 1000 || 0.016); last = now;
+    const took = Math.max(0, now - last) / 1000, dt = Math.min(0.05, took || 0.016); last = now;
+    // a slower graphics chip gets fewer steps in a frame: the paint runs a little slower there, and still smoothly
+    most = took > 0.026 ? Math.max(18, most * 0.82) : Math.min(MAXSTEP, most * 1.03);
     const ttx = key.x || tgt.x, tty = key.y || tgt.y;
     const e = 1 - Math.exp(-dt * 5);
     tilt.x += (ttx - tilt.x) * e; tilt.y += (tty - tilt.y) * e;
@@ -734,7 +737,7 @@ export function mount(root, options = {}) {
     let again = moving;
     if (pouring || now < simUntil) {
       acc += dt * SPS;
-      let n = Math.min(Math.floor(acc), MAXSTEP); acc -= Math.floor(acc);
+      let n = Math.min(Math.floor(acc), Math.round(most)); acc -= Math.floor(acc);
       if (pouring) n = Math.min(n, pour.total - (stepNo - pour.at));
       if (n > 0) simSteps(n);
       again = true; drawNeeded = true;

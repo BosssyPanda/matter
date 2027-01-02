@@ -9,7 +9,7 @@
     "materials",
     "controls"
   ],
-  "line": "Neumorphism: the whole page is one moulding of orange plastic. Lamp, dial and keys are pressed out of it, and only light shows them.",
+  "line": "Neumorphism: the whole page is one moulding of yellow plastic. Lamp, dial and keys are pressed out of it, and only light shows them.",
   "why": "The usual trap of this style is pale grey on pale grey, where nobody can see a key. Here the plastic has a strong colour, the words are printed dark into the mould, and what is on really lights up.",
   "meantToBe": [
     "Ground, lamp, dial and keys are one piece and one colour, like the front of an old household machine",
@@ -24,8 +24,8 @@
     "h": 8
   },
   "stage": {
-    "bg": "#e2552c",
-    "ink": "#2e0d05"
+    "bg": "#f2c230",
+    "ink": "#241a04"
   },
   "settle": 1400,
   "demoMs": 900,
@@ -62,14 +62,14 @@
       "key": "ground",
       "label": "Plastic",
       "type": "color",
-      "default": "#e2552c",
+      "default": "#f2c230",
       "target": "css"
     },
     {
       "key": "lit",
       "label": "What is on",
       "type": "color",
-      "default": "#ffe06b",
+      "default": "#fff6b0",
       "target": "css"
     },
     {
@@ -79,7 +79,7 @@
       "min": 3,
       "max": 20,
       "step": 1,
-      "default": 11,
+      "default": 9,
       "unit": "px",
       "target": "css"
     },
@@ -90,7 +90,7 @@
       "min": 0,
       "max": 40,
       "step": 1,
-      "default": 26,
+      "default": 12,
       "unit": "px",
       "target": "css"
     }
@@ -133,7 +133,7 @@
     "layer": false
   },
   "mix": {
-    "why": "One loud orange does everything and only its light and shade change; the dark brown print and the pale yellow light are its two ends, so nothing else is needed.",
+    "why": "One loud yellow does everything and only its light and shade change; the dark print and the pale light are its two ends, so nothing else is needed.",
     "feeling": "Like a kitchen machine from 1972: cheerful, heavy, easy to clean.",
     "fits": "Remote controls, timers, music, small tools with few keys, products. Not for pages full of text or long lists."
   },

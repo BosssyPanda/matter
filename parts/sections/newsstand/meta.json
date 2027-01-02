@@ -40,7 +40,7 @@
   "controls": [
     {
       "key": "articles",
-      "label": "Articles, one after another: title / topic / picture / link | title / topic / picture / link. Picture is a name from the picture library or an address. Leave the sample text to show the sample articles",
+      "label": "Articles, one after another: title / topic / picture / link | title / topic / picture / link. Picture is a name from the picture library or an address. Leave the text as it is to keep these articles",
       "type": "text",
       "default": "The Staircase Nobody Climbs / Places / staircase / # | How to Read a Contract You Never Asked For, Line by Line / Words / folded-cloth / # | 3 Pots That Do for Everything / Kitchen / enamel-pots / # | The Chair in Every Waiting Room / Objects / tube-chair / # | Dahlias Planted Late / Gardens / dahlia / # | How to Read a Dune / Places / dunes / #",
       "target": "js"

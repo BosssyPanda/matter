@@ -9,7 +9,7 @@ style.css     every rule under .mt-<slug>
 script.js     only if it needs behaviour
 ```
 
-Read two of these first, they are complete and passing, and they set the bar: `parts/controls/rotary-selector` (a scripted control), `parts/type/elbow-room` (text and type), `parts/backgrounds/pool-floor` (a live shader background), `parts/interaction/heavy-tilt` (wraps any other part).
+Read two of these first, they are complete and passing, and they set the bar: `parts/controls/scale-basket` (a scripted control), `parts/type/elbow-room` (text and type), `parts/backgrounds/pool-floor` (a live shader background), `parts/interaction/heavy-tilt` (wraps any other part).
 
 ## 1. The bar
 
@@ -74,7 +74,7 @@ Banned because they read as machine-made or were rejected by the founder: froste
 
 - `library` is one of the twelve foundations of a website. **Look:** type, colour, materials, backgrounds. **Build:** layout, sections, navigation, controls. **Life:** imagery, effects, motion, interaction.
 - `"std"`: the plain name everybody knows it by, for example "Testimonials". People and AI tools search for that word.
-- Sections also need `"role"`: notice, opening, article, names, story, how, details, compare, gallery, numbers, voices, team, history, price, articles, events, jobs, questions, letter, contact, cookies, lost, ending or footer. They are real page sections: a visitor changes the words and has a finished piece of website.
+- Sections also need `"role"`: notice, opening, article, names, story, how, details, compare, gallery, numbers, voices, team, history, work, price, menu, shop, articles, events, soon, jobs, questions, letter, contact, cookies, lost, ending or footer (`ROLES` in `lib/outfit.mjs` is the truth). They are real page sections: a visitor changes the words and has a finished piece of website.
 - Colour parts also need `"mix": { "why": "…", "feeling": "…", "fits": "…" }`: why the colours work together, what they feel like, what they suit. The library is about how colours act on each other, never a list of colours.
 - `fit`: `fill` stretches to its box (scenes, layouts, backgrounds, pictures). `hug` keeps its own size and is centred in its box (buttons, dials, inputs).
 - `size`: the box it wants on a 12-column grid. One column is about 100 px, one row 80 px, 16 px between them. `w` 3 to 12, `h` 1 to 10.
@@ -82,7 +82,7 @@ Banned because they read as machine-made or were rejected by the founder: froste
 - `preview` (optional): `{ "under": "raw-stack 50% 40%" }` chooses the picture that lies under a menu or a notice, `{ "zoom": 1.9 }` shows a small part larger. `{ "values": { "now": 12.5 } }` are settings for the picture only, such as an hour of the day for a part that follows the clock. The part is shown alone; there is no sample headline, menu or sentence (docs/NOT-AI.md).
 - `settle`: milliseconds until the opening movement is over (900 if left out). `demoMs`: length of the demo film (1100 if left out). `"continuous": true` only for things that never rest, such as water.
 - `sets` (on a `select`): one choice that stands for several settings, for example `"sets": { "Fresh": { "first": "#FFE600", "second": "#0078BF" } }`. The page colours use them unless the visitor gives those settings by name. A name that starts with `_` is no setting: it is a private number that only the page colours use (`colour/coloured-shadows`: which lamps reach the page).
-- `demo`: the one action that shows the part at its best. Start drags where a hand would grab.
+- `demo`: the one action that shows the part at its best. Start drags where a hand would grab. Steps: `hover`, `click`, `drag`, `move` (the pointer travels through points), `wheel`, `scroll`, `key`, `type`, `focus`, `set`, `eval`, `wait`. A step the camera does not know makes the check fail.
 - `simplified`: only if something in the brief was left out to finish the rest properly: one plain sentence saying what and why. It is reported to the founder, so be exact.
 - `source.kind`: `observed` (seen on a real site, all fields required) or `original` (designed for MATTER; then only `observation` is needed, saying which gap it fills). Never claim more than was seen. `award` only with a proof link that was opened.
 - 3 to 7 controls. Every one must visibly change something. Choose what a designer would really want to change. **Effects** always have a range control `amount` (0 to 100) where 0 is the untouched original.

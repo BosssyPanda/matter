@@ -12,7 +12,7 @@
     "A photographed enamel scale and five goods stand on one shop counter, all at the same true size under one lamp from the top left",
     "Dropping a thing on the pan (drag, click or plus) makes it fall, the pan sinks and bounces, the other goods hop, and the needle swings past and settles exactly on the total within a second",
     "Quantity changes with the minus and plus keys, by typing a number, or by dragging things on and off the pan; the scale refuses to go past the end of its dial",
-    "The total is set as large as the wall allows and is announced to screen readers; names and prices come from one list marked as sample prices",
+    "The total is set as large as the wall allows and is announced to screen readers; names and prices come from one list",
     "The scale and the front of the counter take the accent of the page, the wall takes its surface; in a small block each thing keeps a number card and shows its name, price and keys when you point at it"
   ],
   "fit": "fill",
@@ -51,7 +51,7 @@
     },
     {
       "key": "goods",
-      "label": "Names and sample prices, five, separated by commas",
+      "label": "Names and prices, five, separated by commas",
       "type": "text",
       "default": "Lemon 0.70, Loaf 4.20, Jam 5.50, Pear 1.10, Candle 8.00",
       "target": "js"
