@@ -1,0 +1,105 @@
+{
+  "slug": "shortcut-map",
+  "name": "Shortcut map",
+  "library": "pieces",
+  "std": "Keyboard shortcuts",
+  "links": [],
+  "line": "The whole keyboard on one board. Hold a key down and every key that now does something lights up with its command.",
+  "why": "A long list of shortcuts is read once and forgotten. On the picture of the keyboard the fingers already know where to go.",
+  "meantToBe": [
+    "Hold Command or Shift on your own keyboard and the board follows at once",
+    "The light spreads over the board from the key that is held",
+    "Type a word in the field and the keys for it stay lit, also when they sit behind other keys",
+    "Rest on a key and its command stands large above the board",
+    "On a phone the keys stay, and the commands stand below as a list"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Commands: \"mod+shift+S Save a copy; …\"",
+      "type": "text",
+      "default": "mod+N New page; mod+O Open; mod+S Save; mod+P Print; mod+F Find; mod+G Find next; mod+Z Undo; mod+X Cut; mod+C Copy; mod+V Paste; mod+A Select all; mod+B Bold; mod+I Italic; mod+U Underline; mod+K Link; mod+1 Large; mod+2 Small; mod+0 Plain; mod+enter Send; mod+left Line start; mod+right Line end; mod+shift+Z Redo; mod+shift+S Save a copy; mod+shift+F Full screen; mod+shift+V Paste plain; mod+shift+L List; mod+shift+K Note; mod+shift+P Page set up; mod+shift+T Table; alt+up Move up; alt+down Move down; alt+left Word back; alt+right Word on; alt+backspace Delete word; alt+N New note; / Search; esc Close",
+      "target": "js"
+    },
+    {
+      "key": "held",
+      "label": "Keys held at first",
+      "type": "select",
+      "options": [
+        "Command",
+        "Command and shift",
+        "Option",
+        "Nothing"
+      ],
+      "default": "Command",
+      "target": "js"
+    },
+    {
+      "key": "system",
+      "label": "Names of the keys",
+      "type": "select",
+      "options": [
+        "This computer",
+        "Mac",
+        "Windows"
+      ],
+      "default": "This computer",
+      "target": "js"
+    },
+    {
+      "key": "find",
+      "label": "Words in the field",
+      "type": "text",
+      "default": "Find a command",
+      "target": "js"
+    },
+    {
+      "key": "word",
+      "label": "Word before the held keys",
+      "type": "text",
+      "default": "with",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-shortcut-map__key[data-on]"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "click": ".mt-shortcut-map__key[data-hold=\"shift\"]"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 17,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The stickers on the keyboard of a film editor, where every key has its command on it. Made for MATTER."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}

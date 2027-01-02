@@ -1,0 +1,129 @@
+{
+  "slug": "drop-a-coin",
+  "name": "Drop a coin",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Donate button",
+  "links": [
+    "buttons",
+    "materials",
+    "motion"
+  ],
+  "line": "A donate button made of struck coins: press a coin or pull it to the slot, it rolls over the brass and tips in, and the sum grows.",
+  "why": "A row of amount chips is forgotten at once. Coins that really roll and drop make giving something the hand does, and the sum is the button.",
+  "meantToBe": [
+    "Three coins of three metals lie very large in the lower part, two of them cut by the frame, each struck with a rim, beads, a picture and a number",
+    "The light runs over the relief when a coin stands up, rolls and tips into the slot; high points shine, hollows are dark, there are scratches",
+    "Press a coin or pull it to the slot: it drops in and the sum grows; coins can go in again and again",
+    "Press the sum and it is given; press the brass and the last coin comes back out of the slot; with the keyboard arrows choose a coin, Enter drops it",
+    "The ground is flat guilloche work and the ink of the sum follows its colour"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#0e3b34",
+    "ink": "#dcebe4"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "Bodoni Moda"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "amounts",
+      "label": "Coin amounts, with commas",
+      "type": "text",
+      "default": "5, 10, 20",
+      "target": "js"
+    },
+    {
+      "key": "currency",
+      "label": "Currency",
+      "type": "text",
+      "default": "EUR",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#0e3b34",
+      "target": "css"
+    },
+    {
+      "key": "lines",
+      "label": "Fine lines",
+      "type": "color",
+      "default": "#2f6f5f",
+      "target": "css"
+    },
+    {
+      "key": "give",
+      "label": "Word on the sum",
+      "type": "text",
+      "default": "Donate",
+      "target": "js"
+    },
+    {
+      "key": "brass",
+      "label": "Brass of the slot",
+      "type": "color",
+      "default": "#c8a04a",
+      "target": "css"
+    },
+    {
+      "key": "wear",
+      "label": "Wear and patina",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "depth",
+      "label": "Height of the relief",
+      "type": "range",
+      "min": 15,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-drop-a-coin__coin[data-k=\"1\"]"
+    },
+    {
+      "wait": 2300
+    },
+    {
+      "click": ".mt-drop-a-coin__coin[data-k=\"2\"]"
+    },
+    {
+      "wait": 2300
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The brass plate of a collection box, and the small sound of a coin that has just gone in."
+  },
+  "views": {
+    "standout": "Coins that roll on their edge and tip into the slot.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

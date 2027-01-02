@@ -1,0 +1,20 @@
+{
+  "slug": "time-zones", "name": "Who is awake", "library": "dates", "std": "Time zone planner", "links": [],
+  "line": "One day in several cities, one below the other. Slide one bar across all of them and see who is at work, awake or asleep.",
+  "why": "Nobody can add hours in their head for four cities. Here the night is black and work is white, so a good hour is a column you can see.",
+  "meantToBe": ["Drag the bar or press anywhere in the day", "Arrow keys move it by one step, page keys by three hours", "The key finds the hour that suits most people", "Summer time and half hour zones are right, they come from the browser"],
+  "fit": "hug", "size": { "w": 9, "h": 7 }, "stage": { "bg": "#222326", "ink": "#ebe8df" }, "fonts": ["Schibsted Grotesk"], "deps": {},
+  "controls": [
+    { "key": "places", "label": "Cities: name = time zone", "type": "text", "default": "Berlin = Europe/Berlin, New York = America/New_York, Nairobi = Africa/Nairobi, Kolkata = Asia/Kolkata", "target": "js" },
+    { "key": "value", "label": "Chosen time in the first city", "type": "text", "default": "15:00", "target": "js" },
+    { "key": "date", "label": "Day", "type": "text", "default": "2027-01-14", "target": "js" },
+    { "key": "length", "label": "How long", "type": "range", "min": 15, "max": 240, "step": 15, "default": 60, "unit": " min", "target": "js" },
+    { "key": "work", "label": "Hours at work", "type": "text", "default": "9-17", "target": "js" },
+    { "key": "awake", "label": "Hours awake", "type": "text", "default": "7-22", "target": "js" },
+    { "key": "best", "label": "Word on the key", "type": "text", "default": "Best hour", "target": "js" }
+  ],
+  "demo": [{ "drag": [".mt-time-zones__bar", [-190, 0]], "ms": 900 }, { "wait": 300 }, { "click": ".mt-time-zones__best" }, { "wait": 500 }],
+  "slot": false, "page": null, "preview": { "size": 24, "room": "34px" },
+  "source": { "kind": "original", "observation": "The row of wall clocks in a news room. Made for MATTER." },
+  "views": { "standout": null, "pattern": null }
+}

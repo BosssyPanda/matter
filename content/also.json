@@ -380,5 +380,13 @@
   "on-the-front": "portfolio grid  project list  selected work  case studies  work showcase",
   "notification-list": "notification center  notification feed  inbox  notifications popover  activity list",
   "high-striker": "rating  star rating  feedback score  slider",
-  "pin-screen": "preloader  loading screen  percentage loader  page loader"
+  "pin-screen": "preloader  loading screen  percentage loader  page loader",
+  "spots-of-light": "call to action  cta section  closing section  event page",
+  "shortcut-map": "keyboard shortcuts  hotkeys  shortcut cheat sheet  key bindings  kbd",
+  "drop-a-coin": "donate button  donation form  tip jar  payment button",
+  "shaken-globe": "404 page  not found page  error page  lost page",
+  "high-water": "footer  site footer  page end  link list",
+  "gum-machine": "random button  surprise me  shuffle  pick for me",
+  "on-a-string": "cursor follower  kite cursor  pointer trail",
+  "time-zones": "time zone picker  world clock  meeting planner  time zone converter"
 }

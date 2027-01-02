@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9.8,
+ "comparedWith": [],
+ "closest": null,
+ "failed": [],
+ "why": "The list of shortcuts is a real keyboard that follows yours: hold a key and the board shows what everything now does. Lists in other libraries have to be read.",
+ "open": [],
+ "day": "2027-01-02"
+}

@@ -1,0 +1,12 @@
+.mt-spots-of-light { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-spots-of-light :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-spots-of-light :is(button, label) { cursor: pointer; } .mt-spots-of-light :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-spots-of-light :where(ul, ol) { list-style: none; } .mt-spots-of-light canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-spots-of-light { --lamp: #ffedcf; --second: #ff8a24; --room: #7c1712; position: relative; width: 100%; height: 100%; min-height: 360px; overflow: hidden; background: var(--mt-bg, oklch(from var(--room) calc(l * .5) calc(c * .7) h)); font-family: "BBH Bogle", sans-serif; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.mt-spots-of-light[data-held] { cursor: grabbing; }
+.mt-spots-of-light > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-spots-of-light__title, .mt-spots-of-light__line { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); font-family: var(--mt-font-display, "BBH Bogle"), "BBH Bogle", sans-serif; font-weight: 400; }
+.mt-spots-of-light__ball { position: absolute; appearance: none; border: 0; border-radius: 50%; background: none; padding: 0; margin: 0; cursor: grab; outline: 0; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.mt-spots-of-light[data-held] .mt-spots-of-light__ball { cursor: grabbing; }
+.mt-spots-of-light__ball:focus-visible { box-shadow: 0 0 0 5px var(--second); }
+.mt-spots-of-light__go { position: absolute; appearance: none; border: 0; border-radius: 0; margin: 0; background: none; color: oklch(from var(--lamp) clamp(.15, (.5 - l) * 100000, .98) .04 h); font: 400 24px/1 "BBH Bogle", sans-serif; letter-spacing: .015em; text-transform: uppercase; text-align: center; cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent; }
+.mt-spots-of-light__go:focus-visible { box-shadow: 0 0 0 3px #140605, 0 0 0 7px var(--lamp); }
+@media (prefers-reduced-motion: reduce) { .mt-spots-of-light { scroll-behavior: auto; } }

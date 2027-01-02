@@ -1,0 +1,138 @@
+{
+  "slug": "shaken-globe",
+  "name": "Snow globe",
+  "library": "sections",
+  "std": "Page not found",
+  "links": [
+    "interaction",
+    "materials",
+    "motion"
+  ],
+  "line": "The number of the error stands in a snow globe as large as the screen. Shake it, and it snows until the glass is clear again.",
+  "why": "Somebody who has lost their way is given something to shake before they go home. Nobody is cross with a page like that.",
+  "meantToBe": [
+    "Take hold of the globe and shake it: the harder, the thicker the storm",
+    "The flakes sink through water, settle on the figures and the trees, and the snow there grows",
+    "The water bends the light: the wall and the table behind the globe stand on their heads in it",
+    "The window of the room is mirrored on the glass",
+    "The way home is one large word"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#e9571f",
+    "ink": "#1c0c05"
+  },
+  "settle": 9500,
+  "demoMs": 900,
+  "fonts": [
+    "Tilt Warp"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "code",
+      "label": "Figures in the globe",
+      "type": "text",
+      "default": "404",
+      "target": "js"
+    },
+    {
+      "key": "title",
+      "label": "Words",
+      "type": "text",
+      "default": "Page not found",
+      "target": "js"
+    },
+    {
+      "key": "home",
+      "label": "Link",
+      "type": "text",
+      "default": "Home",
+      "target": "text"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#e9571f",
+      "target": "css"
+    },
+    {
+      "key": "figures",
+      "label": "Figures",
+      "type": "color",
+      "default": "#141212",
+      "target": "css"
+    },
+    {
+      "key": "base",
+      "label": "Base",
+      "type": "color",
+      "default": "#161311",
+      "target": "css"
+    },
+    {
+      "key": "snow",
+      "label": "Snow",
+      "type": "range",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          930,
+          330
+        ],
+        [
+          120,
+          -20
+        ]
+      ],
+      "ms": 180
+    },
+    {
+      "wait": 200
+    },
+    {
+      "drag": [
+        [
+          930,
+          330
+        ],
+        [
+          -130,
+          10
+        ]
+      ],
+      "ms": 180
+    },
+    {
+      "wait": 2600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A snow globe on a window sill that every visitor picks up without asking."
+  },
+  "views": {
+    "standout": "Shake it hard and watch the snow come down on the figures.",
+    "pattern": null
+  },
+  "role": "lost",
+  "preview": {
+    "interactive": true
+  }
+}

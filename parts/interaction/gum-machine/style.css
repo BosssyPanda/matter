@@ -1,0 +1,9 @@
+.mt-gum-machine { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; overflow: clip; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-gum-machine :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-gum-machine :is(button, label) { cursor: pointer; } .mt-gum-machine :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-gum-machine :where(ul, ol) { list-style: none; } .mt-gum-machine canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-gum-machine { --ground: #f2917b; --paint: #1c1917; --trim: #f2c62b; --ink: oklch(from var(--ground) clamp(.2, (.565 - l) * 100000, .95) .02 40); position: relative; width: 100%; height: 100%; min-height: 360px; overflow: hidden; overflow: clip; background: var(--ground); color: var(--ink); font-family: "Chivo Mono", monospace; user-select: none; -webkit-user-select: none; }
+.mt-gum-machine canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mt-gum-machine__knob, .mt-gum-machine__ball { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: none; }
+.mt-gum-machine__knob { width: 40px; height: 40px; }
+.mt-gum-machine__ball { width: 40px; height: 40px; }
+.mt-gum-machine__knob:focus-visible, .mt-gum-machine__ball:focus-visible { outline: 6px solid var(--ink); outline-offset: 5px; box-shadow: 0 0 0 5px var(--trim); }
+.mt-gum-machine__say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

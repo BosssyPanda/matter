@@ -1,0 +1,13 @@
+.mt-shaken-globe { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; overflow: clip; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-shaken-globe :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-shaken-globe :is(button, label) { cursor: pointer; } .mt-shaken-globe :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-shaken-globe :where(ul, ol) { list-style: none; } .mt-shaken-globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-shaken-globe { --wall: #e9571f; --figures: #141212; --base: #161311; --ink: oklch(from var(--mt-bg, var(--wall)) clamp(.17, (.60 - l) * 100000, .98) .04 h); position: relative; width: 100%; height: 100%; min-height: 380px; overflow: hidden; overflow: clip; background: var(--mt-bg, var(--wall)); color: var(--ink); font-family: "Tilt Warp", sans-serif; user-select: none; -webkit-user-select: none; }
+.mt-shaken-globe > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mt-shaken-globe__title { position: absolute; margin: 0; font: 400 100px/.93 "Tilt Warp", sans-serif; letter-spacing: -.02em; white-space: nowrap; pointer-events: none; }
+.mt-shaken-globe__title span { display: block; }
+.mt-shaken-globe__home { position: absolute; color: inherit; font: 400 40px/1 "Tilt Warp", sans-serif; text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .16em; outline: 0; padding: .14em .1em .2em; margin: -.14em -.1em 0; white-space: nowrap; }
+.mt-shaken-globe__home:hover { text-decoration-thickness: .2em; }
+.mt-shaken-globe__home:focus-visible { box-shadow: 0 0 0 4px currentColor; }
+.mt-shaken-globe__globe { position: absolute; appearance: none; border: 0; border-radius: 50%; margin: 0; padding: 0; background: none; cursor: grab; touch-action: none; outline: 0; -webkit-tap-highlight-color: transparent; }
+.mt-shaken-globe__globe:active { cursor: grabbing; }
+.mt-shaken-globe__globe:focus-visible { box-shadow: inset 0 0 0 6px var(--ink); }
+@media (prefers-reduced-motion: reduce) { .mt-shaken-globe { scroll-behavior: auto; } }

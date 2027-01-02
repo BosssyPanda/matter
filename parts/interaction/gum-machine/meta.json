@@ -1,0 +1,120 @@
+{
+  "slug": "gum-machine",
+  "name": "Gum machine",
+  "library": "interaction",
+  "shelf": "presses",
+  "std": "Surprise me button",
+  "links": [
+    "controls",
+    "materials",
+    "imagery"
+  ],
+  "line": "A surprise button for people who cannot decide: turn the knob of a gum machine and one ball rolls out with a word on it.",
+  "why": "A random pick behind a plain button feels like a dice roll. A ball that really falls out of a heap and lands in front of you feels like being handed something, and pressing it is a clear yes.",
+  "meantToBe": [
+    "Press the knob or drag it round: it clicks through eight stops, the sweets above jolt and slip, and one drops out of the bottom of the globe",
+    "The ball rolls out under the flap, grows as it comes towards you and bounces twice in the tray, with the word printed on it coming to rest upright",
+    "The word is taken by chance from the list and never the same twice in a row",
+    "Pressing the ball in the tray chooses it, sends mt-choose with the word, and lets the next ball come",
+    "Sweets are lit shell by shell: hard sugar, one sharp window, a coloured second light from the balls they touch, dark gaps; nothing moves while nobody touches it"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f2917b",
+    "ink": "#1c1917"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [
+    "Chivo Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Words, with commas",
+      "type": "text",
+      "default": "Soup, Pizza, Curry, Salad, Dumplings, Pancakes",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "label",
+      "label": "Words on the knob plate",
+      "type": "text",
+      "default": "Surprise me",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Wall",
+      "type": "color",
+      "default": "#f2917b"
+    },
+    {
+      "key": "paint",
+      "label": "Machine paint",
+      "type": "color",
+      "default": "#1c1917"
+    },
+    {
+      "key": "trim",
+      "label": "Trim",
+      "type": "color",
+      "default": "#f2c62b"
+    },
+    {
+      "key": "fill",
+      "label": "How full",
+      "type": "range",
+      "min": 25,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Size of the sweets",
+      "type": "range",
+      "min": 70,
+      "max": 140,
+      "step": 5,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-gum-machine__knob"
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "click": ".mt-gum-machine__ball"
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The bulk vending machine outside a corner shop, cropped until only the globe, the knob and the tray are left."
+  },
+  "views": {
+    "standout": "The ball that lands in front of you, very large, with the word printed on it.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

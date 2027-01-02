@@ -1,0 +1,167 @@
+{
+  "slug": "high-water",
+  "name": "High water",
+  "library": "sections",
+  "std": "Footer",
+  "links": [
+    "navigation",
+    "backgrounds",
+    "effects"
+  ],
+  "line": "The end of a page is a beach. A wave runs up over the links that are written in the sand and leaves them wet.",
+  "why": "Most pages stop at four grey columns. This one stops where land stops, and the visitor can draw in the sand until the next wave.",
+  "meantToBe": [
+    "The links are furrows in the sand with a rim and a shadow, and real links",
+    "The wave comes in tongues, pushes its foam before it, and the foam tears into lace as the water runs back",
+    "Draw in the sand with the pointer: the next wave takes it away",
+    "Press the sea and it comes again",
+    "Under the pointer a word fills with sea water"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#c9a06d",
+    "ink": "#2c1c0d"
+  },
+  "settle": 7600,
+  "demoMs": 900,
+  "fonts": [
+    "Reddit Sans Condensed"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "name",
+      "label": "Name",
+      "type": "text",
+      "default": "Boat hire",
+      "target": "js"
+    },
+    {
+      "key": "links",
+      "label": "Links, with commas",
+      "type": "text",
+      "default": "Prices, Opening hours, Tides, Find us, Phone, Imprint, Privacy",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Small line",
+      "type": "text",
+      "default": "Pier 4, April to October",
+      "target": "js"
+    },
+    {
+      "key": "sand",
+      "label": "Sand",
+      "type": "color",
+      "default": "#d3a873",
+      "target": "css"
+    },
+    {
+      "key": "sea",
+      "label": "Sea",
+      "type": "color",
+      "default": "#178f8d",
+      "target": "css"
+    },
+    {
+      "key": "reach",
+      "label": "How far the wave comes",
+      "type": "range",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 75,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          600,
+          628
+        ],
+        [
+          95,
+          -62
+        ]
+      ],
+      "ms": 190
+    },
+    {
+      "drag": [
+        [
+          695,
+          566
+        ],
+        [
+          95,
+          62
+        ]
+      ],
+      "ms": 190
+    },
+    {
+      "drag": [
+        [
+          790,
+          628
+        ],
+        [
+          95,
+          -62
+        ]
+      ],
+      "ms": 190
+    },
+    {
+      "drag": [
+        [
+          885,
+          566
+        ],
+        [
+          95,
+          62
+        ]
+      ],
+      "ms": 190
+    },
+    {
+      "drag": [
+        [
+          980,
+          628
+        ],
+        [
+          95,
+          -62
+        ]
+      ],
+      "ms": 190
+    },
+    {
+      "wait": 5200
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Writing a name in the sand and watching what the water does with it."
+  },
+  "views": {
+    "standout": "Draw a line in the sand and wait for the wave.",
+    "pattern": null
+  },
+  "role": "footer",
+  "preview": {
+    "interactive": true
+  }
+}

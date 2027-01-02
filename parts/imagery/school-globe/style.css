@@ -30,7 +30,7 @@
 .mt-school-globe__still { position: absolute; z-index: 0; display: none; border-radius: 50%; background: url("/assets/parts/school-globe/map.webp") 38% 50% / 230% 100% no-repeat, #7FA9A6; box-shadow: inset -2.2em -1.6em 2.6em rgb(20 4 6 / .72), inset 1em 1em 1.4em rgb(255 240 210 / .16), .9em 1.2em 1.6em rgb(10 1 2 / .5); }
 .mt-school-globe.is-flat .mt-school-globe__still { display: block; left: 50%; top: 50%; width: min(60cqi, 520px); aspect-ratio: 1; translate: -50% -50%; }
 
-.mt-school-globe__route { position: absolute; z-index: 2; left: 0; bottom: 0; margin: 0; padding: 0; list-style: none; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mt-school-globe__route { position: absolute; z-index: 2; left: 0; bottom: 0; margin: 0; padding: 0; list-style: none; width: 1px; height: 1px; overflow: hidden; overflow: clip; clip-path: inset(50%); }
 .mt-school-globe.is-roomy .mt-school-globe__route { left: clamp(20px, 4.2cqi, 64px); bottom: clamp(18px, 4cqi, 56px); width: min(25cqi, 380px); height: auto; overflow: visible; clip-path: none; }
 .mt-school-globe.is-tight .mt-school-globe__leg, .mt-school-globe.is-tight .mt-school-globe__sum small { display: none; }
 .mt-school-globe__route li { margin: 0; padding: 0; }

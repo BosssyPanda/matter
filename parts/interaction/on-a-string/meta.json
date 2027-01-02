@@ -1,0 +1,143 @@
+{
+  "slug": "on-a-string",
+  "name": "Pointer with a kite",
+  "library": "interaction",
+  "shelf": "pointers",
+  "std": "Pointer with a kite",
+  "links": [
+    "navigation",
+    "effects",
+    "type"
+  ],
+  "line": "The pointer holds a kite on a line. It climbs when you hurry, sinks when you stop, lets out line on a press and dives at a button.",
+  "why": "A follower on a string that is the size of a hand: it shows where the pointer has been and where it is about to go, and it rests when you do.",
+  "meantToBe": [
+    "Ripstop cloth with the sun behind it: bright where it faces the light, dark where seams and hems lie double, the two rods show through",
+    "Two rods hold it stiff, the cloth between them fills with wind and flutters at the free edge while you move",
+    "Two long ribbons turn over and follow in their own time",
+    "Fast movement makes it climb and lean; a press lets out line and it gets smaller and higher",
+    "Over a button it dives and points its nose at it; on a finger it lands when you let go"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#c3cfd4",
+    "ink": "#0b0d0e"
+  },
+  "settle": 900,
+  "demoMs": 3600,
+  "fonts": [
+    "Jaro"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "ground",
+      "label": "Sky",
+      "type": "color",
+      "default": "#c3cfd4"
+    },
+    {
+      "key": "first",
+      "label": "Main colour",
+      "type": "color",
+      "default": "#ff5a1f",
+      "target": "js"
+    },
+    {
+      "key": "second",
+      "label": "Second colour",
+      "type": "color",
+      "default": "#15317e",
+      "target": "js"
+    },
+    {
+      "key": "size",
+      "label": "Kite size",
+      "type": "range",
+      "min": 180,
+      "max": 560,
+      "step": 10,
+      "default": 400,
+      "unit": "px",
+      "target": "js"
+    },
+    {
+      "key": "wind",
+      "label": "Wind",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    },
+    {
+      "key": "tail",
+      "label": "Ribbons",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "line",
+      "label": "Line out",
+      "type": "range",
+      "min": 60,
+      "max": 180,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js",
+      "acts": "motion"
+    }
+  ],
+  "demo": [
+    {
+      "move": [
+        0.6,
+        0.88
+      ]
+    },
+    {
+      "move": [
+        0.92,
+        0.8
+      ]
+    },
+    {
+      "move": [
+        0.7,
+        0.66
+      ]
+    },
+    {
+      "move": [
+        0.28,
+        0.38
+      ]
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "A kite in a cross wind on the hill behind the car park."
+  },
+  "views": {
+    "standout": "Hold the press and the kite goes up and gets small; put the pointer on a price and it dives.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

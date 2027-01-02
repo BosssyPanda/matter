@@ -1,4 +1,4 @@
-.mt-air-dock { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.mt-air-dock { position: relative; width: 100%; height: 100%; min-height: 300px; overflow: hidden; overflow: clip; container-type: size; isolation: isolate; -webkit-tap-highlight-color: transparent; }
 .mt-air-dock :where(button, input) { font: inherit; color: inherit; letter-spacing: inherit; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; } .mt-air-dock :is(button, label) { cursor: pointer; } .mt-air-dock :where(h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; } .mt-air-dock :where(ul, ol) { list-style: none; } .mt-air-dock canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mt-air-dock { --floor: #0f4a36; --ground: var(--mt-bg, var(--floor)); --slot: oklch(from var(--ground) calc(l * .5) calc(c * .9) h); --focus: var(--mt-focus, #f6c21c); min-height: 200px; background: var(--ground); color: #16182b; font-family: "Rubik Mono One", sans-serif; -webkit-tap-highlight-color: transparent; }
 .mt-air-dock canvas { pointer-events: none; }

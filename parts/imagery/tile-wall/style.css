@@ -6,7 +6,7 @@
   height: 100%;
   min-width: 0;
   min-height: 300px;
-  overflow: hidden;
+  overflow: hidden; overflow: clip;
   isolation: isolate;
   background: #15130f;
   cursor: grab;
