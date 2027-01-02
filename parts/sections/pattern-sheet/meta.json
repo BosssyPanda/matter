@@ -1,0 +1,124 @@
+{
+  "slug": "pattern-sheet",
+  "name": "Pattern sheet",
+  "library": "sections",
+  "std": "Full-page menu",
+  "links": [
+    "navigation",
+    "interaction",
+    "type"
+  ],
+  "line": "A dressmaker’s pattern sheet as the menu. Every page has its own line in the tangle; point at a name and its pieces come out.",
+  "why": "A list of six words leaves a big screen empty. The tangle fills it with six drawings that lie on top of each other, and each name is the key to one.",
+  "meantToBe": [
+    "Real pattern pieces in nested sizes: fronts, backs, sleeves, trouser legs, collars, pockets",
+    "Each page has its own ink and its own way of dashing, shown beside its name like the key on a sheet",
+    "The line is drawn once round, then the piece fills with ink",
+    "Notches, grain lines, darts and size numbers where they belong",
+    "Other lines stay readable on top of the solid pieces"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#edf0ee",
+    "ink": "#16181a"
+  },
+  "settle": 1900,
+  "demoMs": 900,
+  "fonts": [
+    "Mona Sans"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "pages",
+      "label": "Pages, separated by ; with an address after =",
+      "type": "text",
+      "default": "Coats; Trousers; Skirts; Shirts; Alterations; Opening hours",
+      "target": "js"
+    },
+    {
+      "key": "start",
+      "label": "Marked at the start",
+      "type": "range",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "default": 1,
+      "unit": "",
+      "target": "js"
+    },
+    {
+      "key": "sizes",
+      "label": "Sizes on the lines",
+      "type": "text",
+      "default": "36, 38, 40",
+      "target": "js"
+    },
+    {
+      "key": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#edf0ee",
+      "target": "css"
+    },
+    {
+      "key": "one",
+      "label": "First ink",
+      "type": "color",
+      "default": "#e5261f",
+      "target": "css"
+    },
+    {
+      "key": "two",
+      "label": "Second ink",
+      "type": "color",
+      "default": "#0a5fd6",
+      "target": "css"
+    },
+    {
+      "key": "three",
+      "label": "Third ink",
+      "type": "color",
+      "default": "#00794e",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-pattern-sheet__list li:nth-child(2) a"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "hover": ".mt-pattern-sheet__list li:nth-child(4) a"
+    },
+    {
+      "wait": 1300
+    },
+    {
+      "hover": ".mt-pattern-sheet__list li:nth-child(1) a"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The folded sheet inside a sewing magazine, where forty garments share one piece of paper."
+  },
+  "views": {
+    "standout": "A whole pair of trousers steps out of the tangle when you point at its name.",
+    "pattern": null
+  },
+  "role": "menu",
+  "preview": {
+    "interactive": true
+  }
+}

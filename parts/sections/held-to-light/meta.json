@@ -1,0 +1,118 @@
+{
+  "slug": "held-to-light",
+  "name": "Held to light",
+  "library": "sections",
+  "std": "Comparison of two offers",
+  "links": [
+    "controls",
+    "interaction",
+    "materials"
+  ],
+  "line": "Two punched cards, one per offer: lay one over the other and only what both have lets the lamp through.",
+  "why": "A comparison table says yes and no twice. Two cards on a light table let you see the answer: a window where both say yes.",
+  "meantToBe": [
+    "Each row is one thing you can get: a hole means yes, solid card means no",
+    "Where both cards have a hole, plain lamp light comes through; where only one has, you see the other card lit from behind",
+    "Laid over each other the cards get darker, as two sheets of stock do",
+    "Drag a card, drag the scale, or use the arrow keys: first card, both, second card",
+    "A press on a card chooses that offer; a real table with yes and no is there for readers"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#15110d",
+    "ink": "#f3e7cf"
+  },
+  "settle": 1500,
+  "demoMs": 900,
+  "fonts": [
+    "Kode Mono"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "offers",
+      "label": "Names with prices",
+      "type": "text",
+      "default": "Meadow, 18 € a night; Lake side, 27 € a night",
+      "target": "js"
+    },
+    {
+      "key": "rows",
+      "label": "Rows: name: first, second",
+      "type": "text",
+      "default": "Power: yes, yes; Hot showers: yes, yes; Dog allowed: no, yes; Parking by the tent: yes, no; Wood for a fire: yes, no; Late arrival: no, yes; Washing machine: no, no",
+      "target": "js"
+    },
+    {
+      "key": "lay",
+      "label": "Lay of the cards",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "first",
+      "label": "First card",
+      "type": "color",
+      "default": "#ffe45c"
+    },
+    {
+      "key": "second",
+      "label": "Second card",
+      "type": "color",
+      "default": "#7fc6ea"
+    },
+    {
+      "key": "lamp",
+      "label": "Lamp",
+      "type": "color",
+      "default": "#fff3d6"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#15110d"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        [
+          700,
+          330
+        ],
+        [
+          620,
+          0
+        ]
+      ],
+      "ms": 900
+    },
+    {
+      "wait": 500
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Punched cards on a light table: the oldest way to ask two lists what they share."
+  },
+  "views": {
+    "standout": "Sliding two cards until the light comes through.",
+    "pattern": null
+  },
+  "role": "compare",
+  "preview": {
+    "interactive": true
+  }
+}

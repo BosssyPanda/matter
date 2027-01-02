@@ -1,0 +1,122 @@
+{
+  "slug": "strip-of-notes",
+  "name": "Strip of notes",
+  "library": "type",
+  "std": "Headline with sound",
+  "links": [
+    "sounds",
+    "interaction",
+    "motion"
+  ],
+  "line": "Your headline punched into the paper strip of a music box. Press Play and its letters run past the comb: every hole is a note.",
+  "why": "Each word gets its own tune, and you hear it only when you ask for it. Until then it is a headline made of holes.",
+  "meantToBe": [
+    "One dot of a letter is one hole, and one line of the strip is one tooth of the comb",
+    "A hole turns its small star wheel, the wheel plucks the tooth, the tooth trembles and sounds",
+    "Pull the strip by hand, forwards or backwards, as fast as you like",
+    "Light falls through the holes onto the ground",
+    "The strip comes round once and stops"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 7
+  },
+  "stage": {
+    "bg": "#0b5345",
+    "ink": "#f2f5ef"
+  },
+  "settle": 2200,
+  "demoMs": 900,
+  "fonts": [
+    "Handjet"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "words",
+      "label": "Words",
+      "type": "text",
+      "default": "Encore",
+      "target": "js"
+    },
+    {
+      "key": "button",
+      "label": "Button",
+      "type": "text",
+      "default": "Play",
+      "target": "js"
+    },
+    {
+      "key": "ground",
+      "label": "Ground",
+      "type": "color",
+      "default": "#0b5345",
+      "target": "css"
+    },
+    {
+      "key": "paper",
+      "label": "Strip",
+      "type": "color",
+      "default": "#f1f3ec",
+      "target": "css"
+    },
+    {
+      "key": "knob",
+      "label": "Knob",
+      "type": "color",
+      "default": "#ff5a2b",
+      "target": "css"
+    },
+    {
+      "key": "hole",
+      "label": "Size of the holes",
+      "type": "range",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "default": 80,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-strip-of-notes__play"
+    },
+    {
+      "wait": 2600
+    },
+    {
+      "click": ".mt-strip-of-notes__play"
+    },
+    {
+      "wait": 900
+    }
+  ],
+  "slot": false,
+  "page": {
+    "tokens": {
+      "--mt-bg": "{ground}",
+      "--mt-surface": "{paper}",
+      "--mt-ink": "oklch(from {ground} clamp(.16, (.62 - l) * 1000, .97) .02 h)",
+      "--mt-accent": "{knob}",
+      "--mt-on-accent": "oklch(from {knob} clamp(.16, (.62 - l) * 1000, .97) .02 h)",
+      "--mt-display": "\"Handjet\"",
+      "--mt-display-weight": "500",
+      "--mt-text": "\"Handjet\"",
+      "--mt-text-weight": "500"
+    }
+  },
+  "source": {
+    "kind": "original",
+    "observation": "A small music box for paper strips, with a punch to write your own tunes."
+  },
+  "views": {
+    "standout": "The word is the tune.",
+    "pattern": null
+  },
+  "preview": {
+    "interactive": true
+  }
+}

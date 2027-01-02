@@ -1,0 +1,147 @@
+{
+  "slug": "roller-blinds",
+  "name": "Roller blinds",
+  "library": "sections",
+  "std": "Picture gallery",
+  "links": [
+    "imagery",
+    "interaction",
+    "motion"
+  ],
+  "line": "Tall sash windows with printed canvas blinds: pull a ring to lower one, press a picture and a blind comes down over everything.",
+  "why": "A gallery grid shows everything in equal boxes. Blinds at different heights show a part of each picture, and pulling is how you look.",
+  "meantToBe": [
+    "Three to five windows of different widths, the outer ones cut by the frame, a blind in each at another height",
+    "Pulling a ring: the hem follows with the weight of cloth and a wave runs down the blind",
+    "Let go near the top and it snaps up, rattles and the roller turns round a few times; further down it stays",
+    "Press a picture and a blind comes down in front of the whole block with the sun through it; press or Escape and it rolls up",
+    "Arrow keys on each ring, names printed at the hem, and a list of pictures as settings"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#7a1f1c",
+    "ink": "#ece8dc"
+  },
+  "settle": 900,
+  "demoMs": 900,
+  "fonts": [
+    "Hubot Sans"
+  ],
+  "deps": {},
+  "assets": [
+    "/assets/pictures/bottles-800.webp",
+    "/assets/pictures/dunes-800.webp",
+    "/assets/pictures/staircase-800.webp",
+    "/assets/pictures/leaf-shadow-800.webp",
+    "/assets/pictures/pebbles-800.webp"
+  ],
+  "controls": [
+    {
+      "key": "pictures",
+      "label": "Pictures: Name: address; …",
+      "type": "text",
+      "default": "Bottles: /assets/pictures/bottles-800.webp; Dunes: /assets/pictures/dunes-800.webp; Staircase: /assets/pictures/staircase-800.webp; Leaf shadow: /assets/pictures/leaf-shadow-800.webp; Pebbles: /assets/pictures/pebbles-800.webp",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#7a1f1c",
+      "target": "css"
+    },
+    {
+      "key": "frame",
+      "label": "Window paint",
+      "type": "color",
+      "default": "#ece8dc",
+      "target": "css"
+    },
+    {
+      "key": "canvas",
+      "label": "Canvas",
+      "type": "color",
+      "default": "#d8cdb2",
+      "target": "css"
+    },
+    {
+      "key": "sun",
+      "label": "Height of the sun",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 35,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "weave",
+      "label": "Size of the weave",
+      "type": "range",
+      "min": 60,
+      "max": 200,
+      "step": 10,
+      "default": 100,
+      "unit": "%",
+      "target": "js"
+    },
+    {
+      "key": "print",
+      "label": "Ink",
+      "type": "range",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 88,
+      "unit": "%",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "drag": [
+        ".mt-roller-blinds__hands > :nth-child(4)",
+        [
+          0,
+          200
+        ]
+      ],
+      "ms": 800
+    },
+    {
+      "wait": 500
+    },
+    {
+      "drag": [
+        ".mt-roller-blinds__hands > :nth-child(6)",
+        [
+          0,
+          -300
+        ]
+      ],
+      "ms": 700
+    },
+    {
+      "wait": 1400
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "Printed canvas blinds in a row of tall sash windows on a winter morning, the sun just behind them."
+  },
+  "views": {
+    "standout": "The blind follows the ring like cloth and the sun comes through the picture.",
+    "pattern": null
+  },
+  "role": "gallery",
+  "preview": {
+    "interactive": true
+  }
+}

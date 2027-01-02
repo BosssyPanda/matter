@@ -523,5 +523,12 @@
   "tube-post": "Type an address on the label and press Send it off.",
   "repeat-rule": "Press more days and watch the strip fill up.",
   "seat-map": "Set how many, then press the key for the best seats.",
-  "slide-rule": "Drag the glass to another chapter."
+  "slide-rule": "Drag the glass to another chapter.",
+  "roller-blinds": "Pull a ring, or press a picture.",
+  "little-doors": "Press a door in the picture.",
+  "pattern-sheet": "Point at a name in the menu.",
+  "strip-of-notes": "Press Play, or pull the strip by hand.",
+  "back-bar": "Point at a bottle, press to take it down.",
+  "log-view": "Press \"Next error\", or find a word.",
+  "held-to-light": "Drag the cards across each other."
 }

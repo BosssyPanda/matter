@@ -1,0 +1,133 @@
+{
+  "slug": "little-doors",
+  "name": "Little doors",
+  "library": "sections",
+  "std": "Details behind doors",
+  "links": [
+    "imagery",
+    "interaction",
+    "colour"
+  ],
+  "line": "One large picture with doors cut into it, straight through the headline. Behind each door stands one fact.",
+  "why": "Eight facts in a list are skipped. Behind a door with a number each of them gets opened, and the picture keeps the page quiet until then.",
+  "meantToBe": [
+    "Doors are cut through the picture and the letters alike",
+    "A door bends as card does: the edge lags behind the hand, then it stands open by itself",
+    "Pointing at a door lifts it a finger wide",
+    "Perforated on three sides, scored on the fourth",
+    "The same colour lies behind all of them"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#2c3a52",
+    "ink": "#0b1526"
+  },
+  "settle": 1400,
+  "demoMs": 900,
+  "fonts": [
+    "BBH Bogle"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "title",
+      "label": "Headline",
+      "type": "text",
+      "default": "Huts open in May",
+      "target": "js"
+    },
+    {
+      "key": "doors",
+      "label": "Behind the doors, name: facts, separated by ;",
+      "type": "text",
+      "default": "Ridge hut: 2410 m, 40 beds; Lake hut: 1680 m, 62 beds; North face: 2290 m, 36 beds; Saddle: Closed until 12 June; Old mine: 1420 m, 16 beds; Larch hut: 1890 m, 50 beds; High col: Closed until 3 July; Glacier: 2730 m, 24 beds",
+      "target": "js"
+    },
+    {
+      "key": "open",
+      "label": "Open at the start",
+      "type": "text",
+      "default": "3, 6",
+      "target": "js"
+    },
+    {
+      "key": "image",
+      "label": "Picture",
+      "type": "image",
+      "default": {
+        "src": "/assets/pictures/peaks.webp",
+        "alt": "Blue mountain ridges one behind the other, the last peaks in the first sun"
+      },
+      "target": "image"
+    },
+    {
+      "key": "inside",
+      "label": "Behind the doors",
+      "type": "color",
+      "default": "#ff5426",
+      "target": "css"
+    },
+    {
+      "key": "ink",
+      "label": "Headline colour",
+      "type": "color",
+      "default": "#0b1526",
+      "target": "css"
+    },
+    {
+      "key": "wide",
+      "label": "How far they open",
+      "type": "range",
+      "min": 60,
+      "max": 165,
+      "step": 5,
+      "default": 118,
+      "unit": "°",
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-little-doors__door:nth-of-type(2)"
+    },
+    {
+      "wait": 450
+    },
+    {
+      "click": ".mt-little-doors__door:nth-of-type(2)"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-little-doors__door:nth-of-type(5)"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "click": ".mt-little-doors__door:nth-of-type(2)"
+    },
+    {
+      "wait": 700
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The calendar with twenty-four doors that hangs on the kitchen wall in December."
+  },
+  "views": {
+    "standout": "The door that cuts a letter of the headline in two.",
+    "pattern": null
+  },
+  "role": "details",
+  "preview": {
+    "interactive": true
+  }
+}

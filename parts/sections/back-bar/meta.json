@@ -1,0 +1,115 @@
+{
+  "slug": "back-bar",
+  "name": "Back bar",
+  "library": "sections",
+  "std": "Product list with a basket",
+  "links": [
+    "shop",
+    "interaction",
+    "materials"
+  ],
+  "line": "Bottles of coloured glass on glass shelves in front of a lit wall; take one down and it goes into the basket.",
+  "why": "A shop list with a price next to every line is flat. Bottles that stand in the light, sway when you reach for them and leave a gap when you take them make the choosing feel like a shelf.",
+  "meantToBe": [
+    "Each bottle is glass and drink worked out ray by ray: dark thick foot, bright thin neck, the wall behind turned over",
+    "Point at one: it comes forward, the drink sways, its name and price stand large on the shelf edge below",
+    "Press it: it is taken down, the gap stays on the shelf, the basket counts up; press the gap to put it back",
+    "Every bottle has its own outline, its own glass and its own paper label wrapped round the curve",
+    "The list is one setting, \"Name, price; Name, price\", and every change is sent out as mt-basket"
+  ],
+  "fit": "fill",
+  "size": {
+    "w": 12,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#f6f4e6",
+    "ink": "#17110d"
+  },
+  "settle": 1800,
+  "demoMs": 900,
+  "fonts": [
+    "Texturina"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "items",
+      "label": "Drinks, as \"Name, price; Name, price\"",
+      "type": "text",
+      "default": "Elderflower, 4.50; Bitter orange, 3.80; Cold tea, 3.20; Plum vinegar, 9.00; Soda water, 2.20; Gooseberry, 4.00; Rhubarb, 4.20; Ginger beer, 3.50",
+      "target": "js"
+    },
+    {
+      "key": "currency",
+      "label": "Currency",
+      "type": "text",
+      "default": "€",
+      "target": "js"
+    },
+    {
+      "key": "glass",
+      "label": "Glass",
+      "type": "select",
+      "options": [
+        "Mixed",
+        "Clear",
+        "Amber",
+        "Green",
+        "Cobalt",
+        "Plum"
+      ],
+      "default": "Mixed",
+      "target": "js"
+    },
+    {
+      "key": "wall",
+      "label": "Wall",
+      "type": "color",
+      "default": "#f6f4e6",
+      "target": "css"
+    },
+    {
+      "key": "shelf",
+      "label": "Shelf glass",
+      "type": "color",
+      "default": "#6fae8f",
+      "target": "css"
+    },
+    {
+      "key": "red",
+      "label": "Label red",
+      "type": "color",
+      "default": "#c8281e",
+      "target": "css"
+    }
+  ],
+  "demo": [
+    {
+      "hover": ".mt-back-bar__slot:nth-of-type(3)"
+    },
+    {
+      "wait": 700
+    },
+    {
+      "click": ".mt-back-bar__slot:nth-of-type(3)"
+    },
+    {
+      "wait": 1100
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "source": {
+    "kind": "original",
+    "observation": "The shelves behind a bar, lit from the back, where the colour of every bottle is the light that got through it."
+  },
+  "views": {
+    "standout": "Coloured glass lit from behind, worked out per pixel.",
+    "pattern": null
+  },
+  "role": "price",
+  "preview": {
+    "interactive": true
+  }
+}

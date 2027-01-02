@@ -152,7 +152,7 @@ const clip = (s, n) => { const a = Array.from(String(s).trim()); return a.length
 const lum = (c) => { const f = (v) => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
 const lin = (c) => c.map((v) => Math.pow(v / 255, 2.2));
 /* An address from the visitor: only a place on this page or an address, never a script or a data: address. */
-const safe = (h) => { const t = String(h || '').trim(), l = t.toLowerCase(); if (!t || l.startsWith('javascript') || l.startsWith('data:') || l.startsWith('vbscript')) return ''; return t; };
+const safe = (v) => (/^(javascript|data|vbscript):/i.test(String(v ?? '').replace(/[\u0000-\u0020]/g, '')) ? '' : String(v || '').trim());
 function parse(text) {
   const t = String(text ?? ''), colon = t.indexOf(':') >= 0, out = [];
   for (const c of t.split(colon ? ';' : /[;,]/)) {

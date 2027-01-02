@@ -396,5 +396,12 @@
   "tube-post": "newsletter  e-mail sign-up  subscribe form",
   "repeat-rule": "recurrence  recurring event  rrule  repeat every  schedule",
   "seat-map": "seat picker  seating chart  booking  theatre",
-  "slide-rule": "full-page menu  mega menu  navigation overlay  two levels"
+  "slide-rule": "full-page menu  mega menu  navigation overlay  two levels",
+  "roller-blinds": "photo gallery  lightbox  picture wall  image viewer",
+  "little-doors": "advent calendar  hotspots  image with details  reveal cards",
+  "pattern-sheet": "full-page menu  navigation overlay  fullscreen nav  menu with preview",
+  "strip-of-notes": "headline with sound  dot matrix text  music player heading",
+  "back-bar": "product list  product grid with basket  shop section",
+  "log-view": "log viewer  console output  event log  terminal log",
+  "held-to-light": "comparison table  product comparison  versus section"
 }

@@ -1,0 +1,105 @@
+{
+  "slug": "log-view",
+  "name": "Log view",
+  "library": "tables",
+  "std": "Log viewer",
+  "links": [],
+  "line": "Everything your server writes down, line by line. Errors stand out as solid bars, and a strip above shows when they came.",
+  "why": "In a grey terminal an error looks like every other line. Here you see from across the room when something went wrong, and one key takes you there.",
+  "meantToBe": [
+    "The strip on top is the whole log at a glance, its white line is what you see below; press it to go there",
+    "Errors and warnings are counted on their keys",
+    "It follows the newest line until you scroll up, then counts what is new",
+    "The same line again is counted, not repeated",
+    "Press a line to copy it, or walk through them with the arrow keys"
+  ],
+  "fit": "hug",
+  "size": {
+    "w": 10,
+    "h": 8
+  },
+  "stage": {
+    "bg": "#222326",
+    "ink": "#ebe8df"
+  },
+  "fonts": [
+    "Schibsted Grotesk"
+  ],
+  "deps": {},
+  "controls": [
+    {
+      "key": "lines",
+      "label": "Lines: time, level, where from, text, separated by ;",
+      "type": "text",
+      "default": "08:14:02 info server Started on port 8080; 08:14:03 info store Opened 4 tables in 38 ms; 08:14:09 info web GET /bread 200 in 12 ms; 08:14:10 info web GET /bread/rye.webp 200 in 4 ms; 08:14:17 info web POST /orders 201 in 41 ms; 08:14:18 info mail Receipt 1042 handed over; 08:14:26 warn store Orders by day took 940 ms; 08:14:31 info web GET /orders/1042 200 in 9 ms; 08:14:44 info web GET /bread 200 in 11 ms; 08:14:45 info web GET /bread 200 in 11 ms; 08:14:52 error mail Receipt 1043 refused, the address is empty; 08:14:52 info mail Trying again in 30 s; 08:15:03 info web POST /orders 201 in 39 ms; 08:15:04 info mail Receipt 1044 handed over; 08:15:11 warn web GET /hours 404 in 3 ms; 08:15:20 info jobs Backup started; 08:15:22 error mail Receipt 1043 refused, the address is empty; 08:15:22 info mail Given up after 2 tries; 08:15:41 info jobs Backup finished, 18 MB in 21 s; 08:15:48 warn store Orders by day took 940 ms: select day, count(id), sum(total) from orders where day > 1 December group by day order by day desc; 08:15:49 info web GET /bread/rolls 200 in 8 ms; 08:15:53 info web POST /orders 201 in 44 ms; 08:15:54 info mail Receipt 1045 handed over",
+      "target": "js"
+    },
+    {
+      "key": "level",
+      "label": "Show",
+      "type": "select",
+      "options": [
+        "All",
+        "Warnings",
+        "Errors"
+      ],
+      "default": "All",
+      "target": "js"
+    },
+    {
+      "key": "find",
+      "label": "Find",
+      "type": "text",
+      "default": "",
+      "target": "js"
+    },
+    {
+      "key": "wrap",
+      "label": "Long lines go on below",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    },
+    {
+      "key": "follow",
+      "label": "Follow the newest line",
+      "type": "toggle",
+      "default": true,
+      "target": "js"
+    }
+  ],
+  "demo": [
+    {
+      "click": ".mt-log-view__next"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-log-view__level[data-level=\"error\"]"
+    },
+    {
+      "wait": 900
+    },
+    {
+      "click": ".mt-log-view__level[data-level=\"all\"]"
+    },
+    {
+      "wait": 600
+    }
+  ],
+  "slot": false,
+  "page": null,
+  "preview": {
+    "size": 19,
+    "room": "34px"
+  },
+  "source": {
+    "kind": "original",
+    "observation": "The long paper roll beside a machine: a red mark in it is seen before a word is read. Made for MATTER."
+  },
+  "views": {
+    "standout": null,
+    "pattern": null
+  }
+}
